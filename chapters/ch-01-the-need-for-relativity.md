@@ -17,8 +17,7 @@ exports:
     chapter: 1
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Explain why late-nineteenth-century physics appeared essentially complete, and identify the handful of unresolved puzzles that undid that picture.
@@ -29,6 +28,7 @@ By the end of this chapter, you should be able to:
 - Explain why the Kennedy–Thorndike experiment constrains length-only explanations of the null results and, together with independent clock tests, supports the linked space-and-time effects of Lorentz invariance.
 - Describe the Fizeau experiment and explain why its result was equally difficult to accommodate within a simple ether picture.
 - State Einstein's two postulates of special relativity and explain why they are jointly incompatible with Galilean relativity.
+```
 
 ### Introduction
 
@@ -70,17 +70,17 @@ This is the rule that lets you add your walking speed to a moving walkway, or a 
 It is easy to mix up the sign in $u_x' = u_x - v$: the rule subtracts the *frame's* velocity from the object's velocity, not the other way around. A quick check that costs nothing: if $S'$ moves in the $+x$ direction relative to $S$ ($v>0$) and the object is at rest in $S$ ($u_x = 0$), it must appear to drift in the $-x$ direction in $S'$ ($u_x' = -v$), exactly as the ground appears to slide backward beneath a forward-moving train.
 :::
 
-The assumption hiding inside that argument is worth making explicit, because every wave known to nineteenth-century physics encouraged it. A wave is a disturbance of *something*, and that something fixes the frame in which the wave has its textbook speed: {numref}`Figure %s <fig:ch01-waves-sim>` runs one oscillating source as a ripple on water, as a sound wave in air, and as light. On the first two screens the medium can be put on display directly — the water surface, and the individual air molecules being pushed back and forth — and it is relative to that medium that the disturbance travels at its stated speed. The ether hypothesis is the assumption that the third screen works like the first two, and that the medium there is merely one nobody had yet managed to detect.
+The assumption hiding inside that argument is worth making explicit, because every wave known to nineteenth-century physics encouraged it. A wave is a disturbance of *something*, and that something fixes the frame in which the wave has its textbook speed: {numref}`Figure %s <fig:ch01:waves-sim>` runs one oscillating source as a ripple on water, as a sound wave in air, and as light. On the first two screens the medium can be put on display directly — the water surface, and the individual air molecules being pushed back and forth — and it is relative to that medium that the disturbance travels at its stated speed. The ether hypothesis is the assumption that the third screen works like the first two, and that the medium there is merely one nobody had yet managed to detect.
 
 ```{phet} waves-intro
-:label: fig:ch01-waves-sim
+:label: fig:ch01:waves-sim
 
 A single oscillating source seen as a water wave, a sound wave, and a light wave. For water and sound the medium can be drawn on the screen, and it sets the frame in which the wave travels at its stated speed; light was expected to be no different, and the medium it was supposed to disturb was the ether.
 ```
 
 ### The Michelson–Morley Experiment
 
-:::{note}
+:::{admonition} Historical context
 Albert Michelson, a graduate of the U.S. Naval Academy, built his first interferometer in 1881 (in Berlin, with support from Alexander Graham Bell) and refined it with Edward Morley at what is now Case Western Reserve University in 1887. Michelson went on to win the 1907 Nobel Prize in Physics — the first American laureate in the sciences — awarded for his precision optical instruments and the spectroscopic and metrological investigations he carried out with them, a body of work that included this interferometer but was not confined to it, even though the experiment's headline result was a *null* one.
 :::
 
@@ -116,7 +116,7 @@ $$
 \Delta N = \frac{2(t_\parallel - t_\perp)c}{\lambda} = \frac{2Lv^2}{\lambda c^2}.
 $$
 
-:::{tip} Self-check
+:::{admonition} Self-check
 Before moving on, check two things in words, not algebra:
 
 - Which arm of the interferometer is longer in the ether picture, and why?
@@ -135,26 +135,26 @@ comfortably above the apparatus's sensitivity of about $0.01$ fringe — roughly
 
 The prediction was unambiguous: rotating the apparatus should shift the fringe pattern by an amount corresponding to Earth's motion through the ether, roughly $0.4$ fringe in the original 1887 apparatus — well above its sensitivity of about $0.01$ fringe. The experiment was repeated at different times of day and during different seasons. If a stationary ether existed, Earth's rotation and orbital motion would continually change the direction—and generally also the magnitude—of the laboratory's velocity relative to it. A null result at one moment might therefore reflect an unfavorable orientation or an accidentally small projected velocity, but persistent null results could not. **No shift of the predicted size was ever observed, in any orientation, at any time of year.** The measured shift was consistent with zero and far smaller than the effect Galilean relativity plus a stationary ether required. Later, more sensitive repetitions of the experiment (through the twentieth century, using lasers and eventually rotating optical cavities) have pushed the upper bound on any such effect down by many more orders of magnitude, with the same result: none.
 
-The beam-splitting layout that makes this comparison possible is shown in {numref}`Figure %s <fig:ch01-interferometer>`.
+The beam-splitting layout that makes this comparison possible is shown in {numref}`Figure %s <fig:ch01:interferometer>`.
 
 ```{figure} ../images/ch01-michelson-morley.svg
-:label: fig:ch01-interferometer
+:label: fig:ch01:interferometer
 :alt: Schematic of a Michelson–Morley interferometer with perpendicular arms, mirrors, a beam splitter, and a hypothetical ether wind.
 
 The Michelson–Morley arrangement. A beam is split into perpendicular paths and recombined; rotating the apparatus exchanges the arms that are parallel and perpendicular to the hypothesized ether wind. Original schematic by the author.
 ```
 
-What a fraction of a fringe looks like, and how little it takes to produce one, can be checked directly in {numref}`Figure %s <fig:ch01-interferometry-sim>`. Translating one mirror by half a wavelength moves the pattern by one full fringe, so the $0.37$ fringe that Michelson and Morley were hunting corresponds to an optical path difference of $0.37\lambda \approx 0.22\ \mu\text{m}$, and to a mirror motion of half that — small, but on this display an unmistakable movement of the whole pattern rather than a subtle change of shape. That is why the null result was so hard to argue with.
+What a fraction of a fringe looks like, and how little it takes to produce one, can be checked directly in {numref}`Figure %s <fig:ch01:interferometry-sim>`. Translating one mirror by half a wavelength moves the pattern by one full fringe, so the $0.37$ fringe that Michelson and Morley were hunting corresponds to an optical path difference of $0.37\lambda \approx 0.22\ \mu\text{m}$, and to a mirror motion of half that — small, but on this display an unmistakable movement of the whole pattern rather than a subtle change of shape. That is why the null result was so hard to argue with.
 
 ```{openlyceum} InterferometryLab
-:label: fig:ch01-interferometry-sim
+:label: fig:ch01:interferometry-sim
 
 The Michelson geometry that Michelson and Morley used, with the arms under direct control. The ether wind is not modeled — no experiment has ever needed it to be — but the instrument's response to a path-length difference between the arms is, and it is that response the 1887 apparatus was calibrated against.
 ```
 
 ```{video} https://www.youtube.com/watch?v=pTn6Ewhb27k
 :video-title: Why No One Has Measured The Speed Of Light
-:label: fig:ch01-speed-of-light-video
+:label: fig:ch01:speed-of-light-video
 :alt: An explainer walks through one-way versus two-way light-speed measurements and the role of clock synchronization.
 
 Every measurement of $c$, including Michelson and Morley's, is necessarily a round-trip measurement — a fact that turns out to matter for exactly the synchronization convention this chapter's null results depend on.
@@ -168,10 +168,10 @@ Michelson–Morley compared equal perpendicular arms while rotating the apparatu
 
 :::{dropdown} Why unequal arms provide a different test
 
-The surviving photograph in {numref}`Figure %s <fig:ch01-historical-apparatus>` shows the scale and mechanical character of the original apparatus described above.
+The surviving photograph in {numref}`Figure %s <fig:ch01:historical-apparatus>` shows the scale and mechanical character of the original apparatus described above.
 
 ```{figure} ../images/historical-michelson-morley-1887.jpg
-:label: fig:ch01-historical-apparatus
+:label: fig:ch01:historical-apparatus
 :alt: Historical photograph of the 1887 Michelson–Morley interferometer setup.
 
 The Michelson–Morley apparatus at Case Western Reserve University, circa 1887. Photograph attributed to Case Western Reserve University; public domain via Wikimedia Commons.
@@ -210,7 +210,7 @@ The water changes the measured speed of light, but only *partially* at this orde
 Do not read $c/n$ here as if Galilean subtraction had already been applied. That is the light speed in the water's rest frame; the moving-water term is a first-order correction on top of that baseline.
 :::
 
-:::{tip} Self-check
+:::{admonition} Self-check
 If the water is at rest ($v=0$), what does the measured-speed formula reduce to?
 What happens to the drag coefficient $1 - 1/n^2$ if $n=1$?
 :::
@@ -235,19 +235,19 @@ $$
 where the cross term $v^2/(nc)$ from the first factor's $v$ times the second factor's $-v/(nc)$ has been dropped as second order in $v/c$. This reproduces Fizeau's measured formula to first order in $v/c$, with the fractional drag coefficient $f = 1 - 1/n^2$ appearing automatically — not as a separate hypothesis about how much ether a medium entrains, but as the leading correction to ordinary velocity addition once the relativistic addition rule is used in place of the Galilean one. Higher-precision treatments must also account for effects such as the variation of refractive index with wavelength.
 :::
 
-Fizeau is shown in a late-nineteenth-century portrait in {numref}`Figure %s <fig:ch01-fizeau-historical>`.
+Fizeau is shown in a late-nineteenth-century portrait in {numref}`Figure %s <fig:ch01:fizeau-historical>`.
 
 ```{figure} ../images/historical-fizeau.jpg
-:label: fig:ch01-fizeau-historical
+:label: fig:ch01:fizeau-historical
 :alt: Historical portrait of physicist Hippolyte Fizeau.
 
 Hippolyte Fizeau (1819–1896). Photograph by Charles Reutlinger; Académie des Sciences / Smithsonian Institution Libraries; public domain via Wikimedia Commons.
 ```
 
-The three possibilities are summarized visually in {numref}`Figure %s <fig:ch01-fizeau>`: no drag, full Galilean drag, and the intermediate result actually observed.
+The three possibilities are summarized visually in {numref}`Figure %s <fig:ch01:fizeau>`: no drag, full Galilean drag, and the intermediate result actually observed.
 
 ```{figure} ../images/ch01-fizeau-velocity-addition.svg
-:label: fig:ch01-fizeau
+:label: fig:ch01:fizeau
 :alt: Moving water carries light by an amount between no drag and full Galilean drag, as described by the Fresnel coefficient.
 
 Fizeau's moving-water result. The measured velocity is shifted by the Fresnel factor $1-1/n^2$, lying between the predictions of no drag and full Galilean addition. Original schematic by the author.
@@ -294,7 +294,7 @@ In 1905, Einstein proposed to stop patching Galilean relativity and instead take
 
 The first postulate was not new — as Galileo's ship illustrates, it already held for Newtonian mechanics, where no mechanical experiment can detect uniform motion (this is why you cannot feel the constant-velocity phase of a smooth flight, and why the butterflies in Galileo's cabin fly about undisturbed). Einstein's step was to insist that this postulate apply to *all* of physics, electromagnetism included, so that no experiment of any kind — mechanical or optical — can distinguish inertial frames; there is no preferred, ether-defined rest frame for anything, including light. The second postulate is the one that clashes head-on with Galilean relativity: if $u_x' = u_x - v$ held for light as it does for baseballs, two observers in relative motion could not both measure the same speed $c$ for the same light beam. Taken together, the postulates require that time and space themselves — not just the "aether wind" — behave differently than Galilean relativity assumes.
 
-:::{tip} Self-check
+:::{admonition} Self-check
 If two observers are moving relative to each other, can they both keep the Galilean velocity-addition rule *and* measure the same vacuum speed of light?
 If not, which assumption has to change?
 :::
@@ -349,15 +349,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-need-for-relativity-1
+:label: ex:need-for-relativity:1
 
 *(Straightforward)*
 
 Earth orbits the Sun at approximately $v = 3.0\times10^4\ \text{m/s}$. Using the (incorrect) Galilean velocity-addition rule, estimate the fractional difference $(c+v)/(c-v) - 1$ between the speed of light measured "downstream" and "upstream" of Earth's motion through a stationary ether. Compare your estimate to the sensitivity you would need in an experiment to detect it.
 :::
 
-:::{solution} ex-need-for-relativity-1
-:label: sol-need-for-relativity-1
+:::{solution} ex:need-for-relativity:1
+:label: sol:need-for-relativity:1
 :class: dropdown
 
 Let $\beta=v/c$.  The requested fractional difference is
@@ -388,15 +388,15 @@ Therefore, Galilean addition predicts a fractional directional difference of abo
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-2
+:label: ex:need-for-relativity:2
 
 *(Straightforward)*
 
 A swimmer who swims at speed $u$ in still water crosses a river of width $L$ flowing at speed $v < u$. (a) Find the time to swim straight across and back if the swimmer aims to always move perpendicular to the bank as seen from the shore. (b) Find the time to swim a distance $L$ directly upstream and then back downstream. (c) Show the two times are unequal, and explain the analogy to the two arms of the Michelson–Morley interferometer.
 :::
 
-:::{solution} ex-need-for-relativity-2
-:label: sol-need-for-relativity-2
+:::{solution} ex:need-for-relativity:2
+:label: sol:need-for-relativity:2
 :class: dropdown
 
 For the cross-river trip, the swimmer must devote a velocity component $v$ upstream to cancel the current.  If $u_y$ is the shore-frame component across the river, then
@@ -433,7 +433,7 @@ $$
 Therefore, the upstream--downstream trip takes longer than the cross-river trip; this is precisely the classical ether prediction that the interferometer arm parallel to an ether wind has a longer round-trip light time than the perpendicular arm.
 
 ```{figure} ../images/ch01-sol-river-arms.svg
-:label: fig:ch01-sol-river-arms
+:label: fig:ch01:sol-river-arms
 :alt: Side-by-side river diagrams showing a swimmer's cross-river and upstream-downstream round trips.
 
 The river-current construction makes the key geometric difference explicit: holding a shore-fixed transverse path leaves a reduced crossing speed, while the parallel path has unequal upstream and downstream speeds.
@@ -441,60 +441,60 @@ The river-current construction makes the key geometric difference explicit: hold
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-3
+:label: ex:need-for-relativity:3
 
 *(Straightforward)*
 
 Explain, in your own words, why a null result from a single run of the Michelson-Morley experiment would not have been convincing on its own, and why repeating it at different times of year strengthened the conclusion.
 :::
 
-:::{solution} ex-need-for-relativity-3
-:label: sol-need-for-relativity-3
+:::{solution} ex:need-for-relativity:3
+:label: sol:need-for-relativity:3
 :class: dropdown
 
 One null result could have occurred at an unlucky orientation, at a time when Earth's velocity happened to have a small component relative to a hypothetical ether, or because of a temporary instrumental error.  A stationary-ether model predicts that Earth's velocity relative to the ether changes in direction and magnitude over a day and, especially, over a year as Earth orbits the Sun.  Therefore, obtaining null results after rotating the apparatus and repeating the measurement at many times of year rules out those accidental explanations: the predicted signal should have changed, but it did not.
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-4
+:label: ex:need-for-relativity:4
 
 *(Straightforward)*
 
 Suppose light, rather than obeying Einstein's second postulate, were emitted at speed $c$ relative to its source (an "emission theory" of light), like a bullet fired from a moving gun. Explain qualitatively why light from the two stars of a binary system, observed from Earth over one orbital period, would arrive with systematically distorted timing under this theory, and why this distortion is not observed.
 :::
 
-:::{solution} ex-need-for-relativity-4
-:label: sol-need-for-relativity-4
+:::{solution} ex:need-for-relativity:4
+:label: sol:need-for-relativity:4
 :class: dropdown
 
 In a simple emission theory, light emitted while a star moves toward Earth would initially have a larger Earth-frame speed than light emitted while it moves away. During a binary orbit, successive signals emitted at different orbital phases would therefore have different travel times across the same enormous star--Earth distance. The apparent orbital timing would be systematically advanced for some phases and delayed for others, producing a distorted or scrambled orbit. Such distance-amplified distortions are not observed, which is strong evidence against the simple ballistic model assumed in the question. Historically, this argument alone could not exclude every modified emission theory, because interaction with intervening matter might erase the source-dependent speed.
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-5
+:label: ex:need-for-relativity:5
 
 *(Moderate)*
 
 Explain why the principle of relativity (postulate 1) already applied to Newtonian mechanics before 1905, and identify precisely what Einstein's second postulate adds that Newtonian mechanics did not have.
 :::
 
-:::{solution} ex-need-for-relativity-5
-:label: sol-need-for-relativity-5
+:::{solution} ex:need-for-relativity:5
+:label: sol:need-for-relativity:5
 :class: dropdown
 
 Newtonian mechanics already obeyed the first postulate because experiments involving forces, masses, and accelerations have the same form in every frame moving at constant velocity: $\vec F=m\vec a$ is unchanged by a Galilean transformation.  Einstein's second postulate adds the new empirical statement that every inertial observer also measures light in vacuum to have the same speed, $c=3.00\times10^8\ \text{m/s}$, independent of the source's or observer's motion.  This addition is absent from Newtonian mechanics and is incompatible with its velocity-addition rule.
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-6
+:label: ex:need-for-relativity:6
 
 *(Moderate)*
 
 Derive the fringe-shift formula $\Delta N = 2Lv^2/(\lambda c^2)$ by working through the steps in the text, and use it to estimate the fringe shift a modern Michelson–Morley-style apparatus with arm length $L = 4\ \text{km}$ (comparable to a gravitational-wave observatory) and $\lambda = 1064\ \text{nm}$ would predict for Earth's orbital speed, if a stationary ether existed. Comment on how much more sensitive such an apparatus is, in principle, than Michelson and Morley's original tabletop instrument.
 :::
 
-:::{solution} ex-need-for-relativity-6
-:label: sol-need-for-relativity-6
+:::{solution} ex:need-for-relativity:6
+:label: sol:need-for-relativity:6
 :class: dropdown
 
 For the parallel arm, classical velocity addition gives
@@ -539,15 +539,15 @@ Therefore, a stationary ether would predict about $75$ fringes for this apparatu
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-7
+:label: ex:need-for-relativity:7
 
 *(Moderate)*
 
 A modern, high-precision version of the Michelson–Morley experiment finds an upper bound on any fringe shift roughly $10^{-5}$ times smaller than the shift $0.4$ fringe originally predicted by Galilean relativity plus a stationary ether. If this bound were instead interpreted (incorrectly, but for the sake of the exercise) as an upper limit on Earth's residual speed through a stationary ether, using the same fringe-shift formula, what upper limit on that speed would it imply? Compare this to Earth's orbital speed.
 :::
 
-:::{solution} ex-need-for-relativity-7
-:label: sol-need-for-relativity-7
+:::{solution} ex:need-for-relativity:7
+:label: sol:need-for-relativity:7
 :class: dropdown
 
 The stated upper bound is
@@ -574,7 +574,7 @@ $$
 Therefore, under the deliberately incorrect ether interpretation, the residual ether speed would be below about $95\ \text{m/s}$, which is about $3.2\times10^2$ times smaller than Earth's orbital speed.
 
 ```{figure} ../images/ch01-sol-ether-shift-scale.svg
-:label: fig:ch01-sol-ether-shift-scale
+:label: fig:ch01:sol-ether-shift-scale
 :alt: Logarithmic comparison of the 1887 predicted fringe shift, the predicted shift for a four kilometer apparatus, and a modern null upper bound.
 
 The logarithmic scale separates the large stationary-ether prediction from the tiny experimental bound; for a fixed apparatus, the signal varies as $v^2$.
@@ -582,15 +582,15 @@ The logarithmic scale separates the large stationary-ether prediction from the t
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-8
+:label: ex:need-for-relativity:8
 
 *(Moderate)*
 
 Using the Fizeau formula $u_{\text{measured}} = c/n + v(1-1/n^2)$, compute the predicted speed (in the lab frame) of light traveling through water ($n = 1.33$) flowing at $v = 7.0\ \text{m/s}$, both with and against the light's direction of travel. Find the difference between these two speeds, and compare it to the difference $2v$ that simple Galilean addition (full dragging) would predict.
 :::
 
-:::{solution} ex-need-for-relativity-8
-:label: sol-need-for-relativity-8
+:::{solution} ex:need-for-relativity:8
+:label: sol:need-for-relativity:8
 :class: dropdown
 
 The Fresnel coefficient for water is
@@ -624,15 +624,15 @@ Thus $u_+-u_-=2(3.04\ \text{m/s})=6.09\ \text{m/s}$; this is smaller than the $2
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-9
+:label: ex:need-for-relativity:9
 
 *(Moderate)*
 
 Jupiter orbits the Sun at an orbital speed of about $v = 1.3\times10^4\ \text{m/s}$. If an astronomer stationed on Jupiter observed the same "overhead" star discussed in the worked example on aberration, using the same reasoning, what angular radius (in arcseconds) would that astronomer measure for the star's annual aberration ellipse? Explain why the ratio of your answer to Earth's $20.5''$ depends only on the ratio of the two planets' orbital speeds.
 :::
 
-:::{solution} ex-need-for-relativity-9
-:label: sol-need-for-relativity-9
+:::{solution} ex:need-for-relativity:9
+:label: sol:need-for-relativity:9
 :class: dropdown
 
 For a small aberration angle, $\tan\theta\simeq\theta=v/c$, so the aberration angle is proportional to orbital speed.  Therefore
@@ -647,45 +647,45 @@ Therefore, the astronomer on Jupiter would measure an annual aberration ellipse 
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-10
+:label: ex:need-for-relativity:10
 
 *(Challenging)*
 
 Explain why an ether model in which Earth *fully* drags the surrounding ether along with it (proposed to explain the Michelson–Morley null result) is inconsistent with the existence of stellar aberration, using the falling-rain analogy described in the text: a person standing still under vertically falling rain gets wet only from directly above, while a person running through the rain must tilt an umbrella forward to stay dry. What would "full ether drag" have to imply about the umbrella, if starlight is the falling rain and Earth's atmosphere is analogous to the region being dragged?
 :::
 
-:::{solution} ex-need-for-relativity-10
-:label: sol-need-for-relativity-10
+:::{solution} ex:need-for-relativity:10
+:label: sol:need-for-relativity:10
 :class: dropdown
 
 Starlight behaves like the falling rain: because Earth moves sideways while the light enters the telescope, the telescope must be tilted slightly into the apparent direction from which the light arrives.  Full ether drag near Earth would make the local ether, and hence the starlight's propagation direction relative to Earth, move along with Earth.  In the rain analogy, it would make the rain in the dragged region fall exactly vertically for the runner, so the umbrella would never need a forward tilt.  Therefore, full ether drag predicts zero stellar aberration, whereas the observed nonzero annual aberration rules it out.
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-11
+:label: ex:need-for-relativity:11
 
 *(Challenging)*
 
 Explain, in your own words, why the original Michelson–Morley design (equal-length arms, apparatus rotated) cannot by itself distinguish "no ether effects" from "an ether effect exactly canceled by a velocity-dependent length contraction." Then explain why making the two arms unequal in length (Kennedy–Thorndike) closes this loophole.
 :::
 
-:::{solution} ex-need-for-relativity-11
-:label: sol-need-for-relativity-11
+:::{solution} ex:need-for-relativity:11
+:label: sol:need-for-relativity:11
 :class: dropdown
 
 With equal arms, a hypothesized length contraction can shorten whichever arm is instantaneously parallel to the ether wind by exactly the amount needed to make its longer classical light time equal to the perpendicular-arm time.  After a $90^\circ$ rotation the other equal arm contracts by the same rule, so the experiment still gives no difference; an equal-arm null result therefore cannot distinguish this cancellation from no ether effect at all.  With unequal arms, $L_1\ne L_2$, the two light times retain a difference whose size depends on Earth's speed through the ether, even if each parallel length contracts.  Therefore, an annual change in the hypothetical ether speed would produce a Kennedy--Thorndike fringe drift unless time-rate changes accompany the length contraction, and the observed absence of that drift closes the loophole.
 :::
 
 :::{exercise}
-:label: ex-need-for-relativity-12
+:label: ex:need-for-relativity:12
 
 *(Challenging)*
 
 Suppose (contrary to fact) that the Kennedy–Thorndike experiment *had* detected a fringe drift over the course of a year, of a size consistent with length contraction being the *only* relativistic effect (i.e., with clocks ticking at the same rate in every frame). Explain qualitatively why this outcome would have been logically consistent with the original Michelson–Morley null result, even though it would have been inconsistent with the time dilation and Lorentz transformation developed in [Chapter 2](#ch-special-relativity).
 :::
 
-:::{solution} ex-need-for-relativity-12
-:label: sol-need-for-relativity-12
+:::{solution} ex:need-for-relativity:12
+:label: sol:need-for-relativity:12
 :class: dropdown
 
 A length-contraction-only theory could make the two equal Michelson--Morley arms have equal round-trip times at every orientation, so the original rotation experiment could still have produced its observed null result.  However, for unequal Kennedy--Thorndike arms, that same theory leaves a velocity-dependent difference in travel time because the arms have different lengths; Earth's changing speed relative to the ether would then create a yearly fringe drift.  Therefore, the hypothetical drift would be consistent with the original equal-arm null result but would show that clock rates do not transform with the compensating time-dilation factor required by the Lorentz transformation, contradicting special relativity.

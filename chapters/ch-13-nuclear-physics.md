@@ -17,8 +17,7 @@ exports:
     chapter: 13
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Describe the composition of the nucleus and use standard notation for nuclides and isotopes.
@@ -29,6 +28,7 @@ By the end of this chapter, you should be able to:
 - Explain nuclear fission and fusion in terms of the binding-energy curve and compute energy released in representative reactions.
 - Write the semi-empirical (Weizsäcker) mass formula term by term, and use it to explain the extra stability of even-even nuclei and of the "magic-number" nuclides predicted by the nuclear shell model.
 - Trace a multi-step radioactive decay chain, apply the decay law to isotopic (radiocarbon) dating, and sketch the quantitative dependence of alpha-decay tunneling probability on barrier height and width.
+```
 
 ### Introduction
 
@@ -40,10 +40,10 @@ Chapters [10](#ch-the-hydrogen-atom)–[12](#ch-molecular-structure) treated the
 
 A nucleus consists of $Z$ protons and $N$ neutrons, collectively called **nucleons**, with mass number $A = Z + N$. A given nuclear species (**nuclide**) is denoted $^A_Z X$, where $X$ is the chemical symbol determined by $Z$ (since $Z$ alone fixes the number of atomic electrons in the neutral atom, and hence its chemistry). Nuclides sharing the same $Z$ but different $N$ (and hence different $A$) are **isotopes** of the same element — chemically near-identical but differing in mass and, often, nuclear stability. Protons and neutrons have nearly equal mass ($m_p c^2 = 938.3\ \text{MeV}$, $m_nc^2 = 939.6\ \text{MeV}$), and because a proton's charge is exactly opposite an electron's, the notation $^A_ZX$ carries the atom's full identity without needing $N$ written explicitly ($N = A - Z$).
 
-The division of labor between $Z$ and $N$ — one fixes the chemistry, the other only the mass and the stability — is worth handling directly before the rest of the chapter leans on it. In {numref}`Figure %s <fig:ch13-isotopes-sim>`, adding a neutron to an atom leaves the element name untouched and moves along a row of isotopes, while adding a proton changes the element outright. The simulation also assembles the tabulated atomic mass of an element from its isotopes weighted by natural abundance, which is why the periodic table lists $35.45$ for chlorine although no chlorine nucleus has that mass.
+The division of labor between $Z$ and $N$ — one fixes the chemistry, the other only the mass and the stability — is worth handling directly before the rest of the chapter leans on it. In {numref}`Figure %s <fig:ch13:isotopes-sim>`, adding a neutron to an atom leaves the element name untouched and moves along a row of isotopes, while adding a proton changes the element outright. The simulation also assembles the tabulated atomic mass of an element from its isotopes weighted by natural abundance, which is why the periodic table lists $35.45$ for chlorine although no chlorine nucleus has that mass.
 
 ```{phet} isotopes-and-atomic-mass
-:label: fig:ch13-isotopes-sim
+:label: fig:ch13:isotopes-sim
 
 Isotopes built nucleon by nucleon, with natural abundances and the resulting average atomic mass. $Z$ names the element; $N$ decides how long the nucleus lasts.
 ```
@@ -72,10 +72,10 @@ Nuclear stability is not explained by electromagnetism — the Coulomb force bet
 For scale, $1\ \text{fm}=10^{-15}\ \text{m}$ is about $10^5$ times smaller than a typical atomic radius ($\sim1\ \text{Å}=10^{-10}\ \text{m}$) — the same factor of $10^5$ flagged in the chapter introduction as the length scale separating nuclear from atomic physics.
 :::
 
-The measurement that started all of this is reconstructed in {numref}`Figure %s <fig:ch13-rutherford-sim>`. Alpha particles are fired at a nucleus of adjustable $Z$, and almost all of them pass through with a barely perceptible deflection — but a few come back. Rutherford's inference from that rare, large-angle scattering was that the positive charge is concentrated in a volume tiny compared with the atom, and the simulation makes the inference reproducible: shrink the nuclear charge and the sharp back-scattering disappears, while the plum-pudding screen shows what a diffuse charge distribution would have produced instead — no large deflections at all, at any impact parameter.
+The measurement that started all of this is reconstructed in {numref}`Figure %s <fig:ch13:rutherford-sim>`. Alpha particles are fired at a nucleus of adjustable $Z$, and almost all of them pass through with a barely perceptible deflection — but a few come back. Rutherford's inference from that rare, large-angle scattering was that the positive charge is concentrated in a volume tiny compared with the atom, and the simulation makes the inference reproducible: shrink the nuclear charge and the sharp back-scattering disappears, while the plum-pudding screen shows what a diffuse charge distribution would have produced instead — no large deflections at all, at any impact parameter.
 
 ```{phet} rutherford-scattering
-:label: fig:ch13-rutherford-sim
+:label: fig:ch13:rutherford-sim
 
 Alpha particles scattering from a nucleus of adjustable charge, with a diffuse-charge atom available for comparison. The trajectories are pure Coulomb hyperbolas; the strong force never enters, which is exactly why the experiment measures charge and size rather than nuclear structure.
 ```
@@ -100,14 +100,14 @@ neglecting the tiny differences in atomic electron-binding energies. The hydroge
 The **atomic mass unit** is defined as exactly $1/12$ the mass of a neutral $^{12}_6\text{C}$ atom, $1\ \text{u}=1.660539\times10^{-27}\ \text{kg}$, converting to energy as $1\ \text{u}\,c^2=931.494\ \text{MeV}$ — the conversion factor used throughout this chapter's worked examples.
 :::
 
-Plotting $E_B/A$ against $A$ for all known nuclides gives one of the most important curves in nuclear physics: $E_B/A$ rises sharply from very light nuclei, peaks at around $E_B/A \approx 8.7\ \text{MeV}$ near $A \approx 56$ (iron and its neighbors), and then decreases slowly for heavier nuclei. This shape is easiest to absorb by looking at it directly, plotted from real nuclear data, in {numref}`Figure %s <fig:ch13-binding-curve>`.
+Plotting $E_B/A$ against $A$ for all known nuclides gives one of the most important curves in nuclear physics: $E_B/A$ rises sharply from very light nuclei, peaks at around $E_B/A \approx 8.7\ \text{MeV}$ near $A \approx 56$ (iron and its neighbors), and then decreases slowly for heavier nuclei. This shape is easiest to absorb by looking at it directly, plotted from real nuclear data, in {numref}`Figure %s <fig:ch13:binding-curve>`.
 
 :::{margin}
 The single most tightly bound nuclide per nucleon is actually $^{62}_{28}\text{Ni}$, not $^{56}_{26}\text{Fe}$, though the two are close enough ($8.7946$ vs. $8.7903\ \text{MeV/nucleon}$) that "the iron peak" remains the standard shorthand for this region of the curve.
 :::
 
 ```{figure} ../images/ch13-binding-energy-curve.svg
-:label: fig:ch13-binding-curve
+:label: fig:ch13:binding-curve
 :alt: Binding energy per nucleon plotted against mass number, rising steeply for the lightest nuclides, peaking near iron-56 and nickel-62, and declining slowly toward uranium, with a fusion arrow climbing the left flank and a fission arrow descending the right flank toward the peak.
 
 Binding energy per nucleon vs. mass number, computed from standard atomic mass data for a representative set of nuclides from deuterium to uranium-238. The peak, at $A\approx56$–$62$ (iron and nickel), is the single most consequential feature of the curve: fusion climbs the steep left flank toward it, and fission descends the shallow right flank toward it, both releasing energy in the process, as developed below. Original figure by the author, computed with matplotlib from standard nuclear mass data.
@@ -143,7 +143,7 @@ $$
 Z_{\min}(A) \approx \frac{2a_A A}{4a_A + a_C A^{2/3}},
 $$
 
-the proton number that maximizes binding energy for that $A$. For $A=238$, this predicts $Z_{\min}\approx91.5$ — strikingly close to uranium's actual $Z=92$ — and, more generally, shows why the ratio $Z_{\min}/A$ decreases steadily below $1/2$ as $A$ grows: the Coulomb term's $Z^2$ growth increasingly outweighs the symmetry term's preference for $N=Z$, pushing the most stable nucleus for each $A$ toward greater neutron excess, exactly the neutron-rich bending of the stable band away from $N=Z$ seen in {numref}`Figure %s <fig:ch13-nucleus-sim>` below.
+the proton number that maximizes binding energy for that $A$. For $A=238$, this predicts $Z_{\min}\approx91.5$ — strikingly close to uranium's actual $Z=92$ — and, more generally, shows why the ratio $Z_{\min}/A$ decreases steadily below $1/2$ as $A$ grows: the Coulomb term's $Z^2$ growth increasingly outweighs the symmetry term's preference for $N=Z$, pushing the most stable nucleus for each $A$ toward greater neutron excess, exactly the neutron-rich bending of the stable band away from $N=Z$ seen in {numref}`Figure %s <fig:ch13:nucleus-sim>` below.
 
 :::{dropdown} Deriving the Line of Stability: Maximizing $E_B$ at Fixed $A$
 Only the Coulomb and symmetry terms depend on how a fixed $A$ is divided between $Z$ and $N$; the volume, surface, and (for this smooth, continuous-$Z$ treatment) pairing terms are dropped. Writing $E_B$ as a function of $Z$ alone at fixed $A$ and differentiating,
@@ -231,17 +231,17 @@ The **activity**, $\mathcal{A} \equiv -dN/dt = \lambda N(t) = \mathcal{A}_0 e^{-
 $1\ \text{curie (Ci)} \equiv 3.7\times10^{10}$ decays/s, originally chosen to approximate the activity of $1\ \text{g}$ of $^{226}\text{Ra}$ (verified explicitly in the worked example below). The SI unit is the **becquerel** (Bq), $1\ \text{Bq}\equiv1$ decay/s.
 :::
 
-The exponential law describes a population, not a nucleus, and the difference between those two statements is where intuition usually fails. {numref}`Figure %s <fig:ch13-decay-sim>` shows both at once: individual nuclei decaying at unpredictable moments with no memory of how long they have already waited, and the count of survivors nevertheless tracing a clean exponential once the sample is large enough. The same simulation puts the law to work in reverse — measuring the residual $^{14}\text{C}$ or $^{238}\text{U}$ fraction in a sample of unknown age and reading off the elapsed time — which is the argument by which the age of a bone, a lava flow, or the Earth itself is established.
+The exponential law describes a population, not a nucleus, and the difference between those two statements is where intuition usually fails. {numref}`Figure %s <fig:ch13:decay-sim>` shows both at once: individual nuclei decaying at unpredictable moments with no memory of how long they have already waited, and the count of survivors nevertheless tracing a clean exponential once the sample is large enough. The same simulation puts the law to work in reverse — measuring the residual $^{14}\text{C}$ or $^{238}\text{U}$ fraction in a sample of unknown age and reading off the elapsed time — which is the argument by which the age of a bone, a lava flow, or the Earth itself is established.
 
 ```{phet-legacy} nuclear-physics/radioactive-dating-game
-:label: fig:ch13-decay-sim
+:label: fig:ch13:decay-sim
 
 Radioactive decay watched nucleus by nucleus and in bulk, then applied to dating. The decay constant is a probability per unit time and nothing else: nuclei do not age.
 ```
 
 ```{video} https://www.youtube.com/watch?v=sehKAccM8p0
 :video-title: Radiation vs Radioactive Atoms
-:label: fig:ch13-radiation-video
+:label: fig:ch13:radiation-video
 :alt: An explainer distinguishes radiation itself from the radioactive atoms that emit it, addressing common confusion about what makes something dangerous.
 
 A plain-language reminder of the distinction this section relies on throughout: it is the decaying nuclei, not "radiation" as some free-floating substance, that the decay law above actually describes.
@@ -249,11 +249,11 @@ A plain-language reminder of the distinction this section relies on throughout: 
 
 #### Historical Context: Becquerel, the Curies, and the Discovery of Radioactivity
 
-Radioactivity was discovered by accident. In early 1896, prompted by Wilhelm Röntgen's announcement of X-rays only weeks before, Henri Becquerel was investigating whether phosphorescent materials (which glow after exposure to light) might also emit penetrating, photographic-plate-fogging radiation, using uranium salts as his test material. An overcast Paris sky in late February 1896 forced him to store an unexposed sample — uranium salt sitting atop a wrapped photographic plate, with no sunlight available to trigger any phosphorescence — in a dark drawer for several days. When he developed the plate anyway on March 1, expecting at most a faint trace, he found a strong image instead: the uranium was emitting penetrating radiation entirely on its own, with no light exposure needed to trigger it. Becquerel had discovered **radioactivity**, a spontaneous nuclear process, without initially recognizing what he had found (he first suspected an unusually persistent, invisible form of phosphorescence). Becquerel himself is shown in a portrait from around the time of the discovery in {numref}`Figure %s <fig:ch13-becquerel-historical>`.
+Radioactivity was discovered by accident. In early 1896, prompted by Wilhelm Röntgen's announcement of X-rays only weeks before, Henri Becquerel was investigating whether phosphorescent materials (which glow after exposure to light) might also emit penetrating, photographic-plate-fogging radiation, using uranium salts as his test material. An overcast Paris sky in late February 1896 forced him to store an unexposed sample — uranium salt sitting atop a wrapped photographic plate, with no sunlight available to trigger any phosphorescence — in a dark drawer for several days. When he developed the plate anyway on March 1, expecting at most a faint trace, he found a strong image instead: the uranium was emitting penetrating radiation entirely on its own, with no light exposure needed to trigger it. Becquerel had discovered **radioactivity**, a spontaneous nuclear process, without initially recognizing what he had found (he first suspected an unusually persistent, invisible form of phosphorescence). Becquerel himself is shown in a portrait from around the time of the discovery in {numref}`Figure %s <fig:ch13:becquerel-historical>`.
 
 ```{figure} ../images/historical-becquerel.jpg
 :width: 45%
-:label: fig:ch13-becquerel-historical
+:label: fig:ch13:becquerel-historical
 :alt: Historical portrait photograph of physicist Henri Becquerel.
 
 Henri Becquerel (1852–1908). Photograph by Paul Nadar, before 1908; Smithsonian Institution Libraries (Dibner Library collection); public domain in the United States via Wikimedia Commons.
@@ -303,23 +303,23 @@ $$
 0.680 = e^{-\lambda t} \quad\Longrightarrow\quad t = -\frac{\ln(0.680)}{\lambda} = -\frac{\ln(0.680)}{\ln2/T_{1/2}} = -\frac{(-0.386)(5730\ \text{yr})}{0.693} \approx 3.19\times10^{3}\ \text{yr}.
 $$
 
-The artifact is roughly $3190$ years old. This is exactly the calculation, worked from a real measurement rather than an assumed elapsed time, that {numref}`Figure %s <fig:ch13-decay-sim>` above runs interactively — and it is also a direct illustration of why radiocarbon dating has a practical ceiling: after about ten half-lives ($\sim57{,}000$ years), the remaining $^{14}\text{C}$ activity has fallen by a factor of $2^{10}\approx1000$, to a level low enough that statistical counting uncertainty in a realistic sample overwhelms the signal, and other methods (using much longer-lived parents, such as $^{238}\text{U}$ in the decay chain above) must take over.
+The artifact is roughly $3190$ years old. This is exactly the calculation, worked from a real measurement rather than an assumed elapsed time, that {numref}`Figure %s <fig:ch13:decay-sim>` above runs interactively — and it is also a direct illustration of why radiocarbon dating has a practical ceiling: after about ten half-lives ($\sim57{,}000$ years), the remaining $^{14}\text{C}$ activity has fallen by a factor of $2^{10}\approx1000$, to a level low enough that statistical counting uncertainty in a realistic sample overwhelms the signal, and other methods (using much longer-lived parents, such as $^{238}\text{U}$ in the decay chain above) must take over.
 
 ### Modes of Decay
 
 Three principal decay modes connect unstable nuclides to more stable ones:
 
-**Alpha decay** ($^A_ZX \to {}^{A-4}_{Z-2}Y + \alpha$, where $\alpha = {}^4_2\text{He}$) occurs predominantly among heavy nuclei, where it is energetically favorable (the parent's mass exceeds the combined daughter-plus-alpha mass) largely because of the Coulomb term discussed above. Classically, the alpha particle is confined within the nucleus by a potential well combining the short-range attractive strong force and, outside the nuclear radius, the repulsive Coulomb barrier — a barrier typically well above the alpha particle's actual kinetic energy once emitted, so classically the particle could never escape. Alpha decay is understood, quantitatively, as **quantum tunneling** ([Chapter 8](#ch-the-schrodinger-equation)) of the alpha particle through this Coulomb barrier: the measured strong sensitivity of half-life to alpha particle energy (the **Geiger–Nuttall relation**, an empirical pattern in which small changes in emitted alpha energy correspond to enormous changes in half-life, spanning many orders of magnitude across known alpha emitters) is explained quantitatively by the exponential dependence of the tunneling probability on barrier height and width worked out in [Chapter 8](#ch-the-schrodinger-equation), making alpha decay one of the most direct large-scale confirmations of quantum tunneling. Concretely, for a heavy alpha emitter the Coulomb barrier peaks at a height of order $30$–$40\ \text{MeV}$ (roughly the Coulomb repulsion of the departing alpha particle and daughter nucleus evaluated at the nuclear radius) while the emitted alpha particle typically carries away only $4$–$9\ \text{MeV}$ of kinetic energy, so the barrier the alpha particle must tunnel through is tens of MeV high and, for a heavy emitter, typically several tens of femtometers wide between the nuclear surface and the outer classical turning point. The illustrative rectangular-barrier tunneling estimate worked out in [Chapter 8](#ch-the-schrodinger-equation) ($\Delta E \approx 20\ \text{MeV}$, $L\approx7\ \text{fm}$, giving $T\approx e^{-2\kappa L}$ with $\kappa=\sqrt{2m_\alpha\Delta E}/\hbar$) is a deliberately simplified barrier with parameters of the same broad scale, not a literal width for every alpha emitter. Because $T$ depends *exponentially* on both $\Delta E$ and $L$, a modest change in the alpha particle's energy routinely changes the predicted half-life by ten or more orders of magnitude — exactly the pattern captured empirically by the Geiger–Nuttall relation. {numref}`Figure %s <fig:ch13-alpha-decay-sim>` watches that escape one nucleus at a time: the alpha particle's energy lies below the top of the Coulomb barrier, so it leaves by tunneling, each decay arrives at a random moment, and a sample of many nuclei settles onto the exponential the decay law predicts.
+**Alpha decay** ($^A_ZX \to {}^{A-4}_{Z-2}Y + \alpha$, where $\alpha = {}^4_2\text{He}$) occurs predominantly among heavy nuclei, where it is energetically favorable (the parent's mass exceeds the combined daughter-plus-alpha mass) largely because of the Coulomb term discussed above. Classically, the alpha particle is confined within the nucleus by a potential well combining the short-range attractive strong force and, outside the nuclear radius, the repulsive Coulomb barrier — a barrier typically well above the alpha particle's actual kinetic energy once emitted, so classically the particle could never escape. Alpha decay is understood, quantitatively, as **quantum tunneling** ([Chapter 8](#ch-the-schrodinger-equation)) of the alpha particle through this Coulomb barrier: the measured strong sensitivity of half-life to alpha particle energy (the **Geiger–Nuttall relation**, an empirical pattern in which small changes in emitted alpha energy correspond to enormous changes in half-life, spanning many orders of magnitude across known alpha emitters) is explained quantitatively by the exponential dependence of the tunneling probability on barrier height and width worked out in [Chapter 8](#ch-the-schrodinger-equation), making alpha decay one of the most direct large-scale confirmations of quantum tunneling. Concretely, for a heavy alpha emitter the Coulomb barrier peaks at a height of order $30$–$40\ \text{MeV}$ (roughly the Coulomb repulsion of the departing alpha particle and daughter nucleus evaluated at the nuclear radius) while the emitted alpha particle typically carries away only $4$–$9\ \text{MeV}$ of kinetic energy, so the barrier the alpha particle must tunnel through is tens of MeV high and, for a heavy emitter, typically several tens of femtometers wide between the nuclear surface and the outer classical turning point. The illustrative rectangular-barrier tunneling estimate worked out in [Chapter 8](#ch-the-schrodinger-equation) ($\Delta E \approx 20\ \text{MeV}$, $L\approx7\ \text{fm}$, giving $T\approx e^{-2\kappa L}$ with $\kappa=\sqrt{2m_\alpha\Delta E}/\hbar$) is a deliberately simplified barrier with parameters of the same broad scale, not a literal width for every alpha emitter. Because $T$ depends *exponentially* on both $\Delta E$ and $L$, a modest change in the alpha particle's energy routinely changes the predicted half-life by ten or more orders of magnitude — exactly the pattern captured empirically by the Geiger–Nuttall relation. {numref}`Figure %s <fig:ch13:alpha-decay-sim>` watches that escape one nucleus at a time: the alpha particle's energy lies below the top of the Coulomb barrier, so it leaves by tunneling, each decay arrives at a random moment, and a sample of many nuclei settles onto the exponential the decay law predicts.
 
 ```{phet} alpha-decay
-:label: fig:ch13-alpha-decay-sim
+:label: fig:ch13:alpha-decay-sim
 
 Alpha particles leaving a heavy nucleus by tunneling through the Coulomb barrier, and a sample of nuclei decaying with a measurable half-life. A single decay arrives at a random instant; a large sample follows the exponential of the decay law.
 ```
 
 **Beta decay** occurs in three related forms — $\beta^-$ decay ($n \to p + e^- + \bar\nu_e$, converting a neutron to a proton within the nucleus), $\beta^+$ decay ($p \to n + e^+ + \nu_e$), and electron capture ($p + e^- \to n + \nu_e$) — each mediated by the weak nuclear interaction ([Chapter 14](#ch-elementary-particles-and-the-standard-model)) and each moving a nucleus toward the more stable $N/Z$ ratio for its mass number. The **neutrino** ($\nu_e$) and **antineutrino** ($\bar\nu_e$) are required, not merely as bookkeeping devices, by conservation of energy, momentum, and angular momentum: without a third emitted particle, a two-body decay ($n \to p + e^-$ alone) would force the emitted electron to have one single, fixed energy for a given parent-daughter pair, but the observed electron energy spectrum in beta decay is continuous, spread over a range up to a fixed maximum — direct evidence (first argued by Pauli in 1930, on exactly these grounds) that a third, initially unobserved particle carries away the missing energy and momentum event by event.
 
-:::{note} From Pauli's "Desperate Remedy" to a Confirmed Particle
+:::{admonition} From Pauli's "Desperate Remedy" to a Confirmed Particle
 Pauli's 1930 neutrino proposal — floated in an open letter to a nuclear physics conference he skipped, addressed to "Dear Radioactive Ladies and Gentlemen" — was, in his own words, a "desperate remedy" to rescue conservation of energy in beta decay, and he was privately doubtful it could ever be tested: the neutrino interacts so weakly that a typical one could pass through light-years of solid lead without interacting even once. It took until 1956, twenty-six years later, for Clyde Cowan and Frederick Reines to detect (anti)neutrinos directly, using the intense flux from a nuclear reactor and a target designed to catch the rare inverse-beta-decay event $\bar\nu_e+p\to n+e^+$ — a confirmation for which Reines shared the 1995 Nobel Prize in Physics (Cowan had died in 1974, and the Prize is never awarded posthumously).
 :::
 
@@ -329,17 +329,17 @@ This chapter treats $\beta^-$ decay at the nucleon level, $n\to p+e^-+\bar\nu_e$
 
 **Gamma decay** ($^A_ZX^* \to {}^A_ZX + \gamma$, where the asterisk denotes an excited nuclear state) is the nuclear analog of atomic photon emission ([Chapter 10](#ch-the-hydrogen-atom)): a nucleus left in an excited state, often as the immediate product of a preceding alpha or beta decay, drops to a lower-energy (often the ground) state by emitting a photon, with energy set by the spacing between nuclear energy levels — typically keV to MeV, far larger than atomic transition energies, because the nuclear scale of confinement is so much smaller than the atomic scale (an application of the same uncertainty-principle confinement argument used in [Chapter 7](#ch-wave-properties-of-particles)).
 
-All three modes, and the reason a given nuclide chooses one of them, are laid out in {numref}`Figure %s <fig:ch13-nucleus-sim>`. Its chart of the nuclides is the useful part: stable nuclides form a narrow band that starts along $N = Z$ and bends toward neutron excess as $Z$ grows, and the decay mode of anything off that band is predictable from which side of it the nuclide sits on. Neutron-rich nuclides convert a neutron to a proton by $\beta^-$ and step toward the band; proton-rich ones go the other way by $\beta^+$ or electron capture; and beyond $Z \approx 83$ nothing is stable at all, so the heavy corner of the chart empties itself by alpha emission.
+All three modes, and the reason a given nuclide chooses one of them, are laid out in {numref}`Figure %s <fig:ch13:nucleus-sim>`. Its chart of the nuclides is the useful part: stable nuclides form a narrow band that starts along $N = Z$ and bends toward neutron excess as $Z$ grows, and the decay mode of anything off that band is predictable from which side of it the nuclide sits on. Neutron-rich nuclides convert a neutron to a proton by $\beta^-$ and step toward the band; proton-rich ones go the other way by $\beta^+$ or electron capture; and beyond $Z \approx 83$ nothing is stable at all, so the heavy corner of the chart empties itself by alpha emission.
 
 ```{phet} build-a-nucleus
-:label: fig:ch13-nucleus-sim
+:label: fig:ch13:nucleus-sim
 
 Nuclei assembled from protons and neutrons, with the decay mode of each unstable arrangement shown, alongside the chart of the nuclides. The chart is the whole of nuclear stability in one picture: a thin band of nuclides that last, and, on either side of it, a decay mode pointing back toward it.
 ```
 
 #### Worked Example: The Alpha-Decay Q-Value for Uranium-238
 
-Extending [Problem 4](#ex-nuclear-physics-4) into a full numerical calculation: for $^{238}_{92}\text{U}\to{}^{234}_{90}\text{Th}+\alpha$, the energy released (the **Q-value**) is the rest-mass energy of the parent minus that of the products, computed directly from tabulated atomic masses — no bare-proton-mass correction is needed here, since the same $92$ electrons appear on both sides (90 bound to the thorium daughter, 2 bound to the emerging helium atom) and cancel exactly:
+Extending [Problem 4](#ex:nuclear-physics:4) into a full numerical calculation: for $^{238}_{92}\text{U}\to{}^{234}_{90}\text{Th}+\alpha$, the energy released (the **Q-value**) is the rest-mass energy of the parent minus that of the products, computed directly from tabulated atomic masses — no bare-proton-mass correction is needed here, since the same $92$ electrons appear on both sides (90 bound to the thorium daughter, 2 bound to the emerging helium atom) and cancel exactly:
 
 $$
 Q = \left[M(^{238}\text{U}) - M(^{234}\text{Th}) - M(^4\text{He})\right]c^2.
@@ -365,17 +365,17 @@ Binding-energy and $Q$-value calculations mix "nuclear" bookkeeping (protons and
 
 Because each fission event releases, on average, more than one free neutron, and each of those neutrons can potentially induce a further fission event in a neighboring nucleus, a **chain reaction** is possible if enough fissile material is present (a **critical mass**) to sustain, on average, at least one neutron-induced fission per neutron released — the basis of both controlled fission (nuclear power reactors, where the reaction rate is regulated, e.g. via neutron-absorbing control rods) and uncontrolled fission (fission weapons). A power reactor adds one further ingredient beyond control rods: because the neutrons released promptly by fission are fast (born with roughly $1$–$2\ \text{MeV}$ of kinetic energy) while $^{235}\text{U}$ fissions far more readily on absorbing a *slow* (thermal, $\sim0.025\ \text{eV}$) neutron, most reactor designs surround the fuel with a **moderator** — a light-nuclide material such as ordinary water, heavy water, or graphite — whose job is to slow fast neutrons toward thermal energies through repeated elastic collisions (most efficient, per collision, with nuclei of mass comparable to the neutron itself, which is why light nuclei make good moderators and heavy ones make poor ones) without absorbing them outright, so that they are far more likely to induce a further fission before escaping the reactor core or being captured non-productively.
 
-The distinction between those last two outcomes is quantitative, not qualitative, and {numref}`Figure %s <fig:ch13-fission-sim>` is where that becomes obvious. Fire a neutron at a single $^{235}\text{U}$ nucleus and watch the liquid drop distort, neck, and split; assemble a pile of nuclei instead and the multiplication factor decides everything. Below one neutron per fission surviving to cause another, the reaction dies out; above it, the population grows exponentially; and the control rods in the reactor screen do nothing more sophisticated than hold that number at exactly one by absorbing the surplus.
+The distinction between those last two outcomes is quantitative, not qualitative, and {numref}`Figure %s <fig:ch13:fission-sim>` is where that becomes obvious. Fire a neutron at a single $^{235}\text{U}$ nucleus and watch the liquid drop distort, neck, and split; assemble a pile of nuclei instead and the multiplication factor decides everything. Below one neutron per fission surviving to cause another, the reaction dies out; above it, the population grows exponentially; and the control rods in the reactor screen do nothing more sophisticated than hold that number at exactly one by absorbing the surplus.
 
 ```{phet-legacy} nuclear-physics/nuclear-fission
-:label: fig:ch13-fission-sim
+:label: fig:ch13:fission-sim
 
 A single fission event, a chain reaction in an assembly of adjustable size and enrichment, and a controlled reactor. Criticality is a statement about a ratio, and it is the same ratio in all three.
 ```
 
 ```{video} https://www.youtube.com/watch?v=JVROsxtjoCw
 :video-title: I Explored the World's First Nuclear Power Plant (and How It Works)
-:label: fig:ch13-nuclear-plant-video
+:label: fig:ch13:nuclear-plant-video
 :alt: A tour of a working nuclear power plant traces the fission chain reaction from the reactor core through moderation and control.
 
 A tour of a real reactor built around exactly the chain-reaction and moderator ideas developed above, from the control room down to the fuel assemblies.
@@ -383,7 +383,7 @@ A tour of a real reactor built around exactly the chain-reaction and moderator i
 
 ```{video} https://www.youtube.com/watch?v=HD3k1hgbUXQ
 :video-title: Why Einstein Thought Nuclear Weapons Were Impossible
-:label: fig:ch13-nuclear-weapons-video
+:label: fig:ch13:nuclear-weapons-video
 :alt: An explainer traces the history of neutron-induced chain reactions and why early estimates of critical mass led physicists to doubt a bomb was feasible.
 
 The same critical-mass reasoning from a different angle: why the numbers looked, at first, like they ruled out a chain-reaction weapon entirely.
@@ -391,7 +391,7 @@ The same critical-mass reasoning from a different angle: why the numbers looked,
 
 ### Fusion
 
-**Nuclear fusion**, the combination of two light nuclei into a single heavier one, releases energy for exactly the mirror-image reason: moving from very light $A$ toward the peak of the binding-energy curve increases $E_B/A$, so the fused product is more tightly bound (per nucleon) than the separate light nuclei were. Fusion is the energy source that powers stars, where sequences of fusion reactions (in the Sun, predominantly the **proton-proton chain**, ultimately converting four protons into a helium-4 nucleus plus positrons, neutrinos, and gamma rays) release the energy that balances gravitational collapse and produces the Sun's luminosity ([Chapter 3](#ch-relativistic-dynamics), [Problem 6](#ex-relativistic-dynamics-6)). Because fusion requires two positively charged nuclei to approach to within the range of the strong force ($\sim 1\ \text{fm}$) against their mutual Coulomb repulsion, it requires very high temperatures (tens of millions of kelvin or more, as in stellar cores) to proceed at an appreciable rate even with the assistance of quantum tunneling through the Coulomb barrier — the same tunneling mechanism responsible for alpha decay, now working in reverse to allow two light nuclei to fuse despite insufficient classical kinetic energy to overcome their mutual repulsion.
+**Nuclear fusion**, the combination of two light nuclei into a single heavier one, releases energy for exactly the mirror-image reason: moving from very light $A$ toward the peak of the binding-energy curve increases $E_B/A$, so the fused product is more tightly bound (per nucleon) than the separate light nuclei were. Fusion is the energy source that powers stars, where sequences of fusion reactions (in the Sun, predominantly the **proton-proton chain**, ultimately converting four protons into a helium-4 nucleus plus positrons, neutrinos, and gamma rays) release the energy that balances gravitational collapse and produces the Sun's luminosity ([Chapter 3](#ch-relativistic-dynamics), [Problem 6](#ex:relativistic-dynamics:6)). Because fusion requires two positively charged nuclei to approach to within the range of the strong force ($\sim 1\ \text{fm}$) against their mutual Coulomb repulsion, it requires very high temperatures (tens of millions of kelvin or more, as in stellar cores) to proceed at an appreciable rate even with the assistance of quantum tunneling through the Coulomb barrier — the same tunneling mechanism responsible for alpha decay, now working in reverse to allow two light nuclei to fuse despite insufficient classical kinetic energy to overcome their mutual repulsion.
 
 #### The Proton-Proton Chain
 
@@ -415,7 +415,7 @@ $$
 4\,{}^1\text{H} \to {}^4\text{He} + 2e^+ + 2\nu_e,
 $$
 
-converting four ordinary hydrogen nuclei into one helium-4 nucleus, two positrons (which promptly annihilate with ambient electrons, releasing further gamma-ray energy), and two neutrinos (which, interacting only weakly, escape the Sun's interior directly, carrying off a small fraction of the released energy without contributing to solar heating). The full sequence releases a net $26.7\ \text{MeV}$ per helium-4 nucleus formed — about $0.7\%$ of the rest-mass energy of the four consumed protons converted directly to energy — which, multiplied by the enormous number of such reactions occurring per second in the Sun's core, accounts for the Sun's entire luminosity ([Chapter 3](#ch-relativistic-dynamics), [Problem 6](#ex-relativistic-dynamics-6)). The first step — two protons fusing directly, with one simultaneously beta-plus-converting to a neutron — is both essential (it is the chain's only entry point from pure hydrogen) and extraordinarily slow, mediated by the weak interaction ([Chapter 14](#ch-elementary-particles-and-the-standard-model)) at the same instant as the strong-force capture, giving an individual proton in the Sun's core a mean waiting time of order *billions of years* before it fuses — the single biggest reason the Sun burns for billions rather than millions of years despite its core temperature and density being otherwise sufficient for fusion to proceed immediately.
+converting four ordinary hydrogen nuclei into one helium-4 nucleus, two positrons (which promptly annihilate with ambient electrons, releasing further gamma-ray energy), and two neutrinos (which, interacting only weakly, escape the Sun's interior directly, carrying off a small fraction of the released energy without contributing to solar heating). The full sequence releases a net $26.7\ \text{MeV}$ per helium-4 nucleus formed — about $0.7\%$ of the rest-mass energy of the four consumed protons converted directly to energy — which, multiplied by the enormous number of such reactions occurring per second in the Sun's core, accounts for the Sun's entire luminosity ([Chapter 3](#ch-relativistic-dynamics), [Problem 6](#ex:relativistic-dynamics:6)). The first step — two protons fusing directly, with one simultaneously beta-plus-converting to a neutron — is both essential (it is the chain's only entry point from pure hydrogen) and extraordinarily slow, mediated by the weak interaction ([Chapter 14](#ch-elementary-particles-and-the-standard-model)) at the same instant as the strong-force capture, giving an individual proton in the Sun's core a mean waiting time of order *billions of years* before it fuses — the single biggest reason the Sun burns for billions rather than millions of years despite its core temperature and density being otherwise sufficient for fusion to proceed immediately.
 
 Terrestrial fusion research targets a different, much faster reaction than the Sun's own, since the proton-proton chain's bottleneck first step is far too slow to be useful outside a star: **deuterium-tritium (D-T) fusion**,
 
@@ -484,15 +484,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-nuclear-physics-1
+:label: ex:nuclear-physics:1
 
 *(Straightforward)*
 
 Estimate the nuclear radius of $^{238}_{92}\text{U}$ and of $^{4}_{2}\text{He}$ using $R = R_0A^{1/3}$, and compute the ratio of their radii. Comment on whether this ratio is consistent with $A^{1/3}$ scaling given the ratio of their mass numbers.
 :::
 
-:::{solution} ex-nuclear-physics-1
-:label: sol-nuclear-physics-1
+:::{solution} ex:nuclear-physics:1
+:label: sol:nuclear-physics:1
 :class: dropdown
 
 Using $R=R_0A^{1/3}$ with $R_0=1.2\ \text{fm}$,
@@ -503,15 +503,15 @@ Their ratio is $7.44/1.90=3.91$, while $(238/4)^{1/3}=3.90$.  Therefore, uranium
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-2
+:label: ex:nuclear-physics:2
 
 *(Straightforward)*
 
 Compute the binding energy and binding energy per nucleon of $^{4}_{2}\text{He}$, given $M(^4_2\text{He}) = 4.002602\ \text{u}$, $m_p = 1.007276\ \text{u}$, $m_n=1.008665\ \text{u}$, and using $1\ \text{u}\,c^2 = 931.5\ \text{MeV}$ (you may neglect the small correction from atomic electron binding energies).
 :::
 
-:::{solution} ex-nuclear-physics-2
-:label: sol-nuclear-physics-2
+:::{solution} ex:nuclear-physics:2
+:label: sol:nuclear-physics:2
 :class: dropdown
 
 The separated-nucleon mass is $2m_p+2m_n=2(1.007276)+2(1.008665)=4.031882\ \text{u}$.  Since $M(^4_2\text{He})$ is an *atomic* mass, it includes two orbital electrons, while $m_p$ is the bare nuclear proton mass; comparing them directly would omit two electron rest masses. Removing $2m_e=2(5.49\times10^{-4}\ \text{u})=0.001097\ \text{u}$ from the atomic mass (and neglecting the much smaller atomic electron binding energy, as instructed) gives the nuclear mass $M_\mathrm{nuc}=4.002602\ \text{u}-0.001097\ \text{u}=4.001505\ \text{u}$.  Thus
@@ -520,19 +520,19 @@ $$\Delta m=4.031882\ \text{u}-4.001505\ \text{u}=0.030377\ \text{u},$$
 
 $$E_B=(0.030377\ \text{u})(931.5\ \text{MeV}/\text{u})=28.30\ \text{MeV},\qquad \frac{E_B}{A}=\frac{28.30\ \text{MeV}}4=7.07\ \text{MeV/nucleon}.$$
 
-This value is one of the low-$A$ points on the rising left flank of {numref}`Figure %s <fig:ch13-binding-curve>`, well below the $A\approx56$–$62$ peak.  Therefore, helium-4 has binding energy $28.3\ \text{MeV}$, or $7.07\ \text{MeV}$ per nucleon.
+This value is one of the low-$A$ points on the rising left flank of {numref}`Figure %s <fig:ch13:binding-curve>`, well below the $A\approx56$–$62$ peak.  Therefore, helium-4 has binding energy $28.3\ \text{MeV}$, or $7.07\ \text{MeV}$ per nucleon.
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-3
+:label: ex:nuclear-physics:3
 
 *(Straightforward)*
 
 A radioactive sample of $^{131}_{53}\text{I}$ (half-life $8.02$ days) initially contains $N_0 = 1.00\times10^{18}$ nuclei. (a) Find the decay constant $\lambda$. (b) Find the number of nuclei remaining after $24$ days. (c) Find the initial activity, in becquerels (decays/s).
 :::
 
-:::{solution} ex-nuclear-physics-3
-:label: sol-nuclear-physics-3
+:::{solution} ex:nuclear-physics:3
+:label: sol:nuclear-physics:3
 :class: dropdown
 
 Convert the half-life: $T_{1/2}=8.02(86400\ \text{s})=6.929\times10^5\ \text{s}$.  Hence
@@ -544,44 +544,44 @@ After $t=24.0\ \text{d}$, $N=N_0 2^{-t/T_{1/2}}=10^{18}2^{-24/8.02}=1.26\times10
 $$A_0=\lambda N_0=(1.00\times10^{-6}\ \text{s}^{-1})(1.00\times10^{18})=1.00\times10^{12}\ \text{Bq}.$$
 
 ```{figure} ../images/ch13-sol-decay-curves.svg
-:label: fig:ch13-sol-decay-curves
+:label: fig:ch13:sol-decay-curves
 :alt: Two exponential decay curves: iodine-131 fraction remaining versus time in days with the 24-day point marked, and carbon-14 fraction remaining versus time in thousands of years with the 42 percent point marked, in Problem 9.
 
-Left: this problem's $^{131}\text{I}$ decay, with $t=24\ \text{d}$ landing at $N/N_0=0.126$. Right: [Problem 9](#ex-nuclear-physics-9)'s $^{14}\text{C}$ dating curve, read the opposite way — a measured fraction fixes the elapsed time instead.
+Left: this problem's $^{131}\text{I}$ decay, with $t=24\ \text{d}$ landing at $N/N_0=0.126$. Right: [Problem 9](#ex:nuclear-physics:9)'s $^{14}\text{C}$ dating curve, read the opposite way — a measured fraction fixes the elapsed time instead.
 ```
 
 Therefore, $\lambda=1.00\times10^{-6}\ \text{s}^{-1}$, $1.26\times10^{17}$ nuclei remain after $24\ \text{d}$, and the initial activity is $1.00\times10^{12}\ \text{Bq}$.
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-4
+:label: ex:nuclear-physics:4
 
 *(Straightforward)*
 
 $^{238}_{92}\text{U}$ undergoes alpha decay to $^{234}_{90}\text{Th}$. Write the full decay equation, and explain, using the shape of the binding-energy-per-nucleon curve, why alpha decay (rather than, say, single-proton emission) is the energetically favored decay mode for very heavy nuclei.
 :::
 
-:::{solution} ex-nuclear-physics-4
-:label: sol-nuclear-physics-4
+:::{solution} ex:nuclear-physics:4
+:label: sol:nuclear-physics:4
 :class: dropdown
 
 Conservation of mass number and charge gives
 
 $$^{238}_{92}\text{U}\longrightarrow{}^{234}_{90}\text{Th}+{}^{4}_{2}\text{He}+Q.$$
 
-An alpha particle is an exceptionally tightly bound cluster, and its emission moves a very heavy nucleus toward a region of higher binding energy per nucleon while reducing its Coulomb repulsion. A single proton has no internal binding and, for $^{238}_{92}\text{U}$, proton emission is not energetically allowed; among the charged-particle channels that can be open, alpha emission is favored by the alpha particle's large internal binding. This is the qualitative physics drawn on the right-hand flank of {numref}`Figure %s <fig:ch13-binding-curve>`: heavy nuclei sit below the peak, and shedding a tightly bound alpha cluster moves the daughter closer to it. Therefore, uranium-238 alpha-decays to thorium-234 plus helium-4 because this channel lowers the total mass, whereas single-proton emission does not.
+An alpha particle is an exceptionally tightly bound cluster, and its emission moves a very heavy nucleus toward a region of higher binding energy per nucleon while reducing its Coulomb repulsion. A single proton has no internal binding and, for $^{238}_{92}\text{U}$, proton emission is not energetically allowed; among the charged-particle channels that can be open, alpha emission is favored by the alpha particle's large internal binding. This is the qualitative physics drawn on the right-hand flank of {numref}`Figure %s <fig:ch13:binding-curve>`: heavy nuclei sit below the peak, and shedding a tightly bound alpha cluster moves the daughter closer to it. Therefore, uranium-238 alpha-decays to thorium-234 plus helium-4 because this channel lowers the total mass, whereas single-proton emission does not.
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-5
+:label: ex:nuclear-physics:5
 
 *(Moderate)*
 
 In beta-minus decay of a free neutron, $n \to p + e^- + \bar\nu_e$, use $m_nc^2 = 939.57\ \text{MeV}$, $m_pc^2 = 938.27\ \text{MeV}$, $m_ec^2 = 0.511\ \text{MeV}$ (and treat the antineutrino as massless) to find the total kinetic energy shared among the three decay products. Explain why the electron's kinetic energy alone is not fixed at this value, but instead varies continuously up to it.
 :::
 
-:::{solution} ex-nuclear-physics-5
-:label: sol-nuclear-physics-5
+:::{solution} ex:nuclear-physics:5
+:label: sol:nuclear-physics:5
 :class: dropdown
 
 The available kinetic energy is the rest-energy difference:
@@ -592,15 +592,15 @@ Therefore, the proton, electron, and antineutrino share $0.789\ \text{MeV}$ of k
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-6
+:label: ex:nuclear-physics:6
 
 *(Moderate)*
 
 In the fission of $^{235}_{92}\text{U}$ (via neutron absorption to $^{236}_{92}\text{U}$, then fission), roughly $200\ \text{MeV}$ is released per event. Estimate the mass (in kg) of $^{235}\text{U}$ that would need to fission completely to release $1.0\times10^{14}\ \text{J}$ (order of magnitude of a small commercial reactor's daily output), using Avogadro's number and the molar mass of $^{235}\text{U}$.
 :::
 
-:::{solution} ex-nuclear-physics-6
-:label: sol-nuclear-physics-6
+:::{solution} ex:nuclear-physics:6
+:label: sol:nuclear-physics:6
 :class: dropdown
 
 One fission releases
@@ -615,15 +615,15 @@ Therefore, complete fission of about $1.2\ \text{kg}$ of uranium-235 releases $1
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-7
+:label: ex:nuclear-physics:7
 
 *(Moderate)*
 
 Using the semi-empirical mass formula coefficients given in the text, compute the predicted binding energy per nucleon of $^{120}_{50}\text{Sn}$ ($N=70$, even–even). Compare your result to the measured value, $8.51\ \text{MeV/nucleon}$, and comment on the size and likely origin of any discrepancy.
 :::
 
-:::{solution} ex-nuclear-physics-7
-:label: sol-nuclear-physics-7
+:::{solution} ex:nuclear-physics:7
+:label: sol:nuclear-physics:7
 :class: dropdown
 
 For $A=120$, $Z=50$, $A^{1/3}=4.932$, $A^{2/3}=24.33$, and $A-2Z=20$.  The five terms are
@@ -632,25 +632,25 @@ $$15.5(120)=1860.0,\quad16.8(24.33)=408.7,\quad0.72\frac{50(49)}{4.932}=357.7,$$
 
 $$23\frac{20^2}{120}=76.7,\qquad \delta=34(120)^{-3/4}=0.94\ \text{MeV}.$$
 
-Thus $E_B=1860.0-408.7-357.7-76.7+0.94=1018\ \text{MeV}$ and $E_B/A=8.48\ \text{MeV/nucleon}$.  This lands squarely on the near-peak plateau of {numref}`Figure %s <fig:ch13-binding-curve>`, close to where tin's $A=120$ actually falls.  Therefore, the formula predicts about $8.48\ \text{MeV/nucleon}$, within $0.03\ \text{MeV/nucleon}$ of $8.51\ \text{MeV/nucleon}$; the small difference reflects shell effects and fitted-coefficient limitations.
+Thus $E_B=1860.0-408.7-357.7-76.7+0.94=1018\ \text{MeV}$ and $E_B/A=8.48\ \text{MeV/nucleon}$.  This lands squarely on the near-peak plateau of {numref}`Figure %s <fig:ch13:binding-curve>`, close to where tin's $A=120$ actually falls.  Therefore, the formula predicts about $8.48\ \text{MeV/nucleon}$, within $0.03\ \text{MeV/nucleon}$ of $8.51\ \text{MeV/nucleon}$; the small difference reflects shell effects and fitted-coefficient limitations.
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-8
+:label: ex:nuclear-physics:8
 
 *(Moderate)*
 
 In the uranium-238 decay chain, $^{226}_{88}\text{Ra}$ (half-life $1600\ \text{yr}$) alpha-decays to $^{222}_{86}\text{Rn}$ (half-life $3.8$ days). A sealed sample containing $1.00\ \text{g}$ of $^{226}\text{Ra}$ has been undisturbed for many thousands of years — far longer than radon's half-life, so the radon has reached secular equilibrium with its radium parent. Using the result of the radium worked example, find the activity, in becquerels, of the $^{222}\text{Rn}$ in the sample. (Hint: what must the daughter's activity equal, in secular equilibrium?)
 :::
 
-:::{solution} ex-nuclear-physics-8
-:label: sol-nuclear-physics-8
+:::{solution} ex:nuclear-physics:8
+:label: sol:nuclear-physics:8
 :class: dropdown
 
 In secular equilibrium the daughter production rate equals its decay rate, so $A_\mathrm{Rn}=A_\mathrm{Ra}$.  The worked example gives $A_\mathrm{Ra}=3.7\times10^{10}\ \text{Bq}$ for $1.00\ \text{g}$ of radium-226.
 
 ```{figure} ../images/ch13-sol-secular-equilibrium.svg
-:label: fig:ch13-sol-secular-equilibrium
+:label: fig:ch13:sol-secular-equilibrium
 :alt: Activity versus time since the sample was sealed, with radium-226 activity flat and radon-222 activity rising from zero and asymptotically approaching the same level after about 20 days.
 
 Because $^{226}\text{Ra}$'s activity barely changes on a timescale of days, $^{222}\text{Rn}$ grows in until its own activity catches up completely — secular equilibrium is this curve's flat asymptote.
@@ -660,34 +660,34 @@ Therefore, the radon-222 activity is $3.7\times10^{10}\ \text{Bq}$, even though 
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-9
+:label: ex:nuclear-physics:9
 
 *(Challenging)*
 
 A bone fragment has a measured $^{14}\text{C}$ activity that is $42.0\%$ of that of living bone. Using $T_{1/2}=5730\ \text{years}$ for $^{14}\text{C}$, find the fragment's age.
 :::
 
-:::{solution} ex-nuclear-physics-9
-:label: sol-nuclear-physics-9
+:::{solution} ex:nuclear-physics:9
+:label: sol:nuclear-physics:9
 :class: dropdown
 
 Activity is proportional to the number of undecayed nuclei, so $A/A_0=2^{-t/T_{1/2}}=0.420$.  Taking logarithms,
 
 $$t=-T_{1/2}\frac{\ln(0.420)}{\ln2}=-(5730\ \text{yr})\frac{-0.8675}{0.6931}=7.17\times10^3\ \text{yr}.$$
 
-This is the point marked on the $^{14}\text{C}$ curve in {numref}`Figure %s <fig:ch13-sol-decay-curves>`.  Therefore, the bone fragment is about $7.2\times10^3\ \text{years}$ old.
+This is the point marked on the $^{14}\text{C}$ curve in {numref}`Figure %s <fig:ch13:sol-decay-curves>`.  Therefore, the bone fragment is about $7.2\times10^3\ \text{years}$ old.
 :::
 
 :::{exercise}
-:label: ex-nuclear-physics-10
+:label: ex:nuclear-physics:10
 
 *(Challenging)*
 
 Verify the claim in the deuterium-tritium fusion worked example that momentum conservation splits the reaction's $17.6\ \text{MeV}$ Q-value into $3.5\ \text{MeV}$ (carried by the alpha particle) and $14.1\ \text{MeV}$ (carried by the neutron): treating the initial deuteron and triton as essentially at rest, set the magnitudes of the final alpha-particle and neutron momenta equal (nonrelativistic momentum conservation) and solve for each product's share of the total kinetic energy in terms of the two product masses ($m_\alpha \approx 4.00\ \text{u}$, $m_n\approx1.01\ \text{u}$).
 :::
 
-:::{solution} ex-nuclear-physics-10
-:label: sol-nuclear-physics-10
+:::{solution} ex:nuclear-physics:10
+:label: sol:nuclear-physics:10
 :class: dropdown
 
 Momentum conservation gives equal momentum magnitudes $p$ for the alpha particle and neutron.  Since $K=p^2/(2m)$, $K_\alpha/K_n=m_n/m_\alpha$.  With $Q=K_\alpha+K_n$,
@@ -697,7 +697,7 @@ $$K_\alpha=Q\frac{m_n}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{1.01}{4.00+1.01}=3.55
 $$K_n=Q\frac{m_\alpha}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{4.00}{5.01}=14.1\ \text{MeV}.$$
 
 ```{figure} ../images/ch13-sol-fusion-energy-sharing.svg
-:label: fig:ch13-sol-fusion-energy-sharing
+:label: fig:ch13:sol-fusion-energy-sharing
 :alt: A horizontal bar split into two segments proportional to the kinetic energies of the alpha particle and neutron produced in deuterium-tritium fusion, totaling 17.6 megaelectronvolts.
 
 Equal and opposite momenta split $Q$ in inverse proportion to mass: the neutron, four times lighter, carries four times the energy.

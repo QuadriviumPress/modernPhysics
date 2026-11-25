@@ -37,4 +37,6 @@ npm run build:docx
 
 ## Presentation gap
 
-Problems already use `{exercise}` with a `{solution}` dropdown. Learning objectives are an H3 rather than a `{note}`, and some labels use hyphens (`ex-…`, `fig:ch03-…`) rather than the `ex:` / `fig:` form in the presentation skill. Callout-role alignment is deferred.
+Learning objectives use titled `{note}` callouts. Problems use `{exercise}` with `{solution}` dropdowns.
+Figure and equation labels use `chNN` as the chapter token. Exercise and solution labels
+use the existing chapter slug and problem number to preserve published fragment links.

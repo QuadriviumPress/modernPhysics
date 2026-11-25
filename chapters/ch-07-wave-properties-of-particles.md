@@ -17,8 +17,7 @@ exports:
     chapter: 7
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - State the de Broglie hypothesis and compute the de Broglie wavelength of a particle.
@@ -28,6 +27,7 @@ By the end of this chapter, you should be able to:
 - Construct a wave packet as a superposition of waves and relate its spatial and momentum spread; distinguish phase velocity from group velocity and show that group velocity equals particle velocity.
 - State, derive qualitatively, and apply the Heisenberg uncertainty principle for position–momentum and energy–time.
 - Use the uncertainty principle to estimate minimum energies and to explain why electrons cannot exist inside a nucleus.
+```
 
 ### Introduction
 
@@ -49,7 +49,7 @@ now called the **de Broglie wavelength**. For a nonrelativistic particle of mass
 $h = 6.626\times10^{-34}\ \text{J}\cdot\text{s}$, the same constant from Chapter [6](#ch-particle-properties-of-waves)'s photon relations. It is often quoted instead as $\hbar \equiv h/2\pi = 1.055\times10^{-34}\ \text{J}\cdot\text{s}$, the form used later in this chapter for wave packets and the uncertainty principle.
 :::
 
-:::{note}
+:::{admonition} Historical context
 De Broglie's hypothesis first appeared not in a journal article but in his 1924 doctoral thesis, and his examiners at the Sorbonne were unsure what to make of a proposal with no direct experimental support. His advisor, Paul Langevin, sent a copy to Einstein for a second opinion; Einstein reportedly replied that de Broglie "has lifted a corner of the great veil" and urged that the thesis be taken seriously. De Broglie was awarded his doctorate, and the Nobel Prize in Physics followed just five years later, in 1929 — an unusually fast recognition for a hypothesis confirmed experimentally only in 1927 (see below).
 :::
 
@@ -91,18 +91,18 @@ $$
 This is the same **Bragg condition** used for X-ray diffraction from crystals: successive lattice planes reinforce a scattered wave only when the total path difference $2d\sin\theta$ between reflections off adjacent planes is a whole number of wavelengths. Davisson and Germer's result is exactly this condition, satisfied by an electron's matter wave instead of an X-ray photon.
 :::
 
-The experiment is reconstructed in {numref}`Figure %s <fig:ch07-davisson-germer-sim>`, where both sides of $n\lambda = 2d\sin\theta$ are under control: the electron gun's accelerating voltage, which fixes $p$ and hence $\lambda = h/p$, and the spacing of the target atoms, which fixes $d$. Raising the voltage shortens the wavelength and pulls the scattering maxima to smaller angles; widening the atomic spacing pushes them back out. Neither response is available to a stream of particles bouncing off a surface, and observing both is what settled the question.
+The experiment is reconstructed in {numref}`Figure %s <fig:ch07:davisson-germer-sim>`, where both sides of $n\lambda = 2d\sin\theta$ are under control: the electron gun's accelerating voltage, which fixes $p$ and hence $\lambda = h/p$, and the spacing of the target atoms, which fixes $d$. Raising the voltage shortens the wavelength and pulls the scattering maxima to smaller angles; widening the atomic spacing pushes them back out. Neither response is available to a stream of particles bouncing off a surface, and observing both is what settled the question.
 
 ```{phet-legacy} quantum-wave-interference/davisson-germer
 :sim-name: Davisson–Germer: Electron Diffraction
-:label: fig:ch07-davisson-germer-sim
+:label: fig:ch07:davisson-germer-sim
 
 Electrons scattering from a crystal surface, with the beam energy and the atomic spacing under control. What is drawn is the electron's wave; where it is detected is a single point.
 ```
 
 ```{video} https://www.youtube.com/watch?v=uvHc9etFt-A
 :video-title: Davisson and Germer Experiment — Electron Diffraction
-:label: fig:ch07-davisson-germer-video
+:label: fig:ch07:davisson-germer-video
 :alt: An instructional reconstruction shows an electron gun, nickel crystal, movable detector, and the measured diffraction peak.
 
 The historical apparatus and its intensity-versus-angle result, presented as the experimental bridge from de Broglie's hypothesis to measured electron diffraction.
@@ -126,11 +126,11 @@ $$
 
 since otherwise the wave would interfere destructively with itself on successive trips around the loop and no stable pattern could persist. Rearranging, $pr = n\hbar$ — exactly Bohr's angular-momentum quantization condition, $L = n\hbar$, now derived (rather than assumed) from the requirement that an electron's matter wave close consistently on itself. This does not yet constitute a full theory (that requires the Schrödinger equation of Chapters [8](#ch-the-schrodinger-equation)–[9](#ch-quantum-mechanics-in-three-dimensions), applied to the hydrogen atom in [Chapter 10](#ch-the-hydrogen-atom)), but it shows that de Broglie's hypothesis was not an isolated curiosity: it directly explains why atomic angular momentum comes only in discrete multiples of $\hbar$, years before Schrödinger's wave equation made the connection rigorous.
 
-Quantization by a closure condition is not a quantum idea, and it is easier to trust once it has been seen somewhere unmysterious. {numref}`Figure %s <fig:ch07-standing-wave-sim>` drives a column of air and sweeps the frequency: almost every frequency produces nothing, and at a discrete set of them the tube suddenly resonates, because only there does the wave returning from the far end arrive back in step with itself. Nothing is quantized about air. What is discrete is the set of wavelengths that a boundary condition permits — an integer count fitting into the available length — and de Broglie's contribution was to notice that an electron's wave going around an orbit is subject to a closure condition of exactly the same kind.
+Quantization by a closure condition is not a quantum idea, and it is easier to trust once it has been seen somewhere unmysterious. {numref}`Figure %s <fig:ch07:standing-wave-sim>` drives a column of air and sweeps the frequency: almost every frequency produces nothing, and at a discrete set of them the tube suddenly resonates, because only there does the wave returning from the far end arrive back in step with itself. Nothing is quantized about air. What is discrete is the set of wavelengths that a boundary condition permits — an integer count fitting into the available length — and de Broglie's contribution was to notice that an electron's wave going around an orbit is subject to a closure condition of exactly the same kind.
 
 ```{animation} ch03-standing-wave-formation
 :figure: /images/ch07-standing-wave-formation.svg
-:label: fig:ch07-standing-wave-formation
+:label: fig:ch07:standing-wave-formation
 :alt: Oppositely traveling waves move through one another while their sum forms a stationary pattern with fixed nodes.
 
 Two traveling waves moving in opposite directions add to a standing wave. The individual phases move, but the nodes remain fixed; boundary conditions can therefore select only wavelengths whose nodes land at the boundaries.
@@ -138,7 +138,7 @@ Two traveling waves moving in opposite directions add to a standing wave. The in
 
 ```{openlyceum} StandingWaves
 :screen: 3
-:label: fig:ch07-standing-wave-sim
+:label: fig:ch07:standing-wave-sim
 
 Standing waves in a pipe. Sweep the drive frequency and the response is a set of sharp resonances at which a whole number of half-wavelengths fits between the ends; between them, the returning wave arrives out of step and cancels itself. The Bohr condition $2\pi r = n\lambda$ is the same statement for a wave that closes on a loop instead of between two ends.
 ```
@@ -161,11 +161,11 @@ The picture that emerges from Chapters [6](#ch-particle-properties-of-waves) and
 
 The double-slit experiment ([Chapter 4](#ch-interference-of-light)) makes this concrete. Even when electrons (or photons) are sent through the apparatus one at a time — far too infrequently for any two particles to interact or "interfere with each other" in transit — the individual, localized detection events recorded on a screen accumulate, after many particles, into the same interference fringe pattern predicted for a wave. Each particle arrives as a single, point-like click, exactly as a particle should; yet the *statistical distribution* of many such clicks builds up the wave-interference pattern, meaning each individual particle's behavior is governed by the same wave mathematics used for light, even though no two particles are present in the apparatus at once to "interfere" with each other in any classical sense. This experiment has been performed with electrons (originally by Claus Jönsson in 1961, and in a particularly clean single-particle-at-a-time form by Akira Tonomura and collaborators in 1989) and confirms the interference pattern exactly as quantum mechanics predicts.
 
-That accumulation is the thing to watch, and it is what {numref}`Figure %s <fig:ch07-single-particle-sim>` reproduces. Fire particles one at a time and the screen records isolated, point-like hits in what looks at first like a random scatter; leave it running and the fringes emerge from the statistics of hits that were never anything but individual. The simulation also carries the which-path apparatus discussed next: a detector placed in the path of the wave function collapses it on each measurement, and the fringes go with it, while the individual hits go on looking exactly the same.
+That accumulation is the thing to watch, and it is what {numref}`Figure %s <fig:ch07:single-particle-sim>` reproduces. Fire particles one at a time and the screen records isolated, point-like hits in what looks at first like a random scatter; leave it running and the fringes emerge from the statistics of hits that were never anything but individual. The simulation also carries the which-path apparatus discussed next: a detector placed in the path of the wave function collapses it on each measurement, and the fringes go with it, while the individual hits go on looking exactly the same.
 
 ```{phet} quantum-wave-interference
 :screen: 3
-:label: fig:ch07-single-particle-sim
+:label: fig:ch07:single-particle-sim
 
 Single particles sent through a double slit, one at a time, with the detection screen accumulating hits. The wave function is displayed alongside the record of impacts: one object, propagating as a wave and detected as a particle.
 ```
@@ -178,7 +178,7 @@ The "measurement disturbs the momentum" language above is a useful first picture
 
 ```{video} https://www.youtube.com/watch?v=WIyTZDHuarQ
 :video-title: Is This What Quantum Mechanics Looks Like?
-:label: fig:ch07-pilot-wave-video
+:label: fig:ch07:pilot-wave-video
 :alt: Silicone-oil droplets bouncing on a vibrating bath are guided by their own wave field, offered as a macroscopic analogy for wave-particle duality.
 
 A macroscopic analogy — not a mechanism quantum mechanics itself uses — for how a single object might combine a definite, particle-like trajectory with a guiding wave, built from bouncing oil droplets rather than electrons.
@@ -204,7 +204,7 @@ a purely mathematical fact about waves, true for sound pulses and water-wave pac
 
 ```{animation} ch05-building-a-sawtooth
 :figure: /images/ch07-fourier-synthesis.svg
-:label: fig:ch07-fourier-synthesis
+:label: fig:ch07:fourier-synthesis
 :alt: Successively larger sums of sinusoidal harmonics approach a sharply localized sawtooth waveform.
 
 Fourier synthesis in a deliberately non-quantum setting. A single sinusoid is spread smoothly across the whole interval; adding a wider range of wave numbers builds sharper spatial structure. A wave packet uses the same mathematical mechanism, with coefficients chosen to make one localized pulse rather than a repeating sawtooth.
@@ -212,18 +212,18 @@ Fourier synthesis in a deliberately non-quantum setting. A single sinusoid is sp
 
 ```{animation} ch08-beats
 :figure: /images/ch07-two-frequency-envelope.svg
-:label: fig:ch07-two-frequency-envelope
+:label: fig:ch07:two-frequency-envelope
 :alt: Two nearby sinusoidal frequencies are shown separately and as a sum with a slowly varying envelope.
 
 The smallest possible packet uses only two nearby frequencies. Their rapidly oscillating sum is carried by a slow beat envelope, the elementary version of the group-velocity construction developed below.
 ```
 
-The trade-off can be watched directly. {numref}`Figure %s <fig:ch07-wave-packet-sim>` builds a packet out of harmonic components whose amplitudes follow an adjustable envelope, and prints both widths as you work: narrow the spread $\sigma_k$ of contributing wave numbers and the packet in $x$ stretches out toward the infinite sinusoid of definite momentum; widen $\sigma_k$ and the packet contracts toward a spike, with the panel reporting $\sigma_x = 1/\sigma_k$ throughout. Switching the display from a function of space to a function of time turns the same relation into the energy–time form used later in this section.
+The trade-off can be watched directly. {numref}`Figure %s <fig:ch07:wave-packet-sim>` builds a packet out of harmonic components whose amplitudes follow an adjustable envelope, and prints both widths as you work: narrow the spread $\sigma_k$ of contributing wave numbers and the packet in $x$ stretches out toward the infinite sinusoid of definite momentum; widen $\sigma_k$ and the packet contracts toward a spike, with the panel reporting $\sigma_x = 1/\sigma_k$ throughout. Switching the display from a function of space to a function of time turns the same relation into the energy–time form used later in this section.
 
 ```{phet} fourier-making-waves
 :sim-name: Fourier: Making Waves
 :screen: 3
-:label: fig:ch07-wave-packet-sim
+:label: fig:ch07:wave-packet-sim
 
 A wave packet and the Fourier components that build it, with the width in $k$ and the width in $x$ both displayed. Their product cannot be reduced: this is the classical wave theorem that becomes the uncertainty principle once $p = \hbar k$ is imposed.
 ```
@@ -252,7 +252,7 @@ For a nonrelativistic free particle, the de Broglie relations $p = \hbar k$ and 
 
 $$
 \omega(k) = \frac{\hbar k^2}{2m},
-$$ (eq:ch07-dispersion)
+$$ (eq:ch07:dispersion)
 
 so that
 
@@ -280,7 +280,7 @@ The first factor is a rapidly oscillating carrier wave moving at the phase veloc
 
 #### Wave Packet Spreading
 
-The nonrelativistic dispersion relation in Equation {eq}`eq:ch07-dispersion` is not linear in $k$ (unlike the dispersion relation $\omega = ck$ for light in vacuum), which has a further consequence beyond fixing the group velocity: different Fourier components of a wave packet, corresponding to different momenta, travel at slightly different group velocities $v_g(k) = \hbar k/m$, since a component with larger $k$ (larger momentum) simply moves faster. A packet initially localized to a narrow width $\Delta x_0$ therefore does not maintain its shape as it propagates; because it necessarily contains a spread $\Delta k \sim 1/\Delta x_0$ of wave numbers (the same uncertainty relation used earlier in this section), and each component travels at a slightly different speed, the packet's spatial width grows with time — it **spreads**. A careful calculation shows the spreading time scale is of order $\tau \sim m(\Delta x_0)^2/\hbar$: a light particle (small $m$) confined to a very small initial region (small $\Delta x_0$) spreads apart quickly, while a macroscopic object's wave packet spreads on a time scale so astronomically long that the effect is entirely unobservable — one more reason, alongside the negligible de Broglie wavelength itself, that ordinary macroscopic objects appear to follow sharp, well-defined classical trajectories rather than visibly diffusing.
+The nonrelativistic dispersion relation in Equation {eq}`eq:ch07:dispersion` is not linear in $k$ (unlike the dispersion relation $\omega = ck$ for light in vacuum), which has a further consequence beyond fixing the group velocity: different Fourier components of a wave packet, corresponding to different momenta, travel at slightly different group velocities $v_g(k) = \hbar k/m$, since a component with larger $k$ (larger momentum) simply moves faster. A packet initially localized to a narrow width $\Delta x_0$ therefore does not maintain its shape as it propagates; because it necessarily contains a spread $\Delta k \sim 1/\Delta x_0$ of wave numbers (the same uncertainty relation used earlier in this section), and each component travels at a slightly different speed, the packet's spatial width grows with time — it **spreads**. A careful calculation shows the spreading time scale is of order $\tau \sim m(\Delta x_0)^2/\hbar$: a light particle (small $m$) confined to a very small initial region (small $\Delta x_0$) spreads apart quickly, while a macroscopic object's wave packet spreads on a time scale so astronomically long that the effect is entirely unobservable — one more reason, alongside the negligible de Broglie wavelength itself, that ordinary macroscopic objects appear to follow sharp, well-defined classical trajectories rather than visibly diffusing.
 
 ## The Heisenberg Uncertainty Principle
 
@@ -306,23 +306,23 @@ where $\Delta t$ characterizes the time available to measure (or the lifetime of
 
 ```{animation} ch04-response-curves
 :figure: /images/ch07-resonance-linewidth.svg
-:label: fig:ch07-resonance-linewidth
+:label: fig:ch07:resonance-linewidth
 :alt: Three resonance curves show that stronger damping produces a lower, broader line while weaker damping produces a taller, narrower line.
 
 Resonance makes linewidth visible. Long-lived, weakly damped oscillations have narrow frequency peaks; short-lived, strongly damped oscillations have broad peaks. Atomic line widths and unstable-particle decay widths express the same lifetime–bandwidth connection.
 ```
 
-Stripped of $\hbar$, this is a theorem about signals rather than about quantum mechanics, and it applies to any wave one cares to measure — including the sound of one's own voice. {numref}`Figure %s <fig:ch07-bandwidth-sim>` runs a live spectrum of whatever the microphone hears: a sustained vowel, going on for a long $\Delta t$, resolves into sharp harmonic lines with small $\Delta f$, while a clipped consonant lasting a few milliseconds has no sharp lines at all, only a broad smear across the spectrum. No better microphone would fix this. A short signal does not *have* a well-defined frequency, exactly as a short-lived excited state does not have a well-defined energy.
+Stripped of $\hbar$, this is a theorem about signals rather than about quantum mechanics, and it applies to any wave one cares to measure — including the sound of one's own voice. {numref}`Figure %s <fig:ch07:bandwidth-sim>` runs a live spectrum of whatever the microphone hears: a sustained vowel, going on for a long $\Delta t$, resolves into sharp harmonic lines with small $\Delta f$, while a clipped consonant lasting a few milliseconds has no sharp lines at all, only a broad smear across the spectrum. No better microphone would fix this. A short signal does not *have* a well-defined frequency, exactly as a short-lived excited state does not have a well-defined energy.
 
 ```{openlyceum} WaveComposer
-:label: fig:ch07-bandwidth-sim
+:label: fig:ch07:bandwidth-sim
 
 Real-time spectrum analysis of a microphone signal. The duration of a sound and the sharpness of its spectrum trade off against each other, which is $\Delta E\,\Delta t \gtrsim \hbar/2$ with the $\hbar$ removed and the quantum mechanics along with it.
 ```
 
 ```{video} https://www.youtube.com/watch?v=MBnnXbOM5S4
 :video-title: The more general uncertainty principle, regarding Fourier transforms
-:label: fig:ch07-uncertainty-fourier-video
+:label: fig:ch07:uncertainty-fourier-video
 :alt: An animated derivation shows the position–momentum uncertainty relation as a general property of Fourier transform pairs.
 
 A rigorous version of the "no better microphone would fix this" argument above: $\Delta x\,\Delta p_x \geq \hbar/2$ as one instance of a general Fourier-transform trade-off between any conjugate pair of variables.
@@ -330,7 +330,7 @@ A rigorous version of the "no better microphone would fix this" argument above: 
 
 ```{video} https://www.youtube.com/watch?v=i2fSrTae-gQ
 :video-title: What Is The Smallest Possible Thing?
-:label: fig:ch07-smallest-thing-video
+:label: fig:ch07:smallest-thing-video
 :alt: A tour of scale, from everyday objects down through atoms, nuclei, and the Planck length, framed around what "smallest" can even mean.
 
 A sense of scale for the numbers in the worked examples that follow: how far down the uncertainty principle and quantum mechanics actually reach before a different kind of physics takes over.
@@ -397,15 +397,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-1
+:label: ex:wave-properties-of-particles:1
 
 *(Straightforward)*
 
 Find the de Broglie wavelength of (a) an electron with kinetic energy $54\ \text{eV}$ (as in the original Davisson–Germer experiment), (b) a proton with kinetic energy $1.0\ \text{MeV}$, and (c) a $0.145\ \text{kg}$ baseball moving at $40\ \text{m/s}$. Comment on which of these wavelengths could plausibly produce observable diffraction, and from what kind of structure.
 :::
 
-:::{solution} ex-wave-properties-of-particles-1
-:label: sol-wave-properties-of-particles-1
+:::{solution} ex:wave-properties-of-particles:1
+:label: sol:wave-properties-of-particles:1
 :class: dropdown
 
 For nonrelativistic particles, $\lambda=h/\sqrt{2mK}$.  For $54\ \text{eV}$ electrons, $\lambda=1.226/\sqrt{54}=0.167\ \text{nm}$.  For a $1.0\ \text{MeV}$ proton, $\lambda=2.86\times10^{-14}\ \text{m}=0.0286\ \text{pm}$.  For the baseball,
@@ -413,7 +413,7 @@ For nonrelativistic particles, $\lambda=h/\sqrt{2mK}$.  For $54\ \text{eV}$ elec
 $$\lambda=\frac{6.626\times10^{-34}\ \text{J s}}{(0.145\ \text{kg})(40\ \text{m/s})}=1.14\times10^{-34}\ \text{m}.$$
 
 ```{figure} ../images/ch07-sol-debroglie-scale.svg
-:label: fig:ch07-sol-debroglie-scale
+:label: fig:ch07:sol-debroglie-scale
 :alt: Log-scale comparison of de Broglie wavelengths for a baseball, a 1 megaelectronvolt proton, and a 54 electronvolt electron, alongside reference lines for a typical nuclear diameter and a typical atomic diameter.
 
 Seventy orders of magnitude separate the baseball's wavelength from the electron's. Only the electron's wavelength is comparable to a natural length scale (here, atomic spacing) and can therefore diffract observably.
@@ -423,15 +423,15 @@ Therefore, electron waves can diffract from atomic crystal planes, proton waves 
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-2
+:label: ex:wave-properties-of-particles:2
 
 *(Straightforward)*
 
 In the Davisson–Germer experiment, a diffraction maximum for 54 eV electrons was observed at $\theta = 50°$ from a nickel crystal. Using $\lambda = h/p$ for the electrons' de Broglie wavelength and the Bragg condition $2d\sin\theta = n\lambda$ (first order, $n=1$), find the effective interplanar spacing $d$ of the nickel crystal consistent with this observation.
 :::
 
-:::{solution} ex-wave-properties-of-particles-2
-:label: sol-wave-properties-of-particles-2
+:::{solution} ex:wave-properties-of-particles:2
+:label: sol:wave-properties-of-particles:2
 :class: dropdown
 
 The $54\ \text{eV}$ electron wavelength from Problem 1 is $0.167\ \text{nm}$. First-order Bragg diffraction gives
@@ -442,15 +442,15 @@ Therefore, the observed Davisson--Germer maximum corresponds to an effective nic
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-3
+:label: ex:wave-properties-of-particles:3
 
 *(Straightforward)*
 
 Using the worked-example formula $\lambda \approx 1.226\ \text{nm}/\sqrt{V[\text{volts}]}$, find the accelerating voltage needed to give electrons a de Broglie wavelength of exactly $0.0500\ \text{nm}$, comparable to a typical X-ray wavelength used in crystallography.
 :::
 
-:::{solution} ex-wave-properties-of-particles-3
-:label: sol-wave-properties-of-particles-3
+:::{solution} ex:wave-properties-of-particles:3
+:label: sol:wave-properties-of-particles:3
 :class: dropdown
 
 From $\lambda=1.226\ \text{nm}/\sqrt{V}$,
@@ -461,15 +461,15 @@ Therefore, electrons require an accelerating voltage of about $601\ \text{V}$ to
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-4
+:label: ex:wave-properties-of-particles:4
 
 *(Straightforward)*
 
 A beam of thermal neutrons (kinetic energy $\approx k_BT$ at room temperature, $T \approx 300\ \text{K}$) is used for neutron diffraction studies of crystal structure. (a) Estimate the neutrons' typical kinetic energy in eV. (b) Find their de Broglie wavelength, given the neutron mass $m_n = 1.675\times10^{-27}\ \text{kg}$, and compare it to typical interatomic spacings.
 :::
 
-:::{solution} ex-wave-properties-of-particles-4
-:label: sol-wave-properties-of-particles-4
+:::{solution} ex:wave-properties-of-particles:4
+:label: sol:wave-properties-of-particles:4
 :class: dropdown
 
 The thermal energy is $K\sim k_BT=(1.381\times10^{-23}\ \text{J/K})(300\ \text{K})=4.14\times10^{-21}\ \text{J}=0.0259\ \text{eV}$.  Then
@@ -480,15 +480,15 @@ Therefore, room-temperature neutrons have about $0.026\ \text{eV}$ energy and $0
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-5
+:label: ex:wave-properties-of-particles:5
 
 *(Straightforward)*
 
 Verify the claim in the text that a $C_{60}$ molecule (mass $\approx 1.2\times10^{-24}\ \text{kg}$) moving at a typical thermal beam speed of $200\ \text{m/s}$ has a de Broglie wavelength of a few picometers, and comment on why such a short wavelength, far smaller than the molecule's own diameter ($\approx 1\ \text{nm}$), can nonetheless produce an observable diffraction pattern from a grating with a period of order $100\ \text{nm}$.
 :::
 
-:::{solution} ex-wave-properties-of-particles-5
-:label: sol-wave-properties-of-particles-5
+:::{solution} ex:wave-properties-of-particles:5
+:label: sol:wave-properties-of-particles:5
 :class: dropdown
 
 The molecular momentum is $p=mv=(1.2\times10^{-24}\ \text{kg})(200\ \text{m/s})=2.4\times10^{-22}\ \text{kg m/s}$.  Thus
@@ -499,21 +499,21 @@ The grating period is much larger than this wavelength, but diffraction angles c
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-6
+:label: ex:wave-properties-of-particles:6
 
 *(Straightforward)*
 
 Using the de Broglie standing-wave argument, show that an electron in a circular Bohr orbit with $n=1$ has an orbital circumference equal to exactly one de Broglie wavelength, and explain qualitatively (without calculation) why this is consistent with such an orbit being the atom's lowest-energy (ground) state.
 :::
 
-:::{solution} ex-wave-properties-of-particles-6
-:label: sol-wave-properties-of-particles-6
+:::{solution} ex:wave-properties-of-particles:6
+:label: sol:wave-properties-of-particles:6
 :class: dropdown
 
-The standing-wave condition is $2\pi r=n\lambda$.  For $n=1$, $2\pi r=\lambda$: exactly one de Broglie wavelength fits around the orbit, as shown in {numref}`Figure %s <fig:ch07-sol-bohr-standing-wave>`.  A shorter circumference would not close in phase, and the one-wavelength state has the smallest allowed momentum and kinetic energy.
+The standing-wave condition is $2\pi r=n\lambda$.  For $n=1$, $2\pi r=\lambda$: exactly one de Broglie wavelength fits around the orbit, as shown in {numref}`Figure %s <fig:ch07:sol-bohr-standing-wave>`.  A shorter circumference would not close in phase, and the one-wavelength state has the smallest allowed momentum and kinetic energy.
 
 ```{figure} ../images/ch07-sol-bohr-standing-wave.svg
-:label: fig:ch07-sol-bohr-standing-wave
+:label: fig:ch07:sol-bohr-standing-wave
 :alt: A circular orbit traced by a wave whose amplitude completes exactly one full cycle around the circumference, shown both wrapped around the circle and unrolled into a single sine wave.
 
 Left: the $n=1$ matter wave, wrapped around the orbit, closes on itself after exactly one wavelength. Right: the same wave unrolled into a line, showing $\lambda=2\pi r$ directly.
@@ -523,15 +523,15 @@ Therefore, the Bohr ground orbit corresponds to the lowest closed standing matte
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-7
+:label: ex:wave-properties-of-particles:7
 
 *(Straightforward)*
 
 A proton is confined to a nucleus of diameter $1.0\times10^{-14}\ \text{m}$. Use the uncertainty principle to estimate the minimum kinetic energy the proton must have, and compare it (order of magnitude) to typical nuclear binding energies of several MeV per nucleon ([Chapter 13](#ch-nuclear-physics)).
 :::
 
-:::{solution} ex-wave-properties-of-particles-7
-:label: sol-wave-properties-of-particles-7
+:::{solution} ex:wave-properties-of-particles:7
+:label: sol:wave-properties-of-particles:7
 :class: dropdown
 
 Taking the confinement width $\Delta x$ to be the full nuclear diameter, $\Delta x\sim10^{-14}\ \text{m}$ (rather than the radius, as in the electron-in-a-nucleus worked example above — either choice only shifts the order-of-magnitude estimate by a factor of a few) gives the uncertainty-principle lower bound
@@ -550,15 +550,15 @@ The strict uncertainty-principle estimate is therefore a lower bound of roughly 
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-8
+:label: ex:wave-properties-of-particles:8
 
 *(Straightforward)*
 
 An excited atomic state has a mean lifetime of $\Delta t = 1.0\times10^{-8}\ \text{s}$. (a) Use the energy–time uncertainty relation to estimate the energy spread $\Delta E$ of this state, in eV. (b) If the state decays by emitting a photon of wavelength $500\ \text{nm}$, estimate the corresponding spread (linewidth) $\Delta\lambda$ in the emitted wavelength.
 :::
 
-:::{solution} ex-wave-properties-of-particles-8
-:label: sol-wave-properties-of-particles-8
+:::{solution} ex:wave-properties-of-particles:8
+:label: sol:wave-properties-of-particles:8
 :class: dropdown
 
 Using the common order-of-magnitude convention $\Delta E\sim\hbar/(2\Delta t)$,
@@ -568,7 +568,7 @@ $$\Delta E\sim\frac{\hbar}{2\Delta t}=\frac{1.055\times10^{-34}\ \text{J s}}{2(1
 Since $E=hc/\lambda$, $|\Delta\lambda|\simeq\lambda^2\Delta E/(hc)$, giving $\Delta\lambda=(500\ \text{nm})^2(3.29\times10^{-8}\ \text{eV})/(1240\ \text{eV nm})=6.6\times10^{-6}\ \text{nm}$.
 
 ```{figure} ../images/ch07-sol-linewidth.svg
-:label: fig:ch07-sol-linewidth
+:label: fig:ch07:sol-linewidth
 :alt: A Lorentzian-shaped emission line with its full width at half maximum marked and labeled as the energy uncertainty set by the state's finite lifetime.
 
 A finite-lifetime state cannot have a perfectly sharp energy: the emitted line has a Lorentzian shape whose width is set by $\Delta E\sim\hbar/(2\Delta t)$.
@@ -578,15 +578,15 @@ Therefore, the lifetime implies an energy-spread estimate of about $3.3\times10^
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-9
+:label: ex:wave-properties-of-particles:9
 
 *(Moderate)*
 
 A beam of electrons is passed through a single slit of width $a$. Using the single-slit diffraction condition (first minimum at $\sin\theta \approx \lambda/a$ for small angles) together with the de Broglie relation, express the transverse momentum spread $\Delta p_y$ imparted to the electrons (estimated from $p\sin\theta$) in terms of the slit width $a$, and show that $\Delta y\,\Delta p_y \sim h$ if $\Delta y \sim a$, consistent with the uncertainty principle.
 :::
 
-:::{solution} ex-wave-properties-of-particles-9
-:label: sol-wave-properties-of-particles-9
+:::{solution} ex:wave-properties-of-particles:9
+:label: sol:wave-properties-of-particles:9
 :class: dropdown
 
 At the first minimum, $\sin\theta\simeq\lambda/a$.  Thus
@@ -597,30 +597,30 @@ With $\Delta y\sim a$, $\Delta y\Delta p_y\sim a(h/a)=h$.  Therefore, single-sli
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-10
+:label: ex:wave-properties-of-particles:10
 
 *(Moderate)*
 
 Explain, using the energy–time uncertainty relation, why a particle that is truly stable (infinite lifetime) can have a perfectly sharp rest energy $mc^2$, while an unstable particle cannot — and why particle physicists therefore quote both a mass and a "width" (in energy units) for unstable particles, a topic revisited in [Chapter 14](#ch-elementary-particles-and-the-standard-model).
 :::
 
-:::{solution} ex-wave-properties-of-particles-10
-:label: sol-wave-properties-of-particles-10
+:::{solution} ex:wave-properties-of-particles:10
+:label: sol:wave-properties-of-particles:10
 :class: dropdown
 
 For an infinite lifetime, $\Delta t\to\infty$, so the uncertainty lower bound $\Delta E\gtrsim\hbar/(2\Delta t)$ tends to zero.  An unstable state has finite lifetime and therefore nonzero energy width.  Therefore, stable particles can have sharp rest energies, while unstable particles must be described by both a central mass and a finite decay width.
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-11
+:label: ex:wave-properties-of-particles:11
 
 *(Moderate)*
 
 Verify the group-velocity calculation in the text: starting from $\omega(k) = \hbar k^2/2m$ (the nonrelativistic free-particle dispersion relation), compute $d\omega/dk$ explicitly and confirm that it equals $\hbar k/m = p/m$.
 :::
 
-:::{solution} ex-wave-properties-of-particles-11
-:label: sol-wave-properties-of-particles-11
+:::{solution} ex:wave-properties-of-particles:11
+:label: sol:wave-properties-of-particles:11
 :class: dropdown
 
 Differentiate directly:
@@ -631,15 +631,15 @@ Therefore, the nonrelativistic matter-wave group velocity equals the particle ve
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-12
+:label: ex:wave-properties-of-particles:12
 
 *(Moderate)*
 
 A relativistic free particle has energy $E = \sqrt{(pc)^2+(mc^2)^2}$ ([Chapter 3](#ch-relativistic-dynamics)). Using $E = \hbar\omega$ and $p = \hbar k$, show that the group velocity $v_g = d\omega/dk$ equals $pc^2/E$, and confirm that this reduces to the particle's actual (relativistic) velocity $u$ using the relation $u = pc^2/E$ established in [Chapter 3](#ch-relativistic-dynamics).
 :::
 
-:::{solution} ex-wave-properties-of-particles-12
-:label: sol-wave-properties-of-particles-12
+:::{solution} ex:wave-properties-of-particles:12
+:label: sol:wave-properties-of-particles:12
 :class: dropdown
 
 With $E=\hbar\omega$ and $p=\hbar k$,
@@ -650,15 +650,15 @@ The relativistic momentum and energy relations give the same identity $u=pc^2/E$
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-13
+:label: ex:wave-properties-of-particles:13
 
 *(Moderate)*
 
 Estimate, using the uncertainty principle in the same manner as the atomic-scale worked example, the characteristic kinetic energy of an electron confined to a quantum dot (a nanoscale semiconductor structure) of diameter $10\ \text{nm}$, and compare it in order of magnitude to the atomic-scale estimate found in the text.
 :::
 
-:::{solution} ex-wave-properties-of-particles-13
-:label: sol-wave-properties-of-particles-13
+:::{solution} ex:wave-properties-of-particles:13
+:label: sol:wave-properties-of-particles:13
 :class: dropdown
 
 For confinement to $L=10\ \text{nm}=10^{-8}\ \text{m}$, use the same uncertainty estimate as in the worked example, $\Delta p\sim\hbar/(2L)$. Then
@@ -671,45 +671,45 @@ For comparison, a one-dimensional infinite-well model gives $E_1=\pi^2\hbar^2/(2
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-14
+:label: ex:wave-properties-of-particles:14
 
 *(Moderate)*
 
 A double-slit experiment is performed with electrons at a rate of one electron at a time, with a detector placed at one slit to determine which slit each electron passes through. (a) Explain, in terms of the uncertainty principle, why this which-path measurement necessarily disturbs the electron's momentum. (b) Estimate the momentum disturbance needed to determine, to within the slit width $a$, which of two slits separated by distance $d$ an electron passed through, and explain qualitatively why a disturbance of this size is enough to wash out an interference pattern with fringe spacing set by $d$.
 :::
 
-:::{solution} ex-wave-properties-of-particles-14
-:label: sol-wave-properties-of-particles-14
+:::{solution} ex:wave-properties-of-particles:14
+:label: sol:wave-properties-of-particles:14
 :class: dropdown
 
 Determining a slit position to uncertainty $\Delta y\sim a$ gives a transverse momentum spread of at least $\Delta p_y\gtrsim\hbar/(2a)$, or of order $h/a$ when only the diffraction scale is required. This corresponds to an angular spread of order $\lambda/a$; for the usual geometry $d\gtrsim a$, it is at least comparable to the fringe angle $\lambda/d$ and washes out the fringes. More generally, the detector can destroy interference by entangling the particle with a path marker without a substantial momentum kick: the essential condition is that the two paths become distinguishable, not that every which-path measurement impart the same mechanical disturbance.
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-15
+:label: ex:wave-properties-of-particles:15
 
 *(Moderate)*
 
 Explain why the phase velocity $v_p = \omega/k$ of a nonrelativistic free-particle matter wave, found in the text to be $u/2$, is not the speed of anything physically observable (in contrast with the group velocity), and why this is not a paradox.
 :::
 
-:::{solution} ex-wave-properties-of-particles-15
-:label: sol-wave-properties-of-particles-15
+:::{solution} ex:wave-properties-of-particles:15
+:label: sol:wave-properties-of-particles:15
 :class: dropdown
 
-For a nonrelativistic free particle, phase velocity is $v_p=\omega/k=(\hbar k/2m)=u/2$, while the wave packet and all information move at $v_g=d\omega/dk=u$.  Individual phase crests are not localized objects and cannot carry a signal.  {numref}`Figure %s <fig:ch07-sol-phase-group-velocity>` shows the same story in the relativistic setting of Problem 19, where the gap between the two velocities is even more dramatic.  Therefore, the phase velocity is not an observable propagation speed, so its difference from the group velocity is not paradoxical.
+For a nonrelativistic free particle, phase velocity is $v_p=\omega/k=(\hbar k/2m)=u/2$, while the wave packet and all information move at $v_g=d\omega/dk=u$.  Individual phase crests are not localized objects and cannot carry a signal.  {numref}`Figure %s <fig:ch07:sol-phase-group-velocity>` shows the same story in the relativistic setting of Problem 19, where the gap between the two velocities is even more dramatic.  Therefore, the phase velocity is not an observable propagation speed, so its difference from the group velocity is not paradoxical.
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-16
+:label: ex:wave-properties-of-particles:16
 
 *(Moderate)*
 
 Using the spreading time scale $\tau \sim m(\Delta x_0)^2/\hbar$ quoted in the text, estimate $\tau$ for (a) an electron initially localized to $\Delta x_0 = 1.0\times10^{-10}\ \text{m}$ (roughly an atomic diameter), and (b) a $1.0\ \text{mg}$ dust grain initially localized to $\Delta x_0 = 1.0\times10^{-6}\ \text{m}$. Comment on which of these spreading times could plausibly be observed in a laboratory measurement lasting a few seconds.
 :::
 
-:::{solution} ex-wave-properties-of-particles-16
-:label: sol-wave-properties-of-particles-16
+:::{solution} ex:wave-properties-of-particles:16
+:label: sol:wave-properties-of-particles:16
 :class: dropdown
 
 For the electron,
@@ -719,7 +719,7 @@ $$\tau\sim\frac{m(\Delta x_0)^2}{\hbar}=\frac{(9.109\times10^{-31}\ \text{kg})(1
 For the dust grain, $\tau=(10^{-6}\ \text{kg})(10^{-6}\ \text{m})^2/\hbar=9.5\times10^{15}\ \text{s}\approx3\times10^8\ \text{yr}$.
 
 ```{figure} ../images/ch07-sol-spreading-time.svg
-:label: fig:ch07-sol-spreading-time
+:label: fig:ch07:sol-spreading-time
 :alt: Log-scale comparison of wavepacket spreading times for an electron and a dust grain, with reference lines at one second for a typical lab measurement and at the age of the universe.
 
 The electron's wavepacket spreads in a fraction of a femtosecond, while the dust grain's spreading time dwarfs even the age of the universe; only the electron's spreading could ever appear in a real measurement.
@@ -729,45 +729,45 @@ Therefore, electron spreading is extremely rapid, whereas dust-grain spreading i
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-17
+:label: ex:wave-properties-of-particles:17
 
 *(Challenging)*
 
 In a delayed-choice or quantum-eraser experiment, explain why the disappearance and reappearance of the interference pattern cannot be used to send information backward in time, even though the "choice" of whether which-path information is available may be made after the particle has passed through the slit region. (Hint: consider what an experimenter examining only the particles that land in a single, fixed detector region can and cannot know without also consulting the marker/eraser results.)
 :::
 
-:::{solution} ex-wave-properties-of-particles-17
-:label: sol-wave-properties-of-particles-17
+:::{solution} ex:wave-properties-of-particles:17
+:label: sol:wave-properties-of-particles:17
 :class: dropdown
 
 Without consulting the marker result, detections in any one output channel form an ordinary interference-free mixture; no observer can tell whether a later eraser choice was made.  Interference reappears only after sorting the already-recorded events into correlated subensembles using classical information from the marker/eraser measurement.  Therefore, quantum erasure changes conditional correlations, not past detection outcomes, and cannot transmit information backward in time.
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-18
+:label: ex:wave-properties-of-particles:18
 
 *(Challenging)*
 
 A beam of electrons, each with the same de Broglie wavelength $\lambda = h/p$, is used in a Davisson–Germer-type experiment. Explain, using the standing-wave condition of the "Bohr Quantization Condition Revisited" subsection as an analogy, why a diffraction condition $2d\sin\theta = n\lambda$ (rather than an arbitrary relation between $\theta$ and $\lambda$) is required for a diffraction maximum, drawing the parallel between constructive interference around a crystal lattice and constructive interference around a closed atomic orbit.
 :::
 
-:::{solution} ex-wave-properties-of-particles-18
-:label: sol-wave-properties-of-particles-18
+:::{solution} ex:wave-properties-of-particles:18
+:label: sol:wave-properties-of-particles:18
 :class: dropdown
 
 Waves reflecting from successive crystal planes differ in total path by $2d\sin\theta$: one extra segment on the way in and one on the way out. They reinforce only when this difference is an integer number of wavelengths, $2d\sin\theta=n\lambda$; otherwise their phases cancel in the sum. This is directly analogous to an atomic orbit, where a matter wave survives only when its circumference contains an integer number of wavelengths. Therefore, a diffraction maximum is a standing-wave condition imposed across the periodic crystal lattice.
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-19
+:label: ex:wave-properties-of-particles:19
 
 *(Challenging)*
 
 Verify the claim in the "Consistency Check" subsection that $E=pc^2/u$ for a relativistic particle, using $E=\gamma mc^2$ and $p=\gamma mu$ from [Chapter 3](#ch-relativistic-dynamics), and show that combining this with $E=hf$ and $\lambda = v_p/f$ (with $v_p$ the wave's phase velocity) gives a phase velocity $v_p = c^2/u$ greater than $c$ — then explain why this superluminal *phase* velocity does not violate relativity, referring to your answer to Problem 15 about which velocity is physically observable.
 :::
 
-:::{solution} ex-wave-properties-of-particles-19
-:label: sol-wave-properties-of-particles-19
+:::{solution} ex:wave-properties-of-particles:19
+:label: sol:wave-properties-of-particles:19
 :class: dropdown
 
 From $E=\gamma mc^2$ and $p=\gamma mu$,
@@ -777,7 +777,7 @@ $$\frac{pc^2}{u}=\frac{(\gamma mu)c^2}{u}=\gamma mc^2=E.$$
 Combining $E=hf$ with $\lambda=v_p/f$ gives $E=hv_p/\lambda=pv_p$, so $v_p=E/p=c^2/u$.
 
 ```{figure} ../images/ch07-sol-phase-group-velocity.svg
-:label: fig:ch07-sol-phase-group-velocity
+:label: fig:ch07:sol-phase-group-velocity
 :alt: Group velocity equal to the particle speed and phase velocity equal to c squared over the particle speed, plotted against particle speed over c, with the phase velocity exceeding c everywhere except at u equals c.
 
 $v_g=u$ never exceeds $c$, while $v_p=c^2/u$ exceeds $c$ everywhere except at $u=c$ itself — yet their product is fixed at $c^2$, and only $v_g$ carries the particle or any information.
@@ -787,15 +787,15 @@ This can exceed $c$ because phase velocity carries neither a particle nor usable
 :::
 
 :::{exercise}
-:label: ex-wave-properties-of-particles-20
+:label: ex:wave-properties-of-particles:20
 
 *(Challenging)*
 
 The neutron interferometry (COW) experiment detects a gravitationally induced phase shift between two paths of different height $\Delta h$ in a neutron interferometer of horizontal path length $L$. Explain qualitatively, using the de Broglie relation $\lambda = h/p$ and the fact that a neutron's kinetic energy (and hence its momentum and wavelength) changes very slightly with height in a gravitational field, why raising one arm of the interferometer changes the phase accumulated along that arm relative to the other.
 :::
 
-:::{solution} ex-wave-properties-of-particles-20
-:label: sol-wave-properties-of-particles-20
+:::{solution} ex:wave-properties-of-particles:20
+:label: sol:wave-properties-of-particles:20
 :class: dropdown
 
 Raising a neutron increases its gravitational potential energy and decreases its kinetic energy by the same small amount.  Its momentum therefore decreases and its de Broglie wavelength $\lambda=h/p$ increases slightly; over a finite path this changes the accumulated phase $2\pi L/\lambda$.  Therefore, paths at different heights acquire a measurable relative gravitational phase shift even though the energy change is very small.

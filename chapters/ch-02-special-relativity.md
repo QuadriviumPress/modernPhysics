@@ -17,8 +17,7 @@ exports:
     chapter: 2
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Derive and apply the relativity of simultaneity from Einstein's postulates, and describe an operational procedure for synchronizing clocks within a single frame.
@@ -30,6 +29,7 @@ By the end of this chapter, you should be able to:
 - Explain the resolution of the twin paradox in terms of the asymmetry between inertial and non-inertial motion.
 - Derive and apply the relativistic Doppler effect.
 - Explain why magnetism can be understood as a relativistic consequence of length contraction acting on electric fields.
+```
 
 ### Introduction
 
@@ -49,10 +49,10 @@ To an observer standing on the ground watching the car go by, the situation is d
 
 This is not a measurement error or a signal-delay artifact to be corrected for — it is a genuine disagreement about which events are simultaneous, forced on us by the requirement that both observers measure the same speed $c$ for the same light pulses. **Simultaneity is relative to the observer's frame of motion**, not an absolute, frame-independent relation between events. This single fact is the seed from which time dilation and length contraction both grow.
 
-The basic geometry is shown in {numref}`Figure %s <fig:ch02-simultaneity>`. The two flashes are simultaneous in the train frame, but the moving observer travels toward the front flash and away from the rear flash.
+The basic geometry is shown in {numref}`Figure %s <fig:ch02:simultaneity>`. The two flashes are simultaneous in the train frame, but the moving observer travels toward the front flash and away from the rear flash.
 
 ```{animation} ch02-relativity-of-simultaneity
-:label: fig:ch02-simultaneity
+:label: fig:ch02:simultaneity
 :alt: A moving train with flashes at its ends and a ground observer at the midpoint, illustrating different judgments of simultaneity.
 
 Simultaneity depends on the observer's frame. The diagram is schematic: the ground observer is at the midpoint, while the train observer moves toward the front flash. Original schematic by the author.
@@ -106,11 +106,11 @@ is greater than or equal to $1$ for any $v < c$, and grows without bound as $v \
 The dimensionless ratio $\beta \equiv v/c$ is standard shorthand throughout relativity; the Lorentz factor is then simply $\gamma = 1/\sqrt{1-\beta^2}$, and $\beta \to 1$ is the same limit as $v \to c$.
 :::
 
-The two clocks of that argument run side by side in {numref}`Figure %s <fig:ch02-light-clock-sim>`: one at rest in the laboratory, one gliding past at a speed you set, with the moving pulse's zigzag path drawn in. Nothing in the simulation makes the moving clock tick slowly by fiat. Both pulses travel at $c$; the moving one simply has a longer path to cover between reflections, and the two tick counts drift apart by exactly the factor $\gamma$ computed above.
+The two clocks of that argument run side by side in {numref}`Figure %s <fig:ch02:light-clock-sim>`: one at rest in the laboratory, one gliding past at a speed you set, with the moving pulse's zigzag path drawn in. Nothing in the simulation makes the moving clock tick slowly by fiat. Both pulses travel at $c$; the moving one simply has a longer path to cover between reflections, and the two tick counts drift apart by exactly the factor $\gamma$ computed above.
 
 ```{openlyceum} SpecialRelativity
 :screen: 1
-:label: fig:ch02-light-clock-sim
+:label: fig:ch02:light-clock-sim
 
 A light clock at rest beside an identical one moving at $\beta = v/c$, with the diagonal light path and both tick counts displayed. The other screens of this simulation return in the sections that follow — an interactive Minkowski diagram, the ladder-and-barn paradox (an application of length contraction), the twin paradox, and the relativistic Doppler effect, each one screen further along.
 ```
@@ -127,7 +127,7 @@ The physical content of the paradox's resolution is this: there is no contradict
 
 ```{video} https://www.youtube.com/watch?v=ERgwVm9qWKA
 :video-title: Special Relativity and the Twin Paradox
-:label: fig:ch02-twin-paradox-video
+:label: fig:ch02:twin-paradox-video
 :alt: A walkthrough of the twin paradox using spacetime diagrams to show why the traveling twin ages less.
 
 A visual companion to the argument above, tracking each twin's worldline through the turnaround to show exactly where the apparent symmetry breaks.
@@ -226,11 +226,11 @@ In $S$, the interval is $(\Delta s)^2 = c^2(\Delta t)^2 - (\Delta x)^2 = (300\ \
 
 ### Light Cones and Causality
 
-Einstein's 1905 paper introduced the two postulates that resolved the experimental tension [@einstein1905relativity]; a later portrait of Einstein is included in {numref}`Figure %s <fig:ch02-einstein-historical>`.
+Einstein's 1905 paper introduced the two postulates that resolved the experimental tension [@einstein1905relativity]; a later portrait of Einstein is included in {numref}`Figure %s <fig:ch02:einstein-historical>`.
 
 ```{figure} ../images/historical-einstein-1921.jpg
 :width: 45%
-:label: fig:ch02-einstein-historical
+:label: fig:ch02:einstein-historical
 :alt: Historical portrait photograph of Albert Einstein in 1921.
 
 Albert Einstein in 1921. Photograph by Underwood & Underwood; public domain via Wikimedia Commons.
@@ -296,10 +296,10 @@ dropping the term of order $v^2/c$, which is negligible for the modest flow spee
 
 The classical Doppler effect — the pitch of an ambulance siren rising as it approaches and falling as it recedes — arises from the finite travel time of successive wave crests to a stationary observer. Light shows an analogous effect, but with a relativistic correction on top of it, because the *source's clock itself* runs slow according to the observer, an effect with no classical counterpart at all.
 
-It is worth being precise about what the classical effect does and does not depend on, because the difference is the whole point. {numref}`Figure %s <fig:ch02-classical-doppler-sim>` is the acoustic case, with the source and the observer independently movable. Move the source toward a stationary listener at speed $u$ and the received frequency is $f_0/(1 - u/v_s)$; leave the source alone and move the *listener* toward it at the same $u$ and the answer is $f_0(1 + u/v_s)$ instead. The two disagree at second order in $u/v_s$, and they must: the air is a medium, the medium picks out a frame, and "which one is really moving" is a question sound can answer. Light has no such medium, so the formula derived below can depend on the relative velocity and on nothing else — and that constraint alone is nearly enough to fix it.
+It is worth being precise about what the classical effect does and does not depend on, because the difference is the whole point. {numref}`Figure %s <fig:ch02:classical-doppler-sim>` is the acoustic case, with the source and the observer independently movable. Move the source toward a stationary listener at speed $u$ and the received frequency is $f_0/(1 - u/v_s)$; leave the source alone and move the *listener* toward it at the same $u$ and the answer is $f_0(1 + u/v_s)$ instead. The two disagree at second order in $u/v_s$, and they must: the air is a medium, the medium picks out a frame, and "which one is really moving" is a question sound can answer. Light has no such medium, so the formula derived below can depend on the relative velocity and on nothing else — and that constraint alone is nearly enough to fix it.
 
 ```{openlyceum} DopplerEffect
-:label: fig:ch02-classical-doppler-sim
+:label: fig:ch02:classical-doppler-sim
 
 The *classical* Doppler effect, for sound in air. Drag the source and the observer independently and compare the shift produced by moving one against the shift produced by moving the other; the asymmetry between the two cases is the signature of a medium, and it is what disappears in the relativistic formula.
 ```
@@ -309,7 +309,7 @@ Consider a source emitting light of proper frequency $f_0$ (the frequency measur
 1. **Time dilation** of the source's own clock, as measured by the observer: successive wave crests are emitted at intervals of $\gamma \Delta t_0$ in the observer's frame, rather than $\Delta t_0 = 1/f_0$, purely because the moving source's clock runs slow.
 2. **Light travel time**, which increases from one crest to the next because the source is receding, stretching the effective interval further by an additional factor.
 
-Carrying out this calculation ([Problem 14](#ex-special-relativity-14) outlines the steps) gives the **relativistic Doppler formula** for a source receding directly away from the observer:
+Carrying out this calculation ([Problem 14](#ex:special-relativity:14) outlines the steps) gives the **relativistic Doppler formula** for a source receding directly away from the observer:
 
 $$
 f_{\text{obs}} = f_0\sqrt{\frac{1 - v/c}{1 + v/c}}, \qquad \text{(receding)}
@@ -347,7 +347,7 @@ so $v \approx 0.038c \approx 1.15\times 10^7\ \text{m/s}$, receding.
 
 A useful way to visualize these effects is a **spacetime diagram**: a plot with $x$ on the horizontal axis and $ct$ (rather than $t$, so both axes share units of length) on the vertical axis, drawn in a chosen frame $S$. A particle at rest at some fixed $x$ traces a vertical line (its **worldline**); a light ray traces a line at $45°$, since $x = ct$. An observer moving at speed $v$ in frame $S$ has a worldline tilted from vertical by an angle $\theta$ with $\tan\theta = v/c$.
 
-:::{note}
+:::{admonition} Historical context
 The spacetime diagram itself is due to Hermann Minkowski, one of Einstein's former mathematics professors, who recast special relativity in this geometric language in a famous 1908 address: "Henceforth space by itself, and time by itself, are doomed to fade away into mere shadows, and only a kind of union of the two will preserve an independent reality." Minkowski's reformulation changed none of the 1905 theory's predictions, but it revealed the Lorentz transformation as nothing more exotic than a rotation of axes in a four-dimensional spacetime — a perspective that became indispensable for general relativity a decade later.
 :::
 
@@ -355,23 +355,23 @@ In frame $S'$, that same moving observer's own $x'$ and $ct'$ axes are *not* per
 
 The light cone of the previous section appears naturally on such a diagram: the two $45°$ lines through any event $x$ divide the diagram into the future (above both lines), the past (below both lines), and two "elsewhere" regions (spacelike-separated from $x$), to either side. As a frame's axes tilt with increasing relative speed $v$, they close in like a pair of scissors toward — but, for any $v<c$, never quite reaching — the $45°$ light-cone lines themselves. This is the geometrical statement that no continuous process of acceleration can bring a massive object's worldline from a slope less steep than $45°$ to one that equals or exceeds it: velocities do not simply add in relativity, and the speed $c$ is a genuine asymptote, never attained.
 
-The causal regions and their light-speed boundaries are shown in {numref}`Figure %s <fig:ch02-light-cone>`.
+The causal regions and their light-speed boundaries are shown in {numref}`Figure %s <fig:ch02:light-cone>`.
 
 ```{figure} ../images/ch02-light-cone.svg
-:label: fig:ch02-light-cone
+:label: fig:ch02:light-cone
 :alt: Spacetime diagram with ct vertical, x horizontal, and light rays forming a cone that separates future, past, and elsewhere regions.
 
 The light cone divides events into the causal future, causal past, and spacelike-separated “elsewhere.” Its $45°$ boundaries are the worldlines of light in units where the horizontal coordinate is $x$ and the vertical coordinate is $ct$. Original schematic by the author.
 ```
 
-The simulation in {numref}`Figure %s <fig:ch02-sr-sim>` draws these diagrams live. Sliding the
+The simulation in {numref}`Figure %s <fig:ch02:sr-sim>` draws these diagrams live. Sliding the
 relative speed tilts the $x'$ and $ct'$ axes toward the light cone exactly as
 described above, and dragging an event shows how its coordinates — and, on the
 other screens, the reading of a moving light clock and the aging of the
 traveling twin — change between frames.
 
 ```{openlyceum} SpecialRelativity
-:label: fig:ch02-sr-sim
+:label: fig:ch02:sr-sim
 
 Special relativity in five screens: a moving light clock, an interactive
 Minkowski diagram, the ladder-and-barn paradox, the twin paradox, and the
@@ -391,7 +391,7 @@ Both descriptions—magnetic force in one frame and electric force from a net ch
 
 ```{video} https://www.youtube.com/watch?v=1TKSfAkWWN0
 :video-title: How Special Relativity Makes Magnets Work
-:label: fig:ch02-relativity-magnetism-video
+:label: fig:ch02:relativity-magnetism-video
 :alt: An animated derivation shows length contraction of moving charge densities producing a net field responsible for magnetism.
 
 A frame-by-frame animated version of the length-contraction argument above, with the current-carrying wire drawn explicitly in both frames.
@@ -443,15 +443,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-special-relativity-1
+:label: ex:special-relativity:1
 
 *(Straightforward)*
 
 A spaceship passes Earth at $v = 0.80c$. A clock on the ship ticks off exactly $1.00\ \text{s}$ of proper time between two events at the same location on the ship. (a) What time interval between these two events is measured by an observer on Earth? (b) What is $\gamma$ for this speed?
 :::
 
-:::{solution} ex-special-relativity-1
-:label: sol-special-relativity-1
+:::{solution} ex:special-relativity:1
+:label: sol:special-relativity:1
 :class: dropdown
 
 The Lorentz factor is
@@ -473,15 +473,15 @@ Therefore, $\gamma=1.67$, and the Earth observer measures a time interval of $1.
 :::
 
 :::{exercise}
-:label: ex-special-relativity-2
+:label: ex:special-relativity:2
 
 *(Straightforward)*
 
 A meter stick at rest in frame $S'$ is oriented entirely along the direction of relative motion. If $S'$ moves at $v = 0.60c$ relative to $S$, what length is the stick measured to have in $S$?
 :::
 
-:::{solution} ex-special-relativity-2
-:label: sol-special-relativity-2
+:::{solution} ex:special-relativity:2
+:label: sol:special-relativity:2
 :class: dropdown
 
 The meter stick's proper length is $L_0=1.00\ \text{m}$.  Its Lorentz factor is
@@ -503,15 +503,15 @@ Therefore, frame $S$ measures the moving meter stick to be $0.800\ \text{m}$ lon
 :::
 
 :::{exercise}
-:label: ex-special-relativity-3
+:label: ex:special-relativity:3
 
 *(Straightforward)*
 
 Two events occur at the same time $t=0$ in frame $S$, at positions $x_1 = 0$ and $x_2 = 300\ \text{m}$. Frame $S'$ moves at $v = 0.50c$ relative to $S$ along the $x$-axis, with origins coinciding at $t=t'=0$. Use the Lorentz transformation to find $t_1'$ and $t_2'$, and confirm that the two events are not simultaneous in $S'$.
 :::
 
-:::{solution} ex-special-relativity-3
-:label: sol-special-relativity-3
+:::{solution} ex:special-relativity:3
+:label: sol:special-relativity:3
 :class: dropdown
 
 For $v=0.50c$,
@@ -540,15 +540,15 @@ Therefore, $t_1'=0\ \text{s}$ and $t_2'=-5.77\times10^{-7}\ \text{s}$, so the ev
 :::
 
 :::{exercise}
-:label: ex-special-relativity-4
+:label: ex:special-relativity:4
 
 *(Straightforward)*
 
 A cosmic-ray muon is created at an altitude of $15\ \text{km}$, moving straight down at $v = 0.998c$. Its proper mean lifetime is $2.2\ \mu\text{s}$. (a) Using time dilation, find the mean lifetime as measured in Earth's frame, and the mean distance the muon travels before decaying in that frame. (b) Working instead in the muon's rest frame, use length contraction to find the depth of the $15\ \text{km}$ atmospheric layer as the muon measures it, and show your two calculations of whether the muon is likely to reach the ground agree.
 :::
 
-:::{solution} ex-special-relativity-4
-:label: sol-special-relativity-4
+:::{solution} ex:special-relativity:4
+:label: sol:special-relativity:4
 :class: dropdown
 
 First calculate the Lorentz factor:
@@ -596,7 +596,7 @@ $$
 Reaching the ground is therefore not typical, but is quite possible for this surviving fraction of muons.
 
 ```{figure} ../images/ch02-sol-muon-frames.svg
-:label: fig:ch02-sol-muon-frames
+:label: fig:ch02:sol-muon-frames
 :alt: Side-by-side diagrams of a muon crossing the atmosphere in the Earth frame and the muon frame.
 
 Time dilation in the Earth frame and length contraction in the muon frame describe the same physical crossing, with matching survival conclusion.
@@ -604,15 +604,15 @@ Time dilation in the Earth frame and length contraction in the muon frame descri
 :::
 
 :::{exercise}
-:label: ex-special-relativity-5
+:label: ex:special-relativity:5
 
 *(Straightforward)*
 
 Two spaceships approach each other, each moving at speed $0.75c$ relative to Earth, in opposite directions. (a) What speed does an observer on one ship measure for the other ship, using relativistic velocity addition? (b) Explain why simply adding $0.75c + 0.75c$ would give an unphysical answer, and identify which postulate this would violate.
 :::
 
-:::{solution} ex-special-relativity-5
-:label: sol-special-relativity-5
+:::{solution} ex:special-relativity:5
+:label: sol:special-relativity:5
 :class: dropdown
 
 Take one ship to have $v=+0.75c$ and the other $u=-0.75c$ in the Earth frame.  The speed magnitude measured from the first ship is
@@ -628,15 +628,15 @@ Therefore, either ship measures the other to approach at $0.960c$; ordinary addi
 :::
 
 :::{exercise}
-:label: ex-special-relativity-6
+:label: ex:special-relativity:6
 
 *(Moderate)*
 
 Sketch a spacetime diagram (axes $x$ and $ct$) in the rest frame $S$ of a laboratory. Draw the worldline of a particle at rest at $x = 2\ \text{m}$, the worldline of a particle moving at $v = 0.5c$ starting from the origin, and the worldline of a light pulse emitted from the origin at $t=0$. Identify the angle each worldline makes with the vertical axis.
 :::
 
-:::{solution} ex-special-relativity-6
-:label: sol-special-relativity-6
+:::{solution} ex:special-relativity:6
+:label: sol:special-relativity:6
 :class: dropdown
 
 On axes with $ct$ vertical and $x$ horizontal, the object at rest has $x=2\ \text{m}$ for every $t$, so its worldline is vertical and makes an angle $0^\circ$ with the vertical axis.  The moving particle obeys
@@ -648,7 +648,7 @@ $$
 so its angle $\theta$ from vertical obeys $\tan\theta=\Delta x/\Delta(ct)=0.5$, giving $\theta=26.6^\circ$.  The light pulse obeys $x=ct$, so $\tan\theta=1$ and $\theta=45.0^\circ$.  Therefore, the requested sketch contains a vertical line at $x=2\ \text{m}$, a $26.6^\circ$-from-vertical line from the origin for the massive particle, and a $45.0^\circ$-from-vertical light ray from the origin.
 
 ```{figure} ../images/ch02-sol-worldline-angles.svg
-:label: fig:ch02-sol-worldline-angles
+:label: fig:ch02:sol-worldline-angles
 :alt: Spacetime diagram with a stationary worldline, a particle moving at half the speed of light, and a light ray.
 
 On equal $x$ and $ct$ scales, a worldline's angle from the vertical directly encodes $v/c$.
@@ -656,15 +656,15 @@ On equal $x$ and $ct$ scales, a worldline's angle from the vertical directly enc
 :::
 
 :::{exercise}
-:label: ex-special-relativity-7
+:label: ex:special-relativity:7
 
 *(Moderate)*
 
 Twin Bob leaves Earth at $v = 0.80c$, travels to a star $8.0$ light-years away (in Earth's frame), immediately turns around, and returns at the same speed. (a) How much time elapses on Earth, according to Alice? (b) How much proper time elapses for Bob over the whole round trip? (c) Explain, referring specifically to Bob's turnaround, why it is Bob and not Alice who ages less, even though each twin sees the other's clock running slow during the constant-velocity legs of the trip.
 :::
 
-:::{solution} ex-special-relativity-7
-:label: sol-special-relativity-7
+:::{solution} ex:special-relativity:7
+:label: sol:special-relativity:7
 :class: dropdown
 
 In Alice's frame, each leg lasts
@@ -682,7 +682,7 @@ $$
 Therefore, Alice ages $20.0\ \text{years}$ while Bob ages $12.0\ \text{years}; Bob, unlike Alice, changes inertial frames at turnaround, so the apparent symmetry between their constant-velocity observations does not apply to the full trip.
 
 ```{figure} ../images/ch02-sol-twin-worldlines.svg
-:label: fig:ch02-sol-twin-worldlines
+:label: fig:ch02:sol-twin-worldlines
 :alt: Earth-frame spacetime diagram of Alice remaining on Earth and Bob traveling to a star and returning.
 
 Bob's kinked worldline identifies the turnaround—the event that makes the two twins' complete histories physically different.
@@ -690,15 +690,15 @@ Bob's kinked worldline identifies the turnaround—the event that makes the two 
 :::
 
 :::{exercise}
-:label: ex-special-relativity-8
+:label: ex:special-relativity:8
 
 *(Moderate)*
 
 Two events are separated by $\Delta x = 5.0\times10^{8}\ \text{m}$ and $\Delta t = 1.0\ \text{s}$ in frame $S$. (a) Determine whether the interval between them is timelike, spacelike, or lightlike. (b) If it is spacelike, explain why no observer's disagreement about which event happened first can create a causality paradox. (c) Find the speed $v$ (as a fraction of $c$) of a frame $S'$ in which the two events are simultaneous, if such a frame exists.
 :::
 
-:::{solution} ex-special-relativity-8
-:label: sol-special-relativity-8
+:::{solution} ex:special-relativity:8
+:label: sol:special-relativity:8
 :class: dropdown
 
 The interval is
@@ -725,15 +725,15 @@ Therefore, the events are spacelike separated and a frame moving at $0.600c$ mak
 :::
 
 :::{exercise}
-:label: ex-special-relativity-9
+:label: ex:special-relativity:9
 
 *(Moderate)*
 
 Light travels through a block of glass with refractive index $n = 1.50$ moving at $v = 20\ \text{m/s}$ relative to the lab, in the same direction as the light. Using the relativistic velocity-addition formula (not the approximation), find the light's speed in the lab frame, and compare the result to the Fizeau-formula approximation $c/n + v(1-1/n^2)$.
 :::
 
-:::{solution} ex-special-relativity-9
-:label: sol-special-relativity-9
+:::{solution} ex:special-relativity:9
+:label: sol:special-relativity:9
 :class: dropdown
 
 In the glass rest frame the light speed is $u'=c/n=2.00\times10^8\ \text{m/s}$.  Exact velocity addition gives
@@ -757,30 +757,30 @@ Therefore, both methods give $u\approx2.00000011111\times10^8\ \text{m/s}$ (an i
 :::
 
 :::{exercise}
-:label: ex-special-relativity-10
+:label: ex:special-relativity:10
 
 *(Moderate)*
 
 A wire carries equal and opposite densities of positive and negative charge moving at $\pm 0.90c$ relative to the lab frame (an exaggerated, but illustrative, speed), with the wire electrically neutral in the lab frame. (a) Qualitatively explain, using length contraction, why an observer moving alongside one species of charge carrier would measure a net charge density on the wire. (b) Explain why this observer must nonetheless agree with the lab-frame observer about whether a nearby test charge, initially at rest in the observer's frame, accelerates toward or away from the wire.
 :::
 
-:::{solution} ex-special-relativity-10
-:label: sol-special-relativity-10
+:::{solution} ex:special-relativity:10
+:label: sol:special-relativity:10
 :class: dropdown
 
 In the lab the positive and negative linear charge densities cancel, so the wire is neutral.  An observer moving alongside one species sees that species at rest but sees the other species moving at a different relativistic relative speed.  Because moving charge separations along the wire are length-contracted by different factors, the two charge densities no longer have equal magnitudes in that frame, and the observer therefore measures a net charge density and an electric field.  Therefore, the test charge has an electric force in that observer's frame, while the lab observer describes the same physical acceleration using the transformed electric and magnetic fields; the two descriptions must agree because they are related by the Lorentz transformation.
 :::
 
 :::{exercise}
-:label: ex-special-relativity-11
+:label: ex:special-relativity:11
 
 *(Moderate)*
 
 A spacecraft recedes directly from Earth at $v = 0.60c$, transmitting a radio signal at proper frequency $f_0 = 100.0\ \text{MHz}$. (a) What frequency does a receiver on Earth measure? (b) If the same spacecraft instead approached Earth at the same speed, what frequency would be measured? (c) Explain why the approaching and receding frequencies are not simply related by $f_0(1\pm v/c)$, i.e., why they are not symmetric about $f_0$ the way the low-speed (classical) approximation would suggest.
 :::
 
-:::{solution} ex-special-relativity-11
-:label: sol-special-relativity-11
+:::{solution} ex:special-relativity:11
+:label: sol:special-relativity:11
 :class: dropdown
 
 For recession,
@@ -802,15 +802,15 @@ Therefore, Earth receives $50.0\ \text{MHz}$ from the receding spacecraft and $2
 :::
 
 :::{exercise}
-:label: ex-special-relativity-12
+:label: ex:special-relativity:12
 
 *(Challenging)*
 
 A star's light source moves in a circular orbit, at speed $v = 0.30c$, around a companion too dim to see, so that at one point in the orbit its velocity is purely transverse to the line of sight to Earth. (a) Find the fractional frequency shift, $(f_0 - f_{\text{obs}})/f_0$, expected at that instant from the transverse Doppler effect alone. (b) Explain why this shift is always a redshift (lower observed frequency), regardless of the direction of the transverse motion, unlike the ordinary (longitudinal) Doppler shift, which can be a redshift or blueshift depending on direction.
 :::
 
-:::{solution} ex-special-relativity-12
-:label: sol-special-relativity-12
+:::{solution} ex:special-relativity:12
+:label: sol:special-relativity:12
 :class: dropdown
 
 For transverse motion, $f_\mathrm{obs}=f_0/\gamma$.  Here
@@ -831,30 +831,30 @@ Therefore, the transverse Doppler shift is a $4.61\%$ redshift, because time dil
 :::
 
 :::{exercise}
-:label: ex-special-relativity-13
+:label: ex:special-relativity:13
 
 *(Challenging)*
 
 In Bell's spaceship paradox, both ships execute identical acceleration profiles as measured in frame $S$, so that their $S$-frame separation stays fixed at $L_0$. Explain why an observer riding along with either ship would nonetheless measure the *other* ship to be receding, at least for part of the trip, and connect this to the reason the connecting string comes under increasing tension. (You do not need to compute the tension quantitatively — a clear qualitative argument, referencing length contraction of the string versus the fixed $S$-frame separation of the ships, is sufficient.)
 :::
 
-:::{solution} ex-special-relativity-13
-:label: sol-special-relativity-13
+:::{solution} ex:special-relativity:13
+:label: sol:special-relativity:13
 :class: dropdown
 
 Although the ships keep the same separation $L_0$ in frame $S$, the instantaneous rest frame of either accelerating ship changes continuously.  In each such momentary rest frame, the other ship is not generally at rest at the same separation: relativity of simultaneity assigns the two ships' simultaneous positions differently, and the other ship is seen to recede during part of the acceleration.  A string that would be unstressed in a common instantaneous rest frame requires a larger proper length as the ships gain speed, while its endpoints are constrained to remain only $L_0$ apart in $S$.  Therefore, the string is stretched beyond its natural proper length and develops increasing tension, eventually breaking if it is not strong enough.
 :::
 
 :::{exercise}
-:label: ex-special-relativity-14
+:label: ex:special-relativity:14
 
 *(Challenging)*
 
 Outline the derivation of the relativistic Doppler formula for direct recession, by combining (a) the time-dilation factor $\gamma$ for the interval between successive wave crests as emitted, and (b) the classical light-travel-time stretching factor $(1+v/c)$ that arises because the source recedes an additional distance $v\Delta t$ between emitting successive crests. Show that multiplying these two factors and using $\Delta t_{\text{obs}} = \gamma(1+v/c)\Delta t_0$ reproduces $f_{\text{obs}} = f_0\sqrt{(1-v/c)/(1+v/c)}$.
 :::
 
-:::{solution} ex-special-relativity-14
-:label: sol-special-relativity-14
+:::{solution} ex:special-relativity:14
+:label: sol:special-relativity:14
 :class: dropdown
 
 Let $\Delta t_0=1/f_0$ be the proper interval between emitted crests.  Time dilation makes the Earth-frame emission interval $\Delta t=\gamma\Delta t_0$.  During that interval a receding source moves an additional distance $v\Delta t$, adding a propagation delay $v\Delta t/c$, so

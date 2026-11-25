@@ -278,7 +278,7 @@ const animationDirective = {
     },
     label: {
       type: String,
-      doc: 'Label the figure so it can be cross-referenced, e.g. `fig:ch03-standing-wave-formation`.'
+      doc: 'Label the figure so it can be cross-referenced, e.g. `fig:ch03:standing-wave-formation`.'
     },
     class: {
       type: String,

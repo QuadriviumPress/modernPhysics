@@ -17,8 +17,7 @@ exports:
     chapter: 12
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Distinguish ionic and covalent bonding in terms of the underlying electron distribution.
@@ -27,6 +26,7 @@ By the end of this chapter, you should be able to:
 - Construct molecular orbitals as linear combinations of atomic orbitals and distinguish bonding from antibonding orbitals.
 - Use a molecular orbital diagram to compute bond order and predict the stability and magnetic behavior of a simple diatomic molecule.
 - Explain the vibrational and rotational energy levels of a diatomic molecule using the harmonic-oscillator and rigid-rotor approximations.
+```
 
 ### Introduction
 
@@ -42,10 +42,10 @@ Chemical bonds form because a molecule can have lower total energy than its cons
 **Electronegativity**, on the dimensionless Pauling scale, runs from about $0.7$ (cesium) to $4.0$ (fluorine). A difference of roughly $1.7$ or more between two bonded atoms is the conventional (rough, not sharp) threshold above which a bond is usually described as "ionic" rather than "polar covalent."
 :::
 
-That continuum is a slider rather than a classification, and {numref}`Figure %s <fig:ch12-polarity-sim>` makes it one: set the electronegativity of each atom in a diatomic and watch the shared electron density slide from the midpoint toward the more electronegative partner, dragging a dipole moment with it. At equal electronegativity the bond is purely covalent and the dipole vanishes; at a large difference the electron is effectively transferred and what remains is a pair of ions attracting each other. Neither limit is a separate mechanism — they are the two ends of one.
+That continuum is a slider rather than a classification, and {numref}`Figure %s <fig:ch12:polarity-sim>` makes it one: set the electronegativity of each atom in a diatomic and watch the shared electron density slide from the midpoint toward the more electronegative partner, dragging a dipole moment with it. At equal electronegativity the bond is purely covalent and the dipole vanishes; at a large difference the electron is effectively transferred and what remains is a pair of ions attracting each other. Neither limit is a separate mechanism — they are the two ends of one.
 
 ```{phet} molecule-polarity
-:label: fig:ch12-polarity-sim
+:label: fig:ch12:polarity-sim
 
 Bond polarity as a continuous function of the electronegativity difference between two atoms, with the electron density and the resulting dipole moment displayed. Later screens add a third atom, where bond dipoles combine vectorially and a molecule of polar bonds can still be nonpolar overall.
 ```
@@ -85,10 +85,10 @@ without substantial $d$-orbital participation.
 
 The general rule connecting geometry to hybridization is that the number of hybrid orbitals equals the number of **electron domains** around the central atom — bonding pairs plus lone pairs — and that hybrid orbitals arrange themselves to maximize their mutual angular separation, minimizing electron-pair repulsion, exactly as in the VSEPR (valence-shell electron-pair repulsion) model of molecular geometry. Unshared (lone) electron pairs occupy hybrid orbitals just as bonding pairs do, but exert somewhat greater repulsion (being attracted to only one nucleus rather than shared between two), which is why, for example, the bond angle in water ($\text{H}_2\text{O}$, two bonding pairs and two lone pairs on an approximately $sp^3$ oxygen) is compressed to about $104.5°$ from the ideal tetrahedral $109.5°$.
 
-The counting rule behind {numref}`Table %s <tab:ch12-hybridization>` is worth exercising on molecules other than the five listed, and {numref}`Figure %s <fig:ch12-shapes-sim>` is set up for exactly that: attach single, double, or triple bonds and lone pairs to a central atom in any combination and the geometry rearranges itself, with the bond angles reported as they change. Two predictions from the paragraph above can be checked in a few seconds there. A double bond and a single bond count the same for geometry — both are one electron domain — and replacing a bonding pair by a lone pair squeezes the remaining angles, reproducing water's $104.5°$ from tetrahedral.
+The counting rule behind {numref}`Table %s <tab:ch12-hybridization>` is worth exercising on molecules other than the five listed, and {numref}`Figure %s <fig:ch12:shapes-sim>` is set up for exactly that: attach single, double, or triple bonds and lone pairs to a central atom in any combination and the geometry rearranges itself, with the bond angles reported as they change. Two predictions from the paragraph above can be checked in a few seconds there. A double bond and a single bond count the same for geometry — both are one electron domain — and replacing a bonding pair by a lone pair squeezes the remaining angles, reproducing water's $104.5°$ from tetrahedral.
 
 ```{phet} molecule-shapes
-:label: fig:ch12-shapes-sim
+:label: fig:ch12:shapes-sim
 
 Molecular geometry built from electron domains. Bond angles are displayed live, and the "real molecules" screen compares the idealized VSEPR prediction with measured geometries.
 ```
@@ -149,18 +149,18 @@ A bond order of zero predicts no net covalent energy lowering relative to separa
 It is tempting to think of an antibonding orbital as simply "not contributing" to the bond, the way a lone pair sitting in an uninvolved orbital does. That is wrong: an antibonding orbital actively *raises* the energy of an electron placed in it above the energy of the separated atomic orbitals, because destructive interference at the internuclear midpoint removes electron density from between the nuclei rather than merely failing to add any. A fully occupied antibonding orbital does not leave a bond unaffected — paired with a corresponding fully occupied bonding orbital, it cancels the bond outright, exactly as for $\text{He}_2$ above. "Antibonding" means actively destabilizing, not neutral.
 :::
 
-The bonding and antibonding pair are not a chemical convention; they are what the Schrödinger equation returns for two wells brought close together, and {numref}`Figure %s <fig:ch12-double-well-sim>` solves that problem directly. Start with two widely separated square wells: each has its own ground state, and the two are degenerate. Slide them together and the degeneracy lifts into exactly two states — one symmetric, with no node between the wells and an energy *below* the isolated-atom level, and one antisymmetric, with a node at the midpoint and an energy above it. That is $\sigma_{1s}$ and $\sigma_{1s}^*$, obtained without mentioning chemistry, and the splitting between them grows as the wells approach, which is why bond strength depends on overlap.
+The bonding and antibonding pair are not a chemical convention; they are what the Schrödinger equation returns for two wells brought close together, and {numref}`Figure %s <fig:ch12:double-well-sim>` solves that problem directly. Start with two widely separated square wells: each has its own ground state, and the two are degenerate. Slide them together and the degeneracy lifts into exactly two states — one symmetric, with no node between the wells and an energy *below* the isolated-atom level, and one antisymmetric, with a node at the midpoint and an energy above it. That is $\sigma_{1s}$ and $\sigma_{1s}^*$, obtained without mentioning chemistry, and the splitting between them grows as the wells approach, which is why bond strength depends on overlap.
 
 ```{phet} double-wells-and-covalent-bonds
-:label: fig:ch12-double-well-sim
+:label: fig:ch12:double-well-sim
 
 A double square well with adjustable separation and depth, and the eigenstates it supports. The symmetric–antisymmetric splitting of a pair of formerly degenerate levels is the origin of the bonding/antibonding pair of MO theory.
 ```
 
-Extend the same idea from two wells to a long chain of them and the discrete bonding/antibonding pair spreads into a continuous **energy band** — the starting point for the electronic structure of a solid. {numref}`Figure %s <fig:ch12-band-structure-sim>` builds that chain: as the number of wells grows, levels pack into bands separated by gaps, and whether the Fermi level sits inside a band or in a gap is the difference between a metal and an insulator.
+Extend the same idea from two wells to a long chain of them and the discrete bonding/antibonding pair spreads into a continuous **energy band** — the starting point for the electronic structure of a solid. {numref}`Figure %s <fig:ch12:band-structure-sim>` builds that chain: as the number of wells grows, levels pack into bands separated by gaps, and whether the Fermi level sits inside a band or in a gap is the difference between a metal and an insulator.
 
 ```{phet} band-structure
-:label: fig:ch12-band-structure-sim
+:label: fig:ch12:band-structure-sim
 
 A one-dimensional chain of wells with adjustable number, depth, and spacing. Discrete molecular levels broaden into bands and gaps; conductivity follows from where the Fermi level sits relative to those bands.
 ```
@@ -169,11 +169,11 @@ A one-dimensional chain of wells with adjustable number, depth, and spacing. Dis
 
 The idea that a covalent bond is a *shared pair of electrons* predates quantum mechanics itself. In 1916 — a full decade before Schrödinger's equation — the American chemist Gilbert N. Lewis proposed exactly this picture, together with the electron-dot notation still used to sketch molecules today, purely from chemical reasoning about valence and the stability of the noble-gas electron count, with no wave mechanics available to justify it. Lewis's shared pair was a hypothesis in search of a mechanism, and quantum mechanics supplied one a decade later, in two competing forms.
 
-**Valence bond theory**, developed by Walter Heitler and Fritz London (1927) and then extended and popularized by Linus Pauling through the early 1930s — including the hybrid-orbital concept of this chapter — kept Lewis's picture of a bond as a localized pair shared between two specific atoms, now computed from overlapping atomic wave functions rather than guessed at. **Molecular orbital theory**, developed in the same years chiefly by Friedrich Hund and Robert Mulliken, instead discarded the idea that an electron belongs to one bond at a time, building orbitals delocalized over the whole molecule from the outset. The two camps disagreed, sometimes sharply, over which picture was the physically correct starting point — Pauling's localized, chemist-friendly bonds versus Mulliken's delocalized, spectroscopically motivated orbitals — and valence bond theory, propelled by Pauling's enormously influential 1939 book *The Nature of the Chemical Bond*, remained the dominant teaching framework through the 1950s. Molecular orbital theory eventually overtook it, in no small part on the strength of results like the $\text{O}_2$ paramagnetism prediction below, which valence bond theory cannot produce without ad hoc patching. Pauling received the 1954 Nobel Prize in Chemistry "for his research into the nature of the chemical bond," and Mulliken received the 1966 Prize "for his fundamental work concerning chemical bonds and the electronic structure of molecules by the molecular orbital method" ({numref}`Figure %s <fig:ch12-pauling>`). Both theories remain in active use today, each suited to different questions — geometry and localized reactivity for valence bond theory, spectra and magnetism for molecular orbital theory — which is why this chapter, like the field itself, teaches both.
+**Valence bond theory**, developed by Walter Heitler and Fritz London (1927) and then extended and popularized by Linus Pauling through the early 1930s — including the hybrid-orbital concept of this chapter — kept Lewis's picture of a bond as a localized pair shared between two specific atoms, now computed from overlapping atomic wave functions rather than guessed at. **Molecular orbital theory**, developed in the same years chiefly by Friedrich Hund and Robert Mulliken, instead discarded the idea that an electron belongs to one bond at a time, building orbitals delocalized over the whole molecule from the outset. The two camps disagreed, sometimes sharply, over which picture was the physically correct starting point — Pauling's localized, chemist-friendly bonds versus Mulliken's delocalized, spectroscopically motivated orbitals — and valence bond theory, propelled by Pauling's enormously influential 1939 book *The Nature of the Chemical Bond*, remained the dominant teaching framework through the 1950s. Molecular orbital theory eventually overtook it, in no small part on the strength of results like the $\text{O}_2$ paramagnetism prediction below, which valence bond theory cannot produce without ad hoc patching. Pauling received the 1954 Nobel Prize in Chemistry "for his research into the nature of the chemical bond," and Mulliken received the 1966 Prize "for his fundamental work concerning chemical bonds and the electronic structure of molecules by the molecular orbital method" ({numref}`Figure %s <fig:ch12:pauling>`). Both theories remain in active use today, each suited to different questions — geometry and localized reactivity for valence bond theory, spectra and magnetism for molecular orbital theory — which is why this chapter, like the field itself, teaches both.
 
 ```{figure} ../images/historical-linus-pauling-1962.jpg
 :width: 45%
-:label: fig:ch12-pauling
+:label: fig:ch12:pauling
 :alt: Historical photograph of Linus Pauling, 1962.
 
 Linus Pauling, photographed in 1962, eight years after his 1954 Nobel Prize in Chemistry for work on the nature of the chemical bond — the valence-bond and hybridization framework of this chapter. Photograph by the Nobel Foundation; public domain via Wikimedia Commons.
@@ -195,10 +195,10 @@ Hydrogen and helium have only $1s$ orbitals to combine, but a second-row diatomi
 
 Combining the two $2s$ orbitals (one per atom) gives a bonding $\sigma_{2s}$ and an antibonding $\sigma_{2s}^{*}$, exactly as for $1s$. Of the three $2p$ orbitals on each atom, the pair pointing directly *along* the internuclear axis overlaps head-on, giving a bonding $\sigma_{2p}$ and antibonding $\sigma_{2p}^{*}$; the two remaining pairs of $2p$ orbitals, oriented *perpendicular* to the axis, overlap sideways, giving a bonding $\pi_{2p}$ and antibonding $\pi_{2p}^{*}$ pair for each of the two independent perpendicular directions — so the $\pi_{2p}$ level (and, separately, the $\pi_{2p}^{*}$ level) is **doubly degenerate**, two orbitals at the same energy. In all, eight atomic orbitals (one $2s$ and three $2p$ on each of two atoms) combine into eight molecular orbitals: $\sigma_{2s}$, $\sigma_{2s}^{*}$, $\sigma_{2p}$, $\sigma_{2p}^{*}$, and the degenerate pairs $\pi_{2p}$ and $\pi_{2p}^{*}$.
 
-The one genuine subtlety is the *relative* energy of $\sigma_{2p}$ and $\pi_{2p}$, and it is worth getting right because it is a famous trap. Head-on ($\sigma$) overlap is intrinsically stronger than sideways ($\pi$) overlap, so a naive picture would put $\sigma_{2p}$ below $\pi_{2p}$ always — and that is indeed the order for $\text{O}_2$, $\text{F}_2$, and $\text{Ne}_2$. But for the *lighter* diatomics $\text{B}_2$, $\text{C}_2$, and $\text{N}_2$, the order **inverts**: $\pi_{2p}$ sits below $\sigma_{2p}$. The mechanism is **$s$–$p$ mixing**: $\sigma_{2s}$ and $\sigma_{2p}$ share the same symmetry along the internuclear axis, and whenever the atomic $2s$ and $2p$ energies are close enough, these two molecular orbitals mix with each other quantum mechanically, pushing $\sigma_{2s}$ lower and $\sigma_{2p}$ higher than a naive non-interacting picture would predict — enough, for the lighter elements, to push $\sigma_{2p}$ above $\pi_{2p}$ entirely. Moving across the period, increasing nuclear charge pulls the $2s$ orbital down in energy faster than the $2p$ orbital (a $2s$ electron spends more time near the nucleus and so feels the increasing charge more strongly), widening the $2s$–$2p$ gap; by oxygen, that gap is wide enough that $s$–$p$ mixing is too weak to invert the order, and the naive $\sigma_{2p}$-below-$\pi_{2p}$ sequence is restored. {numref}`Figure %s <fig:ch12-mo-n2-o2>` shows both diagrams side by side, filled with electrons.
+The one genuine subtlety is the *relative* energy of $\sigma_{2p}$ and $\pi_{2p}$, and it is worth getting right because it is a famous trap. Head-on ($\sigma$) overlap is intrinsically stronger than sideways ($\pi$) overlap, so a naive picture would put $\sigma_{2p}$ below $\pi_{2p}$ always — and that is indeed the order for $\text{O}_2$, $\text{F}_2$, and $\text{Ne}_2$. But for the *lighter* diatomics $\text{B}_2$, $\text{C}_2$, and $\text{N}_2$, the order **inverts**: $\pi_{2p}$ sits below $\sigma_{2p}$. The mechanism is **$s$–$p$ mixing**: $\sigma_{2s}$ and $\sigma_{2p}$ share the same symmetry along the internuclear axis, and whenever the atomic $2s$ and $2p$ energies are close enough, these two molecular orbitals mix with each other quantum mechanically, pushing $\sigma_{2s}$ lower and $\sigma_{2p}$ higher than a naive non-interacting picture would predict — enough, for the lighter elements, to push $\sigma_{2p}$ above $\pi_{2p}$ entirely. Moving across the period, increasing nuclear charge pulls the $2s$ orbital down in energy faster than the $2p$ orbital (a $2s$ electron spends more time near the nucleus and so feels the increasing charge more strongly), widening the $2s$–$2p$ gap; by oxygen, that gap is wide enough that $s$–$p$ mixing is too weak to invert the order, and the naive $\sigma_{2p}$-below-$\pi_{2p}$ sequence is restored. {numref}`Figure %s <fig:ch12:mo-n2-o2>` shows both diagrams side by side, filled with electrons.
 
 ```{figure} ../images/ch12-mo-diagram-n2-o2.svg
-:label: fig:ch12-mo-n2-o2
+:label: fig:ch12:mo-n2-o2
 :alt: Side-by-side molecular orbital energy level diagrams for N2 and O2, showing atomic 2s and 2p levels on the outside, molecular orbitals in the middle filled with electrons from the bottom up, and the swapped sigma-2p and pi-2p order between the two molecules.
 
 Molecular orbital diagrams for N$_2$ and O$_2$. Atomic $2s$ and $2p$ levels sit outside; molecular orbitals sit in the middle, filled from the bottom with the molecule's valence electrons. Note the swapped $\sigma_{2p}/\pi_{2p}$ order: $\pi_{2p}$ below $\sigma_{2p}$ for N$_2$ (light diatomic, strong $s$–$p$ mixing), $\sigma_{2p}$ below $\pi_{2p}$ for O$_2$ (heavier, weak $s$–$p$ mixing). Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -255,7 +255,7 @@ Bond order is a prediction about two directly measurable quantities: bond length
 Tripling the bond order roughly quintuples the dissociation energy while shortening the bond by nearly a quarter — and the relationship is not linear in dissociation energy: going from a single to a double bond adds $251\ \text{kJ/mol}$, while going from a double to a triple bond adds $524\ \text{kJ/mol}$, more than double the first increment, because the additional $\pi$ bonds of a multiple bond form between orbitals already held close together by the existing $\sigma$ bond and so overlap unusually well. This is also why $\text{N}_2$, held together by one of the strongest common bonds in chemistry, is so notoriously unreactive that converting it into a chemically usable form of nitrogen (the industrial Haber–Bosch process) is one of the most energy-intensive reactions carried out on Earth.
 
 :::{tip} Read the HOMO Before You Refill the Whole Diagram
-When a problem asks how ionizing (or reducing) a molecule changes its bond length or bond strength, there is rarely a need to refill an entire molecular orbital diagram from scratch. Identify only the **highest occupied molecular orbital (HOMO)** — the orbital the added or removed electron actually occupies — and ask whether it is bonding or antibonding. Removing an electron from a bonding HOMO weakens the bond (as for $\text{N}_2\to\text{N}_2^+$ below); removing one from an antibonding HOMO strengthens it (as for $\text{O}_2\to\text{O}_2^+$ in [Problem 6](#ex-molecular-structure-6)). That one fact settles the direction of the change before a bond order is ever computed.
+When a problem asks how ionizing (or reducing) a molecule changes its bond length or bond strength, there is rarely a need to refill an entire molecular orbital diagram from scratch. Identify only the **highest occupied molecular orbital (HOMO)** — the orbital the added or removed electron actually occupies — and ask whether it is bonding or antibonding. Removing an electron from a bonding HOMO weakens the bond (as for $\text{N}_2\to\text{N}_2^+$ below); removing one from an antibonding HOMO strengthens it (as for $\text{O}_2\to\text{O}_2^+$ in [Problem 6](#ex:molecular-structure:6)). That one fact settles the direction of the change before a bond order is ever computed.
 :::
 
 #### Worked Example: Ionizing Nitrogen — N₂ versus N₂⁺
@@ -268,7 +268,7 @@ $$
 
 down from $3$ for neutral $\text{N}_2$. Removing an electron from a *bonding* orbital weakens the bond, predicting a longer, weaker bond in the ion than in the neutral molecule — and indeed $\text{N}_2^{+}$'s measured bond length, about $112\ \text{pm}$, is longer than $\text{N}_2$'s $110\ \text{pm}$, consistent with its lower bond order. The single unpaired electron left in $\sigma_{2p}$ also makes $\text{N}_2^{+}$ paramagnetic, in contrast to diamagnetic neutral $\text{N}_2$; the characteristic blue emission of the aurora's nitrogen-ion band is, in fact, this very ion relaxing from an excited electronic state.
 
-Compare this with the $\text{O}_2$ family of [Problem 6](#ex-molecular-structure-6): there, removing an electron from the *antibonding* $\pi_{2p}^{*}$ orbital *strengthens* the bond rather than weakening it, because $\text{O}_2$'s highest-occupied orbital is antibonding while $\text{N}_2$'s is bonding. The same operation — ionization, removing one electron — can strengthen or weaken a bond depending entirely on the character of the specific orbital the electron is removed from, information only the molecular orbital diagram supplies and that a Lewis structure alone cannot.
+Compare this with the $\text{O}_2$ family of [Problem 6](#ex:molecular-structure:6): there, removing an electron from the *antibonding* $\pi_{2p}^{*}$ orbital *strengthens* the bond rather than weakening it, because $\text{O}_2$'s highest-occupied orbital is antibonding while $\text{N}_2$'s is bonding. The same operation — ionization, removing one electron — can strengthen or weaken a bond depending entirely on the character of the specific orbital the electron is removed from, information only the molecular orbital diagram supplies and that a Lewis structure alone cannot.
 
 ## Intermolecular Forces and Molecular Spectra
 
@@ -278,7 +278,7 @@ Everything so far in this chapter describes **intramolecular** forces — the bo
 
 **London dispersion forces** act between *every* pair of molecules, regardless of polarity. A molecule's electron cloud fluctuates from instant to instant, producing a fleeting, temporary dipole moment even in a molecule with no permanent dipole at all; that instantaneous dipole induces a matching temporary dipole in a neighboring molecule, and the two weakly attract. Dispersion forces strengthen with a molecule's **polarizability** — how easily its electron cloud is distorted — which in turn grows with the number of electrons and the physical size of the molecule, which is why boiling points climb steadily up a family of increasingly large nonpolar molecules (the noble gases, or the halogens) even though none of them has a permanent dipole moment at all.
 
-**Dipole–dipole forces** act between molecules that already carry a *permanent* dipole moment (recall {numref}`Figure %s <fig:ch12-polarity-sim>`, above): the positive end of one polar molecule is attracted to the negative end of its neighbor. Because this attraction does not have to wait on a random fluctuation, it is generally stronger, molecule for molecule, than a dispersion-only attraction between molecules of comparable size.
+**Dipole–dipole forces** act between molecules that already carry a *permanent* dipole moment (recall {numref}`Figure %s <fig:ch12:polarity-sim>`, above): the positive end of one polar molecule is attracted to the negative end of its neighbor. Because this attraction does not have to wait on a random fluctuation, it is generally stronger, molecule for molecule, than a dispersion-only attraction between molecules of comparable size.
 
 **Hydrogen bonding** is an unusually strong special case of dipole–dipole attraction, occurring specifically when a hydrogen atom is bonded directly to a small, highly electronegative atom — nitrogen, oxygen, or fluorine — leaving that hydrogen with a large, concentrated partial positive charge (it has essentially no core electrons of its own to shield its bare proton) that is then strongly attracted to a lone pair on an N, O, or F atom of a neighboring molecule. Hydrogen bonds are typically five to ten times stronger than an ordinary dipole–dipole attraction, though still far weaker than a covalent bond, and are responsible for water's unusually high boiling point, the double-helix structure of DNA (hydrogen bonds between complementary base pairs), and the open crystal structure that makes ice less dense than the liquid water it floats on.
 
@@ -290,8 +290,8 @@ The same logic, pushed one step further, isolates hydrogen bonding specifically.
 
 ### Vibrational and Rotational Energy Levels
 
-:::{note} Why Electrons and Nuclei Can Be Treated Separately: The Born–Oppenheimer Approximation
-Every molecular orbital diagram and hybridization argument earlier in this chapter implicitly treats the nuclei as fixed in place while the electrons rearrange around them, and the analysis that follows now treats the nuclei as vibrating and rotating about a bond length $r_0$ taken as already known, with no further reference to the electrons at all. This split is justified by the **Born–Oppenheimer approximation**, proposed by Max Born and J. Robert Oppenheimer in 1927: because a nucleus is thousands of times more massive than an electron (a lone proton alone outweighs an electron by a factor of about $1836$), the electrons respond to any change in nuclear position essentially instantaneously on the timescale of nuclear motion. The electronic structure problem can therefore be solved first, at each fixed internuclear separation, to obtain an effective potential energy curve for the nuclei — precisely the curve plotted in {numref}`Figure %s <fig:ch12-interatomic-sim>` below — after which the vibration and rotation of the nuclei on that curve become a separate, subsequent problem. Without this approximation, the full molecular Schrödinger equation, coupling every electron's motion to every nucleus's motion at once, would be intractable for all but the smallest molecules.
+:::{important} Why Electrons and Nuclei Can Be Treated Separately: The Born–Oppenheimer Approximation
+Every molecular orbital diagram and hybridization argument earlier in this chapter implicitly treats the nuclei as fixed in place while the electrons rearrange around them, and the analysis that follows now treats the nuclei as vibrating and rotating about a bond length $r_0$ taken as already known, with no further reference to the electrons at all. This split is justified by the **Born–Oppenheimer approximation**, proposed by Max Born and J. Robert Oppenheimer in 1927: because a nucleus is thousands of times more massive than an electron (a lone proton alone outweighs an electron by a factor of about $1836$), the electrons respond to any change in nuclear position essentially instantaneously on the timescale of nuclear motion. The electronic structure problem can therefore be solved first, at each fixed internuclear separation, to obtain an effective potential energy curve for the nuclei — precisely the curve plotted in {numref}`Figure %s <fig:ch12:interatomic-sim>` below — after which the vibration and rotation of the nuclei on that curve become a separate, subsequent problem. Without this approximation, the full molecular Schrödinger equation, coupling every electron's motion to every nucleus's motion at once, would be intractable for all but the smallest molecules.
 :::
 
 Once bonded, a diatomic molecule is itself a quantum system with its own internal energy levels, in addition to the electronic energy levels associated with its bonding orbitals. Near the equilibrium bond length $r_0$ (where the molecular potential energy curve, as a function of internuclear separation, has its minimum), the potential is well approximated by a parabola, so small-amplitude **vibration** of the two nuclei about $r_0$ is, to good approximation, the quantum harmonic oscillator of [Chapter 8](#ch-the-schrodinger-equation), with quantized energies
@@ -302,10 +302,10 @@ $$
 
 where $\omega = \sqrt{k/\mu}$, $k$ is the effective "spring constant" of the bond (obtained from the curvature of the potential at its minimum), and $\mu = m_1m_2/(m_1+m_2)$ is the **reduced mass** of the two-nucleus system (the appropriate effective mass for relative motion of a two-body system, reducing the two-body vibration problem to an equivalent single-particle problem).
 
-The parabola is an approximation, and it is useful to see what it approximates. {numref}`Figure %s <fig:ch12-interatomic-sim>` plots the interatomic potential energy of a diatomic pair as a function of separation: strongly repulsive at short range, attractive at long range, with a minimum at $r_0$ whose depth is the bond energy and whose curvature is the $k$ in $\omega = \sqrt{k/\mu}$. Pull the atoms far from $r_0$ and the curve is visibly not a parabola — it flattens out toward dissociation on one side and rises much faster than quadratically on the other — which is why real molecular vibrational levels crowd together at high $v$ instead of staying evenly spaced at $\hbar\omega$.
+The parabola is an approximation, and it is useful to see what it approximates. {numref}`Figure %s <fig:ch12:interatomic-sim>` plots the interatomic potential energy of a diatomic pair as a function of separation: strongly repulsive at short range, attractive at long range, with a minimum at $r_0$ whose depth is the bond energy and whose curvature is the $k$ in $\omega = \sqrt{k/\mu}$. Pull the atoms far from $r_0$ and the curve is visibly not a parabola — it flattens out toward dissociation on one side and rises much faster than quadratically on the other — which is why real molecular vibrational levels crowd together at high $v$ instead of staying evenly spaced at $\hbar\omega$.
 
 ```{phet} atomic-interactions
-:label: fig:ch12-interatomic-sim
+:label: fig:ch12:interatomic-sim
 
 The potential energy curve between two atoms, with the atom types adjustable. The equilibrium separation, the well depth, and the curvature at the minimum are the bond length, the bond energy, and the vibrational spring constant respectively.
 ```
@@ -318,10 +318,10 @@ $$
 
 where $I = \mu r_0^2$ is the molecule's moment of inertia and $J$ plays the role of the orbital angular momentum quantum number $\ell$. Because $I$ for a typical molecule is large (bond lengths of order $10^{-10}\ \text{m}$, but heavy nuclear masses) compared to the effective "moment of inertia" scale set by an electron, rotational energy spacings are much smaller than vibrational spacings, which are in turn much smaller than electronic transition energies — a hierarchy ($E_{\text{elec}} \gg E_{\text{vib}} \gg E_{\text{rot}}$) that is directly reflected in molecular spectra: electronic transitions lie in the visible/ultraviolet, vibrational transitions in the infrared, and pure rotational transitions in the microwave region, each region probing a different aspect of molecular structure.
 
-This hierarchy is not merely a table of numbers; it is why a molecule responds to one part of the spectrum and ignores another, and {numref}`Figure %s <fig:ch12-molecules-light-sim>` lets it be tested one photon at a time. Aim microwaves at a molecule and it rotates. Switch to infrared and it starts to vibrate — but only if the vibration changes the molecule's dipole moment, which is why $\text{N}_2$ and $\text{O}_2$ have no strong fundamental electric-dipole absorption in the infrared while $\text{CO}_2$ and $\text{H}_2\text{O}$ do, and hence why the two minor constituents of the atmosphere, not the two major ones, set the temperature of the planet. At sufficiently short ultraviolet wavelengths, a photon can excite an electronic state and may have enough energy to dissociate the molecule.
+This hierarchy is not merely a table of numbers; it is why a molecule responds to one part of the spectrum and ignores another, and {numref}`Figure %s <fig:ch12:molecules-light-sim>` lets it be tested one photon at a time. Aim microwaves at a molecule and it rotates. Switch to infrared and it starts to vibrate — but only if the vibration changes the molecule's dipole moment, which is why $\text{N}_2$ and $\text{O}_2$ have no strong fundamental electric-dipole absorption in the infrared while $\text{CO}_2$ and $\text{H}_2\text{O}$ do, and hence why the two minor constituents of the atmosphere, not the two major ones, set the temperature of the planet. At sufficiently short ultraviolet wavelengths, a photon can excite an electronic state and may have enough energy to dissociate the molecule.
 
 ```{phet} molecules-and-light
-:label: fig:ch12-molecules-light-sim
+:label: fig:ch12:molecules-light-sim
 
 Single photons of a chosen wavelength directed at a chosen molecule. Microwave, infrared, visible, and ultraviolet photons each produce a different response — rotation, vibration, electronic excitation, or dissociation — in the order of the $E_{\text{elec}} \gg E_{\text{vib}} \gg E_{\text{rot}}$ hierarchy.
 ```
@@ -340,10 +340,10 @@ $$
 h\nu = \hbar\omega + B\big[J'(J'+1) - J(J+1)\big].
 $$
 
-Two families of lines result, sketched in {numref}`Figure %s <fig:ch12-rovibrational>`. The **R branch** ($\Delta J = +1$, $J'=J+1$) works out to $h\nu = \hbar\omega + 2B(J+1)$ for $J=0,1,2,\ldots$, giving lines above $\hbar\omega$ spaced by $2B$. The **P branch** ($\Delta J = -1$, $J'=J-1$) works out to $h\nu = \hbar\omega - 2BJ$ for $J=1,2,3,\ldots$, giving lines below $\hbar\omega$, also spaced by $2B$. No line appears at $h\nu = \hbar\omega$ itself — that would be the forbidden $\Delta J=0$ **Q branch** — leaving a characteristic gap of about $4B$ at the center of the band, a gap that is itself a direct, measurable signature of the selection rule.
+Two families of lines result, sketched in {numref}`Figure %s <fig:ch12:rovibrational>`. The **R branch** ($\Delta J = +1$, $J'=J+1$) works out to $h\nu = \hbar\omega + 2B(J+1)$ for $J=0,1,2,\ldots$, giving lines above $\hbar\omega$ spaced by $2B$. The **P branch** ($\Delta J = -1$, $J'=J-1$) works out to $h\nu = \hbar\omega - 2BJ$ for $J=1,2,3,\ldots$, giving lines below $\hbar\omega$, also spaced by $2B$. No line appears at $h\nu = \hbar\omega$ itself — that would be the forbidden $\Delta J=0$ **Q branch** — leaving a characteristic gap of about $4B$ at the center of the band, a gap that is itself a direct, measurable signature of the selection rule.
 
 ```{animation} ch12-rovibrational-spectrum
-:label: fig:ch12-rovibrational
+:label: fig:ch12:rovibrational
 :alt: Stick spectrum of a rovibrational absorption band, showing a P branch of lines below the band origin and an R branch above it, each spaced by 2B, with a gap at the band origin where the forbidden Q branch would fall.
 
 A rovibrational absorption band. The $R$ branch ($\Delta J=+1$) and $P$ branch ($\Delta J=-1$) each consist of lines spaced by $2B$; the missing $Q$ branch ($\Delta J=0$, forbidden for a diatomic) leaves a gap of about $4B$ at the band origin. Line intensities (schematic here) track the thermal population of each rotational level before absorption.
@@ -357,7 +357,7 @@ A **wavenumber**, $\tilde\nu \equiv E/hc$, reports energy in units of $\text{cm}
 
 #### Worked Example: Line Spacing in the CO Rovibrational Spectrum
 
-Using the same carbon monoxide data as [Problem 5](#ex-molecular-structure-5) ($r_0 = 0.113\ \text{nm}$, $\mu = 6.86\ \text{u}$), find the rotational constant $B$ and the resulting rovibrational line spacing.
+Using the same carbon monoxide data as [Problem 5](#ex:molecular-structure:5) ($r_0 = 0.113\ \text{nm}$, $\mu = 6.86\ \text{u}$), find the rotational constant $B$ and the resulting rovibrational line spacing.
 
 The moment of inertia is
 
@@ -371,7 +371,7 @@ $$
 B = \frac{\hbar^2}{2I} = \frac{(1.055\times10^{-34}\ \text{J}\cdot\text{s})^2}{2(1.45\times10^{-46}\ \text{kg}\cdot\text{m}^2)} = 3.83\times10^{-23}\ \text{J} = 2.39\times10^{-4}\ \text{eV}.
 $$
 
-Both branches are spaced by $2B = 4.78\times10^{-4}\ \text{eV}$ — the same energy as the $J=0\to J=1$ pure rotational transition of [Problem 5](#ex-molecular-structure-5), as it must be, since both quantities are just $2B$ measured two different ways. Converting to the wavenumber units ($\tilde\nu \equiv E/hc$) conventional in infrared spectroscopy,
+Both branches are spaced by $2B = 4.78\times10^{-4}\ \text{eV}$ — the same energy as the $J=0\to J=1$ pure rotational transition of [Problem 5](#ex:molecular-structure:5), as it must be, since both quantities are just $2B$ measured two different ways. Converting to the wavenumber units ($\tilde\nu \equiv E/hc$) conventional in infrared spectroscopy,
 
 $$
 \tilde{B} = \frac{B}{hc} = \frac{3.83\times10^{-23}\ \text{J}}{(6.626\times10^{-34}\ \text{J}\cdot\text{s})(2.998\times10^{10}\ \text{cm/s})} = 1.93\ \text{cm}^{-1},
@@ -391,7 +391,7 @@ Select HCl and open its high-resolution infrared view to resolve the P and R bra
 
 #### Anharmonicity Revisited
 
-{numref}`Figure %s <fig:ch12-interatomic-sim>`, above, already showed that the true interatomic potential is not a perfect parabola: it rises more steeply than quadratic at short range (the repulsive wall) and flattens out well below quadratic at long range, approaching the dissociation energy asymptotically rather than climbing forever. A more realistic potential — the **Morse potential** is the standard choice for modeling this curve quantitatively — gives vibrational energy levels that are no longer *exactly* evenly spaced:
+{numref}`Figure %s <fig:ch12:interatomic-sim>`, above, already showed that the true interatomic potential is not a perfect parabola: it rises more steeply than quadratic at short range (the repulsive wall) and flattens out well below quadratic at long range, approaching the dissociation energy asymptotically rather than climbing forever. A more realistic potential — the **Morse potential** is the standard choice for modeling this curve quantitatively — gives vibrational energy levels that are no longer *exactly* evenly spaced:
 
 $$
 E_v \approx \left(v+\tfrac12\right)\hbar\omega - \left(v+\tfrac12\right)^2 x_e\hbar\omega, \qquad v = 0, 1, 2, \ldots,
@@ -455,21 +455,21 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-molecular-structure-1
+:label: ex:molecular-structure:1
 
 *(Straightforward)*
 
 Determine the hybridization of the central atom and predict the molecular geometry for (a) $\text{NH}_3$ (three bonding pairs, one lone pair on N), (b) $\text{CO}_2$ (two double bonds, no lone pairs on C), (c) $\text{SF}_6$.
 :::
 
-:::{solution} ex-molecular-structure-1
-:label: sol-molecular-structure-1
+:::{solution} ex:molecular-structure:1
+:label: sol:molecular-structure:1
 :class: dropdown
 
 VSEPR counts electron domains.  Ammonia has four domains, so nitrogen is $sp^3$ hybridized; one lone pair makes its molecular geometry trigonal pyramidal.  Carbon dioxide has two domains, so carbon is $sp$ hybridized and the molecule is linear.  Sulfur hexafluoride has six domains, so sulfur is $sp^3d^2$ hybridized with octahedral geometry.
 
 ```{figure} ../images/ch12-sol-vsepr-shapes.svg
-:label: fig:ch12-sol-vsepr-shapes
+:label: fig:ch12:sol-vsepr-shapes
 :alt: Three ball-and-stick sketches: ammonia as a trigonal pyramid with a lone pair, carbon dioxide as a straight line, and sulfur hexafluoride as an octahedron with six bonds around the central atom.
 
 Electron-domain count alone fixes the shape: four domains (one a lone pair) bends $\text{NH}_3$ into a pyramid, two domains keep $\text{CO}_2$ straight, and six domains spread $\text{SF}_6$'s bonds into an octahedron.
@@ -479,15 +479,15 @@ Therefore, the predicted geometries are trigonal pyramidal for $\text{NH}_3$, li
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-2
+:label: ex:molecular-structure:2
 
 *(Straightforward)*
 
 Carbon monoxide, $\text{CO}$, is isoelectronic with $\text{N}_2$: it has the same number of valence electrons (4 from C, 6 from O, 10 total) and, being built from two light second-row atoms, fills its molecular orbitals in the same order used for $\text{N}_2$ above: $\sigma_{2s}, \sigma_{2s}^*, \pi_{2p}$ (×2), $\sigma_{2p}$. Construct the molecular orbital diagram for $\text{CO}$, determine its bond order, and compare it to the triple bond expected from the Lewis structure $:\text{C}\!\equiv\!\text{O}:$.
 :::
 
-:::{solution} ex-molecular-structure-2
-:label: sol-molecular-structure-2
+:::{solution} ex:molecular-structure:2
+:label: sol:molecular-structure:2
 :class: dropdown
 
 Being isoelectronic with $\text{N}_2$, the ten valence electrons of $\text{CO}$ fill the same sequence of orbitals in the same order:
@@ -498,19 +498,19 @@ There are $8$ bonding and $2$ antibonding electrons, so
 
 $$\text{bond order}=\frac{8-2}{2}=3.$$
 
-Therefore, MO theory predicts bond order $3$ for $\text{CO}$, agreeing with the triple bond in the Lewis structure — the same result found for $\text{N}_2$ in {numref}`Figure %s <fig:ch12-mo-n2-o2>`, as expected for two isoelectronic molecules.
+Therefore, MO theory predicts bond order $3$ for $\text{CO}$, agreeing with the triple bond in the Lewis structure — the same result found for $\text{N}_2$ in {numref}`Figure %s <fig:ch12:mo-n2-o2>`, as expected for two isoelectronic molecules.
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-3
+:label: ex:molecular-structure:3
 
 *(Straightforward)*
 
 Using the same style of reasoning applied to $\text{H}_2$ and $\text{He}_2$ in the text, determine the bond order predicted by MO theory for the hypothetical ion $\text{He}_2^+$ (three electrons: two in $\sigma_{1s}$, one in $\sigma_{1s}^*$), and state whether this ion is predicted to be (marginally) stable.
 :::
 
-:::{solution} ex-molecular-structure-3
-:label: sol-molecular-structure-3
+:::{solution} ex:molecular-structure:3
+:label: sol:molecular-structure:3
 :class: dropdown
 
 For $\text{He}_2^+$, two electrons occupy bonding $\sigma_{1s}$ and one occupies antibonding $\sigma_{1s}^*$.  Thus
@@ -518,7 +518,7 @@ For $\text{He}_2^+$, two electrons occupy bonding $\sigma_{1s}$ and one occupies
 $$\text{bond order}=\frac{N_b-N_a}{2}=\frac{2-1}{2}=\frac12.$$
 
 ```{figure} ../images/ch12-sol-he2-plus-mo.svg
-:label: fig:ch12-sol-he2-plus-mo
+:label: fig:ch12:sol-he2-plus-mo
 :alt: Molecular orbital diagram for helium-2-plus, with two electrons filling the bonding sigma-1s orbital and one electron in the antibonding sigma-1s-star orbital.
 
 Two bonding electrons and one antibonding electron leave a net half a bond — weaker than $\text{H}_2$'s full bond, but not zero like neutral $\text{He}_2$.
@@ -528,15 +528,15 @@ Therefore, $\text{He}_2^+$ is predicted to have a weak, marginally stable half-o
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-4
+:label: ex:molecular-structure:4
 
 *(Straightforward)*
 
 The HCl molecule has an effective vibrational frequency $f = \omega/2\pi = 8.66\times10^{13}\ \text{Hz}$. Using $m_{\text{H}} = 1.008\ \text{u}$ and $m_{\text{Cl}} = 35.45\ \text{u}$ ($1\ \text{u} = 1.66\times10^{-27}\ \text{kg}$), compute (a) the reduced mass $\mu$, and (b) the zero-point vibrational energy $E_0 = \tfrac12\hbar\omega$ in eV.
 :::
 
-:::{solution} ex-molecular-structure-4
-:label: sol-molecular-structure-4
+:::{solution} ex:molecular-structure:4
+:label: sol:molecular-structure:4
 :class: dropdown
 
 The reduced mass is
@@ -551,15 +551,15 @@ Therefore, HCl has reduced mass $1.63\times10^{-27}\ \text{kg}$ and zero-point v
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-5
+:label: ex:molecular-structure:5
 
 *(Moderate)*
 
 The CO molecule has bond length $r_0 = 0.113\ \text{nm}$ and reduced mass $\mu = 6.86\ \text{u}$. Compute (a) its moment of inertia $I = \mu r_0^2$, and (b) the energy (in units of $10^{-4}\ \text{eV}$) of the $J=0\to J=1$ rotational transition.
 :::
 
-:::{solution} ex-molecular-structure-5
-:label: sol-molecular-structure-5
+:::{solution} ex:molecular-structure:5
+:label: sol:molecular-structure:5
 :class: dropdown
 
 First convert $\mu=6.86\ \text{u}=1.139\times10^{-26}\ \text{kg}$ and $r_0=0.113\ \text{nm}=1.13\times10^{-10}\ \text{m}$.  Then
@@ -574,36 +574,36 @@ Therefore, CO has $I=1.45\times10^{-46}\ \text{kg m}^2$ and its first rotational
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-6
+:label: ex:molecular-structure:6
 
 *(Moderate)*
 
 Explain, using the concept of bond order, why $\text{O}_2^-$ (superoxide, one more electron than $\text{O}_2$) has a weaker, longer bond than neutral $\text{O}_2$, while $\text{O}_2^+$ (dioxygenyl, one fewer electron) has a stronger, shorter bond — referring to which type of orbital (bonding or antibonding) the added or removed electron occupies.
 :::
 
-:::{solution} ex-molecular-structure-6
-:label: sol-molecular-structure-6
+:::{solution} ex:molecular-structure:6
+:label: sol:molecular-structure:6
 :class: dropdown
 
-The highest occupied orbitals of $\text{O}_2$ are antibonding $\pi_{2p}^*$ orbitals.  Adding an electron to make $\text{O}_2^-$ raises the antibonding count and lowers bond order by $\tfrac12$; removing one to make $\text{O}_2^+$ lowers the antibonding count and raises bond order by $\tfrac12$ — the same $\pi_{2p}^*$ level marked in {numref}`Figure %s <fig:ch12-mo-n2-o2>`'s $\text{O}_2$ diagram is where both changes happen.  Therefore, superoxide has a weaker, longer bond, whereas dioxygenyl has a stronger, shorter bond.
+The highest occupied orbitals of $\text{O}_2$ are antibonding $\pi_{2p}^*$ orbitals.  Adding an electron to make $\text{O}_2^-$ raises the antibonding count and lowers bond order by $\tfrac12$; removing one to make $\text{O}_2^+$ lowers the antibonding count and raises bond order by $\tfrac12$ — the same $\pi_{2p}^*$ level marked in {numref}`Figure %s <fig:ch12:mo-n2-o2>`'s $\text{O}_2$ diagram is where both changes happen.  Therefore, superoxide has a weaker, longer bond, whereas dioxygenyl has a stronger, shorter bond.
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-7
+:label: ex:molecular-structure:7
 
 *(Moderate)*
 
 Determine the hybridization of the central atom and predict the molecular geometry of $\text{SF}_4$ (four bonding pairs and one lone pair on S). Sketch, in words, where the lone pair sits relative to the five electron domains of the underlying trigonal-bipyramidal arrangement, and state the resulting molecular geometry. Compare your reasoning to the $\text{XeF}_4$ worked example above: why does one lone pair produce a very different-looking molecule than two lone pairs do?
 :::
 
-:::{solution} ex-molecular-structure-7
-:label: sol-molecular-structure-7
+:::{solution} ex:molecular-structure:7
+:label: sol:molecular-structure:7
 :class: dropdown
 
 $\text{SF}_4$ has five electron domains, so sulfur uses $sp^3d$ hybridization and has trigonal-bipyramidal electron-domain geometry.  A lone pair preferentially occupies an equatorial site, where it has only two $90^\circ$ interactions rather than three.  The four atoms then form a seesaw geometry.
 
 ```{figure} ../images/ch12-sol-sf4-xef4.svg
-:label: fig:ch12-sol-sf4-xef4
+:label: fig:ch12:sol-sf4-xef4
 :alt: Side-by-side sketches of SF4 as a seesaw shape with one equatorial lone pair, and XeF4 as a square planar shape with two lone pairs perpendicular to the plane of the four fluorine atoms.
 
 One equatorial lone pair pushes $\text{SF}_4$'s four bonds into a lopsided seesaw; a second lone pair, forced to the opposite axial position, symmetrizes the remaining four bonds into a flat square.
@@ -613,15 +613,15 @@ Therefore, one equatorial lone pair gives $\text{SF}_4$ a seesaw shape, whereas 
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-8
+:label: ex:molecular-structure:8
 
 *(Moderate)*
 
-Using the same reasoning applied to $\text{N}_2$/$\text{N}_2^+$ in the text and to $\text{O}_2$/$\text{O}_2^{\pm}$ in [Problem 6](#ex-molecular-structure-6), construct the molecular orbital diagram for neutral $\text{F}_2$ (14 valence electrons, heavier-diatomic ordering: $\sigma_{2s}, \sigma_{2s}^*, \sigma_{2p}, \pi_{2p}\,(\times2), \pi_{2p}^*\,(\times2), \sigma_{2p}^*$), and determine its bond order. Then remove one electron to form $\text{F}_2^+$, identify which orbital it comes from, and state whether the ion's bond is predicted to be stronger or weaker (and shorter or longer) than neutral $\text{F}_2$'s, and whether the ion is paramagnetic or diamagnetic.
+Using the same reasoning applied to $\text{N}_2$/$\text{N}_2^+$ in the text and to $\text{O}_2$/$\text{O}_2^{\pm}$ in [Problem 6](#ex:molecular-structure:6), construct the molecular orbital diagram for neutral $\text{F}_2$ (14 valence electrons, heavier-diatomic ordering: $\sigma_{2s}, \sigma_{2s}^*, \sigma_{2p}, \pi_{2p}\,(\times2), \pi_{2p}^*\,(\times2), \sigma_{2p}^*$), and determine its bond order. Then remove one electron to form $\text{F}_2^+$, identify which orbital it comes from, and state whether the ion's bond is predicted to be stronger or weaker (and shorter or longer) than neutral $\text{F}_2$'s, and whether the ion is paramagnetic or diamagnetic.
 :::
 
-:::{solution} ex-molecular-structure-8
-:label: sol-molecular-structure-8
+:::{solution} ex:molecular-structure:8
+:label: sol:molecular-structure:8
 :class: dropdown
 
 The fourteen valence electrons fill
@@ -631,7 +631,7 @@ $$\sigma_{2s}^2\sigma_{2s}^{*2}\sigma_{2p}^2(\pi_{2p})^4(\pi_{2p}^*)^4.$$
 Thus $N_b=8$ and $N_a=6$, giving bond order $(8-6)/2=1$.  Ionization removes an electron from the highest, antibonding $\pi_{2p}^*$ level, so $\text{F}_2^+$ has bond order $1.5$.  One unpaired electron remains in $\pi_{2p}^*$.
 
 ```{figure} ../images/ch12-sol-f2-mo-diagram.svg
-:label: fig:ch12-sol-f2-mo-diagram
+:label: fig:ch12:sol-f2-mo-diagram
 :alt: Side-by-side molecular orbital diagrams for F2 and F2-plus, with F2 having all orbitals through pi-2p-star fully paired and F2-plus missing one electron from the antibonding pi-2p-star level, leaving it unpaired.
 
 Removing one electron from an antibonding level does double duty: it raises the bond order from $1$ to $1.5$ and leaves one $\pi_{2p}^*$ electron unpaired, making $\text{F}_2^+$ paramagnetic where neutral $\text{F}_2$ is not.
@@ -641,15 +641,15 @@ Therefore, neutral $\text{F}_2$ has a single bond, while $\text{F}_2^+$ is param
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-9
+:label: ex:molecular-structure:9
 
 *(Challenging)*
 
-Using the reduced mass $\mu$ found in [Problem 4](#ex-molecular-structure-4)(a) for HCl and a bond length $r_0 = 127.5\ \text{pm}$, find (a) the moment of inertia $I$, (b) the rotational constant $B$ in eV, (c) the rovibrational line spacing $2B$ in $\text{cm}^{-1}$, and (d) the size of the gap (in $\text{cm}^{-1}$) at the band origin left by the missing $Q$ branch.
+Using the reduced mass $\mu$ found in [Problem 4](#ex:molecular-structure:4)(a) for HCl and a bond length $r_0 = 127.5\ \text{pm}$, find (a) the moment of inertia $I$, (b) the rotational constant $B$ in eV, (c) the rovibrational line spacing $2B$ in $\text{cm}^{-1}$, and (d) the size of the gap (in $\text{cm}^{-1}$) at the band origin left by the missing $Q$ branch.
 :::
 
-:::{solution} ex-molecular-structure-9
-:label: sol-molecular-structure-9
+:::{solution} ex:molecular-structure:9
+:label: sol:molecular-structure:9
 :class: dropdown
 
 Using $\mu=1.63\times10^{-27}\ \text{kg}$ from Problem 4 and $r_0=127.5\ \text{pm}=1.275\times10^{-10}\ \text{m}$,
@@ -658,19 +658,19 @@ $$I=\mu r_0^2=2.65\times10^{-47}\ \text{kg m}^2,$$
 
 $$B=\frac{\hbar^2}{2I}=2.10\times10^{-22}\ \text{J}=1.31\times10^{-3}\ \text{eV}.$$
 
-The wavenumber $B/(hc)=10.6\ \text{cm}^{-1}$, so adjacent rovibrational lines are $2B/(hc)=21.2\ \text{cm}^{-1}$ apart.  The missing $Q$ branch leaves a central gap of $2(2B/hc)=42.4\ \text{cm}^{-1}$ between the nearest $P$ and $R$ lines — the same structure {numref}`Figure %s <fig:ch12-rovibrational>` draws in general, with HCl's own numbers filled in.  Therefore, HCl has the stated moment of inertia, $B=1.31\times10^{-3}\ \text{eV}$, $21.2\ \text{cm}^{-1}$ line spacing, and a $42.4\ \text{cm}^{-1}$ central gap.
+The wavenumber $B/(hc)=10.6\ \text{cm}^{-1}$, so adjacent rovibrational lines are $2B/(hc)=21.2\ \text{cm}^{-1}$ apart.  The missing $Q$ branch leaves a central gap of $2(2B/hc)=42.4\ \text{cm}^{-1}$ between the nearest $P$ and $R$ lines — the same structure {numref}`Figure %s <fig:ch12:rovibrational>` draws in general, with HCl's own numbers filled in.  Therefore, HCl has the stated moment of inertia, $B=1.31\times10^{-3}\ \text{eV}$, $21.2\ \text{cm}^{-1}$ line spacing, and a $42.4\ \text{cm}^{-1}$ central gap.
 :::
 
 :::{exercise}
-:label: ex-molecular-structure-10
+:label: ex:molecular-structure:10
 
 *(Challenging)*
 
 The boiling points of the halogens rise steadily down the group: $\text{F}_2$, $-188°\text{C}$; $\text{Cl}_2$, $-34°\text{C}$; $\text{Br}_2$, $59°\text{C}$; $\text{I}_2$, $184°\text{C}$. All four are nonpolar diatomic molecules with zero permanent dipole moment. Explain this trend using London dispersion forces, and state what physical property of the molecule is chiefly responsible for it.
 :::
 
-:::{solution} ex-molecular-structure-10
-:label: sol-molecular-structure-10
+:::{solution} ex:molecular-structure:10
+:label: sol:molecular-structure:10
 :class: dropdown
 
 All four halogens are nonpolar, so their rising boiling points are not caused by permanent dipoles.  Down the group, the electron cloud contains more electrons and is larger and more easily distorted; its polarizability increases.  Stronger instantaneous induced dipoles then give stronger London dispersion forces and require more thermal energy to separate molecules.  Therefore, the rising boiling points are caused chiefly by increasing molecular polarizability (and associated electron-cloud size).

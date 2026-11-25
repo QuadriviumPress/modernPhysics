@@ -17,8 +17,7 @@ exports:
     chapter: 9
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Write the time-independent Schrödinger equation in three dimensions and apply it to separable Cartesian potentials such as the 3D infinite box, including cases of partial and full degeneracy.
@@ -28,6 +27,7 @@ By the end of this chapter, you should be able to:
 - State the quantization of orbital angular momentum magnitude and $z$-component, and explain the physical meaning of each, including the commutation relations that forbid simultaneous knowledge of more than one Cartesian component.
 - Describe the isotropic three-dimensional harmonic oscillator as a second exactly solvable central potential and relate its degeneracy structure to the nuclear shell model.
 - Explain why the three-dimensional treatment is the necessary foundation for the hydrogen atom, developed in [Chapter 10](#ch-the-hydrogen-atom).
+```
 
 ### Introduction
 
@@ -53,7 +53,7 @@ When the potential is **separable in Cartesian coordinates**, $V(x,y,z) = V_1(x)
 
 $$
 E_{n_x,n_y,n_z} = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right), \qquad n_x, n_y, n_z = 1, 2, 3, \ldots,
-$$ (eq:ch09-box-energy)
+$$ (eq:ch09:box-energy)
 
 with three independent quantum numbers, one per dimension. A notable feature not seen in one dimension: for a cubic box ($L_x=L_y=L_z=L$), distinct combinations of $(n_x,n_y,n_z)$ — e.g., $(2,1,1)$, $(1,2,1)$, $(1,1,2)$ — can give the *same* total energy. This is called **degeneracy**, and it is a recurring feature of higher-dimensional quantum systems, generally traceable to an underlying symmetry of the potential (here, the equivalence of the three directions in a cube).
 
@@ -63,7 +63,7 @@ Before grinding through a degeneracy count case by case, look at the potential's
 
 #### Worked Example: A Rectangular Quantum Dot
 
-A semiconductor quantum dot confines an electron in a box with $L_x = L_y = 5.0\ \text{nm}$ but $L_z = 10.0\ \text{nm}$ (a "square" cross-section, but elongated along $z$) — a shape with less symmetry than a cube, but more than a fully generic box. Using $E_n(\text{eV}) = 0.376\ \text{eV}\cdot\text{nm}^2 \times n^2/L^2(\text{nm})$ (a convenient rewriting of Equation {eq}`eq:ch09-box-energy` for an electron), the ground state has
+A semiconductor quantum dot confines an electron in a box with $L_x = L_y = 5.0\ \text{nm}$ but $L_z = 10.0\ \text{nm}$ (a "square" cross-section, but elongated along $z$) — a shape with less symmetry than a cube, but more than a fully generic box. Using $E_n(\text{eV}) = 0.376\ \text{eV}\cdot\text{nm}^2 \times n^2/L^2(\text{nm})$ (a convenient rewriting of Equation {eq}`eq:ch09:box-energy` for an electron), the ground state has
 
 $$
 E_{1,1,1} = (0.376\ \text{eV}\cdot\text{nm}^2)\left[\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(10.0\ \text{nm})^2}\right] = (0.376\ \text{eV}\cdot\text{nm}^2)(0.090\ \text{nm}^{-2}) \approx 34\ \text{meV},
@@ -185,12 +185,12 @@ for an electron of charge $-e$, directed opposite to $\vec L$ because the electr
 
 That a magnetic field sorts a beam into a discrete number of orientations —
 rather than the continuum a classical dipole would give — is the content of
-{numref}`Figure %s <fig:ch09-stern-gerlach-sim>`. Firing spin-$\tfrac12$ atoms through a single
+{numref}`Figure %s <fig:ch09:stern-gerlach-sim>`. Firing spin-$\tfrac12$ atoms through a single
 analyzer splits the beam in two; chaining analyzers at different angles shows
 that the measurement does not simply read a pre-existing orientation.
 
 ```{openlyceum} SternGerlach
-:label: fig:ch09-stern-gerlach-sim
+:label: fig:ch09:stern-gerlach-sim
 
 The Stern–Gerlach experiment, assembled from analyzers, magnets, and counters.
 Monte Carlo counts accumulate alongside the analytic quantum prediction, so the
@@ -198,7 +198,7 @@ $2\ell+1$ (or, for spin, $2s+1$) discrete outcomes can be checked against the
 statistics.
 ```
 
-:::{note}
+:::{admonition} Historical context
 When Otto Stern and Walther Gerlach ran this experiment in 1922, quantum spin had not yet been proposed — Uhlenbeck and Goudsmit would not put it forward until 1925. Stern and Gerlach interpreted their two discrete silver-atom deflections as direct evidence for the *orbital* space quantization derived above, and the result was celebrated for exactly that reason. It later became clear that a silver atom's outer electron is in an $s$-state ($\ell=0$, hence zero orbital magnetic moment — see the problems at the end of this chapter); the splitting Stern and Gerlach actually observed comes entirely from electron spin, a genuinely new form of angular momentum with no classical analog, introduced properly in [Chapter 10](#ch-the-hydrogen-atom).
 :::
 
@@ -218,10 +218,10 @@ $$
 
 confirming explicitly that $\vec L$ can never point exactly along $z$ (which would require $\theta=0°$) no matter how large $m_\ell$ is chosen for a given $\ell$; the discrepancy $\ell\hbar$ versus $\sqrt{\ell(\ell+1)}\hbar$ shrinks only in a relative sense as $\ell$ grows large, another instance of the correspondence principle encountered in [Chapter 8](#ch-the-schrodinger-equation).
 
-The cone that this worked example describes is usually drawn as a static picture, which makes the indeterminacy of $L_x$ and $L_y$ look like an admission of ignorance about a vector that is really sitting still somewhere on the cone. The classical system that gets the geometry right is a gyroscope, {numref}`Figure %s <fig:ch09-precession-sim>`: gravity applies a torque perpendicular to the spin angular momentum, and the response is not to tip the axis over but to walk it around a cone at fixed polar angle, with $|\vec L|$ and $L_z$ both constant while $L_x$ and $L_y$ oscillate. Put a magnetic moment in a field instead of a top in gravity and the equation of motion is the same one; the quantum content is only that the cone's opening angle may take just $2\ell+1$ values.
+The cone that this worked example describes is usually drawn as a static picture, which makes the indeterminacy of $L_x$ and $L_y$ look like an admission of ignorance about a vector that is really sitting still somewhere on the cone. The classical system that gets the geometry right is a gyroscope, {numref}`Figure %s <fig:ch09:precession-sim>`: gravity applies a torque perpendicular to the spin angular momentum, and the response is not to tip the axis over but to walk it around a cone at fixed polar angle, with $|\vec L|$ and $L_z$ both constant while $L_x$ and $L_y$ oscillate. Put a magnetic moment in a field instead of a top in gravity and the equation of motion is the same one; the quantum content is only that the cone's opening angle may take just $2\ell+1$ values.
 
 ```{openlyceum} Precession
-:label: fig:ch09-precession-sim
+:label: fig:ch09:precession-sim
 
 A spinning top under gravity. In steady precession the torque stays perpendicular to $\vec L$, so it changes the direction of the angular momentum without changing either its magnitude or its vertical component — the classical motion behind the vector model's cone, and behind the Larmor precession of a magnetic moment in a field ([Chapter 10](#ch-the-hydrogen-atom)).
 ```
@@ -323,30 +323,30 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-1
+:label: ex:quantum-mechanics-in-three-dimensions:1
 
 *(Straightforward)*
 
 For a cubic 3D infinite box of side $L$, list the three lowest-lying distinct energy levels (in units of $h^2/8mL^2$) and the quantum-number triples $(n_x,n_y,n_z)$ that produce each, noting any degeneracies.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-1
-:label: sol-quantum-mechanics-in-three-dimensions-1
+:::{solution} ex:quantum-mechanics-in-three-dimensions:1
+:label: sol:quantum-mechanics-in-three-dimensions:1
 :class: dropdown
 
 The box energy in the stated unit is $n_x^2+n_y^2+n_z^2$.  The three lowest distinct values are $3$ from $(1,1,1)$ (degeneracy $1$), $6$ from permutations of $(1,1,2)$ (degeneracy $3$), and $9$ from permutations of $(1,2,2)$ (degeneracy $3$).  Therefore, the first three energy levels are $3$, $6$, and $9$ times $h^2/(8mL^2)$, with degeneracies $1$, $3$, and $3$.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-2
+:label: ex:quantum-mechanics-in-three-dimensions:2
 
 *(Straightforward)*
 
 For the rectangular quantum dot of the worked example ($L_x=L_y=5.0\ \text{nm}$, $L_z=10.0\ \text{nm}$), find the energy (in meV) of the state $(n_x,n_y,n_z)=(1,1,2)$, and determine whether it is degenerate with any other low-lying state, explaining your reasoning from the box's symmetry.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-2
-:label: sol-quantum-mechanics-in-three-dimensions-2
+:::{solution} ex:quantum-mechanics-in-three-dimensions:2
+:label: sol:quantum-mechanics-in-three-dimensions:2
 :class: dropdown
 
 Using $E=0.376\ \text{eV nm}^2[n_x^2/L_x^2+n_y^2/L_y^2+n_z^2/L_z^2]$,
@@ -357,105 +357,105 @@ Interchanging $x$ and $y$ changes nothing, but this state already has $n_x=n_y=1
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-3
+:label: ex:quantum-mechanics-in-three-dimensions:3
 
 *(Straightforward)*
 
 An electron is in a state with $\ell = 2$. (a) List all allowed values of $m_\ell$. (b) Compute the magnitude $L$ of its orbital angular momentum (in units of $\hbar$). (c) Compute the maximum possible value of $L_z$, and show it is strictly less than $L$, explaining why physically.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-3
-:label: sol-quantum-mechanics-in-three-dimensions-3
+:::{solution} ex:quantum-mechanics-in-three-dimensions:3
+:label: sol:quantum-mechanics-in-three-dimensions:3
 :class: dropdown
 
-For $\ell=2$, $m_\ell=-2,-1,0,1,2$.  The magnitude is $L=\sqrt{2(3)}\hbar=\sqrt6\hbar$, while the largest component is $L_z=2\hbar$.  Since $2\hbar<\sqrt6\hbar$, the vector retains an unavoidable transverse component, as drawn in {numref}`Figure %s <fig:ch09-sol-angular-momentum-cones>`.
+For $\ell=2$, $m_\ell=-2,-1,0,1,2$.  The magnitude is $L=\sqrt{2(3)}\hbar=\sqrt6\hbar$, while the largest component is $L_z=2\hbar$.  Since $2\hbar<\sqrt6\hbar$, the vector retains an unavoidable transverse component, as drawn in {numref}`Figure %s <fig:ch09:sol-angular-momentum-cones>`.
 
 ```{figure} ../images/ch09-sol-angular-momentum-cones.svg
-:label: fig:ch09-sol-angular-momentum-cones
+:label: fig:ch09:sol-angular-momentum-cones
 :alt: Left: five allowed vector orientations of the orbital angular momentum for ell equals 2, drawn from the origin to a circle of radius square root of 6 hbar, at heights corresponding to each allowed m sub ell. Right: comparison of the minimum angle to the z axis for ell equals 2 and ell equals 3, showing the angle shrinking as ell increases.
 
-Left: the five allowed orientations of $\vec L$ for $\ell=2$; even the steepest one, $m_\ell=2$, sits $35.3^\circ$ off the $z$-axis. Right: [Problem 9](#ex-quantum-mechanics-in-three-dimensions-9)'s comparison — the minimum angle shrinks to $30.0^\circ$ for $\ell=3$, as $L$ grows faster than its maximum projection $\ell\hbar$.
+Left: the five allowed orientations of $\vec L$ for $\ell=2$; even the steepest one, $m_\ell=2$, sits $35.3^\circ$ off the $z$-axis. Right: [Problem 9](#ex:quantum-mechanics-in-three-dimensions:9)'s comparison — the minimum angle shrinks to $30.0^\circ$ for $\ell=3$, as $L$ grows faster than its maximum projection $\ell\hbar$.
 ```
 
 Therefore, the allowed $m_\ell$ values are $-2$ through $+2$, and even the largest $L_z$ is strictly less than $L$.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-4
+:label: ex:quantum-mechanics-in-three-dimensions:4
 
 *(Straightforward)*
 
 How many distinct $(\ell, m_\ell)$ combinations are allowed in the hydrogen-like (Coulomb) shell with principal quantum number $n=3$? List them, grouped by $\ell$, and give the spectroscopic letter for each $\ell$ value.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-4
-:label: sol-quantum-mechanics-in-three-dimensions-4
+:::{solution} ex:quantum-mechanics-in-three-dimensions:4
+:label: sol:quantum-mechanics-in-three-dimensions:4
 :class: dropdown
 
 For a Coulomb bound state with $n=3$, $\ell=0,1,2$.  The combinations are $s:(0,0)$; $p:(1,-1),(1,0),(1,1)$; and $d:(2,-2),(2,-1),(2,0),(2,1),(2,2)$.  Their total is $1+3+5=9$.  Therefore, there are nine allowed $(\ell,m_\ell)$ states in the $n=3$ shell.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-5
+:label: ex:quantum-mechanics-in-three-dimensions:5
 
 *(Straightforward)*
 
 Explain, using the uncertainty relation among the components of angular momentum, why an electron in a state of definite $L$ and $L_z$ cannot simultaneously have a definite value of $L_x$, and why this is consistent with the angular momentum vector never lying exactly along the $z$-axis.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-5
-:label: sol-quantum-mechanics-in-three-dimensions-5
+:::{solution} ex:quantum-mechanics-in-three-dimensions:5
+:label: sol:quantum-mechanics-in-three-dimensions:5
 :class: dropdown
 
 Because $[L_x,L_z]= -i\hbar L_y$ is generally nonzero, exact values of $L_x$ and $L_z$ cannot be simultaneous observables.  A state with definite $L$ and $L_z$ therefore has uncertain transverse components, so its angular-momentum vector cannot lie exactly along the $z$ axis unless $L=0$.  Therefore, component uncertainty is precisely why orbital angular momentum is represented by a cone rather than a fixed vector direction.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-6
+:label: ex:quantum-mechanics-in-three-dimensions:6
 
 *(Straightforward)*
 
 A particle is in a hydrogen-like (Coulomb) bound state with principal quantum number $n=4$. What is the maximum possible orbital angular momentum quantum number $\ell$ it can have, and how many total $(\ell,m_\ell)$ states are available in that $n$ shell (summed over all allowed $\ell$)?
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-6
-:label: sol-quantum-mechanics-in-three-dimensions-6
+:::{solution} ex:quantum-mechanics-in-three-dimensions:6
+:label: sol:quantum-mechanics-in-three-dimensions:6
 :class: dropdown
 
 For a Coulomb state with $n=4$, $\ell$ can be $0,1,2,3$, so the maximum is $\ell=3$.  The total number is $\sum_{\ell=0}^{3}(2\ell+1)=1+3+5+7=16=n^2$.  Therefore, the $n=4$ shell permits maximum orbital quantum number $3$ and contains sixteen $(\ell,m_\ell)$ states.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-7
+:label: ex:quantum-mechanics-in-three-dimensions:7
 
 *(Straightforward)*
 
 Explain qualitatively why the *angular* part of the wave function, $Y(\theta,\phi)$, does not depend on the specific functional form of $V(r)$, while the *radial* part, $R(r)$, does — referring to which term(s) in the separated Schrödinger equation involve $V(r)$ and which involve only the angular derivatives.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-7
-:label: sol-quantum-mechanics-in-three-dimensions-7
+:::{solution} ex:quantum-mechanics-in-three-dimensions:7
+:label: sol:quantum-mechanics-in-three-dimensions:7
 :class: dropdown
 
 When the Schrödinger equation separates, every angular derivative occurs in the angular equation and fixes the spherical harmonics $Y_\ell^m(\theta,\phi)$.  The potential $V(r)$ appears only in the radial equation.  Therefore, all central potentials share the same angular functions, while their radial functions and energies differ.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-8
+:label: ex:quantum-mechanics-in-three-dimensions:8
 
 *(Moderate)*
 
 Explain, using the centrifugal barrier term $\hbar^2\ell(\ell+1)/2mr^2$, why an $s$-state ($\ell=0$) electron can have a nonzero probability density at the nucleus ($r=0$), while a $p$-state ($\ell=1$) electron cannot — a fact revisited in [Chapter 11](#ch-many-electron-atoms)'s discussion of why $s$-electrons are especially effective at "penetrating" toward the nucleus in multi-electron atoms.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-8
-:label: sol-quantum-mechanics-in-three-dimensions-8
+:::{solution} ex:quantum-mechanics-in-three-dimensions:8
+:label: sol:quantum-mechanics-in-three-dimensions:8
 :class: dropdown
 
 For $\ell=0$, the centrifugal term $\hbar^2\ell(\ell+1)/(2mr^2)$ is zero, so there is no angular-momentum barrier at $r=0$.  For $\ell=1$, it diverges positively as $1/r^2$, suppressing the wave function near the nucleus.
 
 ```{figure} ../images/ch09-sol-centrifugal-barrier.svg
-:label: fig:ch09-sol-centrifugal-barrier
+:label: fig:ch09:sol-centrifugal-barrier
 :alt: The centrifugal term plotted against radius, flat at zero for ell equals 0 and diverging as one over r squared for ell equals 1 as r approaches zero.
 
 For $\ell=0$ the centrifugal term is identically zero, so nothing prevents $\psi(0)\neq0$; for $\ell=1$ it diverges as $r\to0$, an infinitely steep repulsive wall that forces $\psi(0)=0$.
@@ -465,85 +465,85 @@ Therefore, $s$ electrons can penetrate to the nucleus whereas $p$ electrons cann
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-9
+:label: ex:quantum-mechanics-in-three-dimensions:9
 
 *(Moderate)*
 
 For an electron in a state with $\ell=3$ ($f$-state), find (using the method of the worked example) the smallest possible angle between $\vec L$ and the $z$-axis, and compare it to the $\ell=2$ result found in the text, commenting on the trend as $\ell$ increases.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-9
-:label: sol-quantum-mechanics-in-three-dimensions-9
+:::{solution} ex:quantum-mechanics-in-three-dimensions:9
+:label: sol:quantum-mechanics-in-three-dimensions:9
 :class: dropdown
 
 The smallest angle occurs for $m_\ell=\ell=3$:
 
 $$\cos\theta=\frac{L_z}{L}=\frac{3\hbar}{\sqrt{3(4)}\hbar}=\frac{\sqrt3}{2},\qquad\theta=30.0^\circ.$$
 
-For $\ell=2$, $\cos\theta=2/\sqrt6$ and $\theta=35.3^\circ$, both shown together in {numref}`Figure %s <fig:ch09-sol-angular-momentum-cones>`.  Therefore, an $f$ state reaches $30.0^\circ$, closer to the $z$ axis than a $d$ state; the cone narrows as $\ell$ increases.
+For $\ell=2$, $\cos\theta=2/\sqrt6$ and $\theta=35.3^\circ$, both shown together in {numref}`Figure %s <fig:ch09:sol-angular-momentum-cones>`.  Therefore, an $f$ state reaches $30.0^\circ$, closer to the $z$ axis than a $d$ state; the cone narrows as $\ell$ increases.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-10
+:label: ex:quantum-mechanics-in-three-dimensions:10
 
 *(Moderate)*
 
 Verify the commutation relation $[\hat L_z,\hat L_x]=i\hbar\hat L_y$ is consistent (in terms of index cycling $x\to y\to z\to x$) with the relation $[\hat L_x,\hat L_y]=i\hbar\hat L_z$ already stated, by writing out the analogous relation obtained by cycling indices twice, and state which single relation among $\hat L^2$, $\hat L_x$, $\hat L_y$, $\hat L_z$ guarantees that $L$ and one Cartesian component can be simultaneously sharp.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-10
-:label: sol-quantum-mechanics-in-three-dimensions-10
+:::{solution} ex:quantum-mechanics-in-three-dimensions:10
+:label: sol:quantum-mechanics-in-three-dimensions:10
 :class: dropdown
 
 Cycling $x\to y\to z\to x$ gives $[L_y,L_z]=i\hbar L_x$ and then $[L_z,L_x]=i\hbar L_y$, consistent with the stated relation.  In contrast, $[L^2,L_i]=0$ for each component $i=x,y,z$.  Therefore, commuting of $L^2$ with one Cartesian component guarantees that $L$ and one chosen component can be simultaneously sharp.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-11
+:label: ex:quantum-mechanics-in-three-dimensions:11
 
 *(Moderate)*
 
 For the isotropic three-dimensional harmonic oscillator, list all the Cartesian quantum-number triples $(n_x,n_y,n_z)$ that give $N=n_x+n_y+n_z=2$, verify there are six of them, and compare this total to the formula $(N+1)(N+2)/2$ quoted in the text.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-11
-:label: sol-quantum-mechanics-in-three-dimensions-11
+:::{solution} ex:quantum-mechanics-in-three-dimensions:11
+:label: sol:quantum-mechanics-in-three-dimensions:11
 :class: dropdown
 
-The nonnegative triples summing to $2$ are $(2,0,0),(0,2,0),(0,0,2),(1,1,0),(1,0,1),(0,1,1)$.  There are six, and the formula gives $(2+1)(2+2)/2=6$.  {numref}`Figure %s <fig:ch09-sol-oscillator-shells>` carries this same degeneracy count into [Problem 13](#ex-quantum-mechanics-in-three-dimensions-13)'s nuclear-shell application.  Therefore, the $N=2$ oscillator shell has exactly six spatial states.
+The nonnegative triples summing to $2$ are $(2,0,0),(0,2,0),(0,0,2),(1,1,0),(1,0,1),(0,1,1)$.  There are six, and the formula gives $(2+1)(2+2)/2=6$.  {numref}`Figure %s <fig:ch09:sol-oscillator-shells>` carries this same degeneracy count into [Problem 13](#ex:quantum-mechanics-in-three-dimensions:13)'s nuclear-shell application.  Therefore, the $N=2$ oscillator shell has exactly six spatial states.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-12
+:label: ex:quantum-mechanics-in-three-dimensions:12
 
 *(Moderate)*
 
 Explain, in terms of symmetry, why the isotropic harmonic oscillator shows a higher degree of degeneracy at a given energy than the cubic infinite box does at a comparable energy level, even though both potentials are invariant under the same set of coordinate permutations ($x\leftrightarrow y\leftrightarrow z$).
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-12
-:label: sol-quantum-mechanics-in-three-dimensions-12
+:::{solution} ex:quantum-mechanics-in-three-dimensions:12
+:label: sol:quantum-mechanics-in-three-dimensions:12
 :class: dropdown
 
 The cubic box has only discrete rotational/permutation symmetry, and its energy depends on the separate squares $n_x^2+n_y^2+n_z^2$.  The isotropic oscillator has continuous rotational symmetry and energy depending only on the sum $N=n_x+n_y+n_z$, so many more partitions share one energy.  Therefore, the oscillator's larger symmetry produces its larger degeneracy.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-13
+:label: ex:quantum-mechanics-in-three-dimensions:13
 
 *(Moderate)*
 
 The nuclear shell model uses an isotropic-oscillator-like potential to explain why nuclei with certain "magic" numbers of protons or neutrons (2, 8, 20, ...) are unusually stable. Using only the degeneracy formula $(N+1)(N+2)/2$ (ignoring, for this problem, the spin-orbit correction mentioned in the text), compute the cumulative number of single-particle states available after filling oscillator shells $N=0$, $N=1$, and $N=2$ (counting each spatial state as available to 2 nucleons of a given type, for spin), and compare the resulting cumulative totals to the first few magic numbers.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-13
-:label: sol-quantum-mechanics-in-three-dimensions-13
+:::{solution} ex:quantum-mechanics-in-three-dimensions:13
+:label: sol:quantum-mechanics-in-three-dimensions:13
 :class: dropdown
 
 The spatial degeneracies are $1$, $3$, and $6$ for $N=0,1,2$.  Including spin gives shell capacities $2$, $6$, and $12$, so cumulative capacities are $2$, $8$, and $20$.
 
 ```{figure} ../images/ch09-sol-oscillator-shells.svg
-:label: fig:ch09-sol-oscillator-shells
+:label: fig:ch09:sol-oscillator-shells
 :alt: Three oscillator shells N equals 0, 1, and 2 with their spatial degeneracies 1, 3, and 6, spin capacities 2, 6, and 12, and cumulative totals 2, 8, and 20 marked beside each level.
 
 Filling the oscillator shells in order, the running total after each shell — $2$, $8$, $20$ — lands exactly on the first three nuclear magic numbers.
@@ -553,36 +553,36 @@ Therefore, the simple oscillator model reproduces the first three nuclear magic 
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-14
+:label: ex:quantum-mechanics-in-three-dimensions:14
 
 *(Moderate)*
 
 A particle in a hydrogen-like (Coulomb) potential is in a state with principal quantum number $n=2$. (a) List the allowed $(\ell, m_\ell)$ combinations. (b) If a measurement of $L_z$ yields the maximum possible value for the largest allowed $\ell$ at this $n$, state the values of $\ell$ and $m_\ell$, and compute $L$ and the angle between $\vec L$ and the $z$-axis.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-14
-:label: sol-quantum-mechanics-in-three-dimensions-14
+:::{solution} ex:quantum-mechanics-in-three-dimensions:14
+:label: sol:quantum-mechanics-in-three-dimensions:14
 :class: dropdown
 
 For the Coulomb $n=2$ shell, the states are $(0,0)$ and $(1,-1),(1,0),(1,1)$.  The maximum $L_z$ is therefore obtained for $\ell=1$, $m_\ell=1$.  Then $L=\sqrt2\hbar$ and $\cos\theta=\hbar/(\sqrt2\hbar)=1/\sqrt2$, so $\theta=45^\circ$.  Therefore, the maximum-projection state has $(\ell,m_\ell)=(1,1)$, $L=\sqrt2\hbar$, and a $45^\circ$ angle to $z$.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-15
+:label: ex:quantum-mechanics-in-three-dimensions:15
 
 *(Moderate)*
 
 An electron in a hydrogen-like atom is in a $p$-state ($\ell=1$, $m_\ell=0$), whose angular wave function is $Y_1^0 \propto \cos\theta$. (a) At what polar angle(s) $\theta$ does the angular probability density $|Y_1^0|^2$ vanish? (b) Explain, in terms of your answer, why this state is often called a "$p_z$" state, and contrast its angular shape with the spherically symmetric $\ell=0$ ($s$-state) probability density.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-15
-:label: sol-quantum-mechanics-in-three-dimensions-15
+:::{solution} ex:quantum-mechanics-in-three-dimensions:15
+:label: sol:quantum-mechanics-in-three-dimensions:15
 :class: dropdown
 
 Because $|Y_1^0|^2\propto\cos^2\theta$, it vanishes where $\cos\theta=0$, namely at $\theta=90^\circ$.  This nodal $xy$ plane leaves two lobes on the positive and negative $z$ axes, hence the name $p_z$.
 
 ```{figure} ../images/ch09-sol-p-orbital-shape.svg
-:label: fig:ch09-sol-p-orbital-shape
+:label: fig:ch09:sol-p-orbital-shape
 :alt: Polar plots comparing the angular probability density of an s-state, a filled circle uniform in every direction, with a p_z state, a dumbbell shape with two lobes along the vertical axis and a node at the equator.
 
 The $s$-state angular density is a circle — the same in every direction. The $p_z$-state density is a dumbbell with a node at $\theta=90^\circ$, concentrating probability along $\pm z$.
@@ -592,21 +592,21 @@ Therefore, $p_z$ is directional with an equatorial node, unlike an $s$ state who
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-16
+:label: ex:quantum-mechanics-in-three-dimensions:16
 
 *(Challenging)*
 
 An atom in a state with $\ell=1$ is placed in an external magnetic field along the $z$-axis. Using the fact that the energy shift is proportional to $m_\ell$, state how many distinct energy levels the original (field-free) $\ell=1$ level splits into, and explain why an $s$-state ($\ell=0$) shows no such splitting from orbital angular momentum alone.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-16
-:label: sol-quantum-mechanics-in-three-dimensions-16
+:::{solution} ex:quantum-mechanics-in-three-dimensions:16
+:label: sol:quantum-mechanics-in-three-dimensions:16
 :class: dropdown
 
 For $\ell=1$, $m_\ell=-1,0,+1$, so a shift proportional to $m_\ell$ produces three distinct levels.  For $\ell=0$, only $m_\ell=0$ exists and the orbital shift is zero.
 
 ```{figure} ../images/ch09-sol-zeeman-splitting.svg
-:label: fig:ch09-sol-zeeman-splitting
+:label: fig:ch09:sol-zeeman-splitting
 :alt: Left: a single ell equals 1 level splitting into three levels labeled m sub ell equals minus 1, 0, and 1 when a magnetic field is turned on. Right: a single ell equals 0 level staying single with no splitting when the same field is turned on.
 
 Turning on the field splits the $\ell=1$ level into three, one for each $m_\ell$; the $\ell=0$ level has only $m_\ell=0$ to begin with, so there is nothing to split.
@@ -616,15 +616,15 @@ Therefore, a $p$ level splits into three orbital Zeeman components while an $s$ 
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-17
+:label: ex:quantum-mechanics-in-three-dimensions:17
 
 *(Challenging)*
 
 Verify, by explicit substitution of $n_x=n_y=n_z=0$ (so $N=0$), that the ground state of the isotropic three-dimensional harmonic oscillator has energy $E_0 = \tfrac32\hbar\omega$, and explain why this is exactly three times the one-dimensional zero-point energy $\tfrac12\hbar\omega$ found in [Chapter 8](#ch-the-schrodinger-equation).
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-17
-:label: sol-quantum-mechanics-in-three-dimensions-17
+:::{solution} ex:quantum-mechanics-in-three-dimensions:17
+:label: sol:quantum-mechanics-in-three-dimensions:17
 :class: dropdown
 
 Substitution gives
@@ -635,30 +635,30 @@ Each independent one-dimensional coordinate contributes $\tfrac12\hbar\omega$.  
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-18
+:label: ex:quantum-mechanics-in-three-dimensions:18
 
 *(Challenging)*
 
 Explain, referring to the "accidental" degeneracy discussed in the text, what would have to be true of a central potential $V(r)$ for its energy levels to depend separately on $n_r$ and $\ell$ — i.e., for the extra Coulomb-specific degeneracy to be absent — and state whether you would expect the isotropic harmonic oscillator (whose levels depend on $N=2n_r+\ell$, not on $n_r$ and $\ell$ separately) to show this same kind of extra degeneracy.
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-18
-:label: sol-quantum-mechanics-in-three-dimensions-18
+:::{solution} ex:quantum-mechanics-in-three-dimensions:18
+:label: sol:quantum-mechanics-in-three-dimensions:18
 :class: dropdown
 
 For a general central potential, the radial equation can yield energies that depend separately on the radial and angular quantum numbers, $E=E(n_r,\ell)$; then the extra degeneracy among different $\ell$ values found in a Coulomb shell is absent.  Coulomb's $1/r$ potential is special in giving energy depending only on $n=n_r+\ell+1$.  The isotropic oscillator instead depends on $N=2n_r+\ell$, so it has degeneracy among different $(n_r,\ell)$ combinations but not the Coulomb all-$\ell$ degeneracy at fixed $n$.  Therefore, its degeneracy is special but not the same Coulomb accidental degeneracy.
 :::
 
 :::{exercise}
-:label: ex-quantum-mechanics-in-three-dimensions-19
+:label: ex:quantum-mechanics-in-three-dimensions:19
 
 *(Challenging)*
 
 A beam of silver atoms (used in the Stern–Gerlach experiment discussed further in [Chapter 10](#ch-the-hydrogen-atom)) has its outer electron in an $s$-state ($\ell=0$). Using the magnetic-moment relation $\vec\mu_L = -(e/2m)\vec L$, explain why this electron's *orbital* angular momentum cannot be responsible for any splitting of the beam in an inhomogeneous magnetic field, foreshadowing the need for an additional angular-momentum-like degree of freedom (electron spin) introduced in [Chapter 10](#ch-the-hydrogen-atom).
 :::
 
-:::{solution} ex-quantum-mechanics-in-three-dimensions-19
-:label: sol-quantum-mechanics-in-three-dimensions-19
+:::{solution} ex:quantum-mechanics-in-three-dimensions:19
+:label: sol:quantum-mechanics-in-three-dimensions:19
 :class: dropdown
 
 For an $s$ electron, $\ell=0$ and hence $L=\sqrt{\ell(\ell+1)}\hbar=0$.  The orbital magnetic moment is then $\vec\mu_L=-(e/2m)\vec L=0$, so there is no orbital force $\mu_z\,\partial B_z/\partial z$ to split the beam.  Therefore, silver's Stern--Gerlach splitting requires electron spin, not orbital angular momentum.

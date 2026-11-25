@@ -17,8 +17,7 @@ exports:
     chapter: 10
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Substitute the Coulomb potential into the general radial equation of Chapter 9 to obtain the resulting energy quantization for hydrogen, and compare it to the Bohr model's prediction.
@@ -31,6 +30,7 @@ By the end of this chapter, you should be able to:
 - Specify an electron's orbital and spin orientation using the magnetic quantum numbers $m_\ell$ and $m_s$, and compute the corresponding orbital and spin magnetic moments.
 - Compute the frequency and wavelength shift produced by the (normal) Zeeman effect, and estimate the order of magnitude of fine-structure splitting in terms of the fine-structure constant $\alpha$.
 - Apply selection rules to determine which transitions between hydrogen energy levels are allowed.
+```
 
 ### Introduction
 
@@ -58,19 +58,19 @@ $$
 
 This agreement is a triumph for the Schrödinger equation — it reproduces a result that matched atomic spectroscopy to remarkable precision — but the derivation and interpretation are entirely different from Bohr's. Bohr postulated that the electron moves on definite circular orbits, with angular momentum quantized as $L = n\hbar$ by assumption. The Schrödinger treatment makes no such assumption about orbits at all; instead, $n$ emerges purely as an index counting the normalizable solutions of the radial equation, the electron has no well-defined trajectory, and — as shown below — the ground state ($n=1$) actually has **zero** orbital angular momentum, in direct contradiction to Bohr's $L=n\hbar$. The numerical agreement in $E_n$ is, in this sense, a coincidence specific to the particular form of the $1/r$ Coulomb potential, not a sign that the Bohr picture was substantially correct.
 
-:::{note}
+:::{admonition} Historical context
 The reduced-mass correction is not just bookkeeping. In 1931–32, Harold Urey searched for a heavier isotope of hydrogen by looking for a faint companion line shifted slightly to the blue of each ordinary hydrogen line — exactly the shift predicted because a heavier nucleus pulls $\mu$ closer to $m_e$ and makes $|E_n|$ very slightly larger. Finding that predicted companion in a distilled hydrogen sample was the discovery of **deuterium**, and earned Urey the 1934 Nobel Prize in Chemistry — a case of a correction easy to dismiss as negligible turning out to carry real, measurable physics.
 :::
 
 The mechanism behind the discreteness is worth making explicit, since the same pattern recurs throughout quantum mechanics. Solving the radial equation for a trial (negative) energy $E$ produces a function that falls off as $e^{-\kappa r}$ at large $r$, with $\kappa = \sqrt{-2m_eE}/\hbar$, multiplied by an infinite series in powers of $r$; for almost any choice of $E$, that series itself grows fast enough that the full product still diverges as $r\to\infty$, exactly the unnormalizable blow-up that ruled out most trial energies in the finite square well of [Chapter 8](#ch-the-schrodinger-equation). Demanding a normalizable wave function forces the series to *terminate* after a finite number of terms — collapsing it from an infinite series into a finite polynomial — and this termination happens only when $1/\kappa a_0$ lands exactly on a positive integer, which is precisely the principal quantum number $n$. The same termination condition also caps the orbital quantum number: the polynomial's degree fixes a nonnegative integer $n_r = 0, 1, 2,\ldots$ (the number of interior radial nodes, discussed further below) related to $n$ and $\ell$ by $n = n_r + \ell + 1$, so that $n_r\ge0$ immediately forces $\ell \le n-1$ — and, for the ground state $n=1$, forces $n_r=\ell=0$ exactly, which is the direct algebraic reason the ground state must have zero orbital angular momentum, not merely an empirical fact to be taken on faith.
 
 The distance between Bohr's picture and Schrödinger's is easiest to see by
-running them side by side, as in {numref}`Figure %s <fig:ch10-hydrogen-models-sim>`. Both reproduce
+running them side by side, as in {numref}`Figure %s <fig:ch10:hydrogen-models-sim>`. Both reproduce
 the same $E_n$ and therefore the same emission lines, but only one of them
 places the electron on an orbit.
 
 ```{phet} models-of-the-hydrogen-atom
-:label: fig:ch10-hydrogen-models-sim
+:label: fig:ch10:hydrogen-models-sim
 
 Successive models of the hydrogen atom — Bohr, de Broglie, Schrödinger, and
 their predecessors — each firing photons at an atom and producing a spectrum.
@@ -85,11 +85,11 @@ It is worth pausing on why a model built on postulates that turned out to be sim
 The de Broglie justification for $L=n\hbar$ works out concretely: demanding that an integer number of de Broglie wavelengths, $\lambda=h/p$ ([Chapter 7](#ch-wave-properties-of-particles)), fit exactly around a circular orbit of circumference $2\pi r$ gives $2\pi r = n\lambda = nh/p$, i.e. $L=rp=n\hbar$ — Bohr's quantization rule, recovered after the fact from wave interference rather than assumed outright.
 :::
 
-The model's failures, however, were just as instructive as its success. Extending Bohr's orbit-quantization scheme to **helium** — even with the refinements (elliptical orbits, relativistic orbit precession) added by Arnold Sommerfeld through the 1910s — never produced a correct ionization energy or a stable ground-state configuration for a two-electron atom; the semiclassical machinery simply had no consistent way to handle two mutually interacting orbiting electrons. The model also could not predict *which* transitions between levels actually occur (the selection rules developed later in this chapter), could not account for the relative brightness of spectral lines, and — as already emphasized above — gets the ground state's angular momentum flatly wrong: Bohr's $n=1$ orbit carries $L=\hbar$, while the true ground state has $L=0$ and no orbit, well-defined trajectory, or definite radius at all, only the probability cloud shown in {numref}`Figure %s <fig:ch10-hydrogen-models-sim>`. These failures, especially the inability to extend the model consistently beyond hydrogen, were a central motivation for the fully quantum-mechanical treatment developed in Chapters [8](#ch-the-schrodinger-equation)–[9](#ch-quantum-mechanics-in-three-dimensions) and specialized to hydrogen in this chapter — a treatment that, unlike Bohr's, generalizes cleanly to helium and every other atom in [Chapter 11](#ch-many-electron-atoms).
+The model's failures, however, were just as instructive as its success. Extending Bohr's orbit-quantization scheme to **helium** — even with the refinements (elliptical orbits, relativistic orbit precession) added by Arnold Sommerfeld through the 1910s — never produced a correct ionization energy or a stable ground-state configuration for a two-electron atom; the semiclassical machinery simply had no consistent way to handle two mutually interacting orbiting electrons. The model also could not predict *which* transitions between levels actually occur (the selection rules developed later in this chapter), could not account for the relative brightness of spectral lines, and — as already emphasized above — gets the ground state's angular momentum flatly wrong: Bohr's $n=1$ orbit carries $L=\hbar$, while the true ground state has $L=0$ and no orbit, well-defined trajectory, or definite radius at all, only the probability cloud shown in {numref}`Figure %s <fig:ch10:hydrogen-models-sim>`. These failures, especially the inability to extend the model consistently beyond hydrogen, were a central motivation for the fully quantum-mechanical treatment developed in Chapters [8](#ch-the-schrodinger-equation)–[9](#ch-quantum-mechanics-in-three-dimensions) and specialized to hydrogen in this chapter — a treatment that, unlike Bohr's, generalizes cleanly to helium and every other atom in [Chapter 11](#ch-many-electron-atoms).
 
 ```{video} https://www.youtube.com/watch?v=SeDaOigLBTU
 :video-title: What Are Atoms and Isotopes?
-:label: fig:ch10-atoms-isotopes-video
+:label: fig:ch10:atoms-isotopes-video
 :alt: An explainer builds up the proton–neutron–electron picture of the atom, using hydrogen as the simplest case.
 
 A step back to the atom itself: the proton–neutron–electron bookkeeping that both Bohr's orbits and the wave functions later in this chapter are trying to explain the behavior of.
@@ -167,20 +167,20 @@ $$
 
 each verified against the standard hydrogen wave-function table (e.g. OpenStax Vol. 3, §8.2). The pattern generalizes: every $R_{n\ell}(r)$ is an exponential $e^{-r/na_0}$ (decay rate set only by $n$) multiplied by a polynomial in $r$ of degree $n-1$, and the number of interior zeros of that polynomial — the **radial nodes** counted below — is exactly $n_r = n-\ell-1$, the same integer introduced above via $n=n_r+\ell+1$. $R_{10}$ ($n_r=0$) is a bare exponential with no node; $R_{20}$ ($n_r=1$) has one node, at $r=2a_0$, exactly where its parenthetical factor vanishes; $R_{21}$ ($n_r=0$, since its higher $\ell$ "uses up" the node budget at fixed $n=2$) is a bare power of $r$ times an exponential, with no node at all despite sharing $n=2$ with $R_{20}$.
 
-{numref}`Figure %s <fig:ch10-radial-probability>` plots the resulting $P(r)=r^2|R_{n\ell}(r)|^2$ for six low-lying states, making the node-counting rule directly visible rather than merely asserted: each panel's dotted vertical lines mark its nodes, and the count in every panel matches $n-\ell-1$ exactly — zero for $1s$, $2p$, and $3d$; one for $2s$ and $3p$; two for $3s$.
+{numref}`Figure %s <fig:ch10:radial-probability>` plots the resulting $P(r)=r^2|R_{n\ell}(r)|^2$ for six low-lying states, making the node-counting rule directly visible rather than merely asserted: each panel's dotted vertical lines mark its nodes, and the count in every panel matches $n-\ell-1$ exactly — zero for $1s$, $2p$, and $3d$; one for $2s$ and $3p$; two for $3s$.
 
 ```{figure} ../images/ch10-radial-probability.svg
-:label: fig:ch10-radial-probability
+:label: fig:ch10:radial-probability
 :alt: Six panels of radial probability distribution P(r) versus r over the Bohr radius, for the 1s, 2s, 2p, 3s, 3p, and 3d states of hydrogen, with dotted lines marking the radial nodes.
 
 Radial probability distributions $P(r)=r^2|R_{n\ell}(r)|^2$ for the six lowest distinct $(n,\ell)$ combinations. Each state's node count matches $n-\ell-1$ exactly, and every curve for a given $n$ extends, on average, farther from the origin as $n$ increases — the size of the atom really does grow with $n$, just not along a sharp Bohr orbit. Computed directly from the closed-form $R_{n\ell}(r)$ formulas; see `scripts/figures/`.
 ```
 
-More generally, $R_{n\ell}(r)$ has $n-\ell-1$ radial nodes (points, other than $r=0$ and $r=\infty$, where the probability density vanishes), and the angular functions $Y_{\ell m_\ell}(\theta,\phi)$ have angular nodes (nodal planes or cones) whose count and shape depend on $\ell$ and $m_\ell$ — giving rise to the familiar $s$ (spherical), $p$ (dumbbell-shaped, with a single nodal plane through the origin), and $d$-orbital shapes used throughout chemistry ([Chapter 12](#ch-molecular-structure)) to describe electron distributions in atoms and molecules. {numref}`Figure %s <fig:ch10-quantum-atom-3d-sim>` renders those three-dimensional orbitals directly: rotate a chosen $(n,\ell,m_\ell)$ state, cut through it with a plane, and watch the linked radial probability $P(r)$ track the same node count derived above.
+More generally, $R_{n\ell}(r)$ has $n-\ell-1$ radial nodes (points, other than $r=0$ and $r=\infty$, where the probability density vanishes), and the angular functions $Y_{\ell m_\ell}(\theta,\phi)$ have angular nodes (nodal planes or cones) whose count and shape depend on $\ell$ and $m_\ell$ — giving rise to the familiar $s$ (spherical), $p$ (dumbbell-shaped, with a single nodal plane through the origin), and $d$-orbital shapes used throughout chemistry ([Chapter 12](#ch-molecular-structure)) to describe electron distributions in atoms and molecules. {numref}`Figure %s <fig:ch10:quantum-atom-3d-sim>` renders those three-dimensional orbitals directly: rotate a chosen $(n,\ell,m_\ell)$ state, cut through it with a plane, and watch the linked radial probability $P(r)$ track the same node count derived above.
 
 ```{openlyceum} QuantumAtom3D
 :screens: 1
-:label: fig:ch10-quantum-atom-3d-sim
+:label: fig:ch10:quantum-atom-3d-sim
 
 Hydrogenic orbitals in three dimensions, with complex-phase colouring, probability isosurfaces, a cutting plane, and the linked radial distribution $P(r)$. Change $n$, $\ell$, $m_\ell$, and $Z$ to compare hydrogen with $\text{He}^+$, $\text{Li}^{2+}$, and the other hydrogenic ions of the previous section.
 ```
@@ -197,14 +197,14 @@ $$
 V_{\text{eff}}(r) = V(r) + \frac{\hbar^2\,\ell(\ell+1)}{2m_er^2} = -\frac{e^2}{4\pi\epsilon_0 r} + \frac{\hbar^2\,\ell(\ell+1)}{2m_er^2},
 $$
 
-the attractive Coulomb term plus the repulsive **centrifugal barrier** introduced there. For $\ell=0$ ($s$-states), $V_{\text{eff}}(r)=V(r)$: nothing but the bare attractive well, all the way in to $r=0$. This is why only $\ell=0$ states can have a nonzero **probability density** $|\psi(0)|^2$ at the nucleus. The radial probability $P(r)=r^2|R(r)|^2$, however, is zero at $r=0$ for every state because the spherical volume element contributes the factor $r^2$; accordingly, the $1s$, $2s$, and $3s$ curves in {numref}`Figure %s <fig:ch10-radial-probability>` all rise from zero at the origin even though their wave functions themselves need not. For $\ell>0$, the centrifugal term ($\propto 1/r^2$) dominates the attractive term ($\propto 1/r$) at small $r$ and produces a genuine barrier that pushes the wave function away from the nucleus; the larger $\ell$ is, the taller that barrier and the farther out the first significant probability appears, exactly as seen in the figure, where $2p$, $3p$, and $3d$ all start at zero and rise more gradually than their same-$n$ $s$-state counterparts, and where $3d$ — the largest $\ell$ at $n=3$ — peaks farthest from the origin of the three $n=3$ curves. This $\ell$-dependent "penetration" toward the nucleus is purely qualitative for hydrogen's single electron, but it becomes quantitatively essential in [Chapter 11](#ch-many-electron-atoms), where it explains why an $s$-electron in a multi-electron atom is attracted more strongly by (and screens other electrons from) the nuclear charge than a $p$- or $d$-electron of the same $n$ — the mechanism that breaks hydrogen's accidental $\ell$-independent degeneracy once more than one electron is present.
+the attractive Coulomb term plus the repulsive **centrifugal barrier** introduced there. For $\ell=0$ ($s$-states), $V_{\text{eff}}(r)=V(r)$: nothing but the bare attractive well, all the way in to $r=0$. This is why only $\ell=0$ states can have a nonzero **probability density** $|\psi(0)|^2$ at the nucleus. The radial probability $P(r)=r^2|R(r)|^2$, however, is zero at $r=0$ for every state because the spherical volume element contributes the factor $r^2$; accordingly, the $1s$, $2s$, and $3s$ curves in {numref}`Figure %s <fig:ch10:radial-probability>` all rise from zero at the origin even though their wave functions themselves need not. For $\ell>0$, the centrifugal term ($\propto 1/r^2$) dominates the attractive term ($\propto 1/r$) at small $r$ and produces a genuine barrier that pushes the wave function away from the nucleus; the larger $\ell$ is, the taller that barrier and the farther out the first significant probability appears, exactly as seen in the figure, where $2p$, $3p$, and $3d$ all start at zero and rise more gradually than their same-$n$ $s$-state counterparts, and where $3d$ — the largest $\ell$ at $n=3$ — peaks farthest from the origin of the three $n=3$ curves. This $\ell$-dependent "penetration" toward the nucleus is purely qualitative for hydrogen's single electron, but it becomes quantitatively essential in [Chapter 11](#ch-many-electron-atoms), where it explains why an $s$-electron in a multi-electron atom is attracted more strongly by (and screens other electrons from) the nuclear charge than a $p$- or $d$-electron of the same $n$ — the mechanism that breaks hydrogen's accidental $\ell$-independent degeneracy once more than one electron is present.
 
 ### Spectral Series and the Energy-Level Diagram
 
-Every property established so far — discrete $E_n$, the selection rule developed below — can be assembled into a single picture: the ladder of allowed energies together with the transitions between them that are actually observed. {numref}`Figure %s <fig:ch10-energy-levels>` draws that ladder for $n=1$ through $5$, together with the three most commonly tabulated spectral series, each named for whoever first cataloged it and each defined by a common *lower* level: the **Lyman series** ($n_f=1$, entirely in the ultraviolet), the **Balmer series** ($n_f=2$, spanning the visible), and the **Paschen series** ($n_f=3$, infrared). Because the spacing between successive $E_n$ shrinks rapidly as $n$ grows (it falls off as roughly $1/n^3$ near the top of the ladder), the levels bunch up as they approach $E=0$, and each series converges to a **series limit**: the shortest wavelength (highest photon energy) the series can produce, corresponding to a transition from $n_i\to\infty$ down to the series' fixed $n_f$, and equal to the energy $13.6\ \text{eV}/n_f^2$ needed to ionize the atom starting from level $n_f$. Beyond that limit the spectrum stops being a set of discrete lines at all, since a photoionized electron ($E>0$) is no longer confined to a discrete spectrum and can carry away any leftover energy continuously.
+Every property established so far — discrete $E_n$, the selection rule developed below — can be assembled into a single picture: the ladder of allowed energies together with the transitions between them that are actually observed. {numref}`Figure %s <fig:ch10:energy-levels>` draws that ladder for $n=1$ through $5$, together with the three most commonly tabulated spectral series, each named for whoever first cataloged it and each defined by a common *lower* level: the **Lyman series** ($n_f=1$, entirely in the ultraviolet), the **Balmer series** ($n_f=2$, spanning the visible), and the **Paschen series** ($n_f=3$, infrared). Because the spacing between successive $E_n$ shrinks rapidly as $n$ grows (it falls off as roughly $1/n^3$ near the top of the ladder), the levels bunch up as they approach $E=0$, and each series converges to a **series limit**: the shortest wavelength (highest photon energy) the series can produce, corresponding to a transition from $n_i\to\infty$ down to the series' fixed $n_f$, and equal to the energy $13.6\ \text{eV}/n_f^2$ needed to ionize the atom starting from level $n_f$. Beyond that limit the spectrum stops being a set of discrete lines at all, since a photoionized electron ($E>0$) is no longer confined to a discrete spectrum and can carry away any leftover energy continuously.
 
 ```{animation} ch10-energy-levels
-:label: fig:ch10-energy-levels
+:label: fig:ch10:energy-levels
 :aspect: 4:3
 :alt: Hydrogen energy levels for n equals 1 through 5 on a compressed vertical scale, with clusters of arrows showing the Lyman series converging on n=1, the Balmer series converging on n=2, and the Paschen series converging on n=3.
 
@@ -241,11 +241,11 @@ $$
 
 just past the violet edge of the visible spectrum, in the near ultraviolet. Every Balmer line falls between these two wavelengths, $364.6\ \text{nm} < \lambda \le 656.3\ \text{nm}$ — which is why nearly the whole series, unlike the entirely ultraviolet Lyman series or the entirely infrared Paschen series, is visible to the human eye, and why Johann Balmer found the first four of these lines by curve-fitting alone in 1885, three decades before Bohr's model — or Schrödinger's equation — existed to explain them.
 
-The same ladder can be driven interactively in {numref}`Figure %s <fig:ch10-light-and-atoms-sim>`: lift the electron and drop it to emit a photon into the Lyman, Balmer, or Paschen series, or fire photons from a lamp and watch only the resonant ones get absorbed. The wavelength that appears is exactly $hc/|E_{n_i}-E_{n_f}|$ — the Rydberg formula of the worked example, read off a live atom rather than computed by hand.
+The same ladder can be driven interactively in {numref}`Figure %s <fig:ch10:light-and-atoms-sim>`: lift the electron and drop it to emit a photon into the Lyman, Balmer, or Paschen series, or fire photons from a lamp and watch only the resonant ones get absorbed. The wavelength that appears is exactly $hc/|E_{n_i}-E_{n_f}|$ — the Rydberg formula of the worked example, read off a live atom rather than computed by hand.
 
 ```{openlyceum} LightAndAtoms
 :screens: 2
-:label: fig:ch10-light-and-atoms-sim
+:label: fig:ch10:light-and-atoms-sim
 
 A Bohr hydrogen atom beside its energy-level diagram, with emission and absorption modes. Each jump adds a line to the UV / visible / IR spectrum at $\lambda = hc/|\Delta E|$; photons that miss an allowed gap pass through unchanged, and short enough ones ionize the atom.
 ```
@@ -316,11 +316,11 @@ $$
 \Delta E = (m_\ell + g_sm_s)\,\mu_B B \approx (m_\ell + 2m_s)\,\mu_B B,
 $$
 
-so that adjacent orbital sublevels are separated by exactly $\mu_BB$. For electric-dipole transitions, the corresponding magnetic quantum-number rule is $\Delta m_\ell=0,\pm1$: the $\Delta m_\ell=\pm1$ transitions produce the two side components, while $\Delta m_\ell=0$ produces the central component of the normal Zeeman triplet. Historically, it was the *observed* splitting pattern (sometimes the simple three-line "normal" Zeeman pattern predicted by $m_\ell$ alone, but more often a more complicated "anomalous" pattern explainable only once spin and its distinct $g$-factor were included) that provided some of the earliest indirect evidence for electron spin, years before Stern and Gerlach identified its direct mechanical signature. {numref}`Figure %s <fig:ch10-zeeman-atom-sim>` draws both the normal and anomalous patterns, with the selection rules and polarization filtering available to match the laboratory triplet (or multiplet) against the $(m_\ell,m_s)$ bookkeeping above.
+so that adjacent orbital sublevels are separated by exactly $\mu_BB$. For electric-dipole transitions, the corresponding magnetic quantum-number rule is $\Delta m_\ell=0,\pm1$: the $\Delta m_\ell=\pm1$ transitions produce the two side components, while $\Delta m_\ell=0$ produces the central component of the normal Zeeman triplet. Historically, it was the *observed* splitting pattern (sometimes the simple three-line "normal" Zeeman pattern predicted by $m_\ell$ alone, but more often a more complicated "anomalous" pattern explainable only once spin and its distinct $g$-factor were included) that provided some of the earliest indirect evidence for electron spin, years before Stern and Gerlach identified its direct mechanical signature. {numref}`Figure %s <fig:ch10:zeeman-atom-sim>` draws both the normal and anomalous patterns, with the selection rules and polarization filtering available to match the laboratory triplet (or multiplet) against the $(m_\ell,m_s)$ bookkeeping above.
 
 ```{openlyceum} QuantumAtom3D
 :screens: 4
-:label: fig:ch10-zeeman-atom-sim
+:label: fig:ch10:zeeman-atom-sim
 
 Zeeman splitting of a hydrogenic level in an external field, with normal and anomalous patterns, fine-structure limits, and the $\Delta m_\ell=0,\pm1$ selection rules that produce the observed spectral components.
 ```
@@ -365,7 +365,7 @@ $$
 
 within about a factor of four of the measured value — entirely appropriate for an order-of-magnitude estimate that drops the numerical factors ($j$-dependence and other combinatorics supplied only by a full relativistic treatment) while correctly capturing the essential physical scale: fine structure is smaller than the gross level spacing $|E_n|$ by a factor of $\alpha^2\approx5\times10^{-5}$, the same small parameter that controls, order by order, essentially every relativistic correction in atomic physics.
 
-The same coupling, applied to the *proton's* magnetic moment rather than the electron's, is the basis of magnetic resonance imaging, and the OpenLyceum model in {numref}`Figure %s <fig:ch10-mri-sim>` demonstrates it. A static field along $z$ splits the two spin orientations by $\Delta E = g\mu_N B$, which for a proton in a $1\ \text{T}$ field falls in the radio band; a transverse radio-frequency field tuned to exactly that frequency drives transitions between them, and the resonance is sharp enough that a deliberate spatial *gradient* in $B$ makes the resonant frequency a map of position. Everything in the sequence — the splitting proportional to $B$, the resonance condition $hf = \Delta E$, the return to equilibrium afterwards — is this section's physics with $\mu_B$ replaced by the nuclear magneton.
+The same coupling, applied to the *proton's* magnetic moment rather than the electron's, is the basis of magnetic resonance imaging, and the OpenLyceum model in {numref}`Figure %s <fig:ch10:mri-sim>` demonstrates it. A static field along $z$ splits the two spin orientations by $\Delta E = g\mu_N B$, which for a proton in a $1\ \text{T}$ field falls in the radio band; a transverse radio-frequency field tuned to exactly that frequency drives transitions between them, and the resonance is sharp enough that a deliberate spatial *gradient* in $B$ makes the resonant frequency a map of position. Everything in the sequence — the splitting proportional to $B$, the resonance condition $hf = \Delta E$, the return to equilibrium afterwards — is this section's physics with $\mu_B$ replaced by the nuclear magneton.
 
 :::{margin}
 **Nuclear magneton.** $\mu_N \equiv e\hbar/2m_p$, built the same way as the Bohr magneton $\mu_B$ but with the much larger proton mass $m_p$ in place of $m_e$. Since $m_p\approx1836\,m_e$, $\mu_N\approx\mu_B/1836$ — nuclear magnetic effects are intrinsically about a thousand times weaker than electronic ones, which is part of why MRI needs strong fields and sensitive receivers.
@@ -375,7 +375,7 @@ The same coupling, applied to the *proton's* magnetic moment rather than the ele
 :screens: 1,2,3
 :screen: 2
 :sim-name: Simplified MRI
-:label: fig:ch10-mri-sim
+:label: fig:ch10:mri-sim
 :placeholder: /images/simulations/simplified-mri-1-2-3.png
 :alt: MRI model showing hydrogen nuclei in a head, gradient magnets, a radio-frequency source and a detector.
 
@@ -441,55 +441,55 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-1
+:label: ex:the-hydrogen-atom:1
 
 *(Straightforward)*
 
 Using the Rydberg formula, compute the wavelength of the first line of the Lyman series ($n=2\to n=1$) and the Lyman series limit ($n\to\infty \to n=1$). State which portion of the electromagnetic spectrum both lie in, and explain why the entire Lyman series (unlike the Balmer series) is invisible to the human eye.
 :::
 
-:::{solution} ex-the-hydrogen-atom-1
-:label: sol-the-hydrogen-atom-1
+:::{solution} ex:the-hydrogen-atom:1
+:label: sol:the-hydrogen-atom:1
 :class: dropdown
 
 For $2\to1$, the Rydberg formula gives
 
 $$\frac1\lambda=R\left(1-\frac14\right)=\frac34(1.097\times10^7\ \text{m}^{-1}),\qquad \lambda=121.5\ \text{nm}.$$
 
-At the series limit, $1/\lambda=R$, so $\lambda=91.2\ \text{nm}$.  Both lines are the leftmost cluster of downward arrows in {numref}`Figure %s <fig:ch10-energy-levels>`, all converging on $n_f=1$.  Therefore, the first Lyman line is $121.5\ \text{nm}$ and the limit is $91.2\ \text{nm}$; both are ultraviolet, so the entire series is invisible to the eye.
+At the series limit, $1/\lambda=R$, so $\lambda=91.2\ \text{nm}$.  Both lines are the leftmost cluster of downward arrows in {numref}`Figure %s <fig:ch10:energy-levels>`, all converging on $n_f=1$.  Therefore, the first Lyman line is $121.5\ \text{nm}$ and the limit is $91.2\ \text{nm}$; both are ultraviolet, so the entire series is invisible to the eye.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-2
+:label: ex:the-hydrogen-atom:2
 
 *(Straightforward)*
 
 List all allowed $(\ell, m_\ell)$ combinations for $n=3$, count the total number of spatial states, and verify this equals $n^2=9$. Including spin, how many total quantum states share this energy?
 :::
 
-:::{solution} ex-the-hydrogen-atom-2
-:label: sol-the-hydrogen-atom-2
+:::{solution} ex:the-hydrogen-atom:2
+:label: sol:the-hydrogen-atom:2
 :class: dropdown
 
 For $n=3$, $\ell=0,1,2$.  The allowed sets are $(0,0)$; $(1,-1),(1,0),(1,1)$; and $(2,-2),(2,-1),(2,0),(2,1),(2,2)$.  Their count is $1+3+5=9=n^2$.  Including $m_s=\pm\tfrac12$ doubles this count to $18$.  Therefore, the $n=3$ level has nine spatial states and eighteen states when spin is included.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-3
+:label: ex:the-hydrogen-atom:3
 
 *(Straightforward)*
 
 Using the selection rule $\Delta\ell=\pm1$, determine which of the following single-photon transitions are allowed and which are forbidden: (a) $3d \to 2p$, (b) $3s \to 2s$, (c) $3p \to 1s$, (d) $2p \to 1s$.
 :::
 
-:::{solution} ex-the-hydrogen-atom-3
-:label: sol-the-hydrogen-atom-3
+:::{solution} ex:the-hydrogen-atom:3
+:label: sol:the-hydrogen-atom:3
 :class: dropdown
 
 The changes in $\ell$ are: (a) $2\to1$, so $\Delta\ell=-1$ and allowed; (b) $0\to0$, so forbidden; (c) $1\to0$, so allowed; and (d) $1\to0$, so allowed. Because no $m_\ell$ values are specified, this classification asks whether the orbital transition has any allowed magnetic-sublevel components; those components must also satisfy $\Delta m_\ell=0,\pm1$.
 
 ```{figure} ../images/ch10-sol-selection-rule-transitions.svg
-:label: fig:ch10-sol-selection-rule-transitions
+:label: fig:ch10:sol-selection-rule-transitions
 :alt: Energy levels grouped by orbital type s, p, and d at n equals 1, 2, and 3, with solid arrows for the three allowed transitions and a dashed crossed arrow for the forbidden 3s to 2s transition.
 
 Grouping the levels by $\ell$ makes the rule visual: an allowed arrow always moves one column over, while $3s\to2s$ tries to stay in the same column and is forbidden.
@@ -499,15 +499,15 @@ Therefore, only $3s\to2s$ is forbidden by the electric-dipole selection rule.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-4
+:label: ex:the-hydrogen-atom:4
 
 *(Straightforward)*
 
 An electron in a hydrogen atom is in a $3d$ state ($\ell=2$). (a) Compute the magnitude of its orbital angular momentum in units of $\hbar$. (b) Compute the largest possible magnitude of its $z$-component orbital magnetic moment, in units of the Bohr magneton.
 :::
 
-:::{solution} ex-the-hydrogen-atom-4
-:label: sol-the-hydrogen-atom-4
+:::{solution} ex:the-hydrogen-atom:4
+:label: sol:the-hydrogen-atom:4
 :class: dropdown
 
 For $\ell=2$,
@@ -518,49 +518,49 @@ The largest magnitude of $m_\ell$ is $2$, and $|\mu_{L,z}|=|m_\ell|\mu_B=2\mu_B$
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-5
+:label: ex:the-hydrogen-atom:5
 
 *(Moderate)*
 
 In the Stern–Gerlach experiment, explain why silver atoms (rather than, say, helium atoms) were a good choice for demonstrating space quantization due to electron spin, referring to the electron configuration of the outermost electron (you may look ahead to [Chapter 11](#ch-many-electron-atoms)'s discussion of electron configurations, or simply reason from the fact that silver's single outer electron is in an $s$-state).
 :::
 
-:::{solution} ex-the-hydrogen-atom-5
-:label: sol-the-hydrogen-atom-5
+:::{solution} ex:the-hydrogen-atom:5
+:label: sol:the-hydrogen-atom:5
 :class: dropdown
 
 Silver has one unpaired outer $5s$ electron.  An $s$ state has $\ell=0$, so it has no orbital magnetic moment that could obscure the result; the two-way splitting is therefore due cleanly to spin.  Helium's paired $1s^2$ electrons have canceling spin moments.  Therefore, silver was ideal because its single outer $s$ electron leaves an uncompensated spin moment, whereas helium has no net moment.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-6
+:label: ex:the-hydrogen-atom:6
 
 *(Moderate)*
 
 Show that the ground-state radial probability distribution of hydrogen, $P(r) = r^2|R_{10}(r)|^2 \propto r^2 e^{-2r/a_0}$, is maximized at $r=a_0$ by differentiating $P(r)$ with respect to $r$ and setting the result to zero.
 :::
 
-:::{solution} ex-the-hydrogen-atom-6
-:label: sol-the-hydrogen-atom-6
+:::{solution} ex:the-hydrogen-atom:6
+:label: sol:the-hydrogen-atom:6
 :class: dropdown
 
 Ignoring the positive normalization constant, $P(r)=r^2e^{-2r/a_0}$.  Differentiation gives
 
 $$\frac{dP}{dr}=2re^{-2r/a_0}-\frac2{a_0}r^2e^{-2r/a_0}=2re^{-2r/a_0}\left(1-\frac r{a_0}\right).$$
 
-For $r>0$, the derivative vanishes at $r=a_0$, changing from positive to negative there — exactly the peak of the $1s$ curve in {numref}`Figure %s <fig:ch10-radial-probability>`.  Therefore, the ground-state radial probability is largest at the Bohr radius $r=a_0$.
+For $r>0$, the derivative vanishes at $r=a_0$, changing from positive to negative there — exactly the peak of the $1s$ curve in {numref}`Figure %s <fig:ch10:radial-probability>`.  Therefore, the ground-state radial probability is largest at the Bohr radius $r=a_0$.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-7
+:label: ex:the-hydrogen-atom:7
 
 *(Moderate)*
 
 Doubly ionized lithium, $\text{Li}^{2+}$ ($Z=3$), is a one-electron hydrogenic ion. (a) Find its ground-state ionization energy. (b) Find the radius at which its ground-state radial probability distribution peaks. (c) Compare both results, as ratios, to hydrogen's, and confirm they follow the $Z^2$ and $1/Z$ scaling laws given in the text.
 :::
 
-:::{solution} ex-the-hydrogen-atom-7
-:label: sol-the-hydrogen-atom-7
+:::{solution} ex:the-hydrogen-atom:7
+:label: sol:the-hydrogen-atom:7
 :class: dropdown
 
 Hydrogenic ionization energy scales as $Z^2$ and the most-probable radius as $a_0/Z$.  Thus
@@ -568,7 +568,7 @@ Hydrogenic ionization energy scales as $Z^2$ and the most-probable radius as $a_
 $$E_I=3^2(13.6\ \text{eV})=122.4\ \text{eV},\qquad r_{\max}=\frac{0.529\ \text{\AA}}3=0.176\ \text{\AA}=0.0176\ \text{nm}.$$
 
 ```{figure} ../images/ch10-sol-hydrogenic-z-scaling.svg
-:label: fig:ch10-sol-hydrogenic-z-scaling
+:label: fig:ch10:sol-hydrogenic-z-scaling
 :alt: Ground-state radial probability distributions for hydrogen and doubly ionized lithium, each normalized to its own peak, with the lithium curve peaking at one-third the radius of hydrogen's.
 
 Both curves have the same shape, rescaled: replacing $Z=1$ with $Z=3$ compresses the peak radius by $1/Z$ while (not shown to the same vertical scale) the binding energy grows by $Z^2$.
@@ -578,15 +578,15 @@ Therefore, $\text{Li}^{2+}$ has a $122.4\ \text{eV}$ ionization energy and a $0.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-8
+:label: ex:the-hydrogen-atom:8
 
 *(Moderate)*
 
 A different Stern–Gerlach apparatus uses a field gradient $\partial B_z/\partial z = 15\ \text{T/m}$ over a magnet of length $L=0.20\ \text{m}$, with silver atoms ($m=1.79\times10^{-25}\ \text{kg}$) moving at $v=600\ \text{m/s}$, followed by a $D=0.40\ \text{m}$ drift to the screen. Using the method of the worked example, find the separation between the two spots.
 :::
 
-:::{solution} ex-the-hydrogen-atom-8
-:label: sol-the-hydrogen-atom-8
+:::{solution} ex:the-hydrogen-atom:8
+:label: sol:the-hydrogen-atom:8
 :class: dropdown
 
 The force magnitude is $F=\mu_B(\partial B_z/\partial z)=(9.274\times10^{-24})(15)=1.39\times10^{-22}\ \text{N}$, so $a=F/m=777\ \text{m/s}^2$.  The magnet time is $t_1=L/v=3.33\times10^{-4}\ \text{s}$ and the drift time is $t_2=D/v=6.67\times10^{-4}\ \text{s}$.  One component deflects by
@@ -594,7 +594,7 @@ The force magnitude is $F=\mu_B(\partial B_z/\partial z)=(9.274\times10^{-24})(1
 $$z=\tfrac12at_1^2+(at_1)t_2=2.16\times10^{-4}\ \text{m}=0.216\ \text{mm}.$$
 
 ```{figure} ../images/ch10-sol-stern-gerlach.svg
-:label: fig:ch10-sol-stern-gerlach
+:label: fig:ch10:sol-stern-gerlach
 :alt: Schematic of a beam entering an inhomogeneous magnet and splitting into two straight paths that reach the screen separated by 0.432 millimeters, one for each spin projection.
 
 The two spin states feel opposite forces inside the magnet, coast in straight lines afterward, and arrive at the screen separated by $2z$. (The deflection is exaggerated for visibility; the real displacement is a fraction of a millimeter.)
@@ -604,15 +604,15 @@ Therefore, the two opposite spin components are separated by $2z=0.432\ \text{mm
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-9
+:label: ex:the-hydrogen-atom:9
 
 *(Challenging)*
 
 A hydrogen discharge tube is placed in a magnetic field of $B=0.50\ \text{T}$. (a) Find the Zeeman energy splitting $\Delta E$ (in eV) between adjacent $m_\ell$ sublevels. (b) Find the corresponding frequency splitting $\Delta f$. (c) Using $\lambda=486.1\ \text{nm}$ (the $\text{H}_\beta$ line), estimate the wavelength splitting $\Delta\lambda$, and compare its order of magnitude to the $0.50\ \text{T}$ case's expected scaling relative to the $1.0\ \text{T}$ worked example in the text.
 :::
 
-:::{solution} ex-the-hydrogen-atom-9
-:label: sol-the-hydrogen-atom-9
+:::{solution} ex:the-hydrogen-atom:9
+:label: sol:the-hydrogen-atom:9
 :class: dropdown
 
 Adjacent orbital sublevels differ by $\Delta E=\mu_BB$, so
@@ -624,7 +624,7 @@ $$\Delta f=\frac{\Delta E}{h}=7.00\times10^9\ \text{Hz}.$$
 Finally $\Delta\lambda\simeq\lambda^2\Delta f/c=(486.1\times10^{-9}\ \text{m})^2(7.00\times10^9\ \text{Hz})/(3.00\times10^8\ \text{m/s})=0.00551\ \text{nm}$.
 
 ```{figure} ../images/ch10-sol-zeeman-line-splitting.svg
-:label: fig:ch10-sol-zeeman-line-splitting
+:label: fig:ch10:sol-zeeman-line-splitting
 :alt: A single spectral line at 486.1 nanometers shown splitting into three closely spaced lines separated by 0.00551 nanometers when a 0.50 tesla field is applied.
 
 The field-free H$_\beta$ line becomes a triplet spaced by $\Delta\lambda$, one component for each $m_\ell$ sublevel the upper and lower states split into.
@@ -634,15 +634,15 @@ Therefore, the $0.50\ \text{T}$ splitting is $2.90\times10^{-5}\ \text{eV}$, $7.
 :::
 
 :::{exercise}
-:label: ex-the-hydrogen-atom-10
+:label: ex:the-hydrogen-atom:10
 
 *(Challenging)*
 
 Estimate the order-of-magnitude fine-structure splitting of hydrogen's $n=3$ level, using $\Delta E_{\text{fine}}\sim\alpha^2|E_n|$. Compare your result to the $n=2$ estimate found in the text, and explain, in terms of the $|E_n|=13.6\ \text{eV}/n^2$ scaling, why fine structure becomes progressively harder to resolve at higher $n$.
 :::
 
-:::{solution} ex-the-hydrogen-atom-10
-:label: sol-the-hydrogen-atom-10
+:::{solution} ex:the-hydrogen-atom:10
+:label: sol:the-hydrogen-atom:10
 :class: dropdown
 
 For $n=3$, $|E_3|=13.6/9=1.51\ \text{eV}$ and $\alpha^2=(1/137)^2=5.33\times10^{-5}$.  Thus

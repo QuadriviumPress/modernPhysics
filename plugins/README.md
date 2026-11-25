@@ -44,7 +44,7 @@ changing it.
 
 ````markdown
 ```{openlyceum} InterferometryLab
-:label: fig:ch04-interferometry-sim
+:label: fig:ch04:interferometry-sim
 
 Move a mirror and count fringes; shorten the coherence length and watch the
 visibility collapse.
@@ -52,7 +52,7 @@ visibility collapse.
 ````
 
 The figure is numbered and cross-referenced like any other:
-`@fig:ch04-interferometry-sim`.
+`@fig:ch04:interferometry-sim`.
 
 Four directives, one implementation:
 
@@ -261,7 +261,7 @@ fallback with `:figure:`; when the fallback follows the default
 ````markdown
 ```{animation} ch03-string-modes
 :figure: /images/ch08-box-modes.svg
-:label: fig:ch08-box-modes
+:label: fig:ch08:box-modes
 :alt: The first four standing-wave modes vanish at both walls.
 
 Read the displacement as the particle-in-a-box wave function.
@@ -281,7 +281,7 @@ YouTube posters are derived automatically; Vimeo requires an explicit
 ````markdown
 ```{video} https://www.youtube.com/watch?v=uva6gBEpfDY
 :video-title: The Double-Slit Experiment
-:label: fig:ch04-double-slit-video
+:label: fig:ch04:double-slit-video
 :alt: Diagrams compare light and electron double-slit patterns.
 
 A classic demonstration with a print-safe poster and source link.

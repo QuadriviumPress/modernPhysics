@@ -17,8 +17,7 @@ exports:
     chapter: 11
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - State the Pauli exclusion principle and explain its role in determining atomic structure.
@@ -27,6 +26,7 @@ By the end of this chapter, you should be able to:
 - Relate the structure of the periodic table (periods, groups, blocks) to electron configurations.
 - Explain the origin of characteristic X-ray spectra and apply Moseley's law.
 - Describe the physical basis of the laser: stimulated emission, population inversion, and metastable states.
+```
 
 ### Introduction
 
@@ -38,7 +38,7 @@ By the end of this chapter, you should be able to:
 
 Wolfgang Pauli proposed in 1925 (before the discovery of the Schrödinger equation) a rule required to explain observed atomic spectra and, later, understood as a consequence of the fundamentally indistinguishable and antisymmetric nature of electron wave functions: **no two electrons in an atom can occupy the same complete set of quantum numbers** $(n,\ell,m_\ell,m_s)$. Equivalently, each distinct spatial-and-spin quantum state $(n,\ell,m_\ell,m_s)$ can hold **at most one electron**. This is not a subtle statistical tendency but an absolute prohibition, and it applies generally to electrons (and more broadly to the class of particles called fermions, which includes protons and neutrons) — without it, every electron in a multi-electron atom could simply fall into the lowest-energy $1s$ state, and all atoms would have similar, small sizes and similar chemistry, in sharp contradiction to the observed diversity of the periodic table. The exclusion principle is the single most important input, beyond the Schrödinger equation itself, needed to explain atomic structure.
 
-:::{note} Pauli's Nobel Prize — and the Deeper Theorem Behind the Rule
+:::{admonition} Pauli's Nobel Prize — and the Deeper Theorem Behind the Rule
 Pauli received the 1945 Nobel Prize in Physics "for the discovery of the Exclusion Principle," on a nomination by Albert Einstein — two decades after the 1925 postulate itself, and a reminder of how long it can take for a rule with no classical mechanism behind it to be fully vindicated. Pauli did not stop at the empirical rule: in 1940 he proved the **spin-statistics theorem**, showing that any relativistic quantum field theory *requires* half-integer-spin particles (fermions, including electrons) to obey antisymmetric statistics and integer-spin particles (bosons, including photons) to obey symmetric statistics. The exclusion principle, in other words, is not a free-standing postulate about electrons specifically — it is a necessary consequence of relativity and quantum field theory applied to any spin-$\tfrac12$ particle.
 :::
 
@@ -118,18 +118,18 @@ This filling scheme directly generates the structure of the **periodic table**. 
 The exclusion principle is not a special rule about electrons in atoms — it applies to any collection of identical fermions. Protons and neutrons are themselves spin-$\tfrac12$ fermions, and each species independently fills its own sequence of energy levels inside the nucleus subject to the same exclusion principle, producing a shell structure with its own closed-shell "magic numbers" that is strikingly analogous to the noble-gas shell closures described here. See [](#ch-nuclear-physics) for the nuclear shell model built on exactly this idea.
 :::
 
-The Aufbau procedure is quicker to learn by doing it than by reading the rules, and {numref}`Figure %s <fig:ch11-build-atom-sim>` is the first exercise: add protons, neutrons, and electrons one at a time and watch the element name, the net charge, the mass number, and the shell occupancy update together. Two habits of thought are worth breaking there. Adding a proton changes the element; adding a neutron does not, and only moves the atom along a row of isotopes ([Chapter 13](#ch-nuclear-physics)). And the electrons go into shells that fill in a fixed order, so that the chemistry of the atom is decided by the last few added rather than by the total.
+The Aufbau procedure is quicker to learn by doing it than by reading the rules, and {numref}`Figure %s <fig:ch11:build-atom-sim>` is the first exercise: add protons, neutrons, and electrons one at a time and watch the element name, the net charge, the mass number, and the shell occupancy update together. Two habits of thought are worth breaking there. Adding a proton changes the element; adding a neutron does not, and only moves the atom along a row of isotopes ([Chapter 13](#ch-nuclear-physics)). And the electrons go into shells that fill in a fixed order, so that the chemistry of the atom is decided by the last few added rather than by the total.
 
 ```{phet} build-an-atom
-:label: fig:ch11-build-atom-sim
+:label: fig:ch11:build-atom-sim
 
 Atoms assembled particle by particle, with element, charge, mass number, and electron shell filling all displayed as they are built. Build up to neon or argon and the outer shell closes exactly as the electron count reaches a noble gas — the closure being a fact about the electrons, and nothing to do with the nucleus underneath them.
 ```
 
-Shell occupancy alone is not yet a configuration. {numref}`Figure %s <fig:ch11-electron-config-sim>` fills the energy-staircase orbital diagram electron by electron — Pauli exclusion enforced by the shake when a third electron is forced into an already-filled orbital, Hund's rule by the preference for parallel spins across a partially filled subshell — and then steps through the periodic table so the block structure and the chromium/copper exceptions below appear as measured ground states rather than as footnotes.
+Shell occupancy alone is not yet a configuration. {numref}`Figure %s <fig:ch11:electron-config-sim>` fills the energy-staircase orbital diagram electron by electron — Pauli exclusion enforced by the shake when a third electron is forced into an already-filled orbital, Hund's rule by the preference for parallel spins across a partially filled subshell — and then steps through the periodic table so the block structure and the chromium/copper exceptions below appear as measured ground states rather than as footnotes.
 
 ```{openlyceum} ElectronConfiguration
-:label: fig:ch11-electron-config-sim
+:label: fig:ch11:electron-config-sim
 
 Orbital diagrams, periodic-table filling patterns, common ions, and configuration challenges. The Aufbau order, Hund's rule, and the exclusion principle are enforced interactively; Cr and Cu pause the table walk-through at their observed ground states.
 ```
@@ -176,19 +176,19 @@ It is tempting to picture the exchange-energy stabilization behind Hund's rule a
 
 The Slater's-rule calculation above — $Z_{\text{eff}}$ rising from $2.20$ (sodium) to $6.10$ (chlorine) across period 3 — is the quantitative content behind two of the most familiar patterns in chemistry. **Atomic radius** decreases across a period: each added electron goes into the *same* shell (same $n$, hence similar average distance from the nucleus, all else equal), while $Z_{\text{eff}}$ pulling on that shell steadily increases, drawing the whole electron cloud inward. **First ionization energy** — the energy required to remove the least tightly bound electron — correspondingly *increases* across a period, since a more tightly bound (higher $Z_{\text{eff}}$, smaller-radius) electron is harder to remove; sodium's outermost electron ($I_1 = 5.14\ \text{eV}$) is far easier to strip away than chlorine's ($I_1 = 12.97\ \text{eV}$), consistent with the roughly threefold increase in $Z_{\text{eff}}$ found above. Both trends reverse on descending a group: each new period adds a shell of larger $n$, and although $Z_{\text{eff}}$ for the outermost electron changes only mildly down a group (the added inner shells screen the added protons quite effectively, shell for shell), the larger $n$ dominates, so atomic radius grows and ionization energy falls — lithium, sodium, and potassium have successively *lower* first ionization energies ($5.39$, $5.14$, $4.34\ \text{eV}$) even though $Z$ more than sextuples between them.
 
-{numref}`Figure %s <fig:ch11-ionization-energy>` shows the resulting pattern for every element from hydrogen through krypton: not a smooth trend but a sharp periodic sawtooth, rising across each period and collapsing at the start of the next, with a noble gas at every peak and an alkali metal at every trough — the periodic table's defining periodicity made directly visible in a single measurable quantity.
+{numref}`Figure %s <fig:ch11:ionization-energy>` shows the resulting pattern for every element from hydrogen through krypton: not a smooth trend but a sharp periodic sawtooth, rising across each period and collapsing at the start of the next, with a noble gas at every peak and an alkali metal at every trough — the periodic table's defining periodicity made directly visible in a single measurable quantity.
 
 ```{figure} ../images/ch11-ionization-energy.svg
-:label: fig:ch11-ionization-energy
+:label: fig:ch11:ionization-energy
 :alt: Plot of first ionization energy in electron volts versus atomic number Z from 1 to 36, showing a sawtooth pattern peaking at the noble gases helium, neon, argon, and krypton, and dipping at the alkali metals lithium, sodium, and potassium.
 
 First ionization energy versus atomic number, $Z=1$–$36$. Each period rises from an alkali-metal trough to a noble-gas peak as $Z_{\text{eff}}$ grows across the period, then collapses as a new, more distant shell begins. Computed from NIST Atomic Spectra Database ionization-energy values.
 ```
 
-The same sawtooth — and the matching trends in atomic radius, electron affinity, and electronegativity — can be walked period by period and group by group in {numref}`Figure %s <fig:ch11-periodic-trends-sim>`, with $Z_{\text{eff}}$ from Slater's rules plotted on a second axis so the mechanism of the previous worked example, not only the outcome, is visible.
+The same sawtooth — and the matching trends in atomic radius, electron affinity, and electronegativity — can be walked period by period and group by group in {numref}`Figure %s <fig:ch11:periodic-trends-sim>`, with $Z_{\text{eff}}$ from Slater's rules plotted on a second axis so the mechanism of the previous worked example, not only the outcome, is visible.
 
 ```{openlyceum} PeriodicTrends
-:label: fig:ch11-periodic-trends-sim
+:label: fig:ch11:periodic-trends-sim
 
 Periodic trends in atomic radius, ionization energy, electron affinity, and electronegativity, with $Z_{\text{eff}}$ overlaid and a shielding screen that applies Slater's rules electron by electron. Drag across a period or down a group to watch the property and the effective nuclear charge move together.
 ```
@@ -251,10 +251,10 @@ corresponding to a predicted photon energy $hf_{\text{Ni}} \approx 7.46\ \text{k
 Compare targets in the X-ray tube and inspect the Moseley plot. Predict whether changing the voltage after a characteristic line appears should move that line; then contrast its behavior with the moving bremsstrahlung cutoff. The target changes the inner-shell energy gaps, while the accelerating voltage determines which gaps can be excited.
 ```
 
-The surviving photograph in {numref}`Figure %s <fig:ch11-historical-moseley>` shows the physicist himself, not long before the work described above.
+The surviving photograph in {numref}`Figure %s <fig:ch11:historical-moseley>` shows the physicist himself, not long before the work described above.
 
 ```{figure} ../images/historical-moseley.jpg
-:label: fig:ch11-historical-moseley
+:label: fig:ch11:historical-moseley
 :alt: Historical photograph portrait of Henry Moseley.
 
 Henry Gwyn Jeffreys Moseley, circa 1914. Photograph via the AIP Emilio Segrè Visual Archives, W. F. Meggers Gallery of Nobel Laureates; public domain via Wikimedia Commons.
@@ -266,11 +266,11 @@ Henry Moseley was 26 years old, working at Ernest Rutherford's laboratory in Man
 
 Moseley enlisted in the Royal Engineers at the outbreak of the First World War and was killed at Gallipoli on 10 August 1915, at 27, shot through the head while relaying a message during the landing. His death is often cited (including by later Nobel laureates who worked to change the practice) as a direct argument for the British and other governments' subsequent policy of not sending scientifically valuable personnel to serve at the front line — a policy adopted too late to save Moseley himself, whose X-ray survey had already, in barely two years, put the periodic table's underlying organizing principle beyond doubt.
 
-At the optical end of the same physics, {numref}`Figure %s <fig:ch11-discharge-sim>` runs the experiment a neon sign runs: electrons accelerated through a low-pressure gas, colliding with atoms, and the light that comes out. The collisions are the point. Below the threshold for inelastic excitation, collisions are mostly elastic and the tube stays dark; raise the accelerating voltage past the first excitation energy and electrons can transfer that discrete excitation energy to the atoms, retaining the rest of their kinetic energy. The excited atoms subsequently emit photons at wavelengths fixed by their allowed transitions, sometimes through cascades of intermediate states. That threshold behavior is the Franck–Hertz experiment, and it is direct evidence of discrete atomic levels that owes nothing to spectroscopy. Multi-level atoms can be selected to see cascades through intermediate states, which is the same level structure the next section exploits.
+At the optical end of the same physics, {numref}`Figure %s <fig:ch11:discharge-sim>` runs the experiment a neon sign runs: electrons accelerated through a low-pressure gas, colliding with atoms, and the light that comes out. The collisions are the point. Below the threshold for inelastic excitation, collisions are mostly elastic and the tube stays dark; raise the accelerating voltage past the first excitation energy and electrons can transfer that discrete excitation energy to the atoms, retaining the rest of their kinetic energy. The excited atoms subsequently emit photons at wavelengths fixed by their allowed transitions, sometimes through cascades of intermediate states. That threshold behavior is the Franck–Hertz experiment, and it is direct evidence of discrete atomic levels that owes nothing to spectroscopy. Multi-level atoms can be selected to see cascades through intermediate states, which is the same level structure the next section exploits.
 
 ```{phet-legacy} discharge-lamps
 :sim-name: Neon Lights & Other Discharge Lamps
-:label: fig:ch11-discharge-sim
+:label: fig:ch11:discharge-sim
 
 A gas discharge tube with the accelerating voltage, the gas, and the atomic energy-level scheme under control. Excitation happens only at discrete electron energies, and the emitted spectrum is the level diagram read out in light.
 ```
@@ -287,10 +287,10 @@ The **helium–neon (He-Ne) laser**, one of the first lasers built (1961) and st
 
 The **ruby laser**, built by Theodore Maiman in 1960 (the first laser of any kind to operate), is a **three-level system** and correspondingly harder to pump. Ruby is aluminum oxide doped with a small fraction of chromium ions ($\text{Cr}^{3+}$), whose electronic transitions (not those of the aluminum oxide host) do the lasing. An intense flash lamp pumps chromium ions from the ground state into two broad, short-lived absorption bands (centered in the blue and green, which is why ruby appears red — it absorbs the complementary colors); those ions decay almost immediately, without emitting a photon, to a metastable level about $1.79\ \text{eV}$ above the ground state, with a comparatively long lifetime of several milliseconds. Because the *lower* laser level in this scheme is the atomic ground state itself, which starts out fully populated, achieving a population inversion requires pumping *more than half* of all the chromium ions into the metastable state simultaneously — a substantially harder threshold to cross than in a four-level scheme, where the lower laser level is nearly empty to begin with. Once inverted, stimulated emission from the metastable level back to the ground state produces ruby's characteristic $694.3\ \text{nm}$ deep-red beam, historically in short, intense pulses rather than the continuous output a He-Ne laser can sustain.
 
-Every ingredient of that description is separately adjustable in {numref}`Figure %s <fig:ch11-laser-sim>`, which is the best way to see that a laser is a threshold device rather than a bright lamp. Pump a two-level medium as hard as you like and it will not lase: absorption and stimulated emission from a two-level system saturate at equal populations, so no inversion is possible. Switch to three levels, so that atoms accumulate in a metastable state, and the inversion appears; add the cavity mirrors and, above a pump rate that the simulation makes it easy to bracket from below, the output collapses from a random scatter of spontaneous photons into a single coherent beam.
+Every ingredient of that description is separately adjustable in {numref}`Figure %s <fig:ch11:laser-sim>`, which is the best way to see that a laser is a threshold device rather than a bright lamp. Pump a two-level medium as hard as you like and it will not lase: absorption and stimulated emission from a two-level system saturate at equal populations, so no inversion is possible. Switch to three levels, so that atoms accumulate in a metastable state, and the inversion appears; add the cavity mirrors and, above a pump rate that the simulation makes it easy to bracket from below, the output collapses from a random scatter of spontaneous photons into a single coherent beam.
 
 ```{phet-legacy} lasers
-:label: fig:ch11-laser-sim
+:label: fig:ch11:laser-sim
 
 A laser assembled from its parts: a pump, a two- or three-level gain medium, and an optical cavity. Population inversion is displayed directly, so the threshold for lasing can be found by experiment rather than asserted.
 ```
@@ -366,36 +366,36 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-many-electron-atoms-1
+:label: ex:many-electron-atoms:1
 
 *(Straightforward)*
 
 Write the ground-state electron configuration (using $n\ell^{\,x}$ notation, e.g. $1s^2\,2s^2\ldots$) for (a) carbon ($Z=6$), (b) sodium ($Z=11$), (c) iron ($Z=26$), using the filling order given in the text.
 :::
 
-:::{solution} ex-many-electron-atoms-1
-:label: sol-many-electron-atoms-1
+:::{solution} ex:many-electron-atoms:1
+:label: sol:many-electron-atoms:1
 :class: dropdown
 
 Filling orbitals in the stated energy order gives carbon: $1s^2\,2s^2\,2p^2$; sodium: $1s^2\,2s^2\,2p^6\,3s^1$; and iron: $1s^2\,2s^2\,2p^6\,3s^2\,3p^6\,4s^2\,3d^6$.  Therefore, these are the respective ground-state electron configurations for $Z=6$, $11$, and $26$.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-2
+:label: ex:many-electron-atoms:2
 
 *(Straightforward)*
 
 Using Hund's rule, sketch the orbital-filling diagram (boxes for each $m_\ell$ orbital, arrows for spin) for the $2p$ subshell of nitrogen ($Z=7$, configuration $1s^22s^22p^3$), and state the resulting total spin.
 :::
 
-:::{solution} ex-many-electron-atoms-2
-:label: sol-many-electron-atoms-2
+:::{solution} ex:many-electron-atoms:2
+:label: sol:many-electron-atoms:2
 :class: dropdown
 
 Nitrogen has $2p^3$.  Hund's rule puts one parallel-spin electron into each of the three $p$ orbitals before any pairing: $[\uparrow]\,[\uparrow]\,[\uparrow]$.  The three spins each have $m_s=+\tfrac12$, so the total spin quantum number is $S=\tfrac32$ (and the maximum projection is $M_S=\tfrac32$).
 
 ```{figure} ../images/ch11-sol-hunds-rule-nitrogen.svg
-:label: fig:ch11-sol-hunds-rule-nitrogen
+:label: fig:ch11:sol-hunds-rule-nitrogen
 :alt: Three separate orbital boxes for nitrogen's 2p subshell, each containing a single upward-pointing spin arrow, with no orbital doubly occupied.
 
 Hund's rule in action: all three $2p$ orbitals get one electron, spins aligned, before any orbital is filled with a second, opposite-spin electron.
@@ -405,30 +405,30 @@ Therefore, nitrogen's $2p$ subshell has three unpaired parallel electrons and to
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-3
+:label: ex:many-electron-atoms:3
 
 *(Straightforward)*
 
 Explain why, in a multi-electron atom, a $4s$ electron can have lower energy than a $3d$ electron despite having a larger principal quantum number, using the concept of orbital penetration and screening.
 :::
 
-:::{solution} ex-many-electron-atoms-3
-:label: sol-many-electron-atoms-3
+:::{solution} ex:many-electron-atoms:3
+:label: sol:many-electron-atoms:3
 :class: dropdown
 
 A $4s$ electron penetrates toward the nucleus more effectively than a $3d$ electron, so it spends more time inside the shielding cloud of inner electrons.  It consequently feels a larger effective nuclear charge and can have a lower energy despite its larger principal quantum number.  Therefore, orbital energy in a many-electron atom depends on penetration and screening, not on $n$ alone.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-4
+:label: ex:many-electron-atoms:4
 
 *(Straightforward)*
 
 The measured $K_\alpha$ X-ray frequency of copper ($Z=29$) is $f = 1.94\times10^{18}\ \text{Hz}$. Using Moseley's law in the form $\sqrt{f} = A(Z-1)$ (i.e., $b=1$) with a single data point to determine $A$, predict the $K_\alpha$ frequency of nickel ($Z=28$), and compare qualitatively to what you would expect (higher or lower than copper's).
 :::
 
-:::{solution} ex-many-electron-atoms-4
-:label: sol-many-electron-atoms-4
+:::{solution} ex:many-electron-atoms:4
+:label: sol:many-electron-atoms:4
 :class: dropdown
 
 Moseley's relation with $b=1$ gives $f\propto(Z-1)^2$.  Hence
@@ -436,55 +436,55 @@ Moseley's relation with $b=1$ gives $f\propto(Z-1)^2$.  Hence
 $$f_\mathrm{Ni}=f_\mathrm{Cu}\left(\frac{28-1}{29-1}\right)^2=(1.94\times10^{18}\ \text{Hz})\left(\frac{27}{28}\right)^2=1.80\times10^{18}\ \text{Hz}.$$
 
 ```{figure} ../images/ch11-sol-moseley-plot.svg
-:label: fig:ch11-sol-moseley-plot
+:label: fig:ch11:sol-moseley-plot
 :alt: Square root of the K-alpha frequency plotted against atomic number, with a dashed line assuming b equals 1 through the copper point predicting nickel, and a solid line fit through copper and molybdenum predicting silver, in Problem 9.
 
-This problem's single-point, $b=1$ extrapolation (dashed) and [Problem 9](#ex-many-electron-atoms-9)'s two-point fit (solid) nearly coincide over this range — both are straight lines in $\sqrt f$ vs. $Z$, just anchored differently.
+This problem's single-point, $b=1$ extrapolation (dashed) and [Problem 9](#ex:many-electron-atoms:9)'s two-point fit (solid) nearly coincide over this range — both are straight lines in $\sqrt f$ vs. $Z$, just anchored differently.
 ```
 
 Therefore, nickel's predicted $K_\alpha$ frequency is $1.80\times10^{18}\ \text{Hz}$, lower than copper's because nickel has one fewer proton.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-5
+:label: ex:many-electron-atoms:5
 
 *(Moderate)*
 
 Explain, in terms of the exclusion principle, why the ground-state electron configuration of helium ($1s^2$) is chemically inert, while lithium ($1s^22s^1$) is highly reactive, referring to the energy required to remove the outermost electron in each case.
 :::
 
-:::{solution} ex-many-electron-atoms-5
-:label: sol-many-electron-atoms-5
+:::{solution} ex:many-electron-atoms:5
+:label: sol:many-electron-atoms:5
 :class: dropdown
 
 Helium's $1s$ orbital is full: the exclusion principle prevents a third electron from entering the same lowest-energy state, so removing or rearranging an electron requires a large energy.  Lithium has the closed $1s^2$ core plus one weakly bound $2s$ electron, which can be removed or shared at much lower energy.  Therefore, helium is chemically inert while lithium is reactive because lithium has an accessible unpaired outer electron.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-6
+:label: ex:many-electron-atoms:6
 
 *(Moderate)*
 
 Explain why a three-level or four-level laser scheme requires a metastable intermediate state to sustain a population inversion, rather than pumping directly into the lower lasing level's excited partner state, using the relative decay rates implied by allowed versus forbidden transitions ([Chapter 10](#ch-the-hydrogen-atom)'s selection rule).
 :::
 
-:::{solution} ex-many-electron-atoms-6
-:label: sol-many-electron-atoms-6
+:::{solution} ex:many-electron-atoms:6
+:label: sol:many-electron-atoms:6
 :class: dropdown
 
 Pumping directly to a short-lived allowed-transition level does not build an inversion because that level decays rapidly.  A metastable state has a transition to the lower state that is forbidden or strongly suppressed, so its lifetime is long enough for pumped atoms to accumulate above the lasing transition.  Therefore, metastability is what permits a sustained population inversion in three- and four-level lasers.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-7
+:label: ex:many-electron-atoms:7
 
 *(Moderate)*
 
 Using Slater's rules (the grouping $(1s)(2s,2p)(3s,3p)\ldots$ and the shielding constants $0.35$/same group, $0.85$/one shell lower, $1.00$/two or more shells lower), compute the effective nuclear charge $Z_{\text{eff}}$ felt by a $3s$ electron in magnesium ($Z=12$, configuration $1s^22s^22p^63s^2$). Compare your result to the text's values of $Z_{\text{eff}} = 2.20$ for sodium's $3s$ electron and $Z_{\text{eff}}=6.10$ for chlorine's $3p$ electron, and state whether magnesium's value is consistent with its position between them in the periodic table.
 :::
 
-:::{solution} ex-many-electron-atoms-7
-:label: sol-many-electron-atoms-7
+:::{solution} ex:many-electron-atoms:7
+:label: sol:many-electron-atoms:7
 :class: dropdown
 
 For one magnesium $3s$ electron, the other $3s$ electron shields $0.35$; the eight $n=2$ electrons shield $8(0.85)=6.80$; and the two $1s$ electrons shield $2(1.00)=2.00$.  Thus
@@ -492,7 +492,7 @@ For one magnesium $3s$ electron, the other $3s$ electron shields $0.35$; the eig
 $$S=0.35+6.80+2.00=9.15,\qquad Z_\mathrm{eff}=Z-S=12-9.15=2.85.$$
 
 ```{figure} ../images/ch11-sol-zeff-comparison.svg
-:label: fig:ch11-sol-zeff-comparison
+:label: fig:ch11:sol-zeff-comparison
 :alt: Bar chart of effective nuclear charge for the outer electron of sodium, magnesium, and chlorine, increasing from sodium through magnesium to chlorine.
 
 Slater's-rules $Z_\mathrm{eff}$ increases steadily across the period as protons are added faster than shielding can compensate; magnesium's $2.85$ falls exactly between sodium's and chlorine's.
@@ -502,21 +502,21 @@ Therefore, magnesium's $3s$ electron feels $Z_\mathrm{eff}=2.85$, appropriately 
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-8
+:label: ex:many-electron-atoms:8
 
 *(Moderate)*
 
 Sulfur's first ionization energy ($10.36\ \text{eV}$) is slightly *lower* than phosphorus's ($10.49\ \text{eV}$), even though sulfur has one more proton. Using phosphorus's and sulfur's electron configurations ($[\text{Ne}]\,3s^23p^3$ and $[\text{Ne}]\,3s^23p^4$, respectively) and the exchange-energy argument given in the text for the analogous nitrogen/oxygen dip, explain this reversal.
 :::
 
-:::{solution} ex-many-electron-atoms-8
-:label: sol-many-electron-atoms-8
+:::{solution} ex:many-electron-atoms:8
+:label: sol:many-electron-atoms:8
 :class: dropdown
 
 Phosphorus has $3p^3$, with three parallel electrons in separate orbitals, gaining the stabilization associated with a half-filled subshell.  Sulfur is $3p^4$, so one $p$ orbital contains a pair; the added electron introduces pairing repulsion and reduces that special exchange stabilization.
 
 ```{figure} ../images/ch11-sol-phosphorus-sulfur.svg
-:label: fig:ch11-sol-phosphorus-sulfur
+:label: fig:ch11:sol-phosphorus-sulfur
 :alt: Orbital box diagrams comparing phosphorus 3p cubed, with three singly occupied orbitals, and sulfur 3p to the fourth, with one doubly occupied orbital and two singly occupied, alongside their first ionization energies.
 
 Phosphorus keeps every $3p$ electron unpaired and enjoys the full half-filled-subshell exchange bonus; sulfur's fourth electron must double up, and the resulting pairing repulsion slightly outweighs its extra proton.
@@ -526,15 +526,15 @@ Therefore, sulfur's first ionization energy is slightly lower than phosphorus's 
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-9
+:label: ex:many-electron-atoms:9
 
 *(Moderate)*
 
 Copper's $K_\alpha$ frequency is $f_{\text{Cu}} = 1.94\times10^{18}\ \text{Hz}$ ($Z=29$); molybdenum's measured $K_\alpha$ photon energy is $17.478\ \text{keV}$ ($Z=42$). (a) Using both data points in Moseley's law $\sqrt{f} = a(Z-b)$ (two equations, two unknowns $a$ and $b$), solve for $a$ and $b$, and compare $b$ to the approximate value $b\approx1$ quoted in the text for the $K_\alpha$ line. (b) Use your fitted $a$ and $b$ to predict the $K_\alpha$ photon energy of silver ($Z=47$).
 :::
 
-:::{solution} ex-many-electron-atoms-9
-:label: sol-many-electron-atoms-9
+:::{solution} ex:many-electron-atoms:9
+:label: sol:many-electron-atoms:9
 :class: dropdown
 
 For molybdenum, $f_\mathrm{Mo}=E/h=(17.478\times10^3\ \text{eV})/(4.1357\times10^{-15}\ \text{eV s})=4.226\times10^{18}\ \text{Hz}$.  Subtracting $\sqrt{f}=a(Z-b)$ for Cu and Mo gives
@@ -543,19 +543,19 @@ $$a=\frac{\sqrt{4.226\times10^{18}}-\sqrt{1.94\times10^{18}}}{42-29}=5.10\times1
 
 $$b=29-\frac{\sqrt{1.94\times10^{18}}}{a}=1.68.$$
 
-For silver, $\sqrt f=a(47-b)=2.31\times10^9\ \sqrt{\text{Hz}}$, so $f=5.34\times10^{18}\ \text{Hz}$ and $E=hf=22.1\ \text{keV}$, the point extrapolated in {numref}`Figure %s <fig:ch11-sol-moseley-plot>`.  Therefore, $b\approx1.68$ is of order unity and the fitted law predicts a $22.1\ \text{keV}$ silver $K_\alpha$ photon.
+For silver, $\sqrt f=a(47-b)=2.31\times10^9\ \sqrt{\text{Hz}}$, so $f=5.34\times10^{18}\ \text{Hz}$ and $E=hf=22.1\ \text{keV}$, the point extrapolated in {numref}`Figure %s <fig:ch11:sol-moseley-plot>`.  Therefore, $b\approx1.68$ is of order unity and the fitted law predicts a $22.1\ \text{keV}$ silver $K_\alpha$ photon.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-10
+:label: ex:many-electron-atoms:10
 
 *(Challenging)*
 
 A helium–neon laser emits a continuous beam at $\lambda = 632.8\ \text{nm}$ with an output power of $5.00\ \text{mW}$. (a) Find the energy of a single photon at this wavelength, in eV and in joules. (b) Find the number of photons emitted per second. (c) Explain briefly why this beam, despite its low power compared to an ordinary light bulb, can still be hazardous to the retina, referring to the spatial coherence discussed in the text.
 :::
 
-:::{solution} ex-many-electron-atoms-10
-:label: sol-many-electron-atoms-10
+:::{solution} ex:many-electron-atoms:10
+:label: sol:many-electron-atoms:10
 :class: dropdown
 
 The photon energy is
@@ -566,36 +566,36 @@ The photon rate is $P/E=(5.00\times10^{-3}\ \text{J/s})/(3.14\times10^{-19}\ \te
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-11
+:label: ex:many-electron-atoms:11
 
 *(Challenging)*
 
 In your own words, explain why the Hartree self-consistent field method is "circular" — that is, why the effective potential $V_{\text{eff}}(r)$ needed to solve for an electron's wave function cannot simply be written down in advance — and describe the iterative procedure used to resolve that circularity, including what "self-consistent" means as a stopping criterion.
 :::
 
-:::{solution} ex-many-electron-atoms-11
-:label: sol-many-electron-atoms-11
+:::{solution} ex:many-electron-atoms:11
+:label: sol:many-electron-atoms:11
 :class: dropdown
 
 The electron density determines the screening part of $V_\mathrm{eff}$, but that density is obtained only after solving for the electron wave functions in $V_\mathrm{eff}$ itself.  Hartree's method begins with a trial density, solves the one-electron equations, constructs a new density and potential, and repeats.  Therefore, the method is called self-consistent when an iteration returns the same density and effective potential with no material further change.
 :::
 
 :::{exercise}
-:label: ex-many-electron-atoms-12
+:label: ex:many-electron-atoms:12
 
 *(Challenging)*
 
 Argon ($Z=18$, configuration $[\text{Ne}]\,3s^23p^6$) has a *smaller* atomic radius than the very next element, potassium ($Z=19$, configuration $[\text{Ar}]\,4s^1$), even though potassium has one more proton and one more electron. Using the concepts of principal quantum number $n$ and effective nuclear charge $Z_{\text{eff}}$ developed in this chapter, explain why adding a proton and an electron can *increase* atomic radius in this specific case, when it decreases atomic radius everywhere else within period 3.
 :::
 
-:::{solution} ex-many-electron-atoms-12
-:label: sol-many-electron-atoms-12
+:::{solution} ex:many-electron-atoms:12
+:label: sol:many-electron-atoms:12
 :class: dropdown
 
 Across period 3, added protons raise $Z_\mathrm{eff}$ while electrons stay in the $n=3$ shell, so radii generally decrease.  Potassium starts a new $n=4$ shell: its $4s$ electron is farther out and strongly shielded by the filled argon core.
 
 ```{figure} ../images/ch11-sol-atomic-radius-anomaly.svg
-:label: fig:ch11-sol-atomic-radius-anomaly
+:label: fig:ch11:sol-atomic-radius-anomaly
 :alt: Bar chart of atomic radius across period 3 from sodium to argon, steadily decreasing, followed by a sharp jump up at potassium.
 
 Radius falls steadily as $Z_\mathrm{eff}$ grows across a period, then jumps back up the instant a new principal shell opens at potassium.

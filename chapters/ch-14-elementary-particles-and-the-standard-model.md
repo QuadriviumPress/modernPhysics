@@ -17,8 +17,7 @@ exports:
     chapter: 14
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Classify particles as fermions or bosons and explain the physical distinction.
@@ -32,6 +31,7 @@ By the end of this chapter, you should be able to:
 - Recount the historical "particle zoo" of the 1930s–1960s and explain how the eightfold way and the quark model resolved it.
 - Estimate, quantitatively, why gravitational effects between individual particles are negligible compared with the other fundamental interactions.
 - Identify several of the major open questions at the current frontier of particle physics and cosmology.
+```
 
 ### Introduction
 
@@ -82,10 +82,10 @@ $$
 
 consistent, to within the precision to which either figure is normally quoted, with the ratio of the two relative-strength entries in {numref}`Table %s <tab:ch14-fundamental-interactions>` ($10^{-38}/10^{-2} = 10^{-36}$). Gravity between two individual protons is roughly $36$ orders of magnitude weaker than their mutual electric repulsion — so extreme that no experiment has ever measured the gravitational force between two elementary particles directly; it is simply swamped by every other force present. Gravity dominates only on macroscopic and astronomical scales because mass is exclusively attractive and accumulates without limit (every proton in a star adds to the same gravitational pull), whereas electric charge comes in both signs and ordinary bulk matter is almost perfectly charge-neutral, so the electromagnetic forces of its enormous number of individual charges cancel to a degree gravity's never does. This is also, precisely, why the graviton remains hypothetical in {numref}`Table %s <tab:ch14-fundamental-interactions>`: a force this feeble, acting between single particles, is far beyond the reach of any conceivable particle-physics detector, and quantum gravity remains an unsolved theoretical problem rather than an experimentally accessible one, as the Open Questions section at the end of this chapter discusses further.
 
-Of the four, the weak interaction is the one with no everyday signature to point at — it is too short-ranged to hold anything together and too feeble to push anything around — and its importance is easy to underrate as a result. Its distinction is that it is the only interaction that changes one kind of quark into another, and {numref}`Figure %s <fig:ch14-beta-decay-sim>` is that transformation at work: a neutron ($udd$) becomes a proton ($uud$) by turning a down quark into an up quark, with an electron and an antineutrino carrying off the charge and lepton-number balance. None of the other interactions in {numref}`Table %s <tab:ch14-fundamental-interactions>` can do this. Without it, the proton-proton chain could never take its first step, no hydrogen would ever become helium, and stars would not shine.
+Of the four, the weak interaction is the one with no everyday signature to point at — it is too short-ranged to hold anything together and too feeble to push anything around — and its importance is easy to underrate as a result. Its distinction is that it is the only interaction that changes one kind of quark into another, and {numref}`Figure %s <fig:ch14:beta-decay-sim>` is that transformation at work: a neutron ($udd$) becomes a proton ($uud$) by turning a down quark into an up quark, with an electron and an antineutrino carrying off the charge and lepton-number balance. None of the other interactions in {numref}`Table %s <tab:ch14-fundamental-interactions>` can do this. Without it, the proton-proton chain could never take its first step, no hydrogen would ever become helium, and stars would not shine.
 
 ```{phet} beta-decay
-:label: fig:ch14-beta-decay-sim
+:label: fig:ch14:beta-decay-sim
 
 Beta decay of a single nucleus and of a sample, with the emitted electron and antineutrino shown. The conservation laws cataloged later in this chapter can be read directly off the products: charge, baryon number, and electron lepton number each balance, event by event.
 ```
@@ -101,10 +101,10 @@ Every interaction cataloged in {numref}`Table %s <tab:ch14-fundamental-interacti
 
 The internal boson line is called **virtual**: unlike an external line (an actual incoming or outgoing particle, which must satisfy the energy–momentum relation $E^2=(pc)^2+(mc^2)^2$ of [Chapter 3](#ch-relativistic-dynamics) for its own rest mass), a virtual particle is an internal quantum-mechanical contribution and need not satisfy that relation (it is not an independently observable particle). The often-used language of “borrowing” energy from the energy–time uncertainty principle ([Chapter 7](#ch-wave-properties-of-particles)) is only a heuristic; energy and momentum remain conserved at every vertex. The finite range associated with exchange of a massive boson can be estimated from its Compton wavelength, $\hbar/(mc)$: the massive $W^\pm$ and $Z^0$ ($m_Wc^2 \approx 80.4\ \text{GeV}$) confine the weak interaction to a range of only $\hbar c/(m_Wc^2) \approx (197\ \text{MeV}\cdot\text{fm})/(8.04\times10^4\ \text{MeV}) \approx 2\times10^{-3}\ \text{fm}$ — matching the table's entry to within the precision to which it is normally quoted. The photon is massless and mediates an infinite-range force. The residual strong force between nucleons is instead finite-ranged, dominated at ordinary nuclear distances by exchange of massive mesons such as pions; the gluons themselves are confined and do not produce a freely propagating long-range force between nucleons.
 
-{numref}`Figure %s <fig:ch14-feynman-diagrams>` shows two of the simplest possible diagrams, one for each of two very different interactions.
+{numref}`Figure %s <fig:ch14:feynman-diagrams>` shows two of the simplest possible diagrams, one for each of two very different interactions.
 
 ```{animation} ch14-feynman-diagrams
-:label: fig:ch14-feynman-diagrams
+:label: fig:ch14:feynman-diagrams
 :alt: Two Feynman diagrams, one for electron-electron scattering via photon exchange and one for neutron beta decay via W-boson exchange, with time running upward.
 
 Left: two electrons scatter by exchanging a virtual photon — the same photon whose particle nature was established in [Chapter 6](#ch-particle-properties-of-waves), here playing the role of the electromagnetic force carrier at the vertex level. Right: a neutron decays to a proton by emitting a virtual $W^-$, which itself decays to an electron and an electron antineutrino; the antineutrino's arrow points backward in time, marking it as an antiparticle. Original schematic by the author.
@@ -122,7 +122,7 @@ The generic term for a quark or lepton type — up, down, strange, charm, top, b
 
 #### Worked Example: Reading a Feynman Diagram
 
-Verify, vertex by vertex, that the beta-decay diagram in {numref}`Figure %s <fig:ch14-feynman-diagrams>` conserves charge, baryon number, and lepton number at *each* vertex individually, not merely for the overall reaction $n \to p + e^- + \bar\nu_e$ already checked earlier in this chapter.
+Verify, vertex by vertex, that the beta-decay diagram in {numref}`Figure %s <fig:ch14:feynman-diagrams>` conserves charge, baryon number, and lepton number at *each* vertex individually, not merely for the overall reaction $n \to p + e^- + \bar\nu_e$ already checked earlier in this chapter.
 
 **First vertex** (shown schematically at the nucleon level as $n \to p + W^-$): charge before is $0$ (the neutron); charge after is $Q(p) + Q(W^-) = (+e) + (-e) = 0$. Balanced. Baryon number before is $+1$ ($n$); after, $B(p) = +1$ and $B(W^-)=0$ (the $W$ is a boson, carrying no baryon number), so $B_{\text{after}} = +1$. Balanced. At the underlying quark vertex this is $d\to u+W^-$, with the neutron's other two quarks acting as spectators.
 
@@ -148,7 +148,7 @@ None of the particle content, forces, or conservation laws cataloged in this cha
 
 What comes out of the collision is reconstructed by a **detector**, typically built in concentric layers immediately surrounding the collision point: an inner **tracking** layer, threaded by a magnetic field, records the curved paths of charged particles, whose momentum is read off from the radius of curvature via $p=qBr$ — the same relation used to test $p=\gamma m u$ directly in [Chapter 3](#ch-relativistic-dynamics); beyond that, a **calorimeter** stops most particles outright and measures their energy from the size of the resulting shower of secondary particles; and an outermost layer specifically identifies **muons**, since a muon, carrying no strong-interaction charge and losing energy only slowly, is typically the only charged particle able to punch all the way through the calorimeter's absorbing material. Combining the tracking, calorimetry, and timing information from every layer, for millions of collisions per second, is how a modern detector reconstructs which particles were actually produced in each individual event — the only way any of the particles, decay modes, and conservation laws in this chapter were ever actually established.
 
-The largest such machine ever built is the Large Hadron Collider (**LHC**), operated by CERN outside Geneva: a 27-kilometer circular tunnel in which two counter-circulating proton beams are accelerated to several $\text{TeV}$ each ($1\ \text{TeV} = 10^3\ \text{GeV} = 10^6\ \text{MeV}$) before colliding head-on at four points around the ring, each instrumented with a detector of exactly the layered design just described. Two of those detectors, ATLAS and CMS, are shown mid-construction in {numref}`Figure %s <fig:ch14-atlas-historical>`; it was data from detectors of this kind, sifted from many billions of recorded collisions, that produced the statistically decisive evidence for the Higgs boson announced in 2012 and discussed further below.
+The largest such machine ever built is the Large Hadron Collider (**LHC**), operated by CERN outside Geneva: a 27-kilometer circular tunnel in which two counter-circulating proton beams are accelerated to several $\text{TeV}$ each ($1\ \text{TeV} = 10^3\ \text{GeV} = 10^6\ \text{MeV}$) before colliding head-on at four points around the ring, each instrumented with a detector of exactly the layered design just described. Two of those detectors, ATLAS and CMS, are shown mid-construction in {numref}`Figure %s <fig:ch14:atlas-historical>`; it was data from detectors of this kind, sifted from many billions of recorded collisions, that produced the statistically decisive evidence for the Higgs boson announced in 2012 and discussed further below.
 
 :::{margin}
 Particle physicists routinely quote a particle's rest mass directly in energy units via $E=mc^2$, dropping the "$/c^2$" as understood: "the $W$ boson's mass is $80.4\ \text{GeV}$" and "$m_Wc^2=80.4\ \text{GeV}$," used earlier in this chapter, mean exactly the same thing. Taken to its logical conclusion, this is the field's **natural-unit** convention $c=\hbar=1$, in which mass, momentum, and energy all share a single unit.
@@ -156,7 +156,7 @@ Particle physicists routinely quote a particle's rest mass directly in energy un
 
 ```{figure} ../images/historical-atlas-detector.jpg
 :width: 45%
-:label: fig:ch14-atlas-historical
+:label: fig:ch14:atlas-historical
 :alt: Historical photograph looking down into the ATLAS detector cavern at CERN during its construction, showing the detector's large wheel-shaped toroid magnet structures.
 
 The ATLAS detector at CERN, photographed during construction in February 2007; the detector's wheel-shaped toroid magnets, used to bend and measure the momentum of outgoing muons, are visible at either side. Photograph by Sindre Skrede, 2007; released into the public domain via Wikimedia Commons.
@@ -164,7 +164,7 @@ The ATLAS detector at CERN, photographed during construction in February 2007; t
 
 Not every particle produced in a collision leaves a readily visible signal. A neutrino — carrying no electric charge and feeling only the weak interaction — usually passes through even a large, modern detector's tracking, calorimetry, and muon layers essentially undisturbed, exactly as it passes through the Earth itself. A small fraction do undergo a weak interaction in detector material, and those interactions provide direct event-by-event neutrino detections in dedicated neutrino experiments. In a collider detector, however, an escaping neutrino is usually inferred from missing transverse momentum, much as Pauli inferred the neutrino's existence from the continuous beta-decay energy spectrum ([Chapter 13](#ch-nuclear-physics)), but applied now to *momentum*: because the incoming beams have negligible net transverse momentum, any transverse momentum imbalance among everything the detector *does* see may have been carried away by one or more unseen particles. Detector resolution and unobserved beam remnants can also contribute to the imbalance, so missing transverse momentum is evidence rather than an exact identification by itself.
 
-:::{tip} Self-check
+:::{admonition} Self-check
 If a neutrino escapes unseen, which measured quantity tells you something is missing?
 Why do head-on colliders reach higher center-of-momentum energy than fixed-target machines for the same beam energy?
 :::
@@ -241,10 +241,10 @@ Even with time dilation stretching the muon's lifetime nearly fourfold, one mean
 
 For every lepton and quark there exists a corresponding **antiparticle**, with identical mass and spin but opposite electric charge (and, for quarks, opposite color) — the electron's antiparticle, the positron, was introduced already in [Chapter 6](#ch-particle-properties-of-waves)'s discussion of pair production, and the same particle-antiparticle structure is universal across all Standard Model fermions.
 
-{numref}`Figure %s <fig:ch14-standard-model-chart>` collects everything cataloged so far — three generations apiece of quarks and leptons, plus the gauge bosons of {numref}`Table %s <tab:ch14-fundamental-interactions>` and the Higgs boson introduced later in this chapter — into a single chart of the Standard Model's complete particle content.
+{numref}`Figure %s <fig:ch14:standard-model-chart>` collects everything cataloged so far — three generations apiece of quarks and leptons, plus the gauge bosons of {numref}`Table %s <tab:ch14-fundamental-interactions>` and the Higgs boson introduced later in this chapter — into a single chart of the Standard Model's complete particle content.
 
 ```{figure} ../images/ch14-standard-model-chart.svg
-:label: fig:ch14-standard-model-chart
+:label: fig:ch14:standard-model-chart
 :alt: Grid chart of the Standard Model's fundamental particles: three generations each of up-type quarks, down-type quarks, charged leptons, and neutrinos, plus the photon, gluon, W and Z bosons, and the Higgs boson.
 
 The Standard Model's fundamental particles: three repeating generations of matter fermions (quarks and leptons), plus the force-carrying gauge bosons and the Higgs boson, neither of which come in generations. Original schematic by the author, redrawn independently of the familiar CERN/Wikipedia layout.
@@ -301,7 +301,7 @@ By the 1950s, particle accelerators had overtaken cosmic rays as the primary dis
 The eightfold way's success in predicting the $\Omega^-$ before it was ever observed is not a one-off in the history of physics. [Chapter 11](#ch-many-electron-atoms) recounts how Moseley's law, another purely empirical pattern relating a measured quantity ($\sqrt f$, there; charge and strangeness, here) to an integer index, correctly predicted the existence of three then-undiscovered elements ($Z=43$, $61$, $75$) from gaps in an otherwise orderly sequence. In both cases, an organizing pattern was trusted well before anyone understood *why* it held — the "why" (electron shell structure in one case, quark substructure in the other) came only afterward.
 :::
 
-:::{note} Where the Name "Quark" Came From
+:::{admonition} Where the Name "Quark" Came From
 Gell-Mann's name for the new constituents was borrowed, by his own account, from a nonsense line in James Joyce's *Finnegans Wake* — "Three quarks for Muster Mark!" — which happened to fit neatly with the three quark flavors ($u$, $d$, $s$) known at the time. Zweig, who proposed the same constituents independently and simultaneously, called them "aces" instead; Gell-Mann's name, and his convention of fractional-$e$ electric charges, is the one the entire field still uses today.
 :::
 
@@ -363,12 +363,12 @@ A long-standing puzzle in the Standard Model was that the mathematical framework
 The strength of a given particle's coupling to the Higgs field is not itself predicted by the mechanism — it is a separate, measured number for every fermion and for the $W^\pm$/$Z^0$ bosons — but the *pattern* it produces is a striking, directly testable success: the more strongly a particle couples, the larger its mass, and the Standard Model's heaviest fermion, the top quark ($m_tc^2 \approx 173\ \text{GeV}$, almost the mass of an entire gold nucleus packed into one point particle), has the largest known Yukawa coupling, of order one. The electron, some $300{,}000$ times lighter, couples correspondingly more weakly. The photon's exact masslessness is, in this same language, simply the statement that the photon has no mass-generating coupling to the Higgs field — a consequence of the specific way electroweak symmetry breaking mixes the underlying gauge bosons of the unified electroweak theory into the photon and the $W^\pm$/$Z^0$ observed today, with only the latter three acquiring mass from the mechanism.
 
 :::{warning} The Higgs Field Explains Mass — But Not Most of Your Mass
-It is tempting to read the Higgs mechanism as a complete explanation of why matter has mass, but for ordinary matter it accounts for only a small fraction of it. The Higgs mechanism generates the *fundamental* masses cataloged in {numref}`Figure %s <fig:ch14-standard-model-chart>` — the rest mass of an individual quark or electron, on its own, with nothing else around it. A proton's mass is not simply the sum of its three quarks' Higgs-generated masses: two up quarks and a down quark contribute barely $1\%$ of the proton's $938.3\ \text{MeV}$. The remaining $99\%$ is energy in the quark–gluon field, including confinement and the quarks' relativistic motion, converted to rest mass via $E=mc^2$ exactly as in the nuclear mass defect of [Chapter 13](#ch-nuclear-physics). The Higgs field is why quarks and electrons have mass at all; quantum chromodynamics, not the Higgs field, accounts for almost all of the mass of everyday matter.
+It is tempting to read the Higgs mechanism as a complete explanation of why matter has mass, but for ordinary matter it accounts for only a small fraction of it. The Higgs mechanism generates the *fundamental* masses cataloged in {numref}`Figure %s <fig:ch14:standard-model-chart>` — the rest mass of an individual quark or electron, on its own, with nothing else around it. A proton's mass is not simply the sum of its three quarks' Higgs-generated masses: two up quarks and a down quark contribute barely $1\%$ of the proton's $938.3\ \text{MeV}$. The remaining $99\%$ is energy in the quark–gluon field, including confinement and the quarks' relativistic motion, converted to rest mass via $E=mc^2$ exactly as in the nuclear mass defect of [Chapter 13](#ch-nuclear-physics). The Higgs field is why quarks and electrons have mass at all; quantum chromodynamics, not the Higgs field, accounts for almost all of the mass of everyday matter.
 :::
 
 ```{video} https://www.youtube.com/watch?v=Ztc6QPNUqls
 :video-title: Your Mass is NOT From the Higgs Boson
-:label: fig:ch14-higgs-mass-video
+:label: fig:ch14:higgs-mass-video
 :alt: An explainer distinguishes the small Higgs-generated rest mass of quarks from the much larger contribution of quantum-chromodynamic binding energy to a proton's mass.
 
 The same point as the warning box above, developed further: most of the mass in the room around you is not Higgs mass at all.
@@ -433,30 +433,30 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-1
+:label: ex:elementary-particles-and-the-standard-model:1
 
 *(Straightforward)*
 
 Classify each of the following as a fermion or boson, based on its spin: photon ($s=1$), electron ($s=\tfrac12$), pion ($s=0$), proton ($s=\tfrac12$).
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-1
-:label: sol-elementary-particles-and-the-standard-model-1
+:::{solution} ex:elementary-particles-and-the-standard-model:1
+:label: sol:elementary-particles-and-the-standard-model:1
 :class: dropdown
 
 Particles with integer spin are bosons, while particles with half-integer spin are fermions.  Thus the photon ($s=1$) and pion ($s=0$) are bosons, whereas the electron ($s=\tfrac12$) and proton ($s=\tfrac12$) are fermions.  Therefore, photons and pions obey Bose statistics, while electrons and protons obey Fermi--Dirac statistics.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-2
+:label: ex:elementary-particles-and-the-standard-model:2
 
 *(Straightforward)*
 
 Determine the electric charge of a baryon composed of $uds$ (this particle is the $\Lambda^0$) using the quark charges $+\tfrac23 e$ for $u$, $-\tfrac13 e$ for $d$ and $s$, and check your result against the known charge of the $\Lambda^0$ (zero).
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-2
-:label: sol-elementary-particles-and-the-standard-model-2
+:::{solution} ex:elementary-particles-and-the-standard-model:2
+:label: sol:elementary-particles-and-the-standard-model:2
 :class: dropdown
 
 Adding the constituent-quark charges gives
@@ -467,39 +467,39 @@ Therefore, the $uds$ baryon has charge $0$, in agreement with the neutral charge
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-3
+:label: ex:elementary-particles-and-the-standard-model:3
 
 *(Straightforward)*
 
 Determine whether each proposed reaction conserves charge, baryon number, and lepton number as required, and state which conservation law (if any) forbids the ones that are not allowed: (a) $p \to e^+ + \gamma$, (b) $n \to p + e^- + \bar\nu_e$, (c) $\mu^- \to e^- + \gamma$, (d) $p + p \to p + p + \pi^0$.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-3
-:label: sol-elementary-particles-and-the-standard-model-3
+:::{solution} ex:elementary-particles-and-the-standard-model:3
+:label: sol:elementary-particles-and-the-standard-model:3
 :class: dropdown
 
 For (a), the initial proton has $(Q,B,L)=(+1,+1,0)$, while $e^++\gamma$ has $(+1,0,-1)$; baryon number and lepton number fail, so it is forbidden.  For (b), both sides have $(Q,B,L)=(0,1,0)$, because $e^-$ has $L=+1$ and $\bar\nu_e$ has $L=-1$; it is allowed.  For (c), charge is conserved, but the initial state has $L_\mu=+1$ and the final state has $L_\mu=0$, so it is forbidden at the ordinary tree level (neutrino mixing permits an immeasurably small higher-order rate).  For (d), both sides have $Q=+2$, $B=2$, and $L=0$, so it is allowed if sufficient kinetic energy is supplied.
 
 ```{figure} ../images/ch14-sol-conservation-checklist.svg
-:label: fig:ch14-sol-conservation-checklist
+:label: fig:ch14:sol-conservation-checklist
 :alt: Table of four proposed reactions against charge, baryon number, and lepton number, marked pass or fail, plus a fifth row for the K minus plus p reaction from Problem 8 checked against charge, baryon number, and strangeness.
 
-Reading conservation laws as a pass/fail table: (a) fails on two counts, (c) fails on lepton number alone, and (b), (d), and [Problem 8](#ex-elementary-particles-and-the-standard-model-8)'s reaction pass everything asked of them.
+Reading conservation laws as a pass/fail table: (a) fails on two counts, (c) fails on lepton number alone, and (b), (d), and [Problem 8](#ex:elementary-particles-and-the-standard-model:8)'s reaction pass everything asked of them.
 ```
 
 Therefore, (b) and (d) conserve all listed quantum numbers, whereas (a) violates $B$ and $L$ and (c) violates muon lepton number in the ordinary flavor-conserving approximation.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-4
+:label: ex:elementary-particles-and-the-standard-model:4
 
 *(Straightforward)*
 
-Using the known quark content of the proton ($uud$) and neutron ($udd$), and the quark charges given in [Problem 2](#ex-elementary-particles-and-the-standard-model-2), verify that the proton has charge $+e$ and the neutron has charge $0$.
+Using the known quark content of the proton ($uud$) and neutron ($udd$), and the quark charges given in [Problem 2](#ex:elementary-particles-and-the-standard-model:2), verify that the proton has charge $+e$ and the neutron has charge $0$.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-4
-:label: sol-elementary-particles-and-the-standard-model-4
+:::{solution} ex:elementary-particles-and-the-standard-model:4
+:label: sol:elementary-particles-and-the-standard-model:4
 :class: dropdown
 
 For a proton, $Q_{uud}=\tfrac23e+\tfrac23e-\tfrac13e=+e$.  For a neutron,
@@ -510,45 +510,45 @@ Therefore, quark charges give the observed proton charge $+e$ and neutron charge
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-5
+:label: ex:elementary-particles-and-the-standard-model:5
 
 *(Moderate)*
 
 The muon decays via $\mu^- \to e^- + \bar\nu_e + \nu_\mu$. Explain, using lepton-number conservation applied separately to the electron-generation number $L_e$ and muon-generation number $L_\mu$, why the decay $\mu^- \to e^- + \gamma$ alone (without the two neutrinos) is forbidden at the ordinary tree level, even though it conserves charge, energy, and momentum.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-5
-:label: sol-elementary-particles-and-the-standard-model-5
+:::{solution} ex:elementary-particles-and-the-standard-model:5
+:label: sol:elementary-particles-and-the-standard-model:5
 :class: dropdown
 
 Initially, $\mu^-$ has $L_e=0$ and $L_\mu=+1$.  In $\mu^-\to e^-+\gamma$, the final electron has $L_e=+1$ and $L_\mu=0$, while the photon has both numbers zero.  The proposed final state therefore changes both generation numbers and is forbidden at the ordinary tree level.  In the observed decay, $\bar\nu_e$ supplies $L_e=-1$ and $\nu_\mu$ supplies $L_\mu=+1$, so each total is restored at the decay vertices.  Neutrino masses and mixing make $\mu^-\to e^-+\gamma$ technically possible beyond this approximation, but its predicted rate is so tiny that it has not been observed.  Thus the neutrinos are required for the ordinary, flavor-conserving muon decay.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-6
+:label: ex:elementary-particles-and-the-standard-model:6
 
 *(Moderate)*
 
 Explain, in your own words, why quark confinement means that the constituent quarks of a proton can never be observed as free, isolated particles no matter how much energy is used to try to separate them, and contrast this with the behavior of the electromagnetic force between two separated electric charges, which weakens (rather than growing) with increasing separation.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-6
-:label: sol-elementary-particles-and-the-standard-model-6
+:::{solution} ex:elementary-particles-and-the-standard-model:6
+:label: sol:elementary-particles-and-the-standard-model:6
 :class: dropdown
 
 Separating colored quarks stores increasing energy in the strong-force field between them.  Before an isolated quark can emerge, the stored energy is sufficient to create a quark--antiquark pair, which forms new color-neutral hadrons instead.  By contrast, the electromagnetic force between charges decreases approximately as $1/r^2$, so separating charges requires progressively less additional force.  Therefore, quark confinement produces only color-neutral particles, whereas electric charges can be isolated.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-7
+:label: ex:elementary-particles-and-the-standard-model:7
 
 *(Moderate)*
 
-The $K^-$ meson has quark content $K^- = \bar u s$. (a) Using the quark charges given in [Problem 2](#ex-elementary-particles-and-the-standard-model-2) and the rule that an antiquark carries the opposite charge of its quark, find the electric charge of $K^-$. (b) Find its strangeness. (c) Explain why your results show that $K^-$ is the antiparticle of the $K^+$ found in the worked example on kaon quark content, and state the general rule (in terms of charge and strangeness) that a particle and its antiparticle must always satisfy.
+The $K^-$ meson has quark content $K^- = \bar u s$. (a) Using the quark charges given in [Problem 2](#ex:elementary-particles-and-the-standard-model:2) and the rule that an antiquark carries the opposite charge of its quark, find the electric charge of $K^-$. (b) Find its strangeness. (c) Explain why your results show that $K^-$ is the antiparticle of the $K^+$ found in the worked example on kaon quark content, and state the general rule (in terms of charge and strangeness) that a particle and its antiparticle must always satisfy.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-7
-:label: sol-elementary-particles-and-the-standard-model-7
+:::{solution} ex:elementary-particles-and-the-standard-model:7
+:label: sol:elementary-particles-and-the-standard-model:7
 :class: dropdown
 
 An anti-up quark has charge $-\tfrac23e$, and an $s$ quark has charge $-\tfrac13e$, so
@@ -558,7 +558,7 @@ $$Q_{\bar us}=-\frac23e-\frac13e=-e.$$
 The $s$ quark has strangeness $S=-1$, so $K^-$ has $S=-1$.  The antiparticle $K^+$ has the opposite values, $Q=+e$ and $S=+1$.
 
 ```{figure} ../images/ch14-sol-kaon-antiparticle.svg
-:label: fig:ch14-sol-kaon-antiparticle
+:label: fig:ch14:sol-kaon-antiparticle
 :alt: K minus and K plus shown side by side with their quark content, charge, and strangeness, connected by a double arrow labeled antiparticles: opposite Q, opposite S.
 
 Every additive quantum number a particle carries — not just charge — reverses sign for its antiparticle; $K^-$ and $K^+$ show this for both $Q$ and $S$ at once.
@@ -568,54 +568,54 @@ Therefore, $K^-$ is the antiparticle of $K^+$ because antiparticles have opposit
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-8
+:label: ex:elementary-particles-and-the-standard-model:8
 
 *(Moderate)*
 
 Determine whether the reaction $K^- + p \to \Lambda^0 + \pi^0$ conserves charge, baryon number, and strangeness, and state whether it can proceed via the strong interaction, the weak interaction, or neither.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-8
-:label: sol-elementary-particles-and-the-standard-model-8
+:::{solution} ex:elementary-particles-and-the-standard-model:8
+:label: sol:elementary-particles-and-the-standard-model:8
 :class: dropdown
 
-Initially $K^-+p$ has $Q=-1+1=0$, $B=0+1=1$, and $S=-1+0=-1$.  Finally $\Lambda^0+\pi^0$ has $Q=0+0=0$, $B=1+0=1$, and $S=-1+0=-1$, the bottom row of {numref}`Figure %s <fig:ch14-sol-conservation-checklist>`.  Therefore, charge, baryon number, and strangeness are all conserved, so the reaction can proceed through the strong interaction.
+Initially $K^-+p$ has $Q=-1+1=0$, $B=0+1=1$, and $S=-1+0=-1$.  Finally $\Lambda^0+\pi^0$ has $Q=0+0=0$, $B=1+0=1$, and $S=-1+0=-1$, the bottom row of {numref}`Figure %s <fig:ch14:sol-conservation-checklist>`.  Therefore, charge, baryon number, and strangeness are all conserved, so the reaction can proceed through the strong interaction.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-9
+:label: ex:elementary-particles-and-the-standard-model:9
 
 *(Challenging)*
 
-The muon decays via $\mu^- \to e^- + \bar\nu_e + \nu_\mu$ ([Chapter 2](#ch-special-relativity)), and, like neutron beta decay, this proceeds by $\mu^-$ emitting a virtual $W^-$ and converting directly into $\nu_\mu$ at one vertex, with the $W^-$ then decaying to $e^- + \bar\nu_e$ at a second vertex. Sketch this two-vertex diagram in the style of {numref}`Figure %s <fig:ch14-feynman-diagrams>`, and verify explicitly that electric charge and each generation's lepton number ($L_e$ and $L_\mu$ separately) balance at *each* vertex individually, following the method of the worked example on reading a Feynman diagram.
+The muon decays via $\mu^- \to e^- + \bar\nu_e + \nu_\mu$ ([Chapter 2](#ch-special-relativity)), and, like neutron beta decay, this proceeds by $\mu^-$ emitting a virtual $W^-$ and converting directly into $\nu_\mu$ at one vertex, with the $W^-$ then decaying to $e^- + \bar\nu_e$ at a second vertex. Sketch this two-vertex diagram in the style of {numref}`Figure %s <fig:ch14:feynman-diagrams>`, and verify explicitly that electric charge and each generation's lepton number ($L_e$ and $L_\mu$ separately) balance at *each* vertex individually, following the method of the worked example on reading a Feynman diagram.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-9
-:label: sol-elementary-particles-and-the-standard-model-9
+:::{solution} ex:elementary-particles-and-the-standard-model:9
+:label: sol:elementary-particles-and-the-standard-model:9
 :class: dropdown
 
 Draw an incoming $\mu^-$ line ending at a vertex that emits an outgoing $\nu_\mu$ line and a virtual $W^-$ line; the $W^-$ line ends at a second vertex from which outgoing $e^-$ and $\bar\nu_e$ lines emerge.  At the first vertex, $Q:-1=0+(-1)$ and $L_\mu:+1=+1+0$.  At the second, $Q:-1=-1+0$ and $L_e:0=+1+(-1)$.  All unmentioned generation numbers are zero on both sides.
 
 ```{figure} ../images/ch14-sol-muon-decay-feynman.svg
-:label: fig:ch14-sol-muon-decay-feynman
+:label: fig:ch14:sol-muon-decay-feynman
 :alt: Feynman diagram for muon decay with time running upward, an incoming mu minus turning into an outgoing nu mu at the first vertex, emitting a virtual W minus that decays at a second vertex into an outgoing electron and an outgoing antineutrino.
 
-Drawn in the same style as {numref}`Figure %s <fig:ch14-feynman-diagrams>`: the $\mu^-$ converts to $\nu_\mu$ at vertex 1 while emitting a virtual $W^-$, which decays to $e^-+\bar\nu_e$ at vertex 2 — charge and each generation's lepton number balance separately at both vertices.
+Drawn in the same style as {numref}`Figure %s <fig:ch14:feynman-diagrams>`: the $\mu^-$ converts to $\nu_\mu$ at vertex 1 while emitting a virtual $W^-$, which decays to $e^-+\bar\nu_e$ at vertex 2 — charge and each generation's lepton number balance separately at both vertices.
 ```
 
 Therefore, each vertex separately conserves charge and the electron and muon lepton numbers.
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-10
+:label: ex:elementary-particles-and-the-standard-model:10
 
 *(Challenging)*
 
 A second muon beam is produced with total energy $E = 1.20\ \text{GeV}$ (using $m_\mu c^2 = 105.7\ \text{MeV}$ and proper mean lifetime $\tau_0 = 2.20\ \mu\text{s}$, as in the worked example on muon decay length). Find (a) $\gamma$, (b) $\beta$, and (c) the mean decay length of this beam in the lab frame. Compare your answer to the $2.4\ \text{km}$ found in the worked example, and explain the direction of the difference in terms of $\gamma$.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-10
-:label: sol-elementary-particles-and-the-standard-model-10
+:::{solution} ex:elementary-particles-and-the-standard-model:10
+:label: sol:elementary-particles-and-the-standard-model:10
 :class: dropdown
 
 Convert the total energy to $1200\ \text{MeV}$.  Then
@@ -629,7 +629,7 @@ The mean lab lifetime is $\gamma\tau_0=(11.35)(2.20\ \mu\text{s})=25.0\ \mu\text
 $$\ell=\beta c\gamma\tau_0=(0.9961)(3.00\times10^8\ \text{m/s})(25.0\times10^{-6}\ \text{s})=7.47\times10^3\ \text{m}.$$
 
 ```{figure} ../images/ch14-sol-muon-decay-length.svg
-:label: fig:ch14-sol-muon-decay-length
+:label: fig:ch14:sol-muon-decay-length
 :alt: Mean muon decay length versus total beam energy, rising smoothly, with the worked example's 2.4 kilometer point and this problem's 7.47 kilometer point both marked on the curve.
 
 Both beams sit on the same $\beta c\gamma\tau_0$ curve; this problem's higher energy gives a larger $\gamma$ and a correspondingly longer mean decay length.
@@ -639,15 +639,15 @@ Therefore, this beam has $\gamma=11.35$, $\beta=0.9961$, and a mean decay length
 :::
 
 :::{exercise}
-:label: ex-elementary-particles-and-the-standard-model-11
+:label: ex:elementary-particles-and-the-standard-model:11
 
 *(Challenging)*
 
 Repeat the gravitational-versus-electromagnetic force-ratio calculation of the worked example in "The Four Fundamental Interactions," but for two electrons instead of two protons (using $m_e = 9.109\times10^{-31}\ \text{kg}$ in place of $m_p$, with $G$, $k$, and $e$ unchanged). Explain, in terms of the formula for the ratio, why the result is so much smaller than the two-proton ratio even though an electron and a proton carry exactly the same magnitude of electric charge.
 :::
 
-:::{solution} ex-elementary-particles-and-the-standard-model-11
-:label: sol-elementary-particles-and-the-standard-model-11
+:::{solution} ex:elementary-particles-and-the-standard-model:11
+:label: sol:elementary-particles-and-the-standard-model:11
 :class: dropdown
 
 For two identical particles, the force ratio is $F_G/F_E=Gm^2/(ke^2)$.  For electrons,
@@ -655,7 +655,7 @@ For two identical particles, the force ratio is $F_G/F_E=Gm^2/(ke^2)$.  For elec
 $$\frac{F_G}{F_E}=\frac{(6.674\times10^{-11}\ \text{N m}^2\! /\text{kg}^2)(9.109\times10^{-31}\ \text{kg})^2}{(8.988\times10^9\ \text{N m}^2\! /\text{C}^2)(1.602\times10^{-19}\ \text{C})^2}=2.4\times10^{-43}.$$
 
 ```{figure} ../images/ch14-sol-gravity-em-ratio.svg
-:label: fig:ch14-sol-gravity-em-ratio
+:label: fig:ch14:sol-gravity-em-ratio
 :alt: Log-scale bar chart comparing the gravity-to-electromagnetism force ratio for two protons and two electrons, with the electron ratio about six orders of magnitude smaller.
 
 Same formula, same charge magnitude, but $m_e/m_p\approx1/1836$ enters squared: the electron ratio is smaller by roughly $(1836)^2\approx3.4\times10^6$.

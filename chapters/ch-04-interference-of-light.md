@@ -17,8 +17,7 @@ exports:
     chapter: 4
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Describe light as an electromagnetic wave, relate its wavelength, frequency, and speed, and explain why detectors measure time-averaged intensity rather than the instantaneous field.
@@ -31,6 +30,7 @@ By the end of this chapter, you should be able to:
 - Generalize the phasor method to $N$ equally spaced, idealized slits, and explain why the principal maxima sharpen as $1/N$ and brighten as $N^2$.
 - Apply the thin-film interference conditions, correctly counting the $\pi$ phase shift on reflection from a higher-index medium, to soap films, antireflection coatings, air wedges, and Newton's rings.
 - Describe the operation of the Michelson interferometer, convert a mirror displacement into a fringe count, and connect the instrument to the Michelson–Morley experiment of [Chapter 1](#ch-need-for-relativity).
+```
 
 ### Introduction
 
@@ -90,10 +90,10 @@ $$
 
 A phase advance is $2\pi$ per wavelength, so the phase accumulated over a physical distance $d$ in a medium of index $n$ is $(2\pi/\lambda)\,nd$ with $\lambda$ the *vacuum* wavelength. This idea reappears in the thin-film section and again in the Michelson interferometer, and it is the reason the thin-film formulas below carry a factor of $n$.
 
-The picture behind all of this — a transverse electric field, a magnetic field perpendicular to it, and both perpendicular to the direction of travel — is drawn in three dimensions and set in motion in {numref}`Figure %s <fig:ch04-em-wave-sim>`. It is also the place to see what the phase constant $\varphi_0$ and the amplitude $E_0$ actually do, and what it means for a wave to be polarized: a direction of oscillation that plays no part in this chapter, where all the interfering beams share one, but that becomes the whole subject once a filter is put in the beam.
+The picture behind all of this — a transverse electric field, a magnetic field perpendicular to it, and both perpendicular to the direction of travel — is drawn in three dimensions and set in motion in {numref}`Figure %s <fig:ch04:em-wave-sim>`. It is also the place to see what the phase constant $\varphi_0$ and the amplitude $E_0$ actually do, and what it means for a wave to be polarized: a direction of oscillation that plays no part in this chapter, where all the interfering beams share one, but that becomes the whole subject once a filter is put in the beam.
 
 ```{openlyceum} LightPropagation
-:label: fig:ch04-em-wave-sim
+:label: fig:ch04:em-wave-sim
 
 A monochromatic electromagnetic wave with its electric and magnetic fields drawn perpendicular to each other and to the direction of propagation. Later screens send the wave through polarizers and birefringent plates, where two components of one wave are given different optical paths — the same mechanism as the thin films of this chapter, applied to polarization rather than to geometry.
 ```
@@ -124,10 +124,10 @@ The practical lesson is simple: to see interference and diffraction, build apert
 
 **Huygens's principle** (1678) states that *every point on a wavefront may be treated as a source of secondary spherical wavelets, spreading out at the wave's speed; the wavefront at a later time is the envelope — the surface tangent to all of these wavelets.*
 
-This is a purely geometrical recipe, proposed nearly two centuries before Maxwell's electromagnetic theory existed, and it is remarkably powerful. Applied to a plane wave in open space ({numref}`Figure %s <fig:ch04-huygens>`, panel a) it simply regenerates a plane wave, which is the least it must do. Applied at an interface it reproduces the laws of reflection and refraction. And applied at an aperture it makes a prediction that the ray picture cannot: the wavelets emitted near the edges have no neighbors to cancel their sideways spread, so the wave must bend into the geometric shadow. How much it bends depends, as the scaling argument above requires, on $\lambda/a$ (panels b and c).
+This is a purely geometrical recipe, proposed nearly two centuries before Maxwell's electromagnetic theory existed, and it is remarkably powerful. Applied to a plane wave in open space ({numref}`Figure %s <fig:ch04:huygens>`, panel a) it simply regenerates a plane wave, which is the least it must do. Applied at an interface it reproduces the laws of reflection and refraction. And applied at an aperture it makes a prediction that the ray picture cannot: the wavelets emitted near the edges have no neighbors to cancel their sideways spread, so the wave must bend into the geometric shadow. How much it bends depends, as the scaling argument above requires, on $\lambda/a$ (panels b and c).
 
 ```{animation} ch04-huygens-principle
-:label: fig:ch04-huygens
+:label: fig:ch04:huygens
 :alt: Three panels showing Huygens wavelets rebuilding a plane wavefront, a wide aperture where only the edges bend, and a narrow aperture where the transmitted wave spreads in all directions.
 
 Huygens's construction. (a) Each point of a wavefront emits a spherical wavelet; the envelope of the wavelets is the wavefront an instant later. (b) At an aperture much wider than a wavelength, the wavelets in the middle rebuild a flat wavefront and only the edges bend, so the beam looks like a ray. (c) When the aperture is comparable to a wavelength, a single wavelet survives and the transmitted wave spreads over the whole region beyond the slit. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -167,7 +167,7 @@ Every interference problem in this chapter is solved by totaling these three con
 
 ```{animation} ch03-path-difference
 :figure: /images/ch04-path-to-phase.svg
-:label: fig:ch04-path-to-phase
+:label: fig:ch04:path-to-phase
 :alt: Two coherent sources send waves to a moving detector while a graph tracks intensity against path difference in wavelengths, alternating between constructive maxima at integers and destructive minima at half-integers.
 
 Move the detector across the field and watch geometry turn continuously into phase. Each whole-wavelength change in path difference returns the waves to constructive interference; each half-wavelength puts them in opposition. The same sweep becomes the bright and dark bands on Young's screen.
@@ -191,10 +191,10 @@ Now suppose the whole region between the sources and that point is filled with w
 
 ### Young's Double-Slit Experiment
 
-Young's arrangement is shown in {numref}`Figure %s <fig:ch04-double-slit>`. Light from a source passes first through a *single* narrow slit, then through *two* narrow slits separated by a distance $d$, and finally falls on a screen a distance $L$ away.
+Young's arrangement is shown in {numref}`Figure %s <fig:ch04:double-slit>`. Light from a source passes first through a *single* narrow slit, then through *two* narrow slits separated by a distance $d$, and finally falls on a screen a distance $L$ away.
 
 ```{figure} ../images/ch04-double-slit-geometry.svg
-:label: fig:ch04-double-slit
+:label: fig:ch04:double-slit
 :alt: Left panel, the full double-slit apparatus with source, single slit, double slit, and fringed screen. Right panel, a magnified triangle showing the path difference d sine theta between two effectively parallel rays.
 
 Young's double-slit experiment. (a) The first slit produces a single wavefront that illuminates both of the second pair, so $S_1$ and $S_2$ act as coherent sources. (b) For $L \gg d$ the two rays reaching a distant point are effectively parallel, and the ray from $S_2$ travels an extra distance $\Delta r = d\sin\theta$. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -202,7 +202,7 @@ Young's double-slit experiment. (a) The first slit produces a single wavefront t
 
 ```{video} https://www.youtube.com/watch?v=Iuv6hY6zsd0
 :video-title: The Original Double Slit Experiment
-:label: fig:ch04-double-slit-video
+:label: fig:ch04:double-slit-video
 :alt: A demonstration recreates Young's original double-slit apparatus and asks passersby what they think light is made of.
 
 A recreation of Young's original apparatus, framed around the same wave-versus-particle question this chapter answers — and that [Chapter 7](#ch-wave-properties-of-particles) reopens for matter itself.
@@ -210,13 +210,13 @@ A recreation of Young's original apparatus, framed around the same wave-versus-p
 
 The first slit is not decoration. Its job is to guarantee that a single wavefront reaches both of the following slits, so that whatever the source does — however erratically it flickers — it does the same thing at $S_1$ and at $S_2$ at the same moment. The two slits then behave as **coherent** sources with a fixed phase relationship. Without that first slit, different parts of an extended source illuminate the two slits independently, and the pattern washes out. (The coherence section below makes this precise; a modern laser has enough built-in coherence that the first slit can be omitted, which is why the classroom demonstration looks so much easier than Young's original.)
 
-:::{note}
-Young's actual 1801–1803 experiments looked little like the tidy two-slit diagram of {numref}`Figure %s <fig:ch04-double-slit>`. He first produced two coherent beams by letting sunlight through a single pinhole fall on the two edges of a thin card held edge-on in the beam, and only later described the equivalent double-slit arrangement in print. Manufacturing two slits narrow and close enough to show clean fringes was, at the time, a serious feat of craftsmanship; Augustin-Jean Fresnel, extending the work a decade later, devised alternative ways to split a single wavefront — his double mirror, and his biprism, a single piece of glass ground into two shallow prisms back to back — that avoided a fragile double slit altogether while producing exactly the same fringe pattern. The physics is identical in all three arrangements: what matters is only that two coherent virtual sources end up separated by a controllable distance $d$.
+:::{admonition} Historical context
+Young's actual 1801–1803 experiments looked little like the tidy two-slit diagram of {numref}`Figure %s <fig:ch04:double-slit>`. He first produced two coherent beams by letting sunlight through a single pinhole fall on the two edges of a thin card held edge-on in the beam, and only later described the equivalent double-slit arrangement in print. Manufacturing two slits narrow and close enough to show clean fringes was, at the time, a serious feat of craftsmanship; Augustin-Jean Fresnel, extending the work a decade later, devised alternative ways to split a single wavefront — his double mirror, and his biprism, a single piece of glass ground into two shallow prisms back to back — that avoided a fragile double slit altogether while producing exactly the same fringe pattern. The physics is identical in all three arrangements: what matters is only that two coherent virtual sources end up separated by a controllable distance $d$.
 :::
 
 #### The Path Difference
 
-Consider a point $P$ on the screen, at angle $\theta$ from the central axis. Light reaching $P$ from $S_2$ has traveled farther than light from $S_1$. Because $L \gg d$ in any practical apparatus — $d$ is tens of micrometers, $L$ is a meter or more — the two rays heading for $P$ are very nearly parallel, and the geometry collapses to the small right triangle of {numref}`Figure %s(b) <fig:ch04-double-slit>`: drop a perpendicular from $S_1$ onto the ray from $S_2$, and the extra leg is
+Consider a point $P$ on the screen, at angle $\theta$ from the central axis. Light reaching $P$ from $S_2$ has traveled farther than light from $S_1$. Because $L \gg d$ in any practical apparatus — $d$ is tens of micrometers, $L$ is a meter or more — the two rays heading for $P$ are very nearly parallel, and the geometry collapses to the small right triangle of {numref}`Figure %s(b) <fig:ch04:double-slit>`: drop a perpendicular from $S_1$ onto the ray from $S_2$, and the extra leg is
 
 $$
 \Delta r = d\sin\theta .
@@ -254,11 +254,11 @@ Three features of this result deserve comment. First, measuring $\Delta y$, $L$,
 Before using $\Delta y = \lambda L/d$, check the approximation numerically rather than by eye: compute $d/L$ and confirm it is small (a few times $10^{-4}$ or smaller is typical for a tabletop double slit), and check that the order $m$ of interest keeps $\sin\theta = m\lambda/d$ well under $1$. Both conditions hold comfortably in every worked example below, but a request for a high-order fringe, or an unusually large $d/L$, can push $\sin\theta$ far enough from $\theta$ that only the exact condition $d\sin\theta = m\lambda$ remains trustworthy.
 :::
 
-The reciprocal relationship in $\Delta y = \lambda L/d$ is easy to state and easy to get backwards, so it is worth watching it happen. In {numref}`Figure %s <fig:ch04-double-slit-sim>` the slit separation is a slider and the pattern responds live: closing the slits together spreads the fringes apart, and raising the frequency — shortening $\lambda$ — packs them closer. The simulation runs the same geometry with water waves, sound, and light, which is a useful reminder that nothing in the derivation used any property of light beyond its being a wave with a wavelength.
+The reciprocal relationship in $\Delta y = \lambda L/d$ is easy to state and easy to get backwards, so it is worth watching it happen. In {numref}`Figure %s <fig:ch04:double-slit-sim>` the slit separation is a slider and the pattern responds live: closing the slits together spreads the fringes apart, and raising the frequency — shortening $\lambda$ — packs them closer. The simulation runs the same geometry with water waves, sound, and light, which is a useful reminder that nothing in the derivation used any property of light beyond its being a wave with a wavelength.
 
 ```{phet} wave-interference
 :screen: 3
-:label: fig:ch04-double-slit-sim
+:label: fig:ch04:double-slit-sim
 
 Young's geometry with the slit separation, the slit width, and the wavelength under direct control. Switch between one slit and two: with one slit open the screen still shows structure, which is the diffraction of [Chapter 5](#ch-diffraction-of-light) intruding on the idealization used here, where the slits are treated as point sources.
 ```
@@ -321,10 +321,10 @@ The pattern contracts by the factor $n$. This is a genuinely useful check on und
 
 Young's experiment works only because both slits are carved out of the *same* wavefront, so the light leaving them keeps a fixed phase relationship. Try the experiment with two separate light bulbs and you see nothing but a uniformly lit screen. The reason is not that light bulbs are dim; it is that they are **incoherent**.
 
-An ordinary thermal source — a filament, a flame, a fluorescent tube — emits light as an enormous number of independent atomic events. Each excited atom radiates a short burst, a **wave train** lasting perhaps $10^{-8}\ \text{s}$, and the next atom to radiate does so with no memory of the phase of the last. What emerges is therefore a chain of wave trains whose phase jumps randomly every few nanoseconds, as sketched in {numref}`Figure %s <fig:ch04-coherence>`.
+An ordinary thermal source — a filament, a flame, a fluorescent tube — emits light as an enormous number of independent atomic events. Each excited atom radiates a short burst, a **wave train** lasting perhaps $10^{-8}\ \text{s}$, and the next atom to radiate does so with no memory of the phase of the last. What emerges is therefore a chain of wave trains whose phase jumps randomly every few nanoseconds, as sketched in {numref}`Figure %s <fig:ch04:coherence>`.
 
 ```{figure} ../images/ch04-coherence.svg
-:label: fig:ch04-coherence
+:label: fig:ch04:coherence
 :alt: Top, an unbroken sinusoid representing a perfectly coherent source. Bottom, a sinusoid whose phase jumps abruptly at regular intervals, representing a real source emitting short wave trains.
 
 Coherence. An ideal source (top) maintains a predictable phase indefinitely. A real thermal source (bottom) emits short wave trains whose phase resets at random every coherence time $\tau_c$; any interference pattern formed by one train is replaced by a differently positioned pattern from the next, far faster than a detector can follow. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -395,7 +395,7 @@ The conditions derived so far locate the bright and dark fringes but say nothing
 Because both waves have the same frequency, their relative phase does not change with time; only their common phase does. Represent each wave by a vector (a phasor) whose length is the wave's amplitude and whose direction gives its phase. The whole diagram rotates rigidly at the optical frequency, so we may freeze it at any instant; adding the waves is then just adding the vectors, and the length of the resultant vector is the amplitude of the combined wave.
 
 ```{animation} ch04-phasors
-:label: fig:ch04-phasors
+:label: fig:ch04:phasors
 :alt: Panel a, two equal phasors at angle phi with their resultant. Panel b, six phasors in a straight line for phase zero. Panel c, six phasors forming a closed hexagon.
 
 Phasor addition. (a) Two equal phasors separated by $\phi$ form an isosceles triangle whose base is the resultant, $E = 2E_0\cos(\phi/2)$. (b) With $N$ slits and $\phi = 0$ all the phasors line up, giving $E = NE_0$ and hence $I = N^2I_1$. (c) When $\phi = 2\pi/N$ the chain closes on itself and the resultant vanishes — the first zero, at only $1/N$ of the way to the next principal maximum. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -409,7 +409,7 @@ $$
 \phi = \frac{2\pi}{\lambda}\,d\sin\theta .
 $$
 
-They form an isosceles triangle ({numref}`Figure %s(a) <fig:ch04-phasors>`). The resultant bisects the angle between them, and dropping a perpendicular gives immediately
+They form an isosceles triangle ({numref}`Figure %s(a) <fig:ch04:phasors>`). The resultant bisects the angle between them, and dropping a perpendicular gives immediately
 
 $$
 E = 2E_0\cos\!\left(\frac{\phi}{2}\right).
@@ -421,10 +421,10 @@ $$
 I(\theta) = 4I_1\cos^2\!\left(\frac{\phi}{2}\right) = I_0\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right), \qquad I_0 \equiv 4I_1 .
 $$
 
-The result is plotted in {numref}`Figure %s <fig:ch04-two-slit-intensity>`. It reproduces everything derived earlier — $I = I_0$ whenever $d\sin\theta = m\lambda$, and $I = 0$ whenever $d\sin\theta = (m+\frac12)\lambda$ — and now fills in the smooth $\cos^2$ variation between.
+The result is plotted in {numref}`Figure %s <fig:ch04:two-slit-intensity>`. It reproduces everything derived earlier — $I = I_0$ whenever $d\sin\theta = m\lambda$, and $I = 0$ whenever $d\sin\theta = (m+\frac12)\lambda$ — and now fills in the smooth $\cos^2$ variation between.
 
 ```{figure} ../images/ch04-two-slit-intensity.svg
-:label: fig:ch04-two-slit-intensity
+:label: fig:ch04:two-slit-intensity
 :alt: A cosine-squared intensity curve versus path difference in wavelengths, with orders m labeled at the maxima, and a strip above showing the corresponding bright and dark fringes.
 
 Two-slit intensity, $I = I_0\cos^2(\pi d\sin\theta/\lambda)$, with the corresponding fringe pattern above. All the maxima have the same height and the fringes are evenly spaced — a signature of ideal, infinitesimally narrow slits. Real slits impose the envelope derived in [Chapter 5](#ch-diffraction-of-light). Generated with matplotlib; see `scripts/figures/`.
@@ -472,7 +472,7 @@ Add a third identical slit, equally spaced. What changes?
 
 The principal maxima do not move. At $d\sin\theta = m\lambda$, *every* slit is in step with every other, so all three phasors point the same way, the resultant is $3E_0$, and the intensity is $9I_1$. Adding slits at the same spacing can never shift these directions; it just adds more phasors to an already aligned stack.
 
-What changes is where the *first zero* falls. With two slits, the resultant vanishes when the second phasor is antiparallel to the first: $\phi = \pi$. With three slits, the three phasors close into an equilateral triangle — and hence sum to zero — as soon as $\phi = 2\pi/3$, well before $\phi$ reaches $\pi$. The maximum has become narrower. With $N$ slits, the chain closes into a regular $N$-gon at $\phi = 2\pi/N$ ({numref}`Figure %s(c) <fig:ch04-phasors>`), so the first zero sits only $1/N$ of the way to the next principal maximum.
+What changes is where the *first zero* falls. With two slits, the resultant vanishes when the second phasor is antiparallel to the first: $\phi = \pi$. With three slits, the three phasors close into an equilateral triangle — and hence sum to zero — as soon as $\phi = 2\pi/3$, well before $\phi$ reaches $\pi$. The maximum has become narrower. With $N$ slits, the chain closes into a regular $N$-gon at $\phi = 2\pi/N$ ({numref}`Figure %s(c) <fig:ch04:phasors>`), so the first zero sits only $1/N$ of the way to the next principal maximum.
 
 Summing the general chain is a geometric series. Writing each successive phasor as the previous one multiplied by $e^{i\phi}$, the total field is $E_0(1 + e^{i\phi} + e^{2i\phi} + \cdots + e^{i(N-1)\phi})$, whose magnitude works out to $E_0\,|\sin(N\phi/2)/\sin(\phi/2)|$. Squaring gives the **$N$-slit intensity pattern**
 
@@ -510,14 +510,14 @@ $$
 exactly the result quoted in the main text. Squaring gives the $N$-slit intensity formula, and setting $N = 2$ recovers the two-slit result via the identity $\sin\phi = 2\sin(\phi/2)\cos(\phi/2)$.
 :::
 
-{numref}`Figure %s <fig:ch04-n-slit>` collects the consequences:
+{numref}`Figure %s <fig:ch04:n-slit>` collects the consequences:
 
 - **Principal maxima** occur wherever $\phi$ is a multiple of $2\pi$, that is $d\sin\theta = m\lambda$ — the same directions as for two slits, for any $N$. Their height is $N^2I_1$.
 - **Zeros** occur at $\phi = 2\pi p/N$ for every integer $p$ that is *not* a multiple of $N$. There are $N-1$ zeros between consecutive principal maxima, and hence $N-2$ much weaker **secondary maxima** squeezed between them.
 - **Width.** Since the first zero is at $\phi = 2\pi/N$, the angular half-width of a principal maximum scales as $1/N$: doubling the number of illuminated slits halves the width of every line.
 
 ```{figure} ../images/ch04-n-slit-intensity.svg
-:label: fig:ch04-n-slit
+:label: fig:ch04:n-slit
 :alt: Four stacked intensity plots for N equal to 2, 3, 5 and 20 slits, showing principal maxima at the same positions becoming progressively narrower with weak secondary maxima between them.
 
 Interference from $N$ equally spaced ideal slits. The principal maxima stay at $d\sin\theta = m\lambda$ regardless of $N$, but they grow taller (peak $\propto N^2$) and narrower (width $\propto 1/N$), and $N-2$ weak secondary maxima appear between them. Each panel is scaled to its own peak. Generated with matplotlib; see `scripts/figures/`.
@@ -555,10 +555,10 @@ Add the slits one at a time. Predict where the phasor chain first closes for $N=
 
 The most familiar interference in everyday life needs no slits at all. The colors swirling on a soap bubble, the rainbow sheen of oil on a wet road, and the faint purple cast of a coated camera lens are all produced by light reflecting from the two surfaces of a very thin transparent layer.
 
-{numref}`Figure %s <fig:ch04-thin-film-rays>` shows the situation. Light striking a film of thickness $t$ and refractive index $n_{\text{film}}$ partially reflects at the front surface (ray 1) and partially enters the film, reflects from the back surface, and re-emerges (ray 2). The two emerging beams are parallel, and the eye or a lens brings them together to interfere.
+{numref}`Figure %s <fig:ch04:thin-film-rays>` shows the situation. Light striking a film of thickness $t$ and refractive index $n_{\text{film}}$ partially reflects at the front surface (ray 1) and partially enters the film, reflects from the back surface, and re-emerges (ray 2). The two emerging beams are parallel, and the eye or a lens brings them together to interfere.
 
 ```{animation} ch04-thin-film-rays
-:label: fig:ch04-thin-film-rays
+:label: fig:ch04:thin-film-rays
 :alt: A ray striking a thin film, splitting into a front-surface reflection labeled with a pi phase shift and a back-surface reflection with no phase shift, and the extra optical path 2 n t marked.
 
 Thin-film interference. Ray 1 reflects from the front surface, where the index increases, and picks up a $\pi$ phase shift. Ray 2 makes a round trip inside the film, acquiring an extra optical path $2n_{\text{film}}t$, and reflects from the back surface, where the index decreases, with no shift. The net phase difference is the sum of the two effects. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -576,18 +576,18 @@ with $\lambda$ the vacuum wavelength. The factor $n_{\text{film}}$ is not option
 
 **Phase shift on reflection.** Reflection at a boundary where the refractive index *increases* (light in a lower-index medium striking a higher-index one) flips the sign of the reflected field — an extra phase shift of exactly $\pi$. Reflection at a boundary where the index *decreases* produces no shift. The mechanical analog is a wave on a string: a pulse reflecting from a fixed end (a heavy string beyond, the "denser" case) comes back inverted, while a pulse reflecting from a free end (a light string beyond) comes back upright. "Higher refractive index" plays the role of "heavier string".
 
-That analog is worth more than a sentence, because the sign is the one thing students reliably get wrong and it is not something to be memorized. {numref}`Figure %s <fig:ch04-reflection-sim>` launches a pulse down a chain of masses and springs terminated either rigidly or freely, and the inversion is not scripted into the simulation: it falls out of the boundary condition, exactly as the $\pi$ shift falls out of matching the electric field across an optical interface. A fixed end cannot move, so the reflected pulse must arrive with the opposite sign to cancel the incident one there; a free end has nothing to push against, and the pulse returns upright.
+That analog is worth more than a sentence, because the sign is the one thing students reliably get wrong and it is not something to be memorized. {numref}`Figure %s <fig:ch04:reflection-sim>` launches a pulse down a chain of masses and springs terminated either rigidly or freely, and the inversion is not scripted into the simulation: it falls out of the boundary condition, exactly as the $\pi$ shift falls out of matching the electric field across an optical interface. A fixed end cannot move, so the reflected pulse must arrive with the opposite sign to cancel the incident one there; a free end has nothing to push against, and the pulse returns upright.
 
 ```{openlyceum} StandingWaves
 :screen: 1
-:label: fig:ch04-reflection-sim
+:label: fig:ch04:reflection-sim
 
 A pulse reflecting from a rigid termination and from a free one, side by side on the same clock. The rigid end inverts the pulse and the free end does not — the mechanical statement of the $0$-or-$\pi$ rule used throughout this section.
 ```
 
 #### Assembling the Conditions
 
-Because the reflection shifts are either $0$ or $\pi$, the two reflections in {numref}`Figure %s <fig:ch04-thin-film-rays>` can only produce a *net* relative shift of $0$ or $\pi$. This gives a reliable three-step recipe:
+Because the reflection shifts are either $0$ or $\pi$, the two reflections in {numref}`Figure %s <fig:ch04:thin-film-rays>` can only produce a *net* relative shift of $0$ or $\pi$. This gives a reliable three-step recipe:
 
 1. Check the front reflection. Does the index increase going into the film? If so, that ray gets $\pi$.
 2. Check the back reflection. Does the index increase going out of the film into whatever lies beyond? If so, that ray gets $\pi$.
@@ -615,10 +615,10 @@ Getting the case wrong swaps bright for dark everywhere, so it is worth the ten 
 
 #### Why Soap Films Are Colored — and Why They Go Black
 
-Since the conditions involve $\lambda$, a film illuminated with white light reflects some wavelengths strongly and suppresses others, and the favored wavelength shifts as the thickness changes. {numref}`Figure %s <fig:ch04-thin-film-color>` shows the reflected intensity of red, green, and blue light as a function of the thickness of a soap film in air.
+Since the conditions involve $\lambda$, a film illuminated with white light reflects some wavelengths strongly and suppresses others, and the favored wavelength shifts as the thickness changes. {numref}`Figure %s <fig:ch04:thin-film-color>` shows the reflected intensity of red, green, and blue light as a function of the thickness of a soap film in air.
 
 ```{figure} ../images/ch04-thin-film-color.svg
-:label: fig:ch04-thin-film-color
+:label: fig:ch04:thin-film-color
 :alt: Reflected intensity versus film thickness for red, green and blue light from a soap film, three sine-squared curves of different periods, with a shaded region near zero thickness where all three vanish.
 
 Reflected intensity from a soap film in air ($n = 1.33$) versus film thickness, for three visible wavelengths. Different colors peak at different thicknesses, which is why a draining soap film shows moving bands of color. As $t \to 0$ all three curves go to zero: the film turns black just before it bursts. Generated with matplotlib; see `scripts/figures/`.
@@ -694,10 +694,10 @@ The plate length never entered — it only sets the fringe *spacing*, $\Delta x 
 
 ### The Michelson Interferometer
 
-The **Michelson interferometer** ({numref}`Figure %s <fig:ch04-michelson>`) is Young's two-path experiment rebuilt with mirrors, and it is the most consequential single instrument in this book.
+The **Michelson interferometer** ({numref}`Figure %s <fig:ch04:michelson>`) is Young's two-path experiment rebuilt with mirrors, and it is the most consequential single instrument in this book.
 
 ```{animation} ch04-michelson
-:label: fig:ch04-michelson
+:label: fig:ch04:michelson
 :aspect: 4:3
 :alt: Schematic of a Michelson interferometer with a source, beam splitter, compensator plate, a movable mirror and a fixed mirror on perpendicular arms, and circular fringes at the detector.
 
@@ -718,20 +718,20 @@ Now translate one mirror through a distance $\delta$. That arm's round trip chan
 
 $$
 \Delta N = \frac{2\delta}{\lambda} \qquad\text{fringes}.
-$$ (eq:ch04-michelson-fringe-count)
+$$ (eq:ch04:michelson-fringe-count)
 
 One full fringe passes the detector for every *half* wavelength of mirror motion. Since $\lambda/2 \approx 300\ \text{nm}$ for visible light, and fringe positions can be interpolated to a small fraction of a fringe, the instrument measures displacements of a few nanometers. That is the whole reason for its importance: it converts a length comparison into a fringe count, and light's wavelength is a very fine ruler.
 
-The small tilted plate in {numref}`Figure %s <fig:ch04-michelson>` is the **compensator**. Without it, the beam going to $M_2$ passes through the glass of the beam splitter three times while the beam going to $M_1$ passes through it once — a large and, worse, wavelength-dependent optical path difference. The compensator is an identical piece of uncoated glass placed in the other arm so that both beams traverse the same thickness. It is unnecessary with a laser but essential with white light.
+The small tilted plate in {numref}`Figure %s <fig:ch04:michelson>` is the **compensator**. Without it, the beam going to $M_2$ passes through the glass of the beam splitter three times while the beam going to $M_1$ passes through it once — a large and, worse, wavelength-dependent optical path difference. The compensator is an identical piece of uncoated glass placed in the other arm so that both beams traverse the same thickness. It is unnecessary with a laser but essential with white light.
 
 Both arms, and the fringes they produce, can be manipulated directly in
-{numref}`Figure %s <fig:ch04-interferometry-sim>`. Translating one mirror sweeps the fringe count
-given by Equation {eq}`eq:ch04-michelson-fringe-count`; shortening the coherence length
+{numref}`Figure %s <fig:ch04:interferometry-sim>`. Translating one mirror sweeps the fringe count
+given by Equation {eq}`eq:ch04:michelson-fringe-count`; shortening the coherence length
 washes the fringes out, which is the coherence-length constraint of the
 earlier section made visible.
 
 ```{openlyceum} InterferometryLab
-:label: fig:ch04-interferometry-sim
+:label: fig:ch04:interferometry-sim
 
 A physical-optics model of the Michelson interferometer, together with the
 Mach–Zehnder and Fabry–Pérot geometries. Move a mirror and count fringes; change
@@ -762,7 +762,7 @@ so $n = 1.000293$ — the accepted value for dry air at standard conditions. The
 
 #### What Interferometers Are For
 
-- **The Michelson–Morley experiment.** As described in [Chapter 1](#ch-need-for-relativity), rotating the apparatus should have exchanged the roles of the arm parallel to Earth's motion through the ether and the arm perpendicular to it, shifting the fringes by about $0.4$ fringe against a sensitivity of $0.01$ fringe. No shift was ever seen, at any orientation or any time of year. The fringe-counting relation in Equation {eq}`eq:ch04-michelson-fringe-count` is exactly what converted a null optical measurement into a decisive statement about the structure of spacetime.
+- **The Michelson–Morley experiment.** As described in [Chapter 1](#ch-need-for-relativity), rotating the apparatus should have exchanged the roles of the arm parallel to Earth's motion through the ether and the arm perpendicular to it, shifting the fringes by about $0.4$ fringe against a sensitivity of $0.01$ fringe. No shift was ever seen, at any orientation or any time of year. The fringe-counting relation in Equation {eq}`eq:ch04:michelson-fringe-count` is exactly what converted a null optical measurement into a decisive statement about the structure of spacetime.
 - **Fourier-transform spectroscopy.** Record the detector signal as a function of mirror position and you have the *autocorrelation* of the light; its Fourier transform is the spectrum. Nearly every infrared spectrometer in a modern chemistry laboratory is a Michelson interferometer operated this way.
 - **Metrology.** Surface flatness, machine-tool calibration, and — until the 1983 redefinition of the meter in terms of $c$ — the international length standard itself.
 - **Gravitational-wave detection.** LIGO and Virgo are Michelson interferometers with $4\ \text{km}$ arms, folded optically to an effective length of hundreds of kilometers, measuring mirror displacements of order $10^{-19}\ \text{m}$ — about one ten-thousandth of a proton's diameter. The first detection, in September 2015, came from two merging black holes $1.3$ billion light-years away. The instrument that failed to find the ether became the instrument that found the ripples in spacetime that replaced it.
@@ -840,15 +840,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-interference-of-light-1
+:label: ex:interference-of-light:1
 
 *(Straightforward)*
 
 Light of wavelength $633\ \text{nm}$ (a helium–neon laser) illuminates two slits separated by $d = 0.120\ \text{mm}$. Find the angle $\theta$ to (a) the third bright fringe and (b) the second dark fringe, measured from the central axis.
 :::
 
-:::{solution} ex-interference-of-light-1
-:label: sol-interference-of-light-1
+:::{solution} ex:interference-of-light:1
+:label: sol:interference-of-light:1
 :class: dropdown
 
 For bright fringes, $d\sin\theta=m\lambda$.  With $d=0.120\ \text{mm}=1.20\times10^{-4}\ \text{m}$ and $\lambda=633\ \text{nm}=6.33\times10^{-7}\ \text{m}$,
@@ -863,15 +863,15 @@ Therefore, the third bright fringe is at $0.907^\circ$ and the second dark fring
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-2
+:label: ex:interference-of-light:2
 
 *(Straightforward)*
 
 In a double-slit experiment with $d = 0.250\ \text{mm}$ and a screen at $L = 1.40\ \text{m}$, bright fringes are observed with spacing $\Delta y = 3.30\ \text{mm}$. Find the wavelength of the light used, and identify approximately its color.
 :::
 
-:::{solution} ex-interference-of-light-2
-:label: sol-interference-of-light-2
+:::{solution} ex:interference-of-light:2
+:label: sol:interference-of-light:2
 :class: dropdown
 
 For small angles, adjacent bright fringes are separated by $\Delta y=L\lambda/d$, so
@@ -883,15 +883,15 @@ Therefore, the light has wavelength about $589\ \text{nm}$, which is yellow ligh
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-3
+:label: ex:interference-of-light:3
 
 *(Straightforward)*
 
 A double slit with $d = 0.0800\ \text{mm}$ is illuminated at $\lambda = 480\ \text{nm}$ with the screen $2.50\ \text{m}$ away. (a) Find the fringe spacing. (b) How many bright fringes fall on a screen $8.0\ \text{cm}$ wide, centered on the axis? (c) What is the largest order that exists in principle?
 :::
 
-:::{solution} ex-interference-of-light-3
-:label: sol-interference-of-light-3
+:::{solution} ex:interference-of-light:3
+:label: sol:interference-of-light:3
 :class: dropdown
 
 The small-angle fringe spacing is
@@ -906,15 +906,15 @@ Therefore, the spacing is $1.50\ \text{cm}$, five bright fringes fit on the stat
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-4
+:label: ex:interference-of-light:4
 
 *(Straightforward)*
 
 Two identical in-step sources emit light of wavelength $620\ \text{nm}$. Find the smallest nonzero path difference that produces (a) a bright point, (b) a dark point, (c) a point whose intensity is half the maximum.
 :::
 
-:::{solution} ex-interference-of-light-4
-:label: sol-interference-of-light-4
+:::{solution} ex:interference-of-light:4
+:label: sol:interference-of-light:4
 :class: dropdown
 
 For in-step sources, a bright point requires $\Delta r=m\lambda$ and a dark point requires $\Delta r=(m+\tfrac12)\lambda$.  Hence
@@ -926,15 +926,15 @@ Also $I/I_{\max}=\cos^2(\phi/2)=1/2$ first occurs at $\phi/2=\pi/4$, so $\phi=\p
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-5
+:label: ex:interference-of-light:5
 
 *(Straightforward)*
 
 The double slit of Problem 3 is immersed, along with its source and screen, in a liquid of refractive index $n = 1.47$. Find the new fringe spacing, and explain in one sentence why the answer does not depend on where in the apparatus the liquid is.
 :::
 
-:::{solution} ex-interference-of-light-5
-:label: sol-interference-of-light-5
+:::{solution} ex:interference-of-light:5
+:label: sol:interference-of-light:5
 :class: dropdown
 
 Immersion changes the wavelength to $\lambda_n=\lambda/n$ while $d$ and $L$ remain fixed.  Thus
@@ -945,15 +945,15 @@ Therefore, the new fringe spacing is $1.02\ \text{cm}$; it depends only on the o
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-6
+:label: ex:interference-of-light:6
 
 *(Straightforward)*
 
 A source has a central wavelength of $600\ \text{nm}$ and a wavelength spread $\Delta\lambda = 0.02\ \text{nm}$, typical of a good single-mode laser. (a) Estimate its coherence length. (b) Estimate the number of fringes visible before the pattern washes out. (c) Repeat both estimates for white light, $\lambda \approx 550\ \text{nm}$ with $\Delta\lambda \approx 300\ \text{nm}$, and comment on why Young's original experiment showed only a handful of fringes.
 :::
 
-:::{solution} ex-interference-of-light-6
-:label: sol-interference-of-light-6
+:::{solution} ex:interference-of-light:6
+:label: sol:interference-of-light:6
 :class: dropdown
 
 The coherence length is approximately $\ell_c=\lambda^2/\Delta\lambda$.  For the laser,
@@ -968,15 +968,15 @@ Therefore, the laser can show about $30{,}000$ fringes over a $1.8\ \text{cm}$ p
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-7
+:label: ex:interference-of-light:7
 
 *(Straightforward)*
 
 Starting from $I = I_0\cos^2(\phi/2)$ with $\phi = (2\pi/\lambda)d\sin\theta$, show that, in the small-angle approximation, the full width at half maximum of each fringe is exactly half the fringe spacing, independent of $\lambda$, $d$, and $L$.
 :::
 
-:::{solution} ex-interference-of-light-7
-:label: sol-interference-of-light-7
+:::{solution} ex:interference-of-light:7
+:label: sol:interference-of-light:7
 :class: dropdown
 
 At half maximum, $\cos^2(\phi/2)=1/2$, so the two nearest values are $\phi/2=\pm\pi/4$ and therefore $\phi=\pm\pi/2$.  Since $\phi=(2\pi/\lambda)d\sin\theta$, the two half-maximum points obey
@@ -987,15 +987,15 @@ Their separation is $\Delta(d\sin\theta)=\lambda/2$.  Adjacent bright fringes di
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-8
+:label: ex:interference-of-light:8
 
 *(Straightforward)*
 
 Using the $N$-slit intensity formula, evaluate $I(\theta = 0)$ for $N = 2$ and $N = 4$ slits with the same single-slit intensity $I_1$, and verify the scaling $I_{\max}\propto N^2$. Then show that the total light delivered by $N$ slits is proportional to $N$, not $N^2$, by combining the peak height with the peak width.
 :::
 
-:::{solution} ex-interference-of-light-8
-:label: sol-interference-of-light-8
+:::{solution} ex:interference-of-light:8
+:label: sol:interference-of-light:8
 :class: dropdown
 
 At $\theta=0$, all phases agree and the $N$-slit formula gives $I(0)=N^2I_1$.  Consequently,
@@ -1006,25 +1006,25 @@ so doubling the slit number from $2$ to $4$ raises the peak height by $16/4=4$, 
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-9
+:label: ex:interference-of-light:9
 
 *(Moderate)*
 
 Six equally spaced slits with $d = 3.00\ \mu\text{m}$ are illuminated at $\lambda = 600\ \text{nm}$. (a) Find $\sin\theta$ for all the principal maxima. (b) Find the directions of the zeros between the central and first-order maxima. (c) How many secondary maxima lie between them?
 :::
 
-:::{solution} ex-interference-of-light-9
-:label: sol-interference-of-light-9
+:::{solution} ex:interference-of-light:9
+:label: sol:interference-of-light:9
 :class: dropdown
 
 Principal maxima obey $d\sin\theta=m\lambda$, hence
 
 $$\sin\theta=m\frac{600\ \text{nm}}{3.00\ \mu\text{m}}=0.200m.$$
 
-The allowed orders are $m=0,\pm1,\pm2,\pm3,\pm4,\pm5$, with $\sin\theta=0,\pm0.200,\pm0.400,\pm0.600,\pm0.800,\pm1.000$, the last pair falling exactly at $\sin\theta=\pm1$ (grazing, and not observable).  Zeros satisfy $d\sin\theta=q\lambda/N$ where $q=1,\ldots,N-1$ between adjacent principal maxima.  Between $m=0$ and $m=1$, $\sin\theta=q(0.200)/6$, giving $0.0333,0.0667,0.100,0.133,0.167$.  There are $N-2=4$ secondary maxima between those five zeros, as shown in {numref}`Figure %s <fig:ch04-sol-six-slit>`.
+The allowed orders are $m=0,\pm1,\pm2,\pm3,\pm4,\pm5$, with $\sin\theta=0,\pm0.200,\pm0.400,\pm0.600,\pm0.800,\pm1.000$, the last pair falling exactly at $\sin\theta=\pm1$ (grazing, and not observable).  Zeros satisfy $d\sin\theta=q\lambda/N$ where $q=1,\ldots,N-1$ between adjacent principal maxima.  Between $m=0$ and $m=1$, $\sin\theta=q(0.200)/6$, giving $0.0333,0.0667,0.100,0.133,0.167$.  There are $N-2=4$ secondary maxima between those five zeros, as shown in {numref}`Figure %s <fig:ch04:sol-six-slit>`.
 
 ```{figure} ../images/ch04-sol-six-slit.svg
-:label: fig:ch04-sol-six-slit
+:label: fig:ch04:sol-six-slit
 :alt: Six-slit interference pattern showing eleven principal maxima across the full range of sin(theta), with a zoomed panel between the m=0 and m=1 maxima showing five zeros and four secondary maxima.
 
 Six-slit pattern for $d=3.00\ \mu\text{m}$, $\lambda=600\ \text{nm}$. Top: principal maxima at $\sin\theta=0.200m$. Bottom: zoom between $m=0$ and $m=1$, showing the five zeros and four secondary maxima predicted above.
@@ -1034,15 +1034,15 @@ Therefore, the stated principal directions, five intervening zeros, and four sec
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-10
+:label: ex:interference-of-light:10
 
 *(Moderate)*
 
 A soap film ($n = 1.33$) in air is viewed at near-normal incidence with $\lambda = 500\ \text{nm}$ light. (a) Explain, by counting reflections, why only one of the two picks up a $\pi$ shift. (b) Find the two smallest nonzero thicknesses at which the film appears bright in reflection. (c) Find the smallest nonzero thickness at which it appears dark.
 :::
 
-:::{solution} ex-interference-of-light-10
-:label: sol-interference-of-light-10
+:::{solution} ex:interference-of-light:10
+:label: sol:interference-of-light:10
 :class: dropdown
 
 The air-to-film reflection is from lower to higher index and gains a $\pi$ phase shift; the film-to-air reflection is from higher to lower index and gains none.  This is the one-phase-reversal case.  Bright reflection therefore requires $2nt=(m+\tfrac12)\lambda$:
@@ -1057,15 +1057,15 @@ Therefore, the first two bright thicknesses are $94.0\ \text{nm}$ and $282\ \tex
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-11
+:label: ex:interference-of-light:11
 
 *(Moderate)*
 
 A thin layer of oil ($n = 1.45$) floats on water ($n = 1.33$). (a) Determine whether this is Case A or Case B in the classification of this chapter. (b) Find the minimum oil thickness that reflects $\lambda = 600\ \text{nm}$ light strongly. (c) Repeat parts (a) and (b) for the same oil film resting instead on a substrate of index $1.60$, and explain why the answer changes by a factor of two.
 :::
 
-:::{solution} ex-interference-of-light-11
-:label: sol-interference-of-light-11
+:::{solution} ex:interference-of-light:11
+:label: sol:interference-of-light:11
 :class: dropdown
 
 For oil on water, the air--oil reflection reverses phase but the oil--water reflection does not, so this is the one-reversal case (Case A).  Its first bright thickness is
@@ -1077,7 +1077,7 @@ For oil on $n=1.60$ material, both reflections reverse phase, so this is Case B.
 $$t=\frac{\lambda}{2n}=\frac{600\ \text{nm}}{2(1.45)}=207\ \text{nm}.$$
 
 ```{figure} ../images/ch04-sol-thin-film-cases.svg
-:label: fig:ch04-sol-thin-film-cases
+:label: fig:ch04:sol-thin-film-cases
 :alt: Side-by-side ray diagrams of oil on water, with a single pi phase shift at the top surface only, and oil on a higher-index substrate, with a pi shift at both surfaces.
 
 Case A (oil on water) has one phase reversal, so the first bright thickness is a quarter-wave; Case B (oil on the denser substrate) has two reversals that cancel, so the first bright thickness is a half-wave — twice as large.
@@ -1087,15 +1087,15 @@ Therefore, oil on water is Case A and reflects strongly first at $103\ \text{nm}
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-12
+:label: ex:interference-of-light:12
 
 *(Moderate)*
 
 Design an antireflection coating of magnesium fluoride ($n = 1.38$) on glass ($n = 1.52$) that minimizes reflection at $\lambda = 600\ \text{nm}$ in air. (a) Find the minimum thickness. (b) Compute $2n_{\text{coating}}t/\lambda$ at $450\ \text{nm}$ and at $700\ \text{nm}$, and use the results to explain the residual purple reflection of coated optics.
 :::
 
-:::{solution} ex-interference-of-light-12
-:label: sol-interference-of-light-12
+:::{solution} ex:interference-of-light:12
+:label: sol:interference-of-light:12
 :class: dropdown
 
 Both air--coating and coating--glass reflections reverse phase, so destructive reflection requires a quarter-wave thickness:
@@ -1106,25 +1106,25 @@ For this thickness, $2nt/\lambda_\mathrm{test}=(300\ \text{nm})/\lambda_\mathrm{
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-13
+:label: ex:interference-of-light:13
 
 *(Moderate)*
 
 A plano-convex lens with radius of curvature $R = 2.00\ \text{m}$ rests on a flat glass plate and is illuminated from above with $\lambda = 589\ \text{nm}$ light. (a) Find the radius of the tenth dark ring. (b) Explain why the center of the pattern is dark. (c) Explain why the rings crowd closer together as $m$ increases.
 :::
 
-:::{solution} ex-interference-of-light-13
-:label: sol-interference-of-light-13
+:::{solution} ex:interference-of-light:13
+:label: sol:interference-of-light:13
 :class: dropdown
 
 For reflected Newton rings with one phase reversal, dark rings satisfy $r_m^2=m\lambda R$.  Hence
 
 $$r_{10}=\sqrt{10(589\times10^{-9}\ \text{m})(2.00\ \text{m})}=3.43\times10^{-3}\ \text{m}=3.43\ \text{mm}.$$
 
-At the center $t=0$, the propagation phase difference is zero while one reflected ray has a $\pi$ shift, so the center is dark.  Since $r_m\propto\sqrt m$, $r_{m+1}-r_m$ decreases as $m$ increases, as seen in {numref}`Figure %s <fig:ch04-sol-newton-rings>`.
+At the center $t=0$, the propagation phase difference is zero while one reflected ray has a $\pi$ shift, so the center is dark.  Since $r_m\propto\sqrt m$, $r_{m+1}-r_m$ decreases as $m$ increases, as seen in {numref}`Figure %s <fig:ch04:sol-newton-rings>`.
 
 ```{figure} ../images/ch04-sol-newton-rings.svg
-:label: fig:ch04-sol-newton-rings
+:label: fig:ch04:sol-newton-rings
 :alt: Simulated Newton's rings pattern in reflection, dark at the center, with the tenth dark ring at radius 3.43 millimeters marked and rings crowding closer together at larger radius.
 
 The reflected pattern: dark at the center from the single phase reversal, with $r_m=\sqrt{m\lambda R}$ so the rings crowd together as $m$ grows. The dashed circle marks $r_{10}=3.43\ \text{mm}$.
@@ -1134,15 +1134,15 @@ Therefore, the tenth dark ring has radius $3.43\ \text{mm}$, the center is dark 
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-14
+:label: ex:interference-of-light:14
 
 *(Moderate)*
 
 Two flat plates $15.0\ \text{cm}$ long touch at one end and are separated at the other by a sheet of foil. Illuminated at $\lambda = 546\ \text{nm}$, the plates show dark fringes spaced $0.750\ \text{mm}$ apart. Find the thickness of the foil.
 :::
 
-:::{solution} ex-interference-of-light-14
-:label: sol-interference-of-light-14
+:::{solution} ex:interference-of-light:14
+:label: sol:interference-of-light:14
 :class: dropdown
 
 For an air wedge, successive dark fringes correspond to a thickness increase $\Delta t=\lambda/2$.  With wedge angle $\alpha$, $\Delta t=\alpha\Delta x$, so
@@ -1157,15 +1157,15 @@ Therefore, the foil is $54.6\ \mu\text{m}$ thick.
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-15
+:label: ex:interference-of-light:15
 
 *(Moderate)*
 
 In a Michelson interferometer illuminated at $\lambda = 546\ \text{nm}$, one mirror is translated by $0.200\ \text{mm}$. How many fringes pass a reference mark?
 :::
 
-:::{solution} ex-interference-of-light-15
-:label: sol-interference-of-light-15
+:::{solution} ex:interference-of-light:15
+:label: sol:interference-of-light:15
 :class: dropdown
 
 A mirror displacement $\Delta x$ changes the round-trip path by $2\Delta x$, so
@@ -1176,15 +1176,15 @@ Therefore, about $733$ fringes pass the reference mark.
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-16
+:label: ex:interference-of-light:16
 
 *(Moderate)*
 
 A gas cell $8.00\ \text{cm}$ long in one arm of a Michelson interferometer is filled with carbon dioxide at atmospheric pressure, and $122$ fringes are counted as it fills. Find the refractive index of carbon dioxide at $\lambda = 589\ \text{nm}$.
 :::
 
-:::{solution} ex-interference-of-light-16
-:label: sol-interference-of-light-16
+:::{solution} ex:interference-of-light:16
+:label: sol:interference-of-light:16
 :class: dropdown
 
 Filling a cell changes the double-pass optical path by $2L(n-1)$, which equals $N\lambda$.  Thus
@@ -1197,30 +1197,30 @@ Therefore, the refractive index of carbon dioxide at $589\ \text{nm}$ is approxi
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-17
+:label: ex:interference-of-light:17
 
 *(Challenging)*
 
 Explain, using the concept of optical path length, why the thin-film conditions use $2n_{\text{film}}t$ rather than $2t$, and estimate the error you would make in the predicted color of a $100\ \text{nm}$ soap film if you dropped the factor of $n$.
 :::
 
-:::{solution} ex-interference-of-light-17
-:label: sol-interference-of-light-17
+:::{solution} ex:interference-of-light:17
+:label: sol:interference-of-light:17
 :class: dropdown
 
 Inside a film the wavelength is $\lambda/n$, so a round-trip geometric distance $2t$ contains $2t/(\lambda/n)=2nt/\lambda$ wavelengths; this is why the optical path is $2nt$.  Omitting $n=1.33$ for a $100\ \text{nm}$ soap film would predict a phase corresponding to $2t=200\ \text{nm}$ rather than $2nt=266\ \text{nm}$, an error of $66\ \text{nm}$ in optical path, or $66/500\approx0.13$ of a visible-light wavelength near $500\ \text{nm}$.  More concretely, the correct lowest-order bright wavelength is $2nt/(1/2)=532\ \text{nm}$, whereas dropping $n$ would predict $2t/(1/2)=400\ \text{nm}$, shifting the prediction from green to violet.  Therefore, dropping $n$ produces a substantial phase and color error, not a small correction.
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-18
+:label: ex:interference-of-light:18
 
 *(Challenging)*
 
 Revisit the Michelson–Morley experiment of [Chapter 1](#ch-need-for-relativity) using this chapter's fringe-shift relation. The predicted ether-wind path difference between the two arms was of order $Lv^2/c^2$ for arm length $L$ and Earth's orbital speed $v \approx 3\times10^4\ \text{m/s}$. Estimate the expected fringe shift for $L = 11\ \text{m}$ and $\lambda = 590\ \text{nm}$, and compare it with the experiment's sensitivity of about $0.01$ fringe.
 :::
 
-:::{solution} ex-interference-of-light-18
-:label: sol-interference-of-light-18
+:::{solution} ex:interference-of-light:18
+:label: sol:interference-of-light:18
 :class: dropdown
 
 The path difference is $\Delta\ell\sim Lv^2/c^2$, so the fringe shift is
@@ -1231,15 +1231,15 @@ A $90^\circ$ rotation exchanges the arms and doubles the change, giving about $0
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-19
+:label: ex:interference-of-light:19
 
 *(Challenging)*
 
 LIGO measures mirror displacements of about $10^{-19}\ \text{m}$ using $\lambda = 1064\ \text{nm}$ light. (a) Using $\Delta N = 2\delta/\lambda$, find the corresponding fringe shift. (b) Your answer should be an absurdly small fraction of a fringe; explain what this implies about the additional techniques (optical cavities that fold the beam path, and averaging over enormous photon numbers) that a real detector must use.
 :::
 
-:::{solution} ex-interference-of-light-19
-:label: sol-interference-of-light-19
+:::{solution} ex:interference-of-light:19
+:label: sol:interference-of-light:19
 :class: dropdown
 
 The round-trip phase count is
@@ -1250,15 +1250,15 @@ Therefore, a LIGO-scale displacement is only about $1.9\times10^{-13}$ of a frin
 :::
 
 :::{exercise}
-:label: ex-interference-of-light-20
+:label: ex:interference-of-light:20
 
 *(Challenging)*
 
 A double slit is illuminated with light containing two wavelengths, $480\ \text{nm}$ and $600\ \text{nm}$, with $d = 0.150\ \text{mm}$ and $L = 2.00\ \text{m}$. Find the smallest nonzero distance from the center of the screen at which a bright fringe of one wavelength coincides exactly with a bright fringe of the other.
 :::
 
-:::{solution} ex-interference-of-light-20
-:label: sol-interference-of-light-20
+:::{solution} ex:interference-of-light:20
+:label: sol:interference-of-light:20
 :class: dropdown
 
 Coincident bright fringes require $m_1\lambda_1=m_2\lambda_2$.  For $\lambda_1=480\ \text{nm}$ and $\lambda_2=600\ \text{nm}$,
@@ -1270,7 +1270,7 @@ The smallest positive integers are $m_1=5$ and $m_2=4$.  The common position is
 $$y\simeq\frac{Lm_1\lambda_1}{d}=\frac{(2.00\ \text{m})(5)(480\times10^{-9}\ \text{m})}{0.150\times10^{-3}\ \text{m}}=3.20\times10^{-2}\ \text{m}=3.20\ \text{cm}.$$
 
 ```{figure} ../images/ch04-sol-coincidence.svg
-:label: fig:ch04-sol-coincidence
+:label: fig:ch04:sol-coincidence
 :alt: Overlaid bright-fringe intensity patterns for 480 nanometer and 600 nanometer light versus screen position, with their product peaking at the first coincidence at 3.20 centimeters.
 
 The two fringe patterns drift in and out of step; their product (bottom) peaks wherever both are bright at once, first at $y=3.20\ \text{cm}$ where $m_1=5$ and $m_2=4$.

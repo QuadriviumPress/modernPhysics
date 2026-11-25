@@ -17,8 +17,7 @@ exports:
     chapter: 5
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Explain diffraction as the Huygens–Fresnel principle applied to a continuum of sources across a finite aperture, and say precisely how it differs — and does not differ — from the interference of [Chapter 4](#ch-interference-of-light).
@@ -31,6 +30,7 @@ By the end of this chapter, you should be able to:
 - State Bragg's law, use it to extract interplanar spacings from measured X-ray diffraction angles, and explain why the same argument applies to electron and neutron beams.
 - Describe how a hologram records and reconstructs a wavefront, and explain why it requires a coherent source.
 - Use single-slit diffraction to make a first, order-of-magnitude argument for the uncertainty principle of [Chapter 7](#ch-wave-properties-of-particles).
+```
 
 ### Introduction
 
@@ -80,7 +80,7 @@ $F$ is dimensionless — $a^2$ and $L\lambda$ are both areas — so it can be co
 
 where $a$ is the aperture size and $L$ the aperture-to-screen distance. Fraunhofer diffraction applies when $F \ll 1$; Fresnel diffraction when $F \gtrsim 1$. For a $0.05\ \text{mm}$ slit, $550\ \text{nm}$ light, and a screen $2\ \text{m}$ away, $F = (5\times10^{-5}\ \text{m})^2/[(2\ \text{m})(5.5\times10^{-7}\ \text{m})] = 2\times10^{-3}$, comfortably in the far field. Conveniently, a lens converts the far field into something you can put on a bench: any lens placed after the aperture brings the parallel bundles to a focus in its focal plane, so the Fraunhofer pattern appears there no matter how short the bench.
 
-:::{note}
+:::{admonition} Historical context
 Joseph von Fraunhofer, the optician whose name now labels the entire far-field regime, made his most consequential discovery almost as a side effect. Testing prism spectrometers around 1814, he noticed that the Sun's spectrum was crossed by hundreds of sharp dark lines at fixed wavelengths — the Fraunhofer lines — and went on to rule some of the first precision diffraction gratings by hand, specifically to measure those wavelengths accurately. Decades later, Gustav Kirchhoff and Robert Bunsen explained the lines as absorption by specific elements in the Sun's outer atmosphere, founding the science of spectroscopy that the diffraction grating, later in this chapter, still serves.
 :::
 
@@ -88,20 +88,20 @@ Joseph von Fraunhofer, the optician whose name now labels the entire far-field r
 
 Consider a slit of width $a$ illuminated by a plane wave of wavelength $\lambda$, with a distant screen. The clever step, due to Fresnel, is not to attempt the whole sum at once but to ask a narrower question: *in which directions does everything cancel?*
 
-Divide the slit conceptually into two equal halves, each of width $a/2$, as in {numref}`Figure %s(a) <fig:ch05-pairing>`. Pair up the topmost point of the upper half with the topmost point of the lower half; they are a distance $a/2$ apart. Pair the second point of the upper half with the second point of the lower half; also $a/2$ apart. Every point in the upper half has a partner in the lower half exactly $a/2$ below it. If the light heading off at angle $\theta$ from each pair is exactly out of phase — path difference $\lambda/2$ — then *every* pair cancels, and so does the whole slit:
+Divide the slit conceptually into two equal halves, each of width $a/2$, as in {numref}`Figure %s(a) <fig:ch05:pairing>`. Pair up the topmost point of the upper half with the topmost point of the lower half; they are a distance $a/2$ apart. Pair the second point of the upper half with the second point of the lower half; also $a/2$ apart. Every point in the upper half has a partner in the lower half exactly $a/2$ below it. If the light heading off at angle $\theta$ from each pair is exactly out of phase — path difference $\lambda/2$ — then *every* pair cancels, and so does the whole slit:
 
 $$
 \frac{a}{2}\sin\theta = \frac{\lambda}{2} \qquad\Longrightarrow\qquad a\sin\theta = \lambda .
 $$
 
 ```{figure} ../images/ch05-single-slit-pairing.svg
-:label: fig:ch05-pairing
+:label: fig:ch05:pairing
 :alt: Two panels showing a slit divided into two halves and into four quarters, with a highlighted pair of source points separated by a over 2 and a over 4 and the extra path each pair accumulates.
 
 Canceling the slit against itself. Dividing the slit into two strips pairs each point with a partner $a/2$ away; when those pairs are a half wavelength out of step, the whole slit cancels, giving $a\sin\theta = \lambda$. Dividing into four strips pairs points $a/4$ apart and gives $a\sin\theta = 2\lambda$, and so on. Original schematic generated with matplotlib; see `scripts/figures/`.
 ```
 
-Repeat the argument with four strips ({numref}`Figure %s(b) <fig:ch05-pairing>`): now partners are $a/4$ apart, each pair cancels when $(a/4)\sin\theta = \lambda/2$, and the whole slit cancels at $a\sin\theta = 2\lambda$. With $2m$ strips the condition is $a\sin\theta = m\lambda$. The complete set of **single-slit minima** is therefore
+Repeat the argument with four strips ({numref}`Figure %s(b) <fig:ch05:pairing>`): now partners are $a/4$ apart, each pair cancels when $(a/4)\sin\theta = \lambda/2$, and the whole slit cancels at $a\sin\theta = 2\lambda$. With $2m$ strips the condition is $a\sin\theta = m\lambda$. The complete set of **single-slit minima** is therefore
 
 $$
 a\sin\theta = m\lambda, \qquad m = \pm1, \pm2, \pm3, \ldots \qquad (\text{diffraction minima}).
@@ -123,10 +123,10 @@ $$
 
 exactly the $\lambda/a$ scaling that the dimensional argument of [Chapter 4](#ch-interference-of-light) demanded. Note that in $\sin\theta$ the central maximum runs from $-\lambda/a$ to $+\lambda/a$, while every other maximum spans only $\lambda/a$: the central peak is **twice as wide** as the rest, in addition to being far brighter.
 
-The most important qualitative consequence is that *narrowing the slit widens the pattern*, as {numref}`Figure %s <fig:ch05-scaling>` shows.
+The most important qualitative consequence is that *narrowing the slit widens the pattern*, as {numref}`Figure %s <fig:ch05:scaling>` shows.
 
 ```{figure} ../images/ch05-slit-width-scaling.svg
-:label: fig:ch05-scaling
+:label: fig:ch05:scaling
 :alt: Four stacked intensity curves for slits of width one, two, five and twenty wavelengths, showing the diffraction pattern narrowing dramatically as the slit widens.
 
 Single-slit patterns for four slit widths. The central maximum spans $\sin\theta = \pm\lambda/a$, so it narrows as the slit widens: a slit $20\lambda$ across concentrates the light into a beam, while a slit only $1\lambda$ across has no minimum at all and radiates almost like a single point source. Generated with matplotlib; see `scripts/figures/`.
@@ -134,11 +134,11 @@ Single-slit patterns for four slit widths. The central maximum spans $\sin\theta
 
 This is the opposite of the naive expectation that a narrower opening should produce a narrower beam, and it is a genuinely wave-like signature. It also gives the correct picture of the limiting case: when $a \le \lambda$, the condition $\sin\theta = \lambda/a \ge 1$ has no solution, there are no minima anywhere, and the slit radiates into the entire forward hemisphere — behaving, exactly as [Chapter 4](#ch-interference-of-light) assumed, like a single Huygens point source. That is the justification, after the fact, for treating the slits of the double-slit experiment as points.
 
-The inverse relationship between the aperture and its pattern is worth seeing rather than reading about, and {numref}`Figure %s <fig:ch05-diffraction-sim>` shows the two side by side: the aperture on the left, the far-field pattern it produces on the right, with the aperture's size and the wavelength both on sliders. Shrinking the opening spreads the pattern, and by exactly the ratio $\lambda/a$ derived above. Two further controls make the point sharper than a single slit can. Squashing the round aperture into an ellipse produces an elliptical pattern elongated along the *other* axis, so the reciprocity holds direction by direction and not just on average; and the non-circular shapes on offer produce patterns of matching symmetry — an anticipation of the circular-aperture section below, where a round hole is found to give rings rather than a row of bands, and of the crystal lattices at the end of the chapter, where a periodic array of holes gives a periodic array of spots.
+The inverse relationship between the aperture and its pattern is worth seeing rather than reading about, and {numref}`Figure %s <fig:ch05:diffraction-sim>` shows the two side by side: the aperture on the left, the far-field pattern it produces on the right, with the aperture's size and the wavelength both on sliders. Shrinking the opening spreads the pattern, and by exactly the ratio $\lambda/a$ derived above. Two further controls make the point sharper than a single slit can. Squashing the round aperture into an ellipse produces an elliptical pattern elongated along the *other* axis, so the reciprocity holds direction by direction and not just on average; and the non-circular shapes on offer produce patterns of matching symmetry — an anticipation of the circular-aperture section below, where a round hole is found to give rings rather than a row of bands, and of the crystal lattices at the end of the chapter, where a periodic array of holes gives a periodic array of spots.
 
 ```{phet} wave-interference
 :screen: 4
-:label: fig:ch05-diffraction-sim
+:label: fig:ch05:diffraction-sim
 
 An aperture and the far-field diffraction pattern it produces, with aperture size, shape, and wavelength adjustable. Everything narrow in the aperture is wide in the pattern, and vice versa — the $\theta_1 \approx \lambda/a$ scaling of this section, seen whole rather than one angle at a time.
 ```
@@ -189,10 +189,10 @@ $$
 \beta \equiv \frac{2\pi}{\lambda}\,a\sin\theta .
 $$
 
-The chain of tiny phasors therefore turns through a total angle $\beta$ from beginning to end. A chain of equal segments turning at a uniform rate is an arc of a circle, and the resultant field is its **chord** ({numref}`Figure %s <fig:ch05-phasor-arc>`).
+The chain of tiny phasors therefore turns through a total angle $\beta$ from beginning to end. A chain of equal segments turning at a uniform rate is an arc of a circle, and the resultant field is its **chord** ({numref}`Figure %s <fig:ch05:phasor-arc>`).
 
 ```{animation} ch05-phasor-arc
-:label: fig:ch05-phasor-arc
+:label: fig:ch05:phasor-arc
 :alt: Three panels showing a chain of small phasors, straight for zero phase, curled into a semicircular arc, and closed into a full circle with zero resultant.
 
 The single-slit phasor construction. The wavelets from across the slit form a chain of equal phasors turning through a total angle $\beta$. At $\theta = 0$ the chain is straight and the resultant equals the full arc length. As $\theta$ grows the chain curls and the chord falls behind the arc. At $\beta = 2\pi$ the chain closes into a circle and the resultant vanishes — the first minimum, $a\sin\theta = \lambda$. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -223,7 +223,7 @@ Three checks confirm this is the right answer:
 - The chord can never exceed the arc, so $I \le I_0$ everywhere.
 
 ```{figure} ../images/ch05-single-slit-intensity.svg
-:label: fig:ch05-single-slit-intensity
+:label: fig:ch05:single-slit-intensity
 :alt: The sinc-squared single-slit intensity curve with side lobes shown at twenty times magnification and labeled 4.7, 1.6 and 0.8 percent, with the corresponding fringe pattern strip above.
 
 Single-slit diffraction intensity. The central maximum is twice as wide as the side lobes and vastly brighter — the first side lobe reaches only $4.7\%$ of the peak, so it is shown here magnified $20\times$. The strip above shows the pattern as it appears on a screen, with faint bands brightened so they reproduce. Generated with matplotlib; see `scripts/figures/`.
@@ -243,7 +243,7 @@ $$
 4.7\%, \qquad 1.6\%, \qquad 0.83\%
 $$
 
-of $I_0$, falling off roughly as $1/m^2$. This is why a single-slit pattern does not look like a row of comparable fringes at all: it looks like one dominant bright band, flanked by faint ripples that most observers overlook entirely. It is also why {numref}`Figure %s <fig:ch05-single-slit-intensity>` has to magnify them $20\times$ before they are visible on the page.
+of $I_0$, falling off roughly as $1/m^2$. This is why a single-slit pattern does not look like a row of comparable fringes at all: it looks like one dominant bright band, flanked by faint ripples that most observers overlook entirely. It is also why {numref}`Figure %s <fig:ch05:single-slit-intensity>` has to magnify them $20\times$ before they are visible on the page.
 
 ### Double-Slit Diffraction: Both Effects Together
 
@@ -253,10 +253,10 @@ $$
 I(\theta) = I_0\underbrace{\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)}_{\text{interference, set by }d}\;\underbrace{\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2}_{\text{diffraction envelope, set by }a}, \qquad \beta = \frac{2\pi}{\lambda}a\sin\theta .
 $$
 
-Since $d > a$, the $\cos^2$ factor oscillates rapidly and the $\mathrm{sinc}^2$ factor varies slowly: fine fringes under a broad envelope, as in {numref}`Figure %s <fig:ch05-double-slit>`.
+Since $d > a$, the $\cos^2$ factor oscillates rapidly and the $\mathrm{sinc}^2$ factor varies slowly: fine fringes under a broad envelope, as in {numref}`Figure %s <fig:ch05:double-slit>`.
 
 ```{figure} ../images/ch05-double-slit-envelope.svg
-:label: fig:ch05-double-slit
+:label: fig:ch05:double-slit
 :alt: Closely spaced interference fringes modulated by a broad single-slit envelope, with markers at the fifth and tenth orders showing the missing orders.
 
 A real double slit with $d = 5a$. The rapid $\cos^2$ fringes are set by the slit separation $d$; the dashed envelope is the single-slit $\mathrm{sinc}^2$ pattern set by the slit width $a$. Orders $m = \pm5$ and $\pm10$ vanish because they coincide with zeros of the envelope. Generated with matplotlib; see `scripts/figures/`.
@@ -264,7 +264,7 @@ A real double slit with $d = 5a$. The rapid $\cos^2$ fringes are set by the slit
 
 #### Missing Orders
 
-The striking feature of {numref}`Figure %s <fig:ch05-double-slit>` is that some interference maxima are simply absent. An interference maximum at $d\sin\theta = m\lambda$ is wiped out if a diffraction minimum, $a\sin\theta = m'\lambda$, falls at the same angle. Dividing one condition by the other, this happens when
+The striking feature of {numref}`Figure %s <fig:ch05:double-slit>` is that some interference maxima are simply absent. An interference maximum at $d\sin\theta = m\lambda$ is wiped out if a diffraction minimum, $a\sin\theta = m'\lambda$, falls at the same angle. Dividing one condition by the other, this happens when
 
 $$
 \frac{m}{m'} = \frac{d}{a},
@@ -334,10 +334,10 @@ $$
 \boxed{\;R \equiv \frac{\lambda}{\Delta\lambda} = mN\;}
 $$
 
-{numref}`Figure %s <fig:ch05-resolving-power>` shows the criterion in action. The resolving power depends only on the order and on the number of lines actually illuminated. Two consequences are worth noting. First, resolving power improves with the *illuminated* width of the grating, not with the total number of lines ruled on it; underfilling a grating with a narrow beam throws resolution away. Second, working in second or third order doubles or triples the resolution, at the cost of dimmer lines and increased risk of overlapping orders — a trade every spectroscopist makes.
+{numref}`Figure %s <fig:ch05:resolving-power>` shows the criterion in action. The resolving power depends only on the order and on the number of lines actually illuminated. Two consequences are worth noting. First, resolving power improves with the *illuminated* width of the grating, not with the total number of lines ruled on it; underfilling a grating with a narrow beam throws resolution away. Second, working in second or third order doubles or triples the resolution, at the cost of dimmer lines and increased risk of overlapping orders — a trade every spectroscopist makes.
 
 ```{animation} ch05-grating-resolving-power
-:label: fig:ch05-resolving-power
+:label: fig:ch05:resolving-power
 :alt: Three stacked panels showing the sodium doublet recorded with 300, 982 and 3000 illuminated grating lines, going from a single blur to two clearly separated peaks.
 
 Resolving the sodium doublet ($589.0$ and $589.6$ nm) in first order. With too few illuminated lines the two principal maxima are broader than their separation and merge into one feature. At $N = 982$, $R = mN$ equals $\lambda/\Delta\lambda$ and the peak of one line falls on the first zero of the other — the Rayleigh criterion. With $N = 3000$ the lines are cleanly separated. Generated with matplotlib; see `scripts/figures/`.
@@ -427,10 +427,10 @@ $$
 \theta_{\min} = 1.22\,\frac{\lambda}{D} \qquad (\textbf{Rayleigh criterion}).
 $$
 
-{numref}`Figure %s <fig:ch05-rayleigh>` shows what this looks like. At the criterion there is a shallow dip between the two peaks — about $26\%$ below the maxima. The criterion is a convention, not a law of nature: with a high signal-to-noise ratio and a known point-spread function, computational methods can do better, and some super-resolution fluorescence methods exploit temporal control or sparse emitters to distinguish features closer together than the Rayleigh separation. But as an estimate of what an instrument can do, it is excellent.
+{numref}`Figure %s <fig:ch05:rayleigh>` shows what this looks like. At the criterion there is a shallow dip between the two peaks — about $26\%$ below the maxima. The criterion is a convention, not a law of nature: with a high signal-to-noise ratio and a known point-spread function, computational methods can do better, and some super-resolution fluorescence methods exploit temporal control or sparse emitters to distinguish features closer together than the Rayleigh separation. But as an estimate of what an instrument can do, it is excellent.
 
 ```{figure} ../images/ch05-airy-rayleigh.svg
-:label: fig:ch05-rayleigh
+:label: fig:ch05:rayleigh
 :alt: Three simulated images of two point sources separated by 0.5, 1.0 and 2.0 times the Rayleigh angle, with intensity cross-sections beneath each.
 
 Two point sources imaged through a circular aperture, at separations of $0.5$, $1.0$, and $2.0$ times $\theta_{\min} = 1.22\lambda/D$, with intensity profiles beneath. At half the Rayleigh separation the pair is indistinguishable from a single elongated source; at the Rayleigh separation a shallow dip appears between the peaks; at twice it the two sources are unmistakable. Generated with matplotlib; see `scripts/figures/`.
@@ -492,14 +492,14 @@ Crystallographers often quote spacings in **angstroms** ($1\ \text{Å} \equiv 10
 
 Max von Laue proposed the experiment in 1912 and his collaborators Friedrich and Knipping performed it, obtaining a pattern of discrete spots from a copper sulfate crystal that established two things at once: that X-rays are waves, and that crystals are periodic arrays of atoms. Both had been conjectures until that afternoon.
 
-W. H. Bragg and his son W. L. Bragg supplied the simple picture that made the technique usable, shown in {numref}`Figure %s <fig:ch05-bragg>`. Regard the crystal as a stack of parallel atomic planes separated by $d$, and consider X-rays reflecting specularly from successive planes. By long-standing crystallographic convention, the angle $\theta$ is measured *from the plane itself*, not from the normal — a trap for anyone importing habits from optics.
+W. H. Bragg and his son W. L. Bragg supplied the simple picture that made the technique usable, shown in {numref}`Figure %s <fig:ch05:bragg>`. Regard the crystal as a stack of parallel atomic planes separated by $d$, and consider X-rays reflecting specularly from successive planes. By long-standing crystallographic convention, the angle $\theta$ is measured *from the plane itself*, not from the normal — a trap for anyone importing habits from optics.
 
 :::{warning}
 The Bragg angle $\theta$ is measured from the reflecting *plane*, not from the normal to it — the opposite of the convention used for mirrors and lenses elsewhere in optics. A beam that grazes the planes at nearly $0°$ corresponds to *small* $\theta$ in Bragg's law, not large. Carrying over the normal-incidence habit from geometric optics is the single most common source of a sine-versus-cosine error in Bragg's law calculations.
 :::
 
 ```{figure} ../images/ch05-bragg-law.svg
-:label: fig:ch05-bragg
+:label: fig:ch05:bragg
 :alt: Two parallel X-rays reflecting from successive atomic planes in a crystal, with the extra path length of the lower ray marked as two segments each equal to d sine theta.
 
 Bragg reflection. Two parallel X-rays strike successive atomic planes separated by $d$. Relative to the wavefronts through $A$, the ray reflecting from the lower plane travels two extra legs, each of length $d\sin\theta$. Constructive interference requires the total, $2d\sin\theta$, to be a whole number of wavelengths. Original schematic generated with matplotlib; see `scripts/figures/`.
@@ -516,13 +516,13 @@ The consequence is that a crystal reflects a given X-ray wavelength strongly *on
 This is **X-ray crystallography**, and its record is hard to overstate: the structures of table salt and diamond (the Braggs, 1913), of penicillin and vitamin B$_{12}$ (Dorothy Hodgkin), of DNA — the double helix inferred by Watson and Crick from the diffraction photographs taken by Rosalind Franklin and Raymond Gosling — and of hundreds of thousands of proteins since. Nearly everything we know about where atoms sit in condensed matter came through Bragg's law.
 
 The lattice on the other side of Bragg's law is the subject of
-{numref}`Figure %s <fig:ch05-crystal-sim>`. Changing the unit cell changes the set of atomic planes,
+{numref}`Figure %s <fig:ch05:crystal-sim>`. Changing the unit cell changes the set of atomic planes,
 their spacings $d$, and therefore the angles at which reflections appear —
 including the aperiodic case, where the diffraction pattern is as sharp as a
 crystal's but carries a symmetry no crystal can have.
 
 ```{openlyceum} CrystalLattice
-:label: fig:ch05-crystal-sim
+:label: fig:ch05:crystal-sim
 
 Crystal structure in five screens: the two-dimensional Bravais lattices, cubic
 unit cells, close packing, Miller indices, and aperiodic order. The Miller-index
@@ -566,7 +566,7 @@ Two properties follow directly from this account. First, holography demands a so
 
 ```{video} https://www.youtube.com/watch?v=yhmCRliJ93w
 :video-title: Using Quantum Mechanics to Make Holographic Rainbows on Chocolate
-:label: fig:ch05-holography-video
+:label: fig:ch05:holography-video
 :alt: A demonstration uses a diffraction grating embossed on chocolate to produce a rainbow, illustrating grating dispersion and hologram-like effects.
 
 A hands-on look at diffraction gratings and embossed rainbow holograms outside the lab, using the same dispersion behavior developed earlier in this chapter.
@@ -658,15 +658,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-diffraction-of-light-1
+:label: ex:diffraction-of-light:1
 
 *(Straightforward)*
 
 A single slit of width $a = 0.0250\ \text{mm}$ is illuminated at $\lambda = 633\ \text{nm}$. Find the angles to the first and second diffraction minima, and the width of the central maximum on a screen $1.80\ \text{m}$ away.
 :::
 
-:::{solution} ex-diffraction-of-light-1
-:label: sol-diffraction-of-light-1
+:::{solution} ex:diffraction-of-light:1
+:label: sol:diffraction-of-light:1
 :class: dropdown
 
 The minima obey $a\sin\theta_m=m\lambda$.  With $a=0.0250\ \text{mm}=2.50\times10^{-5}\ \text{m}$ and $\lambda=633\ \text{nm}$,
@@ -681,15 +681,15 @@ Therefore, the first and second minima are at $1.45^\circ$ and $2.90^\circ$, and
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-2
+:label: ex:diffraction-of-light:2
 
 *(Straightforward)*
 
 A slit of unknown width produces a central diffraction maximum $4.00\ \text{cm}$ wide on a screen $1.50\ \text{m}$ away, using $\lambda = 520\ \text{nm}$ light. Find the slit width.
 :::
 
-:::{solution} ex-diffraction-of-light-2
-:label: sol-diffraction-of-light-2
+:::{solution} ex:diffraction-of-light:2
+:label: sol:diffraction-of-light:2
 :class: dropdown
 
 For a central-maximum width $w=2L\lambda/a$,
@@ -700,15 +700,15 @@ Therefore, the slit width is $3.90\times10^{-5}\ \text{m}$, or $0.0390\ \text{mm
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-3
+:label: ex:diffraction-of-light:3
 
 *(Straightforward)*
 
 Using $I = I_0[\sin(\beta/2)/(\beta/2)]^2$, compute the intensity, as a fraction of $I_0$, at the angle exactly halfway between the first and second minima ($\beta/2 = 1.5\pi$). Compare your answer with the true first secondary maximum, $4.7\%$ at $\beta/2 = 1.4303\pi$, and comment on the size of the discrepancy.
 :::
 
-:::{solution} ex-diffraction-of-light-3
-:label: sol-diffraction-of-light-3
+:::{solution} ex:diffraction-of-light:3
+:label: sol:diffraction-of-light:3
 :class: dropdown
 
 At $\beta/2=1.5\pi$,
@@ -719,15 +719,15 @@ The true first secondary maximum is $0.0470I_0$, so the midpoint estimate is low
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-4
+:label: ex:diffraction-of-light:4
 
 *(Straightforward)*
 
 Show that the Fresnel number for a $0.10\ \text{mm}$ slit at $\lambda = 550\ \text{nm}$ becomes of order unity at a screen distance of about $2\ \text{cm}$. What does this tell you about the observation distance needed for the far-field formulas of this chapter to apply?
 :::
 
-:::{solution} ex-diffraction-of-light-4
-:label: sol-diffraction-of-light-4
+:::{solution} ex:diffraction-of-light:4
+:label: sol:diffraction-of-light:4
 :class: dropdown
 
 The Fresnel number is $F=a^2/(\lambda L)$.  Setting $F\sim1$ gives
@@ -738,34 +738,34 @@ Therefore, distances only of order $2\ \text{cm}$ are still at the Fresnel--Frau
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-5
+:label: ex:diffraction-of-light:5
 
 *(Straightforward)*
 
 A double slit has slit width $a = 0.020\ \text{mm}$ and separation $d = 0.100\ \text{mm}$, illuminated at $\lambda = 550\ \text{nm}$. (a) Find $d/a$. (b) List the missing orders up to $m = 12$. (c) Find the number of bright fringes visible within the central diffraction maximum.
 :::
 
-:::{solution} ex-diffraction-of-light-5
-:label: sol-diffraction-of-light-5
+:::{solution} ex:diffraction-of-light:5
+:label: sol:diffraction-of-light:5
 :class: dropdown
 
 The ratio is
 
 $$\frac da=\frac{0.100\ \text{mm}}{0.020\ \text{mm}}=5.$$
 
-An interference maximum is missing when $m\lambda/d=p\lambda/a$, or $m=p(d/a)=5p$.  Up to $m=12$, the missing orders are $m=5$ and $m=10$.  The central envelope contains $|m|<d/a=5$, namely $m=-4,\ldots,4$, for nine nonmissing bright fringes — exactly the pattern plotted in {numref}`Figure %s <fig:ch05-double-slit>`, whose missing orders $m=\pm5,\pm10$ are this problem's $d/a=5$.  Therefore, $d/a=5$, orders $5$ and $10$ are absent, and nine bright fringes lie inside the central diffraction maximum.
+An interference maximum is missing when $m\lambda/d=p\lambda/a$, or $m=p(d/a)=5p$.  Up to $m=12$, the missing orders are $m=5$ and $m=10$.  The central envelope contains $|m|<d/a=5$, namely $m=-4,\ldots,4$, for nine nonmissing bright fringes — exactly the pattern plotted in {numref}`Figure %s <fig:ch05:double-slit>`, whose missing orders $m=\pm5,\pm10$ are this problem's $d/a=5$.  Therefore, $d/a=5$, orders $5$ and $10$ are absent, and nine bright fringes lie inside the central diffraction maximum.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-6
+:label: ex:diffraction-of-light:6
 
 *(Straightforward)*
 
 A double slit produces $7$ bright fringes inside its central diffraction maximum (counting the central fringe, and excluding the missing orders at the edges). Deduce the ratio $d/a$.
 :::
 
-:::{solution} ex-diffraction-of-light-6
-:label: sol-diffraction-of-light-6
+:::{solution} ex:diffraction-of-light:6
+:label: sol:diffraction-of-light:6
 :class: dropdown
 
 If $d/a$ is an integer $q$, the central maximum contains the orders $m=-(q-1),\ldots,0,\ldots,q-1$, a total of $2q-1$ bright fringes.  Hence
@@ -776,15 +776,15 @@ Therefore, the slit-separation-to-width ratio is $d/a=4$.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-7
+:label: ex:diffraction-of-light:7
 
 *(Straightforward)*
 
 A diffraction grating has $5000$ lines per centimeter. (a) Find the line spacing $d$. (b) Find the angle of the first-order maximum for $\lambda = 500\ \text{nm}$. (c) Find the highest order observable for this wavelength. (d) Find the angular dispersion $\mathrm{d}\theta/\mathrm{d}\lambda$ in first order at this wavelength, in degrees per nanometer.
 :::
 
-:::{solution} ex-diffraction-of-light-7
-:label: sol-diffraction-of-light-7
+:::{solution} ex:diffraction-of-light:7
+:label: sol:diffraction-of-light:7
 :class: dropdown
 
 The line density is $5000\ \text{cm}^{-1}=5.00\times10^5\ \text{m}^{-1}$, so
@@ -799,34 +799,34 @@ Therefore, the spacing is $2.00\ \mu\text{m}$, the first-order angle is $14.5^\c
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-8
+:label: ex:diffraction-of-light:8
 
 *(Straightforward)*
 
 A grating with $N = 4000$ illuminated lines is used in second order. (a) Find the smallest wavelength difference it can resolve near $\lambda = 600\ \text{nm}$. (b) Repeat for first order, and state the factor by which the resolution changes. (c) If the beam is narrowed so that only $1000$ lines are illuminated, what happens to the resolving power, and why does the total number of lines ruled on the grating not matter?
 :::
 
-:::{solution} ex-diffraction-of-light-8
-:label: sol-diffraction-of-light-8
+:::{solution} ex:diffraction-of-light:8
+:label: sol:diffraction-of-light:8
 :class: dropdown
 
 Resolving power is $R=mN=\lambda/\Delta\lambda$.  In second order,
 
 $$\Delta\lambda=\frac{600\ \text{nm}}{(2)(4000)}=0.0750\ \text{nm}.$$
 
-In first order it is $600/4000=0.150\ \text{nm}$, twice as large, so the resolution is two times poorer.  If only $1000$ lines are illuminated in second order, $R=2000$ and $\Delta\lambda=0.300\ \text{nm}$; only illuminated lines contribute coherently, exactly as {numref}`Figure %s <fig:ch05-resolving-power>` shows for the sodium doublet: raising $N$ narrows each order's peak until two close wavelengths separate.  Therefore, second order resolves $0.0750\ \text{nm}$ versus $0.150\ \text{nm}$ in first order, and narrowing the beam reduces the resolving power in direct proportion to the illuminated line count.
+In first order it is $600/4000=0.150\ \text{nm}$, twice as large, so the resolution is two times poorer.  If only $1000$ lines are illuminated in second order, $R=2000$ and $\Delta\lambda=0.300\ \text{nm}$; only illuminated lines contribute coherently, exactly as {numref}`Figure %s <fig:ch05:resolving-power>` shows for the sodium doublet: raising $N$ narrows each order's peak until two close wavelengths separate.  Therefore, second order resolves $0.0750\ \text{nm}$ versus $0.150\ \text{nm}$ in first order, and narrowing the beam reduces the resolving power in direct proportion to the illuminated line count.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-9
+:label: ex:diffraction-of-light:9
 
 *(Moderate)*
 
 A grating with $600$ lines per millimeter is illuminated with white light ($400$–$700\ \text{nm}$). (a) Find the angular width of the first-order spectrum. (b) Find the angular width of the second-order spectrum. (c) Show that the second- and third-order spectra overlap, and find the wavelength at which the overlap begins.
 :::
 
-:::{solution} ex-diffraction-of-light-9
-:label: sol-diffraction-of-light-9
+:::{solution} ex:diffraction-of-light:9
+:label: sol:diffraction-of-light:9
 :class: dropdown
 
 The spacing is $d=(600\ \text{mm}^{-1})^{-1}=1.667\ \mu\text{m}$.  In first order the endpoint angles are $\sin^{-1}(400/1667)=13.9^\circ$ and $\sin^{-1}(700/1667)=24.8^\circ$, so the width is $10.9^\circ$.  In second order they are $\sin^{-1}(0.480)=28.7^\circ$ and $\sin^{-1}(0.840)=57.1^\circ$, so the width is $28.4^\circ$.
@@ -834,7 +834,7 @@ The spacing is $d=(600\ \text{mm}^{-1})^{-1}=1.667\ \mu\text{m}$.  In first orde
 Overlap begins where $2\lambda_2=3\lambda_3$. The first common direction occurs for $\lambda_2=600\ \text{nm}$ and $\lambda_3=400\ \text{nm}$, at $\sin\theta=0.720$ or $\theta=46.1^\circ$. The overlap ends where the second-order red limit is reached, at $\lambda_2=700\ \text{nm}$ and $\theta=57.1^\circ$ (which corresponds to $\lambda_3=466.7\ \text{nm}$ in third order).
 
 ```{figure} ../images/ch05-sol-order-overlap.svg
-:label: fig:ch05-sol-order-overlap
+:label: fig:ch05:sol-order-overlap
 :alt: Diffraction angle versus wavelength for the first, second, and third grating orders, with the angular band where the second and third orders overlap shaded.
 
 The three orders' angular ranges as $\lambda$ sweeps across the visible spectrum. The shaded band is where 2nd- and 3rd-order light arrive at the same angle; it begins where the 2nd order's $600\ \text{nm}$ meets the 3rd order's $400\ \text{nm}$, both at $46.1^\circ$.
@@ -844,34 +844,34 @@ Therefore, the first- and second-order widths are $10.9^\circ$ and $28.4^\circ$,
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-10
+:label: ex:diffraction-of-light:10
 
 *(Moderate)*
 
 The human eye has a pupil diameter of about $D = 4.0\ \text{mm}$ in typical lighting. Using the Rayleigh criterion at $\lambda = 550\ \text{nm}$, estimate (a) the smallest angular separation the eye can resolve and (b) the corresponding separation of two objects at a reading distance of $25\ \text{cm}$.
 :::
 
-:::{solution} ex-diffraction-of-light-10
-:label: sol-diffraction-of-light-10
+:::{solution} ex:diffraction-of-light:10
+:label: sol:diffraction-of-light:10
 :class: dropdown
 
 The Rayleigh limit is
 
 $$\theta_{\min}=\frac{1.22\lambda}{D}=\frac{1.22(550\times10^{-9}\ \text{m})}{4.0\times10^{-3}\ \text{m}}=1.68\times10^{-4}\ \text{rad}=34.6\ \text{arcsec}.$$
 
-At $L=0.250\ \text{m}$, $s\simeq L\theta=(0.250)(1.68\times10^{-4})=4.19\times10^{-5}\ \text{m}=42\ \mu\text{m}$.  This is the "just resolved" case of {numref}`Figure %s <fig:ch05-rayleigh>`, where the two Airy patterns are separated by exactly $\theta_{\min}$.  Therefore, the ideal eye resolves about $34.6\ \text{arcsec}$, corresponding to $42\ \mu\text{m}$ at reading distance.
+At $L=0.250\ \text{m}$, $s\simeq L\theta=(0.250)(1.68\times10^{-4})=4.19\times10^{-5}\ \text{m}=42\ \mu\text{m}$.  This is the "just resolved" case of {numref}`Figure %s <fig:ch05:rayleigh>`, where the two Airy patterns are separated by exactly $\theta_{\min}$.  Therefore, the ideal eye resolves about $34.6\ \text{arcsec}$, corresponding to $42\ \mu\text{m}$ at reading distance.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-11
+:label: ex:diffraction-of-light:11
 
 *(Moderate)*
 
-A car's headlights are separated by $1.3\ \text{m}$. Using the eye's diffraction limit from [Problem 10](#ex-diffraction-of-light-10), estimate the greatest distance at which they could in principle be resolved as two separate lights. Then comment on whether atmospheric turbulence, the eye's own aberrations, or the finite spacing of retinal cells is likely to set a more restrictive limit in practice.
+A car's headlights are separated by $1.3\ \text{m}$. Using the eye's diffraction limit from [Problem 10](#ex:diffraction-of-light:10), estimate the greatest distance at which they could in principle be resolved as two separate lights. Then comment on whether atmospheric turbulence, the eye's own aberrations, or the finite spacing of retinal cells is likely to set a more restrictive limit in practice.
 :::
 
-:::{solution} ex-diffraction-of-light-11
-:label: sol-diffraction-of-light-11
+:::{solution} ex:diffraction-of-light:11
+:label: sol:diffraction-of-light:11
 :class: dropdown
 
 Using $s=L\theta_{\min}$,
@@ -882,30 +882,30 @@ Therefore, diffraction alone would permit resolution to roughly $7.8\ \text{km}$
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-12
+:label: ex:diffraction-of-light:12
 
 *(Moderate)*
 
 A telescope's objective diameter is doubled at fixed wavelength. By what factor does the smallest resolvable angle change? By what factor would it change instead if the diameter were held fixed but the observing wavelength were shifted from $\lambda = 550\ \text{nm}$ to $\lambda = 275\ \text{nm}$?
 :::
 
-:::{solution} ex-diffraction-of-light-12
-:label: sol-diffraction-of-light-12
+:::{solution} ex:diffraction-of-light:12
+:label: sol:diffraction-of-light:12
 :class: dropdown
 
 Since $\theta_{\min}=1.22\lambda/D$, doubling $D$ changes the limit to $\theta_{\min}/2$.  Halving $\lambda$ from $550\ \text{nm}$ to $275\ \text{nm}$ at fixed $D$ also changes it to $\theta_{\min}/2$.  Therefore, either modification improves the angular resolution by a factor of two.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-13
+:label: ex:diffraction-of-light:13
 
 *(Moderate)*
 
 A microscope objective of diameter $5.0\ \text{mm}$ has a working distance of $8.0\ \text{mm}$. (a) Estimate the smallest separation it can resolve at $\lambda = 550\ \text{nm}$, treating the objective as a circular aperture subtending the corresponding angle. (b) Estimate how much better an electron microscope would do if its electron waves have $\lambda = 4.0\ \text{pm}$ and the effective aperture angle is the same.
 :::
 
-:::{solution} ex-diffraction-of-light-13
-:label: sol-diffraction-of-light-13
+:::{solution} ex:diffraction-of-light:13
+:label: sol:diffraction-of-light:13
 :class: dropdown
 
 The half-angle subtended by the objective is $\alpha=\arctan[(D/2)/L]=\arctan(2.5/8.0)=17.4^\circ$, so in air its numerical aperture is $\mathrm{NA}=\sin\alpha=0.298$ (the small-angle estimate $D/(2L)=0.313$ is close). Thus
@@ -916,15 +916,15 @@ At the same aperture angle, replacing $550\ \text{nm}$ by $4.0\ \text{pm}$ gives
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-14
+:label: ex:diffraction-of-light:14
 
 *(Moderate)*
 
 X-rays of wavelength $\lambda = 0.0709\ \text{nm}$ (the molybdenum $K_\alpha$ line) produce a first-order Bragg reflection at $\theta = 15.0°$. (a) Find the interplanar spacing. (b) Find the angle of the second-order reflection. (c) Determine the highest order that exists for these planes.
 :::
 
-:::{solution} ex-diffraction-of-light-14
-:label: sol-diffraction-of-light-14
+:::{solution} ex:diffraction-of-light:14
+:label: sol:diffraction-of-light:14
 :class: dropdown
 
 Bragg's law is $2d\sin\theta=m\lambda$.  For first order,
@@ -934,7 +934,7 @@ $$d=\frac{0.0709\ \text{nm}}{2\sin15.0^\circ}=0.137\ \text{nm}.$$
 For second order, $\sin\theta_2=2\lambda/(2d)=0.518$, so $\theta_2=31.2^\circ$.  Finally $m\le2d/\lambda=3.86$, so $m_{\max}=3$.
 
 ```{figure} ../images/ch05-sol-bragg-order-limit.svg
-:label: fig:ch05-sol-bragg-order-limit
+:label: fig:ch05:sol-bragg-order-limit
 :alt: Bar chart of sin(theta_m) for orders m = 1 through 5, with m = 1, 2, 3 below the sin(theta) = 1 limit and m = 4, 5 shown as impossible above it.
 
 $\sin\theta_m=m\lambda/2d$ grows in equal steps with $m$; it crosses the physical ceiling $\sin\theta=1$ between $m=3$ and $m=4$, so no reflection of any order beyond $m=3$ exists for these planes.
@@ -944,15 +944,15 @@ Therefore, the plane spacing is $0.137\ \text{nm}$, the second-order reflection 
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-15
+:label: ex:diffraction-of-light:15
 
 *(Moderate)*
 
 A crystal has an interplanar spacing $d = 0.282\ \text{nm}$, close to the value for sodium chloride. (a) Find the X-ray wavelength that produces a first-order Bragg reflection at $\theta = 20.0°$. (b) Confirm that this wavelength lies in the X-ray region. (c) Find the longest wavelength that can produce any Bragg reflection at all from these planes.
 :::
 
-:::{solution} ex-diffraction-of-light-15
-:label: sol-diffraction-of-light-15
+:::{solution} ex:diffraction-of-light:15
+:label: sol:diffraction-of-light:15
 :class: dropdown
 
 For first order,
@@ -963,45 +963,45 @@ This is $1.93\times10^{-10}\ \text{m}$, in the X-ray region.  Since $\sin\theta\
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-16
+:label: ex:diffraction-of-light:16
 
 *(Moderate)*
 
 Show that the general condition for a Bragg reflection to exist is $\lambda \le 2d$, and use it to explain why $\lambda = 550\ \text{nm}$ light produces no diffraction peaks from a crystal with $d = 0.3\ \text{nm}$.
 :::
 
-:::{solution} ex-diffraction-of-light-16
-:label: sol-diffraction-of-light-16
+:::{solution} ex:diffraction-of-light:16
+:label: sol:diffraction-of-light:16
 :class: dropdown
 
 Bragg's law requires $m\lambda=2d\sin\theta$.  Because $\sin\theta\le1$ and the smallest order is $m=1$, an order can exist only if $\lambda\le2d$.  For $d=0.3\ \text{nm}$, $2d=0.6\ \text{nm}$, whereas visible light has $\lambda=550\ \text{nm}$.  Therefore, visible light is about $900$ times too long in wavelength to diffract from atomic crystal planes.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-17
+:label: ex:diffraction-of-light:17
 
 *(Challenging)*
 
 Explain physically why a narrower slit produces a wider central maximum, using $\theta_1 \approx \lambda/a$, and reconcile this with the fact that a larger telescope aperture gives finer resolution. Are the two statements in tension? Explain carefully.
 :::
 
-:::{solution} ex-diffraction-of-light-17
-:label: sol-diffraction-of-light-17
+:::{solution} ex:diffraction-of-light:17
+:label: sol:diffraction-of-light:17
 :class: dropdown
 
 The first minimum of a narrow slit obeys $\theta_1\simeq\lambda/a$, so decreasing $a$ makes the diffracted beam wider: localization at a smaller opening creates a larger angular spread.  A telescope, however, uses a large aperture to make the diffraction pattern of each *point source* narrower, allowing two nearby patterns to be distinguished.  Therefore, the statements are complementary rather than contradictory: a narrow aperture spreads one beam widely, while a large collecting aperture reduces the diffraction blur of an image.
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-18
+:label: ex:diffraction-of-light:18
 
 *(Challenging)*
 
 A single slit of width $a = 1.0\ \mu\text{m}$ is illuminated at $\lambda = 500\ \text{nm}$. (a) Find the angle to the first minimum. (b) Treating the transmitted light as photons of momentum $p = h/\lambda$, estimate $\Delta p_y$ from the angular spread and verify that $\Delta y\,\Delta p_y \approx h$. (c) Repeat for $a = 0.50\ \mu\text{m}$ and confirm that the product does not change.
 :::
 
-:::{solution} ex-diffraction-of-light-18
-:label: sol-diffraction-of-light-18
+:::{solution} ex:diffraction-of-light:18
+:label: sol:diffraction-of-light:18
 :class: dropdown
 
 For $a=1.0\ \mu\text{m}$, $\sin\theta_1=\lambda/a=0.500$, hence $\theta_1=30.0^\circ$.  Taking $\Delta p_y\sim p\sin\theta_1$ and $p=h/\lambda$,
@@ -1012,15 +1012,15 @@ so $\Delta y\Delta p_y\sim(1.0\times10^{-6}\ \text{m})(6.63\times10^{-28}\ \text
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-19
+:label: ex:diffraction-of-light:19
 
 *(Challenging)*
 
 The Event Horizon Telescope images the black hole at the center of the galaxy M87 at a wavelength of $1.3\ \text{mm}$, using an array of radio dishes spread across the Earth to synthesize an aperture $D \approx 1.0\times10^7\ \text{m}$. (a) Find its angular resolution. (b) The black hole's shadow subtends about $40$ microarcseconds. Show that the array can just resolve it. (c) Explain why the same resolution cannot be achieved with a single dish.
 :::
 
-:::{solution} ex-diffraction-of-light-19
-:label: sol-diffraction-of-light-19
+:::{solution} ex:diffraction-of-light:19
+:label: sol:diffraction-of-light:19
 :class: dropdown
 
 The synthesized aperture has
@@ -1030,7 +1030,7 @@ $$\theta_{\min}=\frac{1.22(1.3\times10^{-3}\ \text{m})}{1.0\times10^7\ \text{m}}
 Since $32.7\ \mu\text{arcsec}<40\ \mu\text{arcsec}$, the shadow is just resolvable.
 
 ```{figure} ../images/ch05-sol-eht-resolution.svg
-:label: fig:ch05-sol-eht-resolution
+:label: fig:ch05:sol-eht-resolution
 :alt: Log-log plot of angular resolution versus aperture diameter at 1.3 millimeter wavelength, marking a 100 meter single dish, the 40 microarcsecond M87 shadow, and the Earth-scale synthesized aperture that reaches it.
 
 Angular resolution improves only as $1/D$, so reaching $40\ \mu\text{arcsec}$ at $\lambda=1.3\ \text{mm}$ requires an aperture the size of the Earth; even the largest single dish ($D\sim100\ \text{m}$) falls short by a factor of $10^5$.
@@ -1040,21 +1040,21 @@ Therefore, Earth-scale interferometry provides just enough resolution, whereas a
 :::
 
 :::{exercise}
-:label: ex-diffraction-of-light-20
+:label: ex:diffraction-of-light:20
 
 *(Challenging)*
 
 A compact disc has data tracks spaced $1.6\ \mu\text{m}$ apart and acts as a reflection grating. (a) Find the first-order diffraction angle for $\lambda = 650\ \text{nm}$ light at normal incidence. (b) Find the highest order that exists. (c) A DVD has tracks spaced $0.74\ \mu\text{m}$ apart; explain, using your results, why a DVD spreads colors more widely than a CD.
 :::
 
-:::{solution} ex-diffraction-of-light-20
-:label: sol-diffraction-of-light-20
+:::{solution} ex:diffraction-of-light:20
+:label: sol:diffraction-of-light:20
 :class: dropdown
 
 For a CD, $d=1.6\ \mu\text{m}$ and $\sin\theta_1=650/1600=0.406$, so $\theta_1=24.0^\circ$.  The maximum order is $\lfloor1600/650\rfloor=2$.  For a DVD, $d=0.74\ \mu\text{m}$, so $\sin\theta_1=650/740=0.878$ and $\theta_1=61.4^\circ$.
 
 ```{figure} ../images/ch05-sol-cd-dvd-orders.svg
-:label: fig:ch05-sol-cd-dvd-orders
+:label: fig:ch05:sol-cd-dvd-orders
 :alt: Bar chart comparing diffraction angles for orders 1 through 3 on a CD and a DVD, with the DVD's first order already larger than the CD's second order, and higher orders impossible for the DVD.
 
 At the same wavelength, the DVD's smaller track spacing pushes every order to a larger angle; its first order alone exceeds the CD's, and no second order exists for the DVD at all, since $2\lambda/d>1$ there.

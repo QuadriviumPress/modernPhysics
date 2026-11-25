@@ -469,7 +469,7 @@ function simulationOptions() {
     },
     label: {
       type: String,
-      doc: 'Label the figure so it can be cross-referenced, e.g. `fig:ch04-michelson-sim`.'
+      doc: 'Label the figure so it can be cross-referenced, e.g. `fig:ch04:michelson-sim`.'
     },
     class: {
       type: String,

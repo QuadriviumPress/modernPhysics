@@ -17,8 +17,7 @@ exports:
     chapter: 8
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - State the time-dependent and time-independent Schrödinger equations and explain the role of each.
@@ -29,6 +28,7 @@ By the end of this chapter, you should be able to:
 - Analyze a potential step and compute reflection and transmission coefficients, and explain why quantum mechanics allows partial reflection even when $E > V_0$.
 - Solve (qualitatively and, for simple cases, quantitatively) the finite square well and explain barrier penetration and quantum tunneling.
 - Solve the quantum harmonic oscillator, apply its selection rule, and compare its energy spectrum and ground-state behavior to the classical oscillator.
+```
 
 ### Introduction
 
@@ -50,21 +50,21 @@ For $\Psi$ to yield a sensible probability density, it (and, where the potential
 Notation used throughout this chapter: capital $\Psi(x,t)$ denotes the full, time-dependent wave function, while lowercase $\psi(x)$ denotes only its spatial part, introduced below once time dependence is separated out. The two are related by $\Psi(x,t) = \psi(x)e^{-iEt/\hbar}$ for a stationary state, but $\psi(x)$ alone does not solve the full time-dependent equation.
 ::::
 
-The Born rule is easy to state and easy to under-read, because probability is also what a classical physicist reaches for when describing ignorance about a definite fact. The two are not the same, and {numref}`Figure %s <fig:ch08-measurement-sim>` is built around the difference. Its first screen puts a classical coin under a cover beside a quantum one: both give heads half the time, but the classical coin already *is* heads or tails while it is hidden, and the quantum one is in a superposition of the two until it is looked at. Its later screens make the distinction operational — single photons through a polarizer arriving with probability $\cos^2\theta$, and spin-$\tfrac12$ particles through a chain of analyzers whose statistics no assignment of pre-existing values reproduces.
+The Born rule is easy to state and easy to under-read, because probability is also what a classical physicist reaches for when describing ignorance about a definite fact. The two are not the same, and {numref}`Figure %s <fig:ch08:measurement-sim>` is built around the difference. Its first screen puts a classical coin under a cover beside a quantum one: both give heads half the time, but the classical coin already *is* heads or tails while it is hidden, and the quantum one is in a superposition of the two until it is looked at. Its later screens make the distinction operational — single photons through a polarizer arriving with probability $\cos^2\theta$, and spin-$\tfrac12$ particles through a chain of analyzers whose statistics no assignment of pre-existing values reproduces.
 
 ```{phet} quantum-measurement
-:label: fig:ch08-measurement-sim
+:label: fig:ch08:measurement-sim
 
 Measurement statistics for a classical coin, for single photons through a polarizer, and for spin-$\tfrac12$ particles. $|\Psi|^2$ is a probability, but not a probability about something already decided — the distinction this chapter's mathematics quietly assumes.
 ```
 
-::::{note}
+::::{admonition} Historical context
 Max Born's probabilistic reading of $\Psi$, introduced almost as an aside in a 1926 paper on scattering theory, was deeply controversial even among the theory's founders. Schrödinger himself hoped $|\Psi|^2$ would describe a smoothly spread-out electron charge density rather than a probability distribution over discrete measurement outcomes, and Einstein never fully accepted it either, famously objecting that "God does not play dice with the universe." The interpretation nonetheless survived every experimental test it was put to, and Born received the Nobel Prize in Physics for it only in 1954 — nearly three decades after the fact, an unusually long wait for a result so central to the theory.
 ::::
 
 ```{video} https://www.youtube.com/watch?v=MzRCDLre1b4
 :video-title: Some light quantum mechanics (with minutephysics)
-:label: fig:ch08-superposition-video
+:label: fig:ch08:superposition-video
 :alt: An animated introduction develops the mathematics of quantum superposition and state vectors from first principles.
 
 A first-principles, math-forward companion to the Born rule above, building the same superposition idea up from state vectors rather than from the coin-and-polarizer examples.
@@ -170,7 +170,7 @@ $$
 
 ```{animation} ch03-string-modes
 :figure: /images/ch08-box-modes.svg
-:label: fig:ch08-box-modes
+:label: fig:ch08:box-modes
 :alt: The first four standing-wave modes between two fixed boundaries have one through four half-wavelengths and zero amplitude at both walls.
 
 The first four modes of a wave confined between fixed boundaries. Read the transverse displacement as $\psi(x)$ rather than as a literal string: the boundary condition is identical, $k_n=n\pi/L$, and the increasing number of nodes is the particle-in-a-box quantum number made visible.
@@ -182,26 +182,26 @@ Normalizing $\psi_n(x) = A\sin(n\pi x/L)$ over $[0,L]$ gives $A = \sqrt{2/L}$. S
 - **The ground state ($n=1$) has $E_1 = \pi^2\hbar^2/2mL^2 > 0$**, not zero. A particle strictly confined to a box, unlike a classical particle, can never be perfectly at rest — a direct consequence of the uncertainty principle: confining $\Delta x \sim L$ forces $\Delta p \gtrsim \hbar/L$, hence a minimum kinetic energy $\sim \hbar^2/mL^2$, of the same order as $E_1$.
 - **The probability density $|\psi_n(x)|^2$ has $n-1$ interior nodes** (points where the particle has zero probability of being found) — for $n>1$, positions strictly inside the box that the particle can never occupy, again with no classical counterpart.
 
-All three features are on display in {numref}`Figure %s <fig:ch08-particle-in-a-box-sim>`, which puts a particle in an infinite box of adjustable width and draws the eigenfunctions on the level diagram. Change $L$ and watch $E_n \propto 1/L^2$ move; climb the ladder and watch each $\psi_n$ pick up one more interior node, with the ground state sitting visibly above zero.
+All three features are on display in {numref}`Figure %s <fig:ch08:particle-in-a-box-sim>`, which puts a particle in an infinite box of adjustable width and draws the eigenfunctions on the level diagram. Change $L$ and watch $E_n \propto 1/L^2$ move; climb the ladder and watch each $\psi_n$ pick up one more interior node, with the ground state sitting visibly above zero.
 
 ```{phet} particle-in-a-box
-:label: fig:ch08-particle-in-a-box-sim
+:label: fig:ch08:particle-in-a-box-sim
 
 A particle confined to an infinite square well of adjustable width, with the eigenfunctions drawn at their own energies on the level diagram. The $n^2$ ladder, the nonzero ground-state energy, and the node count of each $\psi_n$ are the three features derived above, made interactive.
 ```
 
-The same features for *other* potentials — a finite well, the harmonic oscillator, and the one-dimensional Coulomb potential — are in {numref}`Figure %s <fig:ch08-bound-states-sim>`, which solves the time-independent equation numerically for a potential you choose. Start with a square well and make it deep: the levels approach the $n^2$ ladder derived above. Return to the same simulation as the finite well and oscillator appear later in this chapter, and again in [Chapter 10](#ch-the-hydrogen-atom); the differences between their level *spacings* — $n^2$ here, uniform for the oscillator, $-1/n^2$ for Coulomb — are the fingerprints of the three potentials.
+The same features for *other* potentials — a finite well, the harmonic oscillator, and the one-dimensional Coulomb potential — are in {numref}`Figure %s <fig:ch08:bound-states-sim>`, which solves the time-independent equation numerically for a potential you choose. Start with a square well and make it deep: the levels approach the $n^2$ ladder derived above. Return to the same simulation as the finite well and oscillator appear later in this chapter, and again in [Chapter 10](#ch-the-hydrogen-atom); the differences between their level *spacings* — $n^2$ here, uniform for the oscillator, $-1/n^2$ for Coulomb — are the fingerprints of the three potentials.
 
 ```{phet} quantum-bound-states
-:label: fig:ch08-bound-states-sim
+:label: fig:ch08:bound-states-sim
 
 Bound states of a one-dimensional potential, with the well shape, depth, and width adjustable and the eigenfunctions drawn at their own energies. Square, finite, harmonic-oscillator, and Coulomb wells are all available under one control.
 ```
 
-A single stationary state has a time-independent probability density. Superpose two eigenstates of different energy, as in {numref}`Figure %s <fig:ch08-bound-superposition-sim>`, and the relative phase $e^{-i(E_m-E_n)t/\hbar}$ makes $|\Psi|^2$ oscillate in time: the stationary states stop being stationary the moment more than one energy is present.
+A single stationary state has a time-independent probability density. Superpose two eigenstates of different energy, as in {numref}`Figure %s <fig:ch08:bound-superposition-sim>`, and the relative phase $e^{-i(E_m-E_n)t/\hbar}$ makes $|\Psi|^2$ oscillate in time: the stationary states stop being stationary the moment more than one energy is present.
 
 ```{phet} bound-state-superposition
-:label: fig:ch08-bound-superposition-sim
+:label: fig:ch08:bound-superposition-sim
 
 A superposition of two bound eigenstates, with the relative weights adjustable and the time evolution of $|\Psi|^2$ running live. The beat frequency is set by the energy difference alone — a direct readout of $E_m-E_n$.
 ```
@@ -234,11 +234,11 @@ $$
 
 the last equality expressing overall conservation of probability: every incident particle is eventually found either reflected or transmitted. If instead $E < V_0$, then $k_2$ becomes imaginary, the "transmitted" solution turns into a decaying exponential (no propagating wave in region II at all), and $R=1$ exactly — total reflection, as classically expected — but, just as in the wave-packet argument of [Chapter 7](#ch-wave-properties-of-particles), the wave function does not vanish abruptly at $x=0$; writing $k_2 = i\kappa$ with $\kappa = \sqrt{2m(V_0-E)}/\hbar$ real, the wave function in region II becomes $\psi_{\text{II}}(x) \propto e^{-\kappa x}$, decaying with a characteristic **penetration depth** $1/\kappa$ rather than vanishing abruptly at $x=0$. The particle therefore has a small but nonzero probability of being found some distance *into* the classically forbidden region, even though it is certain, eventually, to be reflected back the way it came — a preview of the tunneling phenomenon developed below, in which a *second* boundary, ending the forbidden region before $\psi$ has fully decayed away, allows the particle to escape entirely rather than merely penetrate and return.
 
-Both halves of that story — partial reflection at a step the particle has the energy to cross, and exponential decay into a step it does not — can be run against a real wave packet rather than a plane wave in {numref}`Figure %s <fig:ch08-tunneling-sim>`. Send a packet at a step with $E > V_0$ and it visibly splits: part of it continues, slower and stretched, and part comes back, with the areas under the two pieces reproducing the $T$ and $R$ computed above. Lower the energy below $V_0$ and the packet is entirely reflected, but during the encounter it leaks a decaying tail into the barrier. Replacing the step by a barrier of finite thickness — the simulation's next potential — is the whole of tunneling: the tail reaches the far side before it has died away, and what emerges there is a transmitted packet.
+Both halves of that story — partial reflection at a step the particle has the energy to cross, and exponential decay into a step it does not — can be run against a real wave packet rather than a plane wave in {numref}`Figure %s <fig:ch08:tunneling-sim>`. Send a packet at a step with $E > V_0$ and it visibly splits: part of it continues, slower and stretched, and part comes back, with the areas under the two pieces reproducing the $T$ and $R$ computed above. Lower the energy below $V_0$ and the packet is entirely reflected, but during the encounter it leaks a decaying tail into the barrier. Replacing the step by a barrier of finite thickness — the simulation's next potential — is the whole of tunneling: the tail reaches the far side before it has died away, and what emerges there is a transmitted packet.
 
 ```{phet-legacy} quantum-tunneling
 :sim-name: Quantum Tunneling and Wave Packets
-:label: fig:ch08-tunneling-sim
+:label: fig:ch08:tunneling-sim
 
 A wave packet incident on a step, a barrier, or a double barrier, with the real and imaginary parts of $\psi$ and the probability density all available. The energy relative to the barrier height is adjustable, as are the barrier's width and height — the two parameters the transmission coefficient of the next section depends on exponentially.
 ```
@@ -411,15 +411,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-1
+:label: ex:the-schrodinger-equation:1
 
 *(Straightforward)*
 
 An electron is confined to an infinite square well of width $L = 0.20\ \text{nm}$ (roughly an atomic diameter). Find (a) the ground-state energy $E_1$ in eV, and (b) the energy of the photon emitted in a transition from $n=2$ to $n=1$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-1
-:label: sol-the-schrodinger-equation-1
+:::{solution} ex:the-schrodinger-equation:1
+:label: sol:the-schrodinger-equation:1
 :class: dropdown
 
 For an electron in a well, $E_n=0.376\,n^2/L^2\ \text{eV}$ when $L$ is in nanometers.  Thus
@@ -429,7 +429,7 @@ $$E_1=\frac{0.376\ \text{eV}\cdot\text{nm}^2}{(0.20\ \text{nm})^2}=9.40\ \text{e
 Because $E_2=4E_1$, the emitted energy is $E_2-E_1=3E_1=28.2\ \text{eV}$.
 
 ```{figure} ../images/ch08-sol-infinite-well-levels.svg
-:label: fig:ch08-sol-infinite-well-levels
+:label: fig:ch08:sol-infinite-well-levels
 :alt: Energy level ladder for an infinite square well showing levels n equals 1 through 4 growing as n squared, with an arrow marking the 28.2 electronvolt photon emitted from n equals 2 down to n equals 1.
 
 The $n^2$ spacing of infinite-well levels: the gap between $n=1$ and $n=2$ is $3E_1$, not $E_1$, because $E_2=4E_1$.
@@ -439,15 +439,15 @@ Therefore, the ground-state energy is $9.40\ \text{eV}$ and the $n=2\to1$ photon
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-2
+:label: ex:the-schrodinger-equation:2
 
 *(Straightforward)*
 
 Show, by direct substitution into the time-independent Schrödinger equation, that $\psi_n(x) = \sqrt{2/L}\sin(n\pi x/L)$ with $E_n = n^2\pi^2\hbar^2/2mL^2$ is indeed a solution for the infinite square well on $0<x<L$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-2
-:label: sol-the-schrodinger-equation-2
+:::{solution} ex:the-schrodinger-equation:2
+:label: sol:the-schrodinger-equation:2
 :class: dropdown
 
 Differentiating twice gives
@@ -462,15 +462,15 @@ Also $\psi_n(0)=\psi_n(L)=0$.  Therefore, the stated sine function satisfies bot
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-3
+:label: ex:the-schrodinger-equation:3
 
 *(Straightforward)*
 
 For the infinite-well state $\psi_2(x) = \sqrt{2/L}\sin(2\pi x/L)$ ($n=2$), use the symmetry of $|\psi_2(x)|^2$ about $x=L/2$ to state $\langle x\rangle$ without direct integration, and identify the location of the single interior node.
 :::
 
-:::{solution} ex-the-schrodinger-equation-3
-:label: sol-the-schrodinger-equation-3
+:::{solution} ex:the-schrodinger-equation:3
+:label: sol:the-schrodinger-equation:3
 :class: dropdown
 
 The density $|\psi_2(x)|^2$ is symmetric about $x=L/2$, so its mean position is $\langle x\rangle=L/2$.  The interior node follows from
@@ -481,15 +481,15 @@ for $0<x<L$.  Therefore, $\langle x\rangle=L/2$ and the single interior node is 
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-4
+:label: ex:the-schrodinger-equation:4
 
 *(Straightforward)*
 
 An electron with kinetic energy $E=3.00\ \text{eV}$ encounters a potential step of height $V_0 = 2.00\ \text{eV}$. (a) Compute $k_2/k_1$. (b) Compute the reflection coefficient $R$ and the transmission coefficient $T$. (c) Repeat for $V_0 = 0.500\ \text{eV}$, and comment on how $R$ changes as the step height decreases toward zero.
 :::
 
-:::{solution} ex-the-schrodinger-equation-4
-:label: sol-the-schrodinger-equation-4
+:::{solution} ex:the-schrodinger-equation:4
+:label: sol:the-schrodinger-equation:4
 :class: dropdown
 
 For $V_0=2.00\ \text{eV}$,
@@ -501,7 +501,7 @@ $$R=\left(\frac{1-0.577}{1+0.577}\right)^2=0.0718,\qquad T=1-R=0.928.$$
 For $V_0=0.500\ \text{eV}$, $k_2/k_1=\sqrt{2.50/3.00}=0.913$, so $R=0.00207$ and $T=0.998$.
 
 ```{figure} ../images/ch08-sol-step-reflection.svg
-:label: fig:ch08-sol-step-reflection
+:label: fig:ch08:sol-step-reflection
 :alt: Reflection coefficient versus the ratio of step height to incident energy, rising smoothly from zero, with the two computed cases at 2.00 electronvolts and 0.500 electronvolts marked.
 
 $R$ depends only on the ratio $V_0/E$ and falls smoothly to zero as $V_0\to0$; both computed cases sit on this one curve.
@@ -511,15 +511,15 @@ Therefore, the reflection falls from $7.18\%$ to $0.207\%$ as the step is lowere
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-5
+:label: ex:the-schrodinger-equation:5
 
 *(Straightforward)*
 
 Show algebraically, starting from the amplitude ratios $B/A = (k_1-k_2)/(k_1+k_2)$ and using $R = |B/A|^2$, $T = (k_2/k_1)|C/A|^2$ with $C/A = 2k_1/(k_1+k_2)$, that $R+T=1$ for the potential step.
 :::
 
-:::{solution} ex-the-schrodinger-equation-5
-:label: sol-the-schrodinger-equation-5
+:::{solution} ex:the-schrodinger-equation:5
+:label: sol:the-schrodinger-equation:5
 :class: dropdown
 
 The amplitude formulas give
@@ -534,15 +534,15 @@ Therefore, reflection plus transmission equals one, as required by probability-c
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-6
+:label: ex:the-schrodinger-equation:6
 
 *(Straightforward)*
 
 A proton with $5.0\ \text{MeV}$ of kinetic energy strikes a rectangular potential barrier of height $10.0\ \text{MeV}$ and width $2.0\times10^{-15}\ \text{m}$ (roughly a nuclear dimension). (a) Compute $\kappa = \sqrt{2m(V_0-E)}/\hbar$ for the proton in the barrier. (b) Estimate the tunneling transmission probability $T \approx e^{-2\kappa L}$. (c) Repeat for an alpha particle (mass four times the proton mass) under the same conditions and compare, explaining qualitatively why the heavier particle tunnels less readily.
 :::
 
-:::{solution} ex-the-schrodinger-equation-6
-:label: sol-the-schrodinger-equation-6
+:::{solution} ex:the-schrodinger-equation:6
+:label: sol:the-schrodinger-equation:6
 :class: dropdown
 
 Here $V_0-E=5.0\ \text{MeV}$.  Using $\hbar c=197.3\ \text{MeV fm}$ and $m_pc^2=938\ \text{MeV}$,
@@ -552,7 +552,7 @@ $$\kappa_p=\frac{\sqrt{2(938\ \text{MeV})(5.0\ \text{MeV})}}{197.3\ \text{MeV fm
 Thus $T_p\simeq e^{-2\kappa_pL}=e^{-2(0.491)(2.0)}=0.140$.  For an alpha particle, the mass is four times larger, so $\kappa_\alpha=2\kappa_p=0.982\ \text{fm}^{-1}$ and $T_\alpha=e^{-3.93}=0.0197$.
 
 ```{figure} ../images/ch08-sol-tunneling-barrier.svg
-:label: fig:ch08-sol-tunneling-barrier
+:label: fig:ch08:sol-tunneling-barrier
 :alt: Wavefunction amplitude envelope decaying exponentially inside a rectangular barrier, with the alpha particle's curve falling off faster than the proton's and settling at a lower plateau beyond the barrier.
 
 The heavier alpha particle has twice the proton's decay constant $\kappa$, so its amplitude falls off twice as fast inside the barrier — the reason its transmission probability ($T=|\mathrm{amplitude\ ratio}|^2$) ends up smaller.
@@ -562,15 +562,15 @@ Therefore, the proton transmission is about $14\%$, while the alpha transmission
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-7
+:label: ex:the-schrodinger-equation:7
 
 *(Straightforward)*
 
 Using the STM worked example's value of $\kappa \approx 10.2\ \text{nm}^{-1}$, find the factor by which the tunneling current changes if the tip–surface gap increases by $0.20\ \text{nm}$ instead of $0.10\ \text{nm}$, and comment on why STM height measurements are typically precise to a small fraction of an angstrom.
 :::
 
-:::{solution} ex-the-schrodinger-equation-7
-:label: sol-the-schrodinger-equation-7
+:::{solution} ex:the-schrodinger-equation:7
+:label: sol:the-schrodinger-equation:7
 :class: dropdown
 
 Tunneling current varies as $I\propto e^{-2\kappa L}$, so an added gap $\Delta L$ changes it by
@@ -581,15 +581,15 @@ Therefore, a $0.20\ \text{nm}$ increase reduces the current by a factor of about
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-8
+:label: ex:the-schrodinger-equation:8
 
 *(Straightforward)*
 
 Verify that the ground-state wave function of the harmonic oscillator, $\psi_0(x) = A\,e^{-m\omega x^2/2\hbar}$, satisfies the time-independent Schrödinger equation for $V(x) = \tfrac12 m\omega^2 x^2$ with energy $E_0 = \tfrac12\hbar\omega$, by direct substitution (you need not determine the normalization constant $A$).
 :::
 
-:::{solution} ex-the-schrodinger-equation-8
-:label: sol-the-schrodinger-equation-8
+:::{solution} ex:the-schrodinger-equation:8
+:label: sol:the-schrodinger-equation:8
 :class: dropdown
 
 For $\psi_0=Ae^{-m\omega x^2/(2\hbar)}$,
@@ -604,15 +604,15 @@ Therefore, the Gaussian satisfies the oscillator equation with $E_0=\tfrac12\hba
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-9
+:label: ex:the-schrodinger-equation:9
 
 *(Moderate)*
 
 A diatomic molecule vibrates approximately as a harmonic oscillator with classical frequency $f = \omega/2\pi = 8.7\times10^{13}\ \text{Hz}$. Find (a) the zero-point energy in eV, and (b) the energy of a photon emitted in a transition between adjacent vibrational levels ($\Delta n = 1$), and (c) identify the region of the electromagnetic spectrum (see [Chapter 6](#ch-particle-properties-of-waves)) in which this photon lies.
 :::
 
-:::{solution} ex-the-schrodinger-equation-9
-:label: sol-the-schrodinger-equation-9
+:::{solution} ex:the-schrodinger-equation:9
+:label: sol:the-schrodinger-equation:9
 :class: dropdown
 
 The spacing is
@@ -622,59 +622,59 @@ $$hf=(6.626\times10^{-34}\ \text{J s})(8.7\times10^{13}\ \text{s}^{-1})=5.77\tim
 Thus $E_0=\tfrac12hf=0.180\ \text{eV}$.  An adjacent-level photon has $0.360\ \text{eV}$ and wavelength $\lambda=1240/0.360=3440\ \text{nm}$.
 
 ```{figure} ../images/ch08-sol-oscillator-ladder-spread.svg
-:label: fig:ch08-sol-oscillator-ladder-spread
+:label: fig:ch08:sol-oscillator-ladder-spread
 :alt: Left panel: equally spaced harmonic oscillator energy levels with the 0.360 electronvolt spacing and 0.180 electronvolt zero-point energy marked. Right panel: a Gaussian probability distribution of width 8.7 picometers compared with the 74 picometer bond length of molecular hydrogen.
 
-Left: the equally spaced ladder $E_n=(n+\tfrac12)hf$, with this problem's zero-point energy and level spacing marked. Right: [Problem 10](#ex-the-schrodinger-equation-10)'s zero-point position spread for H$_2$, $8.7\ \text{pm}$, shown against the $74\ \text{pm}$ bond length it must fit inside.
+Left: the equally spaced ladder $E_n=(n+\tfrac12)hf$, with this problem's zero-point energy and level spacing marked. Right: [Problem 10](#ex:the-schrodinger-equation:10)'s zero-point position spread for H$_2$, $8.7\ \text{pm}$, shown against the $74\ \text{pm}$ bond length it must fit inside.
 ```
 
 Therefore, the zero-point energy is $0.180\ \text{eV}$ and vibrational transitions emit $0.360\ \text{eV}$ mid-infrared photons.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-10
+:label: ex:the-schrodinger-equation:10
 
 *(Moderate)*
 
 Using the general formula $\Delta x = \sqrt{\hbar/2m\omega}$, verify the zero-point spread quoted in the worked example for the $1.0\ \text{kg}$, $k=100\ \text{N/m}$ macroscopic oscillator, and separately for a hydrogen molecule ($\mu \approx 8.4\times10^{-28}\ \text{kg}$, $k \approx 570\ \text{N/m}$), comparing your result to the H–H bond length of about $74\ \text{pm}$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-10
-:label: sol-the-schrodinger-equation-10
+:::{solution} ex:the-schrodinger-equation:10
+:label: sol:the-schrodinger-equation:10
 :class: dropdown
 
 For the $1.0\ \text{kg}$ oscillator, $\omega=\sqrt{k/m}=10\ \text{s}^{-1}$, so
 
 $$\Delta x=\sqrt{\frac{\hbar}{2m\omega}}=\sqrt{\frac{1.055\times10^{-34}\ \text{J s}}{2(1.0\ \text{kg})(10\ \text{s}^{-1})}}=2.30\times10^{-18}\ \text{m}.$$
 
-For $\text{H}_2$, $\omega=\sqrt{570/(8.4\times10^{-28})}=8.24\times10^{14}\ \text{s}^{-1}$ and $\Delta x=8.7\ \text{pm}$, shown to scale against the bond length in {numref}`Figure %s <fig:ch08-sol-oscillator-ladder-spread>`.  Therefore, the molecular zero-point spread is about $12\%$ of the $74\ \text{pm}$ bond length, whereas the macroscopic spread is negligible.
+For $\text{H}_2$, $\omega=\sqrt{570/(8.4\times10^{-28})}=8.24\times10^{14}\ \text{s}^{-1}$ and $\Delta x=8.7\ \text{pm}$, shown to scale against the bond length in {numref}`Figure %s <fig:ch08:sol-oscillator-ladder-spread>`.  Therefore, the molecular zero-point spread is about $12\%$ of the $74\ \text{pm}$ bond length, whereas the macroscopic spread is negligible.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-11
+:label: ex:the-schrodinger-equation:11
 
 *(Moderate)*
 
 Explain, using the uncertainty principle rather than solving the Schrödinger equation directly, why both the infinite square well and the harmonic oscillator must have a ground-state energy strictly greater than the classical minimum ($E=0$ in both cases), and why this argument would not apply to a classical (macroscopic) oscillator or box.
 :::
 
-:::{solution} ex-the-schrodinger-equation-11
-:label: sol-the-schrodinger-equation-11
+:::{solution} ex:the-schrodinger-equation:11
+:label: sol:the-schrodinger-equation:11
 :class: dropdown
 
 Confinement requires a finite position uncertainty $\Delta x$, which by $\Delta x\Delta p\gtrsim\hbar/2$ requires nonzero momentum uncertainty and therefore positive kinetic energy.  An oscillator likewise cannot have both exact equilibrium position and zero momentum.  Therefore, both systems have a ground-state energy above the classical minimum; for macroscopic masses the resulting quantum energy is far too small to observe.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-12
+:label: ex:the-schrodinger-equation:12
 
 *(Moderate)*
 
 A hydrogen molecule vibrates with quantized energy levels $E_n = (n+\tfrac12)\hbar\omega$. If the molecule is initially in the $n=2$ state, list the possible photon energies (in terms of $\hbar\omega$) it could emit in a single transition consistent with the selection rule $\Delta n = \pm1$, and explain why a transition directly from $n=2$ to $n=0$ does not occur by single-photon emission.
 :::
 
-:::{solution} ex-the-schrodinger-equation-12
-:label: sol-the-schrodinger-equation-12
+:::{solution} ex:the-schrodinger-equation:12
+:label: sol:the-schrodinger-equation:12
 :class: dropdown
 
 The selection rule is $\Delta n=\pm1$.  Starting at $n=2$, the only downward one-photon transition is $2\to1$, and
@@ -684,7 +684,7 @@ $$E_2-E_1=(2+\tfrac12)\hbar\omega-(1+\tfrac12)\hbar\omega=\hbar\omega.$$
 The $2\to0$ transition has $\Delta n=-2$ and is forbidden for a single photon.
 
 ```{figure} ../images/ch08-sol-selection-rule.svg
-:label: fig:ch08-sol-selection-rule
+:label: fig:ch08:sol-selection-rule
 :alt: Three equally spaced harmonic oscillator levels n equals 0, 1, and 2, with a solid arrow for the allowed 2 to 1 transition and a dashed crossed-out arrow for the forbidden 2 to 0 transition.
 
 Only $\Delta n=\pm1$ transitions emit or absorb a single photon; the direct $2\to0$ path is forbidden regardless of how much energy it would release.
@@ -694,21 +694,21 @@ Therefore, the only allowed emitted photon has energy $\hbar\omega$.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-13
+:label: ex:the-schrodinger-equation:13
 
 *(Moderate)*
 
 Explain qualitatively, using the correspondence principle, why the probability density $|\psi_n(x)|^2$ of a highly excited ($n \gg 1$) harmonic-oscillator state should be largest near the classical turning points and smallest near $x=0$ — the opposite of the ground-state ($n=0$) distribution — and relate this to how much time a classical oscillator of the same energy spends near each of those locations.
 :::
 
-:::{solution} ex-the-schrodinger-equation-13
-:label: sol-the-schrodinger-equation-13
+:::{solution} ex:the-schrodinger-equation:13
+:label: sol:the-schrodinger-equation:13
 :class: dropdown
 
 A classical oscillator moves slowest near its turning points and fastest through $x=0$, so it spends most of its time near the turning points.  The correspondence principle requires the averaged probability density of a large-$n$ quantum state to reproduce that classical time distribution.
 
 ```{figure} ../images/ch08-sol-correspondence-principle.svg
-:label: fig:ch08-sol-correspondence-principle
+:label: fig:ch08:sol-correspondence-principle
 :alt: Side by side plots of oscillator probability density for the ground state, peaked at the center, and for a highly excited state, oscillating around a classical envelope that is peaked at the two turning points.
 
 $n=0$ is peaked at the center, the opposite of the classical expectation. By $n=20$, the fine quantum oscillations average out to the classical time-averaged density (dashed), which piles up at the turning points where the classical oscillator moves slowest.
@@ -718,30 +718,30 @@ Therefore, highly excited oscillator states have their largest probability densi
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-14
+:label: ex:the-schrodinger-equation:14
 
 *(Moderate)*
 
 A particle of energy $E$ is incident on a potential step of height $V_0 > E$ (rather than $V_0 < E$ as in the worked example). (a) Explain why $R=1$ exactly in this case, in terms of the number of available propagating modes on the far side of the step. (b) Despite total reflection, explain (referring to the finite-well discussion) why the probability density is not simply zero for $x>0$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-14
-:label: sol-the-schrodinger-equation-14
+:::{solution} ex:the-schrodinger-equation:14
+:label: sol:the-schrodinger-equation:14
 :class: dropdown
 
 When $V_0>E$, the wave number beyond the step is imaginary, so that region has no propagating wave capable of carrying transmitted probability current; hence $R=1$.  The acceptable solution there is nevertheless an exponentially decaying evanescent wave.  Therefore, reflection is total even though the probability density penetrates a finite distance into $x>0$.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-15
+:label: ex:the-schrodinger-equation:15
 
 *(Moderate)*
 
 A particle in an infinite square well of width $L$ is prepared in the $n=3$ state. (a) Sketch (in words) the shape of $|\psi_3(x)|^2$, stating the number and approximate locations of its nodes. (b) If the well width is doubled to $2L$ with the particle remaining in the state with the same quantum number $n=3$, by what factor does $E_3$ change?
 :::
 
-:::{solution} ex-the-schrodinger-equation-15
-:label: sol-the-schrodinger-equation-15
+:::{solution} ex:the-schrodinger-equation:15
+:label: sol:the-schrodinger-equation:15
 :class: dropdown
 
 The $n=3$ probability density has three lobes and two interior nodes, at $x=L/3$ and $x=2L/3$; the walls are additional zeros.  Since $E_n\propto n^2/L^2$,
@@ -752,36 +752,36 @@ Therefore, the state has two interior nodes and its energy becomes one-quarter a
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-16
+:label: ex:the-schrodinger-equation:16
 
 *(Moderate)*
 
 Explain why a free-particle plane wave $\Psi \propto e^{i(kx-\omega t)}$ cannot be normalized, and explain, referring to the uncertainty principle, why this is an unavoidable consequence of the wave having a perfectly sharp, definite momentum $p=\hbar k$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-16
-:label: sol-the-schrodinger-equation-16
+:::{solution} ex:the-schrodinger-equation:16
+:label: sol:the-schrodinger-equation:16
 :class: dropdown
 
 A plane wave has constant $|\Psi|^2$, so $\int_{-\infty}^{\infty}|\Psi|^2dx$ diverges and no finite normalization constant exists.  It has one exact wave number and momentum $p=\hbar k$, which requires completely indefinite position.  Therefore, non-normalizability is the unavoidable position-space consequence of perfectly sharp momentum.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-17
+:label: ex:the-schrodinger-equation:17
 
 *(Challenging)*
 
 Using the even-solution matching condition $k\tan(kL/2)=\kappa$ for the symmetric finite square well, explain (without solving numerically) why increasing the well depth $V_0$ at fixed width $L$ tends to increase the number of bound states, referring to how $\kappa$ depends on $V_0$.
 :::
 
-:::{solution} ex-the-schrodinger-equation-17
-:label: sol-the-schrodinger-equation-17
+:::{solution} ex:the-schrodinger-equation:17
+:label: sol:the-schrodinger-equation:17
 :class: dropdown
 
 At fixed width, increasing $V_0$ increases $\kappa=\sqrt{2m(V_0-E)}/\hbar$.  In $k\tan(kL/2)=\kappa$, a larger right-hand side allows intersections on additional tangent branches, each corresponding to another bound-state energy.
 
 ```{figure} ../images/ch08-sol-finite-well-bound-states.svg
-:label: fig:ch08-sol-finite-well-bound-states
+:label: fig:ch08:sol-finite-well-bound-states
 :alt: Graphical solution of the even-parity finite square well matching condition, showing tangent branches of z tan z intersected by two quarter-circle curves of different radius, with the larger radius crossing more branches.
 
 The matching condition plotted graphically: each branch of $z\tan z$ that the quarter-circle $\sqrt{z_0^2-z^2}$ reaches gives one even bound state. Since $z_0\propto\sqrt{V_0}$, a deeper well (larger circle) reaches farther out and crosses more branches — here, one branch for the shallow well and two for the deep well, among the even-parity solutions alone.
@@ -791,15 +791,15 @@ Therefore, a deeper finite well supports more bound states.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-18
+:label: ex:the-schrodinger-equation:18
 
 *(Challenging)*
 
 Repeat the alpha-decay order-of-magnitude estimate in the worked example, but for a barrier width of $L=10\ \text{fm}$ instead of $7\ \text{fm}$, keeping $\Delta E = 20\ \text{MeV}$ unchanged. Find the new tunneling probability $T$ and the resulting order-of-magnitude half-life estimate, and comment on how sensitively the result depends on the assumed barrier width.
 :::
 
-:::{solution} ex-the-schrodinger-equation-18
-:label: sol-the-schrodinger-equation-18
+:::{solution} ex:the-schrodinger-equation:18
+:label: sol:the-schrodinger-equation:18
 :class: dropdown
 
 The worked example gives $\kappa=1.96\times10^{15}\ \text{m}^{-1}$.  For $L=10\ \text{fm}=10\times10^{-15}\ \text{m}$,
@@ -810,30 +810,30 @@ With an assault frequency of $10^{21}\ \text{s}^{-1}$, the decay rate is about $
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-19
+:label: ex:the-schrodinger-equation:19
 
 *(Challenging)*
 
 State the number of nodes you expect for the harmonic-oscillator wave function $\psi_4(x)$ ($n=4$), and compare this to the number of interior nodes of the $n=5$ infinite-square-well wave function. Explain why the two specified states have the same number of nodes even though their quantum-number labels differ.
 :::
 
-:::{solution} ex-the-schrodinger-equation-19
-:label: sol-the-schrodinger-equation-19
+:::{solution} ex:the-schrodinger-equation:19
+:label: sol:the-schrodinger-equation:19
 :class: dropdown
 
 The harmonic-oscillator state $\psi_n$ has exactly $n$ nodes, so $\psi_4$ has four. The infinite-well state $\psi_n$ has $n-1$ interior nodes, so its $n=5$ state also has four interior nodes. Thus, both specified states have four nodes in the stated convention: the infinite well's two fixed wall zeros are not counted as interior nodes, and its positive-integer label is consequently one greater than the number of interior nodes.
 :::
 
 :::{exercise}
-:label: ex-the-schrodinger-equation-20
+:label: ex:the-schrodinger-equation:20
 
 *(Challenging)*
 
 A macroscopic pendulum of mass $0.50\ \text{kg}$ and angular frequency $\omega = 2.0\ \text{rad/s}$ is released from an amplitude corresponding to a total energy of $1.0\times10^{-3}\ \text{J}$. Estimate its effective quantum number $n$ (from $E_n \approx n\hbar\omega$ for large $n$), and comment on why this pendulum's motion appears entirely classical and continuous despite formally obeying the same quantized-energy law as the harmonic oscillator of this chapter.
 :::
 
-:::{solution} ex-the-schrodinger-equation-20
-:label: sol-the-schrodinger-equation-20
+:::{solution} ex:the-schrodinger-equation:20
+:label: sol:the-schrodinger-equation:20
 :class: dropdown
 
 For large $n$, $E\simeq n\hbar\omega$, so

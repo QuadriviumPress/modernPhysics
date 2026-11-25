@@ -72,9 +72,10 @@ Each chapter is one file. Numbered reading sections are `##` headings
 frontmatter — MyST maps content `##` to `heading_1` when page titles
 are unnumbered) and are kept roughly equal in length so a professor can
 assign, for example, §§5.2–5.3. Topic headings under a section are
-`###`; finer headings are `####`. Learning Objectives and Introduction
-stay unnumbered (`###`). Summary, Check Your Understanding, Conceptual
-Questions, and Problems remain `##` so they continue the section numbering.
+`###`; finer headings are `####`. Learning Objectives use a titled `{note}` callout.
+Introduction stays unnumbered (`###`). Summary, Check Your Understanding,
+Conceptual Questions, and Problems remain `##` so they continue the section
+numbering.
 Every problem begins with exactly one of `*(Straightforward)*`, `*(Moderate)*`,
 or `*(Challenging)*`; `npm run check:project` enforces this structure.
 
@@ -85,8 +86,9 @@ directives for pedagogical asides. Use them sparingly — a handful per
 chapter, not per section — and only where there's a genuine fit:
 
 - **Admonitions** — one directive per intent:
-  - `` ```{note} `` — historical or contextual asides (who discovered what,
-    when).
+  - `` ```{note} `` — learning objectives and pointers to external resources.
+  - `` ```{important} `` — laws, principles, and key equations.
+  - `` ```{admonition} `` — historical context and self-checks.
   - `` ```{tip} `` — problem-solving strategies (e.g. check units first, or
     when a relativistic correction can be dropped).
   - `` ```{warning} `` — a misconception or pitfall specific to that topic.
@@ -114,7 +116,7 @@ Chapters can embed a running browser simulation with the `{openlyceum}`,
 
 ````markdown
 ```{openlyceum} InterferometryLab
-:label: fig:ch04-interferometry-sim
+:label: fig:ch04:interferometry-sim
 
 Move a mirror and count fringes.
 ```

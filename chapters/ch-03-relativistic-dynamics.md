@@ -17,8 +17,7 @@ exports:
     chapter: 3
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Explain why the Newtonian definition of momentum, $p = mu$, is not conserved in all inertial frames once the Lorentz transformation replaces the Galilean transformation, and derive the corrected, relativistic definition from a symmetric elastic-collision thought experiment.
@@ -29,6 +28,7 @@ By the end of this chapter, you should be able to:
 - Transform to the center-of-momentum frame of a collision and compute threshold energies for particle-production reactions.
 - Recognize the low-speed (Newtonian) and high-speed (ultrarelativistic) limits of the relativistic energy and momentum expressions.
 - Explain why the combination of momentum blowing up as $u \to c$ and the causality argument of [Chapter 2](#ch-special-relativity) together rule out faster-than-light material particles.
+```
 
 ### Introduction
 
@@ -150,7 +150,7 @@ $$
 
 Then $K = E - E_0$: kinetic energy is the energy *above and beyond* the energy $mc^2$ a particle possesses simply by virtue of having rest mass $m$, even at rest ($u=0$, $\gamma=1$). This is the celebrated **mass–energy equivalence**: rest mass is a form of energy, convertible (in principle and, in nuclear and particle processes, routinely in practice) into other forms of energy, and vice versa. The conversion factor $c^2 \approx 9\times 10^{16}\ \text{m}^2/\text{s}^2$ is enormous, which is why converting even a small amount of rest mass releases a very large amount of energy — the physical basis of the energy released in nuclear fission and fusion, examined in [Chapter 13](#ch-nuclear-physics).
 
-:::{note}
+:::{admonition} Historical context
 Einstein did not present $E=mc^2$ in his main June 1905 relativity paper; it appeared in a short follow-up note submitted that September, "Does the Inertia of a Body Depend Upon Its Energy Content?", which asked what happens to a body's mass when it emits energy as radiation. Einstein's argument there — analyzing a body emitting two equal light pulses in opposite directions, as measured in two different frames — concluded that a body losing energy $L$ must lose mass $L/c^2$, and he suggested, remarkably prescient for 1905, that this might one day be tested with radioactive salts like those Marie and Pierre Curie were studying. The clean experimental confirmation, precisely measuring the mass deficit of a nucleus against the kinetic energy released in its reactions, would not come until nuclear physics matured decades later.
 :::
 
@@ -166,7 +166,7 @@ Momentum and energy are not independent; eliminating $u$ and $\gamma$ between $\
 
 $$
 E^2 = (pc)^2 + (mc^2)^2,
-$$ (eq:ch03-energy-momentum)
+$$ (eq:ch03:energy-momentum)
 
 a relation that holds for every particle, in every inertial frame.
 
@@ -186,22 +186,22 @@ $$
 \left(\frac{E}{c}\right)^2 - p_x^2 - p_y^2 - p_z^2 = (mc)^2,
 $$
 
-which is precisely the energy–momentum relation in Equation {eq}`eq:ch03-energy-momentum`, rearranged; the rest mass $m$ plays the same role for the energy–momentum four-vector that the invariant interval plays for the spacetime-displacement four-vector — a quantity every observer computes to be the same, regardless of the frame in which $E$ and $\vec p$ individually are measured. For a massive particle, the energy–momentum four-vector is proportional to its four-velocity. Its component ratio therefore gives the ordinary velocity, $v_x = p_xc^2/E$ (and similarly for the other components). A slower particle has a larger ratio of $E/c$ to its momentum, as this expression requires.
+which is precisely the energy–momentum relation in Equation {eq}`eq:ch03:energy-momentum`, rearranged; the rest mass $m$ plays the same role for the energy–momentum four-vector that the invariant interval plays for the spacetime-displacement four-vector — a quantity every observer computes to be the same, regardless of the frame in which $E$ and $\vec p$ individually are measured. For a massive particle, the energy–momentum four-vector is proportional to its four-velocity. Its component ratio therefore gives the ordinary velocity, $v_x = p_xc^2/E$ (and similarly for the other components). A slower particle has a larger ratio of $E/c$ to its momentum, as this expression requires.
 
-The relation can be read geometrically as a right triangle, as shown in {numref}`Figure %s <fig:ch03-energy-momentum>`: the total-energy term is the hypotenuse, while rest energy and momentum provide the two legs.
+The relation can be read geometrically as a right triangle, as shown in {numref}`Figure %s <fig:ch03:energy-momentum>`: the total-energy term is the hypotenuse, while rest energy and momentum provide the two legs.
 
 ```{figure} ../images/ch03-energy-momentum.svg
-:label: fig:ch03-energy-momentum
+:label: fig:ch03:energy-momentum
 :alt: Right-triangle diagram showing total energy E as the hypotenuse and mc squared and pc as the legs.
 
 The energy–momentum relation as a right triangle: $E^2=(pc)^2+(mc^2)^2$. Original schematic by the author.
 ```
 
-{numref}`Figure %s <fig:ch03-energy-momentum-sim>` makes the triangle live. Choose a particle and set its speed, momentum, kinetic energy or total energy; the triangle reshapes itself, tall and thin near rest ($E \approx mc^2$) and long and flat at high speed ($E \approx pc$), and the point on the right rides the particle's *mass shell*, the hyperbola $E^2 - (pc)^2 = (mc^2)^2$. Now let an observer move past the particle. Energy and momentum both change, but the point only slides along the same hyperbola: the rest mass is the one number every observer agrees on.
+{numref}`Figure %s <fig:ch03:energy-momentum-sim>` makes the triangle live. Choose a particle and set its speed, momentum, kinetic energy or total energy; the triangle reshapes itself, tall and thin near rest ($E \approx mc^2$) and long and flat at high speed ($E \approx pc$), and the point on the right rides the particle's *mass shell*, the hyperbola $E^2 - (pc)^2 = (mc^2)^2$. Now let an observer move past the particle. Energy and momentum both change, but the point only slides along the same hyperbola: the rest mass is the one number every observer agrees on.
 
 ```{openlyceum} RelativisticDynamics
 :screens: 2
-:label: fig:ch03-energy-momentum-sim
+:label: fig:ch03:energy-momentum-sim
 
 The energy–momentum triangle, the energy bar beside Newton's $\tfrac12 mu^2$, and the $(pc, E)$ plane with the mass shell and the light line $E = pc$. A moving observer slides the point along the hyperbola; for a photon the shift is the relativistic Doppler factor of [Chapter 2](#ch-special-relativity).
 ```
@@ -218,7 +218,7 @@ The energy–momentum relation is often more convenient than working with $u$ an
 
 The payoff of packaging $(E/c, \vec p)$ as a single object is that **the energy–momentum four-vector is exactly conserved in every collision or decay, in every inertial frame, component by component** — precisely because the underlying, separately-conserved quantities (in every frame) are energy and the three components of momentum. This means a conservation calculation can be carried out entirely by four-vector addition: add up the four-vectors of everything going into a collision, add up the four-vectors of everything coming out, and set the two sums equal, four components at a time. Because the four-vector's magnitude, $(E/c)^2 - p^2 = (mc)^2$, is invariant, this magnitude can be computed in *whichever* frame is most convenient — often a frame in which one particle is initially at rest, or the frame in which the total three-momentum is zero (the subject of the next section) — and the resulting relation between energies and masses will hold in every other frame as well.
 
-**Electron–positron annihilation**, revisited: consider an electron and a positron (each of mass $m$), both essentially at rest, annihilating. Charge conservation alone would permit $e^- + e^+ \to \gamma$ (a single photon), but the four-vector of the initial state is $(2mc, 0,0,0)$ (both particles at rest, energies $mc^2$ each, zero total momentum), while any single photon's four-vector must satisfy $E=pc$, i.e., have equal, nonzero energy and momentum magnitude — it cannot have zero momentum unless its energy is also zero. A single outgoing photon is therefore impossible; conservation of the energy–momentum four-vector, not merely of energy or momentum separately, forces at least two photons, emitted back-to-back so that their momenta cancel, each carrying energy $mc^2$. This is the same conclusion reached by separate energy and momentum arguments in [Problem 3](#ex-relativistic-dynamics-3) below, but the four-vector language makes clear that both conservation laws are really a single, unified statement, and this is exactly the physical process (positron annihilation, producing two back-to-back $511\ \text{keV}$ gamma rays) exploited in medical positron-emission tomography (PET) scans to locate a radioactive tracer inside the body.
+**Electron–positron annihilation**, revisited: consider an electron and a positron (each of mass $m$), both essentially at rest, annihilating. Charge conservation alone would permit $e^- + e^+ \to \gamma$ (a single photon), but the four-vector of the initial state is $(2mc, 0,0,0)$ (both particles at rest, energies $mc^2$ each, zero total momentum), while any single photon's four-vector must satisfy $E=pc$, i.e., have equal, nonzero energy and momentum magnitude — it cannot have zero momentum unless its energy is also zero. A single outgoing photon is therefore impossible; conservation of the energy–momentum four-vector, not merely of energy or momentum separately, forces at least two photons, emitted back-to-back so that their momenta cancel, each carrying energy $mc^2$. This is the same conclusion reached by separate energy and momentum arguments in [Problem 3](#ex:relativistic-dynamics:3) below, but the four-vector language makes clear that both conservation laws are really a single, unified statement, and this is exactly the physical process (positron annihilation, producing two back-to-back $511\ \text{keV}$ gamma rays) exploited in medical positron-emission tomography (PET) scans to locate a radioactive tracer inside the body.
 
 ### Center-of-Momentum Frame and Threshold Energies
 
@@ -234,19 +234,19 @@ $$
 
 is the same number whether computed in the lab frame or in the CM frame — but in the CM frame, where $p_{\text{total}} = 0$ by definition, it simplifies to $Mc^2 = E_{\text{total,CM}}$: the total CM-frame energy alone. This invariant $M$ determines whether a reaction is kinematically possible: by conservation of the energy-momentum four-vector, a reaction that produces a set of final-state particles with total rest mass $\sum m_f$ is only possible if the *available* energy in the CM frame is at least $\left(\sum m_f\right)c^2$ — i.e., if $M \ge \sum m_f$. Other conservation laws and interaction probabilities can still forbid or suppress a reaction. The **threshold** condition is $M = \sum m_f$ exactly, corresponding, for massive final-state particles, to all of them being at rest relative to the CM frame (and hence relative to each other), with no leftover kinetic energy to spare.
 
-The CM frame is not a relativistic invention, and it is worth recovering the non-relativistic intuition before leaning on it. {numref}`Figure %s <fig:ch03-collision-sim>` runs elastic and inelastic collisions in one and two dimensions, with the center of mass drawn on the screen and a momentum diagram beside it. Whatever the pucks do, that marker glides on at constant velocity — the collision cannot touch it, because the internal forces cancel in pairs — which is what makes its rest frame a natural place to do the bookkeeping. Choose the masses and velocities so that the marker stands still, and the momentum diagram shows what has been bought: two arrows equal and opposite before the collision, two arrows equal and opposite after it, however much kinetic energy was lost in between. The relativistic version below keeps that structure exactly, replacing $m\vec u$ by $\gamma m \vec u$ and the total mass by the invariant $M$; what changes is that $M$ is no longer the sum of the parts.
+The CM frame is not a relativistic invention, and it is worth recovering the non-relativistic intuition before leaning on it. {numref}`Figure %s <fig:ch03:collision-sim>` runs elastic and inelastic collisions in one and two dimensions, with the center of mass drawn on the screen and a momentum diagram beside it. Whatever the pucks do, that marker glides on at constant velocity — the collision cannot touch it, because the internal forces cancel in pairs — which is what makes its rest frame a natural place to do the bookkeeping. Choose the masses and velocities so that the marker stands still, and the momentum diagram shows what has been bought: two arrows equal and opposite before the collision, two arrows equal and opposite after it, however much kinetic energy was lost in between. The relativistic version below keeps that structure exactly, replacing $m\vec u$ by $\gamma m \vec u$ and the total mass by the invariant $M$; what changes is that $M$ is no longer the sum of the parts.
 
 ```{phet} collision-lab
-:label: fig:ch03-collision-sim
+:label: fig:ch03:collision-sim
 
 Classical collisions with the center of mass and the momentum vectors displayed. The center of mass moves at a velocity no collision can change, elastic or not, which is what makes its rest frame a natural place to do the bookkeeping — and what carries over, with $\gamma m\vec u$ in place of $m\vec u$, to the relativistic threshold calculations of this section.
 ```
 
-{numref}`Figure %s <fig:ch03-relativistic-collision-sim>` is that relativistic version. Two bodies meet at a single event and leave it elastically or stuck together, and the collision can be viewed from the lab, from the center-of-momentum frame, or from a frame moving at any speed. Bars compare the totals before and after. Start from the symmetric collision used above to derive $\vec p = \gamma m \vec u$ and turn on Newton's $\sum m\vec u$: its $y$ component changes in the collision, in frame $S$ and in frame $S'$ alike, while $\sum \gamma m \vec u$ and $\sum E$ are conserved in every frame. Make the bodies stick and the composite comes out heavier than the two pieces, kinetic energy having become rest energy.
+{numref}`Figure %s <fig:ch03:relativistic-collision-sim>` is that relativistic version. Two bodies meet at a single event and leave it elastically or stuck together, and the collision can be viewed from the lab, from the center-of-momentum frame, or from a frame moving at any speed. Bars compare the totals before and after. Start from the symmetric collision used above to derive $\vec p = \gamma m \vec u$ and turn on Newton's $\sum m\vec u$: its $y$ component changes in the collision, in frame $S$ and in frame $S'$ alike, while $\sum \gamma m \vec u$ and $\sum E$ are conserved in every frame. Make the bodies stick and the composite comes out heavier than the two pieces, kinetic energy having become rest energy.
 
 ```{openlyceum} RelativisticDynamics
 :screens: 3
-:label: fig:ch03-relativistic-collision-sim
+:label: fig:ch03:relativistic-collision-sim
 
 Relativistic collisions viewed from any inertial frame, with before-and-after totals for $\sum\gamma m\vec u$, $\sum E$, rest energy and kinetic energy, and optionally Newton's $\sum m\vec u$. The presets reproduce this section's derivation, the less-than-$90^\circ$ opening angle of equal masses with the target at rest, and a head-on collision that sticks.
 ```
@@ -277,28 +277,28 @@ The threshold *kinetic* energy is $K_1 = E_1 - mc^2 = 6mc^2$. With $mc^2 = 938\ 
 
 This "wasted energy" problem is exactly why modern particle physics favors **colliders**, in which two beams travel toward each other and collide head-on. If the beam and target in the reaction above were replaced by two protons of equal and opposite momentum (so that the lab frame *is* the CM frame), the threshold condition becomes simply $2E_1 = 4mc^2$, i.e., $K_1 = mc^2$ per beam — six times less kinetic energy required per proton than the fixed-target case, precisely because no energy needs to be spent maintaining a net forward CM velocity.
 
-The contrast between the two arrangements is summarized in {numref}`Figure %s <fig:ch03-collider>`.
+The contrast between the two arrangements is summarized in {numref}`Figure %s <fig:ch03:collider>`.
 
 ```{figure} ../images/ch03-fixed-target-collider.svg
-:label: fig:ch03-collider
+:label: fig:ch03:collider
 :alt: Comparison of a fixed-target collision, which retains forward momentum, and a head-on collider collision, whose total momentum is zero.
 
 Fixed-target versus collider kinematics. In a head-on collider the center-of-momentum frame can coincide with the laboratory, so more of the beam energy is available to create rest mass. Original schematic by the author.
 ```
 
-The same comparison, for every reaction in this chapter and a few more, is in {numref}`Figure %s <fig:ch03-thresholds-sim>`. Go to threshold and the products sit still in the center-of-momentum frame while, in the lab, they all move off together: the beam's leftover kinetic energy is locked up in the motion of the center of momentum. Switch from a fixed target to a collider and the threshold drops, from $5.6\ \text{GeV}$ to $938\ \text{MeV}$ per beam for the antiproton, and from about $44\ \text{GeV}$ to $105\ \text{MeV}$ for $e^+e^- \to \mu^+\mu^-$.
+The same comparison, for every reaction in this chapter and a few more, is in {numref}`Figure %s <fig:ch03:thresholds-sim>`. Go to threshold and the products sit still in the center-of-momentum frame while, in the lab, they all move off together: the beam's leftover kinetic energy is locked up in the motion of the center of momentum. Switch from a fixed target to a collider and the threshold drops, from $5.6\ \text{GeV}$ to $938\ \text{MeV}$ per beam for the antiproton, and from about $44\ \text{GeV}$ to $105\ \text{MeV}$ for $e^+e^- \to \mu^+\mu^-$.
 
 ```{openlyceum} RelativisticDynamics
 :screens: 4
-:label: fig:ch03-thresholds-sim
+:label: fig:ch03:thresholds-sim
 
 Threshold energies on a fixed target and in a head-on collider. The reaction is drawn before and after in the lab and in the center-of-momentum frame; a meter compares the available energy $\sqrt{s}$ with the rest energy of the products; and a chart plots $\sqrt{s}$ against the kinetic energy supplied. Annihilation into a single photon is impossible at any energy, as argued above.
 ```
 
-The historical setting of this threshold calculation is shown in {numref}`Figure %s <fig:ch03-bevatron-historical>`: the Bevatron was built in the 1950s to reach the energies needed to discover the antiproton.
+The historical setting of this threshold calculation is shown in {numref}`Figure %s <fig:ch03:bevatron-historical>`: the Bevatron was built in the 1950s to reach the energies needed to discover the antiproton.
 
 ```{figure} ../images/historical-bevatron.jpg
-:label: fig:ch03-bevatron-historical
+:label: fig:ch03:bevatron-historical
 :alt: Historical photograph of the interior of the Bevatron accelerator building at Lawrence Berkeley National Laboratory.
 
 Interior of the former Bevatron building at Lawrence Berkeley National Laboratory. Photograph by Daniel Parks, 2010; CC BY 2.0 via Wikimedia Commons. The photograph shows the surviving facility structure, not the operating 1955 machine.
@@ -308,11 +308,11 @@ Interior of the former Bevatron building at Lawrence Berkeley National Laborator
 
 [Chapter 2](#ch-special-relativity) argued, from causality alone, that no signal or influence can travel faster than $c$ without permitting effects to precede their causes in some valid inertial frame. This chapter's momentum formula, $p = \gamma m u$, gives an independent, purely dynamical reason a *massive* particle in particular can never reach or exceed $c$: as $u \to c^-$, $\gamma \to \infty$, so accelerating a massive particle arbitrarily close to $c$ requires arbitrarily large — and, at $u=c$ itself, literally infinite — momentum and energy. No finite amount of work can supply this, so $c$ is a strict, unreachable asymptote for any object with $m>0$, approached but never attained no matter how long or how powerfully it is accelerated.
 
-{numref}`Figure %s <fig:ch03-accelerate-sim>` runs the argument as a race. A constant force pushes an electron along a 20 m track beside a light pulse and beside the electron Newton would predict. Both theories agree that the momentum grows as $p = Ft$; Newton's electron passes the light pulse within a few nanoseconds, the real one closes on it but never passes. The second chart is W. Bertozzi's 1964 test: electrons of kinetic energy $0.5$–$15\ \text{MeV}$ timed over an $8.4\ \text{m}$ flight path, whose speeds follow the relativistic curve, not Newton's straight line.
+{numref}`Figure %s <fig:ch03:accelerate-sim>` runs the argument as a race. A constant force pushes an electron along a 20 m track beside a light pulse and beside the electron Newton would predict. Both theories agree that the momentum grows as $p = Ft$; Newton's electron passes the light pulse within a few nanoseconds, the real one closes on it but never passes. The second chart is W. Bertozzi's 1964 test: electrons of kinetic energy $0.5$–$15\ \text{MeV}$ timed over an $8.4\ \text{m}$ flight path, whose speeds follow the relativistic curve, not Newton's straight line.
 
 ```{openlyceum} RelativisticDynamics
 :screens: 1
-:label: fig:ch03-accelerate-sim
+:label: fig:ch03:accelerate-sim
 
 An electron or proton under a constant force, raced against a light pulse and its Newtonian prediction, with speed (or momentum) against time and speed squared against kinetic energy, including Bertozzi's measurements. A button stops at the worked example below: an electron accelerated through $2.00\ \text{MV}$ reaches $u = 0.979c$, not Newton's $2.8c$.
 ```
@@ -382,15 +382,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-relativistic-dynamics-1
+:label: ex:relativistic-dynamics:1
 
 *(Straightforward)*
 
 A proton (rest energy $938\ \text{MeV}$) moves at $u = 0.900c$. Find (a) $\gamma$, (b) its total energy $E$, (c) its kinetic energy $K$, and (d) its momentum $p$ (in $\text{MeV}/c$).
 :::
 
-:::{solution} ex-relativistic-dynamics-1
-:label: sol-relativistic-dynamics-1
+:::{solution} ex:relativistic-dynamics:1
+:label: sol:relativistic-dynamics:1
 :class: dropdown
 
 The Lorentz factor is
@@ -424,15 +424,15 @@ Therefore, the proton has $\gamma=2.294$, $E=2.15\times10^3\ \text{MeV}$, $K=1.2
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-2
+:label: ex:relativistic-dynamics:2
 
 *(Straightforward)*
 
 Find the speed at which a particle's relativistic kinetic energy is 10% larger than the Newtonian prediction $\tfrac12 mu^2$. (Hint: compute $K_{\text{rel}}/K_{\text{Newt}}$ as a function of $u/c$ and solve numerically or by successive approximation.)
 :::
 
-:::{solution} ex-relativistic-dynamics-2
-:label: sol-relativistic-dynamics-2
+:::{solution} ex:relativistic-dynamics:2
+:label: sol:relativistic-dynamics:2
 :class: dropdown
 
 Write $\beta=u/c$.  The ratio is
@@ -470,15 +470,15 @@ Therefore, the relativistic kinetic energy is $10\%$ larger than the Newtonian p
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-3
+:label: ex:relativistic-dynamics:3
 
 *(Straightforward)*
 
 In electron–positron annihilation, an electron and a positron (each of rest energy $0.511\ \text{MeV}$), both essentially at rest, annihilate into two photons. (a) Use conservation of energy to find the energy of each photon, assuming they emerge with equal energies. (b) Use conservation of momentum to explain why the two photons must travel in exactly opposite directions.
 :::
 
-:::{solution} ex-relativistic-dynamics-3
-:label: sol-relativistic-dynamics-3
+:::{solution} ex:relativistic-dynamics:3
+:label: sol:relativistic-dynamics:3
 :class: dropdown
 
 Initially, both particles are essentially at rest, so their total energy is their combined rest energy:
@@ -497,7 +497,7 @@ $$
 The initial total momentum is zero.  Each photon has momentum magnitude $p_\gamma=E_\gamma/c$, so two equal nonzero momentum vectors can sum to zero only if they point in opposite directions.  Therefore, the annihilation produces two photons of energy $0.511\ \text{MeV}$ each, traveling in exactly opposite directions.
 
 ```{figure} ../images/ch03-sol-two-body-conservation.svg
-:label: fig:ch03-sol-two-body-conservation
+:label: fig:ch03:sol-two-body-conservation
 :alt: Diagrams of electron-positron annihilation and pion decay showing two products traveling in opposite directions.
 
 For any two-body process whose parent is at rest, momentum conservation fixes the products to have equal and opposite momenta. The right panel also previews the geometry used in the next solution.
@@ -505,15 +505,15 @@ For any two-body process whose parent is at rest, momentum conservation fixes th
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-4
+:label: ex:relativistic-dynamics:4
 
 *(Straightforward)*
 
 A pion at rest (rest energy $139.6\ \text{MeV}$) decays into a muon (rest energy $105.7\ \text{MeV}$) and a muon neutrino (treat as massless). Using conservation of energy and momentum together with $E^2 = (pc)^2+(mc^2)^2$, find the kinetic energy of the muon produced.
 :::
 
-:::{solution} ex-relativistic-dynamics-4
-:label: sol-relativistic-dynamics-4
+:::{solution} ex:relativistic-dynamics:4
+:label: sol:relativistic-dynamics:4
 :class: dropdown
 
 The pion is initially at rest, so its total momentum is zero.  The muon and massless neutrino must therefore have equal and opposite momentum magnitude $p$.  Their energies are
@@ -550,19 +550,19 @@ $$
 
 Therefore, the muon's kinetic energy is $K_\mu=109.8\ \text{MeV}-105.7\ \text{MeV}=4.1\ \text{MeV}$.
 
-The pion-decay panel in {numref}`Figure %s <fig:ch03-sol-two-body-conservation>` shows why the muon and neutrino use the same momentum magnitude $p$ in the energy calculation.
+The pion-decay panel in {numref}`Figure %s <fig:ch03:sol-two-body-conservation>` shows why the muon and neutrino use the same momentum magnitude $p$ in the energy calculation.
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-5
+:label: ex:relativistic-dynamics:5
 
 *(Moderate)*
 
 Show algebraically that $E^2 = (pc)^2 + (mc^2)^2$ follows from $\vec p = \gamma m \vec u$ and $E = \gamma mc^2$ by eliminating $u$ (use $\gamma^2(1 - u^2/c^2) = 1$).
 :::
 
-:::{solution} ex-relativistic-dynamics-5
-:label: sol-relativistic-dynamics-5
+:::{solution} ex:relativistic-dynamics:5
+:label: sol:relativistic-dynamics:5
 :class: dropdown
 
 Starting with the definitions,
@@ -592,15 +592,15 @@ because $\gamma^2(1-u^2/c^2)=1$.  Therefore, rearranging gives $E^2=(pc)^2+(mc^2
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-6
+:label: ex:relativistic-dynamics:6
 
 *(Moderate)*
 
 The Sun radiates energy at a rate of about $3.8\times10^{26}\ \text{W}$. Use mass–energy equivalence to estimate the rate, in kg/s, at which the Sun is losing mass. Compare this rate, sustained for $4.6$ billion years, to the Sun's mass of about $2.0\times10^{30}\ \text{kg}$, and comment on whether this loss is significant over the Sun's lifetime so far.
 :::
 
-:::{solution} ex-relativistic-dynamics-6
-:label: sol-relativistic-dynamics-6
+:::{solution} ex:relativistic-dynamics:6
+:label: sol:relativistic-dynamics:6
 :class: dropdown
 
 Mass--energy equivalence gives $P=(\Delta m/\Delta t)c^2$, so
@@ -636,15 +636,15 @@ Therefore, the Sun loses about $4.2\times10^9\ \text{kg}$ each second to radiati
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-7
+:label: ex:relativistic-dynamics:7
 
 *(Moderate)*
 
 Fill in the missing step in the derivation of relativistic momentum: starting from the requirement $m(u(A))\,u_y(A) = m(u(B))\,w_0$ and the transverse-velocity relation $u_y(A) = w_0/\gamma(v)$, verify that taking $w_0 \to 0$ gives $u(A) \to v$ and $u(B) \to 0$, and hence that $m(v) = \gamma(v)\,m$.
 :::
 
-:::{solution} ex-relativistic-dynamics-7
-:label: sol-relativistic-dynamics-7
+:::{solution} ex:relativistic-dynamics:7
+:label: sol:relativistic-dynamics:7
 :class: dropdown
 
 Substitution of $u_y(A)=w_0/\gamma(v)$ into transverse-momentum conservation gives
@@ -676,15 +676,15 @@ Therefore, the momentum law required by this limiting collision argument is $\ve
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-8
+:label: ex:relativistic-dynamics:8
 
 *(Moderate)*
 
 Two identical lumps of putty, each of rest mass $m$ and speed $u = 0.60c$ (in the lab frame), collide head-on and stick together, forming a single composite lump at rest in the lab frame. (a) Using conservation of the energy–momentum four-vector, find the rest mass $M$ of the resulting composite lump, in terms of $m$. (b) Explain why $M \ne 2m$, and identify what has happened to the "missing" (or "extra") mass–energy.
 :::
 
-:::{solution} ex-relativistic-dynamics-8
-:label: sol-relativistic-dynamics-8
+:::{solution} ex:relativistic-dynamics:8
+:label: sol:relativistic-dynamics:8
 :class: dropdown
 
 For $u=0.60c$,
@@ -712,15 +712,15 @@ Therefore, the stuck-together lump has rest mass $2.50m$, not $2m$; the extra $0
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-9
+:label: ex:relativistic-dynamics:9
 
 *(Moderate)*
 
 A physicist wants to create a hypothetical new particle $X$, of rest mass $m_X = 10m_p$ (ten proton masses), via the fixed-target reaction $p + p \to p + p + X$, firing a proton beam at a stationary proton target. (a) Find the threshold beam kinetic energy, in units of $m_pc^2$, using the method of the worked example. (b) Find the threshold beam kinetic energy per proton if, instead, two beams of equal and opposite momentum collide head-on. (c) Compute the ratio of your two answers, and comment on why collider experiments are favored for producing very massive particles.
 :::
 
-:::{solution} ex-relativistic-dynamics-9
-:label: sol-relativistic-dynamics-9
+:::{solution} ex:relativistic-dynamics:9
+:label: sol:relativistic-dynamics:9
 :class: dropdown
 
 At threshold, the final particles are at rest relative to one another in the CM frame, so their total rest mass is
@@ -766,7 +766,7 @@ $$
 Therefore, the fixed-target threshold is $70m_pc^2$ of kinetic energy, the collider threshold is $5m_pc^2$ per beam proton, and colliders require fourteen times less kinetic energy per incident proton because the CM has no net forward motion.
 
 ```{figure} ../images/ch03-sol-threshold-comparison.svg
-:label: fig:ch03-sol-threshold-comparison
+:label: fig:ch03:sol-threshold-comparison
 :alt: Comparison of a fixed-target collision with a head-on collider collision, showing center-of-momentum motion only in the fixed-target case.
 
 In a fixed-target experiment, much of the beam energy remains as forward center-of-momentum motion; in a collider, that energy is available to create new rest mass.
@@ -774,15 +774,15 @@ In a fixed-target experiment, much of the beam energy remains as forward center-
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-10
+:label: ex:relativistic-dynamics:10
 
 *(Challenging)*
 
 In an idealized absorption reaction, a photon of energy $E_\gamma$ collides head-on with a stationary electron of rest mass $m$ and is absorbed, forming a single recoiling particle of rest mass $M$. Use four-vector conservation to express $M$ in terms of $m$, $E_\gamma$, and $c$. What is the particle's momentum in the lab frame?
 :::
 
-:::{solution} ex-relativistic-dynamics-10
-:label: sol-relativistic-dynamics-10
+:::{solution} ex:relativistic-dynamics:10
+:label: sol:relativistic-dynamics:10
 :class: dropdown
 
 The initial photon and electron have total momentum $p_\gamma=E_\gamma/c$ in the photon direction, so the final particle must recoil with that momentum. The invariant mass of the one-particle final state follows from the initial four-vector:
@@ -805,15 +805,15 @@ Therefore, the final particle has momentum $p=E_\gamma/c$ and rest mass $M=\sqrt
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-11
+:label: ex:relativistic-dynamics:11
 
 *(Challenging)*
 
 A tachyon is hypothesized to have real, finite energy and momentum despite traveling at $u = 1.5c$. (a) Show that the relation $E^2 = (pc)^2 + (mc^2)^2$ can only be satisfied for $u>c$ if $m^2 < 0$. (b) Explain, using the light-cone argument of [Chapter 2](#ch-special-relativity), why even setting aside the issue in (a), a signal carried by such a particle would create a causality paradox for some inertial observer.
 :::
 
-:::{solution} ex-relativistic-dynamics-11
-:label: sol-relativistic-dynamics-11
+:::{solution} ex:relativistic-dynamics:11
+:label: sol:relativistic-dynamics:11
 :class: dropdown
 
 For a particle with finite nonzero energy, $p=Eu/c^2$, so the invariant becomes
@@ -834,15 +834,15 @@ so $m^2<0$.  Such a signal connects spacelike-separated events.  For a spacelike
 :::
 
 :::{exercise}
-:label: ex-relativistic-dynamics-12
+:label: ex:relativistic-dynamics:12
 
 *(Challenging)*
 
 Verify the claim in the worked example on antiproton production that a naive estimate of $2mc^2$ (simply the rest-energy cost of the new proton–antiproton pair) undercounts the true threshold kinetic energy of $6mc^2$. Do this by computing the speed of the center-of-momentum frame at threshold (i.e., the velocity of the frame in which the total momentum is zero) as a fraction of $c$, and explain qualitatively, in terms of this CM-frame velocity, where the "extra" energy beyond $2mc^2$ goes.
 :::
 
-:::{solution} ex-relativistic-dynamics-12
-:label: sol-relativistic-dynamics-12
+:::{solution} ex:relativistic-dynamics:12
+:label: sol:relativistic-dynamics:12
 :class: dropdown
 
 At threshold the incident proton has $E_b=7mc^2$ and the stationary target has energy $mc^2$, so
@@ -869,5 +869,5 @@ $$
 
 The final four-particle system has rest energy $4mc^2$ but lab energy $8mc^2$; its Lorentz factor in the lab is $\gamma_\mathrm{CM}=8mc^2/(4mc^2)=2$, consistent with $V=0.866c$.  Therefore, the naive $2mc^2$ counts only the new pair's rest energy, whereas the additional $4mc^2$ of the $6mc^2$ beam kinetic energy is unavoidable kinetic energy of the entire final system moving at $0.866c$ in the lab.
 
-The fixed-target panel of {numref}`Figure %s <fig:ch03-sol-threshold-comparison>` illustrates this forward-moving final center of mass.
+The fixed-target panel of {numref}`Figure %s <fig:ch03:sol-threshold-comparison>` illustrates this forward-moving final center of mass.
 :::

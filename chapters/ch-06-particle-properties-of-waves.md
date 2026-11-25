@@ -17,8 +17,7 @@ exports:
     chapter: 6
 ---
 
-### Learning Objectives
-
+```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
 - Explain the ultraviolet catastrophe and how Planck's quantization hypothesis resolves it.
@@ -28,6 +27,7 @@ By the end of this chapter, you should be able to:
 - Explain X-ray production (bremsstrahlung) as an energy-bookkeeping inverse of the photoelectric effect, and apply the Duane–Hunt relation for the minimum X-ray wavelength.
 - Derive and apply the Compton scattering formula, and explain why Compton scattering demonstrates that photons carry momentum.
 - Explain pair production and pair annihilation as further evidence for the particle nature of light, and use conservation of energy and momentum to find threshold conditions for each.
+```
 
 ### Introduction
 
@@ -51,14 +51,14 @@ $$
 
 for the spectral energy density. This matches the observed spectrum reasonably well at long wavelength, but diverges as $\lambda \to 0$: since the number of short-wavelength modes grows without bound and each is assigned the same energy $k_BT$, the predicted radiated energy — obtained by integrating $u(\lambda,T)$ over all $\lambda$ — is *infinite*. This absurd prediction, sharply contradicted by the observed spectrum (which rises from zero at short wavelength, peaks, and falls off at long wavelength), became known as the **ultraviolet catastrophe**: not a small discrepancy to be patched, but a qualitative failure of classical statistical mechanics applied to the electromagnetic field.
 
-{numref}`Figure %s <fig:ch06-blackbody-sim>` plots both curves against each other. Raising the
+{numref}`Figure %s <fig:ch06:blackbody-sim>` plots both curves against each other. Raising the
 temperature moves the peak and lifts the total area, as the next section's
 displacement and Stefan–Boltzmann laws require; the classical curve, plotted
 alongside, runs off the top of the graph at short wavelength no matter what
 temperature is chosen.
 
 ```{phet} blackbody-spectrum
-:label: fig:ch06-blackbody-sim
+:label: fig:ch06:blackbody-sim
 
 The blackbody spectrum as a function of temperature, with the Rayleigh–Jeans
 prediction available for comparison. The gap between the two at short wavelength
@@ -121,7 +121,7 @@ $$
 P = \frac{P}{A}\cdot A \approx (6.32\times10^7\ \text{W/m}^2)(6.09\times10^{18}\ \text{m}^2) \approx 3.85\times10^{26}\ \text{W},
 $$
 
-in close agreement with the Sun's independently measured luminosity of $3.828\times10^{26}\ \text{W}$ — the same figure used in [Chapter 3, Problem 6](#ex-relativistic-dynamics-6) to estimate the Sun's rate of mass loss via $E=mc^2$. That two completely independent lines of physics (blackbody radiation here, and mass–energy equivalence there) connect so tightly to the same measured number is a testament to how well both theories describe the physical world.
+in close agreement with the Sun's independently measured luminosity of $3.828\times10^{26}\ \text{W}$ — the same figure used in [Chapter 3, Problem 6](#ex:relativistic-dynamics:6) to estimate the Sun's rate of mass loss via $E=mc^2$. That two completely independent lines of physics (blackbody radiation here, and mass–energy equivalence there) connect so tightly to the same measured number is a testament to how well both theories describe the physical world.
 
 #### Historical Context: Lenard's Puzzle
 
@@ -157,14 +157,14 @@ $$
 
 the **photoelectric equation**. This immediately explains all three observations: $K_{\max}$ depends on $f$ (through the photon energy $hf$) but not on intensity, since intensity only changes the *number* of photons per second, not the energy of each one; the threshold frequency is $f_0 = \phi/h$, below which a single photon simply does not carry enough energy to free an electron, no matter how many photons arrive; and emission is instantaneous because each electron absorbs one photon's energy all at once, not gradually. A plot of $K_{\max}$ (equivalently, $eV_0$) versus $f$ is a straight line of slope $h$ and $y$-intercept $-\phi$, and Millikan's precise measurement of exactly this line (1916) provided both a direct experimental value of $h$ and strong confirmation of Einstein's photon hypothesis — for which, not for relativity, Einstein received the 1921 Nobel Prize in Physics.
 
-:::{note}
+:::{admonition} Historical context
 Millikan spent nearly a decade trying to disprove Einstein's photon hypothesis, not confirm it. As a committed believer in the classical wave theory of light, he found the idea of discrete light quanta implausible and set out to show the photoelectric equation wrong experimentally. His painstaking measurements instead reproduced $K_{\max} = hf - \phi$ to within about half a percent across several metals, giving the first precise value of $h$ from a source entirely independent of Planck's blackbody-spectrum fit. Millikan later described the result as "the enormously improbable equation which I was unable to evade," and won his own Nobel Prize in 1923, in part for exactly this measurement.
 :::
 
-The three stubborn facts are best met in the order Lenard and Millikan met them, with the apparatus in front of you. In {numref}`Figure %s <fig:ch06-photoelectric-sim>` the light's intensity, its wavelength, the target metal, and the retarding voltage are all under control, and the photocurrent and stopping potential are read off directly. Turn the intensity up at fixed wavelength: the current rises and the stopping potential does not move. Shorten the wavelength instead: the stopping potential climbs, and a plot of $eV_0$ against $f$ — the simulation will accumulate one for you — is a straight line whose slope is $h$ and whose intercept names the metal. Cross the threshold from the long-wavelength side and the current stops altogether, at full intensity.
+The three stubborn facts are best met in the order Lenard and Millikan met them, with the apparatus in front of you. In {numref}`Figure %s <fig:ch06:photoelectric-sim>` the light's intensity, its wavelength, the target metal, and the retarding voltage are all under control, and the photocurrent and stopping potential are read off directly. Turn the intensity up at fixed wavelength: the current rises and the stopping potential does not move. Shorten the wavelength instead: the stopping potential climbs, and a plot of $eV_0$ against $f$ — the simulation will accumulate one for you — is a straight line whose slope is $h$ and whose intercept names the metal. Cross the threshold from the long-wavelength side and the current stops altogether, at full intensity.
 
 ```{phet} photoelectric-effect
-:label: fig:ch06-photoelectric-sim
+:label: fig:ch06:photoelectric-sim
 
 The photoelectric apparatus: a photocathode, an adjustable light source, and a retarding voltage.
 ```
@@ -213,10 +213,10 @@ $$
 
 known as the **Duane–Hunt limit**. Most electrons instead lose their energy gradually over many collisions, radiating photons of smaller energy at each step and producing a continuous spectrum of wavelengths longer than $\lambda_{\min}$ — but no photon in the entire spectrum can have a wavelength shorter than $\lambda_{\min}$, since no single electron carries more than $eV$ of kinetic energy to begin with. Superimposed on this continuous bremsstrahlung spectrum are sharp **characteristic X-ray lines**, produced when an incident electron knocks an inner-shell electron out of a target atom and an outer electron falls down to fill the vacancy, emitting a photon of energy fixed by the target element's inner-shell energy levels (Moseley's law for these characteristic energies is developed in [Chapter 11](#ch-many-electron-atoms)). Unlike the continuous bremsstrahlung background, the characteristic lines depend on the target material, not on the accelerating voltage (once $V$ is large enough to eject the inner-shell electron in the first place).
 
-Bremsstrahlung is worth separating into its classical and its quantum halves, because only the second is new here. The classical half — that a charge which accelerates radiates, and that the radiation carries energy away — is already in Maxwell's equations, and {numref}`Figure %s <fig:ch06-radiating-charge-sim>` is that statement on its own: shake a charge and kinks in its field propagate outward at $c$, taking energy with them. Stopping a charge dead is an acceleration like any other, so an electron slamming into a tungsten anode must radiate. What classical physics cannot supply is the sharp edge at $\lambda_{\min}$: a continuous field theory sets no floor on the wavelength radiated in a single event, and the Duane–Hunt limit exists only because the radiated energy comes in quanta $hf$ and one electron brings only $eV$ to spend.
+Bremsstrahlung is worth separating into its classical and its quantum halves, because only the second is new here. The classical half — that a charge which accelerates radiates, and that the radiation carries energy away — is already in Maxwell's equations, and {numref}`Figure %s <fig:ch06:radiating-charge-sim>` is that statement on its own: shake a charge and kinks in its field propagate outward at $c$, taking energy with them. Stopping a charge dead is an acceleration like any other, so an electron slamming into a tungsten anode must radiate. What classical physics cannot supply is the sharp edge at $\lambda_{\min}$: a continuous field theory sets no floor on the wavelength radiated in a single event, and the Duane–Hunt limit exists only because the radiated energy comes in quanta $hf$ and one electron brings only $eV$ to spend.
 
 ```{openlyceum} RadioWaves
-:label: fig:ch06-radiating-charge-sim
+:label: fig:ch06:radiating-charge-sim
 
 An accelerating charge and the field it radiates. Move the charge by hand and watch the disturbance propagate outward at $c$ — the classical mechanism behind bremsstrahlung, and the one the electron in an X-ray tube obeys on its way to producing a photon of energy up to $eV$.
 ```
@@ -333,7 +333,7 @@ requiring a photon energy of at least $2m_ec^2 = 1.022\ \text{MeV}$ (twice the e
 
 A nearby massive third body — typically an atomic nucleus — is required to conserve momentum. This can be seen directly from the energy–momentum four-vector formalism of [Chapter 3](#ch-relativistic-dynamics): an isolated photon of energy $E_\gamma$ has momentum $p_\gamma = E_\gamma/c$, but a resulting electron–positron pair with the *same* total energy $E_\gamma$ (by energy conservation) necessarily has total momentum strictly *less* than $E_\gamma/c$, because each massive particle satisfies $E^2 = (pc)^2+(mc^2)^2 > (pc)^2$, so $pc < E$ for each — the pair's combined momentum cannot match the photon's original momentum at the same total energy. A nucleus nearby can absorb the small difference in momentum (recoiling with negligible kinetic energy, because its mass is so much larger than $m_e$) while barely affecting the energy balance, resolving the mismatch; in a vacuum with no such third body available, momentum conservation alone forbids the process outright, regardless of how much energy the lone photon carries.
 
-The reverse process, **pair annihilation**, $e^- + e^+ \to 2\gamma$ (two photons are required, rather than one, to conserve momentum in the electron–positron center-of-momentum frame — see [Chapter 3](#ch-relativistic-dynamics), [Problem 3](#ex-relativistic-dynamics-3)), converts rest mass entirely back into photon energy and is used, for example, in positron-emission tomography (PET) imaging, where each annihilation of an injected positron-emitting tracer with a nearby atomic electron produces two back-to-back $511\ \text{keV}$ gamma rays that a ring of detectors uses to reconstruct the tracer's location.
+The reverse process, **pair annihilation**, $e^- + e^+ \to 2\gamma$ (two photons are required, rather than one, to conserve momentum in the electron–positron center-of-momentum frame — see [Chapter 3](#ch-relativistic-dynamics), [Problem 3](#ex:relativistic-dynamics:3)), converts rest mass entirely back into photon energy and is used, for example, in positron-emission tomography (PET) imaging, where each annihilation of an injected positron-emitting tracer with a nearby atomic electron produces two back-to-back $511\ \text{keV}$ gamma rays that a ring of detectors uses to reconstruct the tracer's location.
 
 :::{seealso}
 The radioactive decays that produce gamma rays in the first place, and the nuclear physics behind tracers like the ones PET imaging relies on, are developed in [Chapter 13](#ch-nuclear-physics), which picks up where this chapter's photon–matter interactions leave off.
@@ -365,7 +365,7 @@ Four seemingly unrelated phenomena — blackbody radiation, the photoelectric ef
 
 ```{video} https://www.youtube.com/watch?v=qJZ1Ez28C-A
 :video-title: The Strangest Implication of Quantum Mechanics
-:label: fig:ch06-photon-unified-video
+:label: fig:ch06:photon-unified-video
 :alt: An explainer traces Einstein's photon hypothesis from the photoelectric effect to the deeper strangeness of treating light as fundamentally quantum.
 
 A closing look at just how far Einstein's photon hypothesis — introduced in this chapter for the photoelectric effect — ends up reaching.
@@ -412,15 +412,15 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 ## Problems
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-1
+:label: ex:particle-properties-of-waves:1
 
 *(Straightforward)*
 
 The peak of the Sun's blackbody emission spectrum occurs near $\lambda_{\max} \approx 500\ \text{nm}$. Use Wien's displacement law to estimate the Sun's surface temperature, and compare your answer to the value $T=5778\ \text{K}$ used in the worked example.
 :::
 
-:::{solution} ex-particle-properties-of-waves-1
-:label: sol-particle-properties-of-waves-1
+:::{solution} ex:particle-properties-of-waves:1
+:label: sol:particle-properties-of-waves:1
 :class: dropdown
 
 Wien's law gives
@@ -431,15 +431,15 @@ The difference from $5778\ \text{K}$ is $18\ \text{K}$, or $0.3\%$.  Therefore, 
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-2
+:label: ex:particle-properties-of-waves:2
 
 *(Straightforward)*
 
 A tungsten filament in an incandescent bulb operates at $T = 2900\ \text{K}$. (a) Find the wavelength of peak emission and identify the region of the spectrum (visible, infrared, etc.) in which it lies. (b) Explain, using your answer to (a), why incandescent bulbs are inefficient sources of visible light. (c) Find the power radiated per unit area, assuming ideal blackbody behavior.
 :::
 
-:::{solution} ex-particle-properties-of-waves-2
-:label: sol-particle-properties-of-waves-2
+:::{solution} ex:particle-properties-of-waves:2
+:label: sol:particle-properties-of-waves:2
 :class: dropdown
 
 Wien's law gives $\lambda_{\max}=(2.898\times10^{-3}\ \text{m K})/(2900\ \text{K})=9.99\times10^{-7}\ \text{m}=999\ \text{nm}$, which is infrared.  The blackbody flux is
@@ -447,7 +447,7 @@ Wien's law gives $\lambda_{\max}=(2.898\times10^{-3}\ \text{m K})/(2900\ \text{K
 $$\frac PA=\sigma T^4=(5.670\times10^{-8}\ \text{W m}^{-2}\text{K}^{-4})(2900\ \text{K})^4=4.01\times10^6\ \text{W/m}^2.$$
 
 ```{figure} ../images/ch06-sol-tungsten-spectrum.svg
-:label: fig:ch06-sol-tungsten-spectrum
+:label: fig:ch06:sol-tungsten-spectrum
 :alt: Blackbody spectral radiance curve at 2900 kelvin peaking at 999 nanometers in the infrared, with the visible band from 380 to 750 nanometers shaded and shown to cover only the rising edge of the curve.
 
 The filament's blackbody curve peaks in the infrared at $999\ \text{nm}$; the shaded visible band captures only the small, rising left shoulder of the distribution.
@@ -457,15 +457,15 @@ Therefore, the filament peaks near $1.00\ \mu\text{m}$ in the infrared and radia
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-3
+:label: ex:particle-properties-of-waves:3
 
 *(Straightforward)*
 
 A red giant star has surface temperature $3200\ \text{K}$ and radius $500\,R_\odot$, where $R_\odot = 6.96\times10^8\ \text{m}$ is the Sun's radius. Using the Stefan–Boltzmann law, find the star's total luminosity, and compare it (as a ratio) to the Sun's luminosity of $3.83\times10^{26}\ \text{W}$ found in the worked example.
 :::
 
-:::{solution} ex-particle-properties-of-waves-3
-:label: sol-particle-properties-of-waves-3
+:::{solution} ex:particle-properties-of-waves:3
+:label: sol:particle-properties-of-waves:3
 :class: dropdown
 
 The radius is $R=500(6.96\times10^8\ \text{m})=3.48\times10^{11}\ \text{m}$.  Thus
@@ -476,15 +476,15 @@ The ratio is $9.05\times10^{30}/(3.83\times10^{26})=2.36\times10^4$.  Therefore,
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-4
+:label: ex:particle-properties-of-waves:4
 
 *(Straightforward)*
 
 Light of wavelength $400\ \text{nm}$ strikes a sodium surface with work function $\phi = 2.28\ \text{eV}$. (a) Find the photon energy in eV. (b) Find the maximum kinetic energy of the ejected photoelectrons. (c) Find the stopping potential $V_0$. (d) Find the threshold wavelength for sodium.
 :::
 
-:::{solution} ex-particle-properties-of-waves-4
-:label: sol-particle-properties-of-waves-4
+:::{solution} ex:particle-properties-of-waves:4
+:label: sol:particle-properties-of-waves:4
 :class: dropdown
 
 Using $hc=1240\ \text{eV nm}$,
@@ -495,15 +495,15 @@ Since $eV_0=K_{\max}$, $V_0=0.82\ \text{V}$.  At threshold, $\phi=hc/\lambda_0$,
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-5
+:label: ex:particle-properties-of-waves:5
 
 *(Straightforward)*
 
 A photoelectric-effect experiment on a certain metal gives a stopping potential of $0.65\ \text{V}$ for light of wavelength $450\ \text{nm}$, and $1.28\ \text{V}$ for light of wavelength $360\ \text{nm}$. Use these two data points (rather than assuming a value of $h$) to determine (a) Planck's constant and (b) the work function of the metal from this data, treating $K_{\max}=eV_0=hf-\phi$ as a linear equation in $f$.
 :::
 
-:::{solution} ex-particle-properties-of-waves-5
-:label: sol-particle-properties-of-waves-5
+:::{solution} ex:particle-properties-of-waves:5
+:label: sol:particle-properties-of-waves:5
 :class: dropdown
 
 The frequencies are $f_1=c/(450\ \text{nm})=6.67\times10^{14}\ \text{Hz}$ and $f_2=c/(360\ \text{nm})=8.33\times10^{14}\ \text{Hz}$.  Subtracting $eV_0=hf-\phi$ for the two data points gives
@@ -513,7 +513,7 @@ $$h=\frac{e(1.28-0.65)\ \text{V}}{f_2-f_1}=3.78\times10^{-15}\ \text{eV s}=6.06\
 Then $\phi=hf_1-eV_1=(3.78\times10^{-15})(6.67\times10^{14})-0.65=1.87\ \text{eV}$.
 
 ```{figure} ../images/ch06-sol-photoelectric-fit.svg
-:label: fig:ch06-sol-photoelectric-fit
+:label: fig:ch06:sol-photoelectric-fit
 :alt: Stopping potential versus frequency with two measured points and the straight line through them, showing the line's slope equals h over e and its frequency-axis intercept equals the threshold frequency.
 
 The two measurements determine the line $V_0=(h/e)f-\phi/e$ completely: its slope gives $h$ without assuming a textbook value, and its intercept with $V_0=0$ gives the threshold frequency $f_0=\phi/h$.
@@ -523,15 +523,15 @@ Therefore, the data give $h=6.06\times10^{-34}\ \text{J s}$ and a work function 
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-6
+:label: ex:particle-properties-of-waves:6
 
 *(Straightforward)*
 
 A photocell with a platinum surface (work function $\phi = 6.35\ \text{eV}$) is illuminated with light of wavelength $150\ \text{nm}$. (a) Show that this wavelength is above the threshold for photoemission and find $K_{\max}$. (b) Find the longest wavelength of light that could eject photoelectrons from platinum, and explain why ordinary visible or near-UV light sources cannot do so.
 :::
 
-:::{solution} ex-particle-properties-of-waves-6
-:label: sol-particle-properties-of-waves-6
+:::{solution} ex:particle-properties-of-waves:6
+:label: sol:particle-properties-of-waves:6
 :class: dropdown
 
 The incident photon energy is $E=1240/150=8.27\ \text{eV}$, which exceeds $\phi=6.35\ \text{eV}$.  Thus $K_{\max}=8.27-6.35=1.92\ \text{eV}$.  The threshold wavelength is
@@ -542,15 +542,15 @@ Therefore, $150\ \text{nm}$ ultraviolet light ejects electrons with up to $1.92\
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-7
+:label: ex:particle-properties-of-waves:7
 
 *(Straightforward)*
 
 An X-ray tube is operated at an accelerating voltage of $120\ \text{kV}$. (a) Find the Duane–Hunt minimum wavelength $\lambda_{\min}$. (b) Find the corresponding maximum photon energy, in keV. (c) If the accelerating voltage is doubled, by what factor does $\lambda_{\min}$ change?
 :::
 
-:::{solution} ex-particle-properties-of-waves-7
-:label: sol-particle-properties-of-waves-7
+:::{solution} ex:particle-properties-of-waves:7
+:label: sol:particle-properties-of-waves:7
 :class: dropdown
 
 An electron accelerated through $120\ \text{kV}$ gains $eV=120\ \text{keV}$.  Hence
@@ -561,30 +561,30 @@ Therefore, the minimum wavelength is $0.0103\ \text{nm}$ and the maximum photon 
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-8
+:label: ex:particle-properties-of-waves:8
 
 *(Straightforward)*
 
 Explain, in your own words and using conservation of energy, why the bremsstrahlung spectrum from an X-ray tube is continuous (a range of wavelengths) even though each individual electron carries the same, sharply defined kinetic energy $eV$ upon striking the target.
 :::
 
-:::{solution} ex-particle-properties-of-waves-8
-:label: sol-particle-properties-of-waves-8
+:::{solution} ex:particle-properties-of-waves:8
+:label: sol:particle-properties-of-waves:8
 :class: dropdown
 
 Each incident electron begins with energy $eV$, but it can lose any fraction of that energy in one encounter and can lose the rest in subsequent collisions, target excitation, or heat.  A photon made in one braking event can therefore have any energy from nearly zero up to $eV$, with $E_\gamma=hc/\lambda$.  Therefore, the many allowed energy shares produce a continuous bremsstrahlung spectrum, even though the endpoint energy and minimum wavelength are sharp.
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-9
+:label: ex:particle-properties-of-waves:9
 
 *(Moderate)*
 
 X-rays of wavelength $\lambda = 0.0711\ \text{nm}$ are Compton-scattered at $\theta = 90°$. (a) Find the wavelength shift. (b) Find the wavelength and energy of the scattered photon. (c) Find the kinetic energy given to the recoiling electron.
 :::
 
-:::{solution} ex-particle-properties-of-waves-9
-:label: sol-particle-properties-of-waves-9
+:::{solution} ex:particle-properties-of-waves:9
+:label: sol:particle-properties-of-waves:9
 :class: dropdown
 
 At $90^\circ$, $\Delta\lambda=h/(m_ec)=2.426\ \text{pm}=0.002426\ \text{nm}$.  Thus
@@ -596,44 +596,44 @@ $$E'=\frac{1240\ \text{eV nm}}{0.073526\ \text{nm}}=16.86\ \text{keV}.$$
 The incident energy is $1240/0.0711=17.44\ \text{keV}$, so the electron receives $17.44-16.86=0.58\ \text{keV}$.
 
 ```{figure} ../images/ch06-sol-compton-angle.svg
-:label: fig:ch06-sol-compton-angle
+:label: fig:ch06:sol-compton-angle
 :alt: Wavelength shift versus scattering angle from zero to 180 degrees, with the 90 degree and 180 degree cases marked, alongside a bar chart comparing the fractional shift at 90 degrees for visible light and for X-rays on a log scale.
 
-Left: $\Delta\lambda=(h/m_ec)(1-\cos\theta)$ depends only on angle, not wavelength; this problem's $90^\circ$ shift and [Problem 10](#ex-particle-properties-of-waves-10)'s $180^\circ$ shift are both points on the same curve. Right: the same $2.426\ \text{pm}$ shift is four parts per million of a visible wavelength but several percent of an X-ray wavelength ([Problem 12](#ex-particle-properties-of-waves-12)) — why Compton scattering was discovered with X-rays, not light.
+Left: $\Delta\lambda=(h/m_ec)(1-\cos\theta)$ depends only on angle, not wavelength; this problem's $90^\circ$ shift and [Problem 10](#ex:particle-properties-of-waves:10)'s $180^\circ$ shift are both points on the same curve. Right: the same $2.426\ \text{pm}$ shift is four parts per million of a visible wavelength but several percent of an X-ray wavelength ([Problem 12](#ex:particle-properties-of-waves:12)) — why Compton scattering was discovered with X-rays, not light.
 ```
 
 Therefore, the shift is $2.426\ \text{pm}$, the scattered photon has wavelength $0.07353\ \text{nm}$ and energy $16.86\ \text{keV}$, and the electron receives about $0.58\ \text{keV}$.
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-10
+:label: ex:particle-properties-of-waves:10
 
 *(Moderate)*
 
 Show that, for a photon Compton-scattered directly backward ($\theta = 180°$) by a free electron, the wavelength shift is $2h/m_ec$, and evaluate this numerically. For an incident photon of very short wavelength ($\lambda \ll h/m_ec$, i.e. a very energetic photon), find the approximate fraction of the incident photon's energy that is transferred to the electron in a $180°$ collision.
 :::
 
-:::{solution} ex-particle-properties-of-waves-10
-:label: sol-particle-properties-of-waves-10
+:::{solution} ex:particle-properties-of-waves:10
+:label: sol:particle-properties-of-waves:10
 :class: dropdown
 
 Putting $\theta=180^\circ$ into $\Delta\lambda=(h/m_ec)(1-\cos\theta)$ gives
 
 $$\Delta\lambda=\frac{h}{m_ec}[1-(-1)]=\frac{2h}{m_ec}=4.852\times10^{-12}\ \text{m}=4.852\ \text{pm}.$$
 
-For $\lambda\ll h/(m_ec)$, $\lambda'=\lambda+2h/(m_ec)\approx2h/(m_ec)$, so $E'/E=\lambda/\lambda'\ll1$ and $(E-E')/E\approx1$.  This is the $\theta=180^\circ$ endpoint of the same curve shown in {numref}`Figure %s <fig:ch06-sol-compton-angle>`.  Therefore, backscattering shifts the wavelength by $4.852\ \text{pm}$ and transfers nearly $100\%$ of a sufficiently energetic photon's energy to the electron.
+For $\lambda\ll h/(m_ec)$, $\lambda'=\lambda+2h/(m_ec)\approx2h/(m_ec)$, so $E'/E=\lambda/\lambda'\ll1$ and $(E-E')/E\approx1$.  This is the $\theta=180^\circ$ endpoint of the same curve shown in {numref}`Figure %s <fig:ch06:sol-compton-angle>`.  Therefore, backscattering shifts the wavelength by $4.852\ \text{pm}$ and transfers nearly $100\%$ of a sufficiently energetic photon's energy to the electron.
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-11
+:label: ex:particle-properties-of-waves:11
 
 *(Moderate)*
 
 Fill in the algebraic step omitted in the text: starting from equations (i) and (ii) in the derivation of the Compton formula, substitute (i) into the squared version of (ii) combined with $E_e^2=(p_ec)^2+(m_ec^2)^2$, and verify explicitly that the terms $(hc/\lambda)^2$, $(hc/\lambda')^2$, and $(m_ec^2)^2$ cancel between the two sides, leaving the simplified relation quoted in the text.
 :::
 
-:::{solution} ex-particle-properties-of-waves-11
-:label: sol-particle-properties-of-waves-11
+:::{solution} ex:particle-properties-of-waves:11
+:label: sol:particle-properties-of-waves:11
 :class: dropdown
 
 Let $A=hc/\lambda$, $B=hc/\lambda'$, and $M=m_ec^2$.  Equations (i) and (ii) give
@@ -646,34 +646,34 @@ Canceling $A^2$, $B^2$, and $M^2$ leaves $-2AB+2M(A-B)=-2AB\cos\theta$, or $M(A-
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-12
+:label: ex:particle-properties-of-waves:12
 
 *(Moderate)*
 
 A beam of visible-light photons ($\lambda = 600\ \text{nm}$) is Compton-scattered from free electrons at $\theta = 90°$. (a) Compute the fractional wavelength shift $\Delta\lambda/\lambda$. (b) Explain, using your numerical result, why the Compton effect is essentially undetectable with visible light and was only discovered using X-rays.
 :::
 
-:::{solution} ex-particle-properties-of-waves-12
-:label: sol-particle-properties-of-waves-12
+:::{solution} ex:particle-properties-of-waves:12
+:label: sol:particle-properties-of-waves:12
 :class: dropdown
 
 At $90^\circ$, $\Delta\lambda=2.426\ \text{pm}$.  Therefore,
 
 $$\frac{\Delta\lambda}{\lambda}=\frac{2.426\times10^{-12}\ \text{m}}{600\times10^{-9}\ \text{m}}=4.04\times10^{-6}.$$
 
-The right-hand panel of {numref}`Figure %s <fig:ch06-sol-compton-angle>` compares this fraction directly with the X-ray case of Problem 9.  Therefore, visible light shifts by only four parts per million, a tiny shift that is difficult to resolve in ordinary Compton-scattering measurements, whereas the same fixed Compton shift is a measurable fraction of an X-ray wavelength.
+The right-hand panel of {numref}`Figure %s <fig:ch06:sol-compton-angle>` compares this fraction directly with the X-ray case of Problem 9.  Therefore, visible light shifts by only four parts per million, a tiny shift that is difficult to resolve in ordinary Compton-scattering measurements, whereas the same fixed Compton shift is a measurable fraction of an X-ray wavelength.
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-13
+:label: ex:particle-properties-of-waves:13
 
 *(Moderate)*
 
 Find the minimum photon energy required for pair production of an electron-positron pair, and convert this to a wavelength. Explain why pair production cannot occur for an isolated photon in empty space (i.e., why a nearby nucleus or other particle is required), using conservation of momentum and energy together.
 :::
 
-:::{solution} ex-particle-properties-of-waves-13
-:label: sol-particle-properties-of-waves-13
+:::{solution} ex:particle-properties-of-waves:13
+:label: sol:particle-properties-of-waves:13
 :class: dropdown
 
 At minimum, the photon supplies two electron rest energies:
@@ -686,15 +686,15 @@ An isolated photon has $p=E/c$, but two massive particles with the same total en
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-14
+:label: ex:particle-properties-of-waves:14
 
 *(Moderate)*
 
 A $2.50\ \text{MeV}$ photon undergoes pair production near a heavy nucleus, which recoils with negligible kinetic energy. If the electron and positron share the available kinetic energy equally, find the kinetic energy and the total (kinetic plus rest) energy of each particle.
 :::
 
-:::{solution} ex-particle-properties-of-waves-14
-:label: sol-particle-properties-of-waves-14
+:::{solution} ex:particle-properties-of-waves:14
+:label: sol:particle-properties-of-waves:14
 :class: dropdown
 
 The rest-energy cost is $2m_ec^2=1.022\ \text{MeV}$, leaving
@@ -704,7 +704,7 @@ $$K_\mathrm{available}=2.50\ \text{MeV}-1.022\ \text{MeV}=1.478\ \text{MeV}.$$
 Equal sharing gives $K_e=K_{e^+}=0.739\ \text{MeV}$ and total energy $0.739+0.511=1.250\ \text{MeV}$ for each.
 
 ```{figure} ../images/ch06-sol-pair-production-budget.svg
-:label: fig:ch06-sol-pair-production-budget
+:label: fig:ch06:sol-pair-production-budget
 :alt: Horizontal stacked bar showing the incident 2.50 megaelectronvolt photon energy divided into four segments: the electron rest energy, the positron rest energy, and each particle's 0.739 megaelectronvolt kinetic energy.
 
 The photon's $2.50\ \text{MeV}$ splits into a fixed $1.022\ \text{MeV}$ entry fee (the two rest masses) and a remaining $1.478\ \text{MeV}$ divided equally as kinetic energy.
@@ -714,15 +714,15 @@ Therefore, each particle has $0.739\ \text{MeV}$ kinetic energy and $1.250\ \tex
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-15
+:label: ex:particle-properties-of-waves:15
 
 *(Moderate)*
 
-In positron-emission tomography, a positron emitted by a radioactive tracer travels a short distance, loses its kinetic energy through collisions, and then annihilates with an atomic electron essentially at rest. (a) Using conservation of energy and momentum (as in [Chapter 3, Problem 3](#ex-relativistic-dynamics-3)), find the energy of each of the two emitted gamma rays. (b) Find the wavelength of each gamma ray. (c) Explain, physically, why PET scanners are built as a ring of detectors surrounding the patient rather than a single detector.
+In positron-emission tomography, a positron emitted by a radioactive tracer travels a short distance, loses its kinetic energy through collisions, and then annihilates with an atomic electron essentially at rest. (a) Using conservation of energy and momentum (as in [Chapter 3, Problem 3](#ex:relativistic-dynamics:3)), find the energy of each of the two emitted gamma rays. (b) Find the wavelength of each gamma ray. (c) Explain, physically, why PET scanners are built as a ring of detectors surrounding the patient rather than a single detector.
 :::
 
-:::{solution} ex-particle-properties-of-waves-15
-:label: sol-particle-properties-of-waves-15
+:::{solution} ex:particle-properties-of-waves:15
+:label: sol:particle-properties-of-waves:15
 :class: dropdown
 
 At rest the electron and positron have total energy $2m_ec^2=1.022\ \text{MeV}$ and total momentum zero.  The two photons must have equal, opposite momenta and equal energies, so each has $0.511\ \text{MeV}$.  Its wavelength is
@@ -733,15 +733,15 @@ Therefore, annihilation produces two opposite $511\ \text{keV}$ gamma rays of wa
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-16
+:label: ex:particle-properties-of-waves:16
 
 *(Moderate)*
 
 Estimate the minimum photon energy needed to produce a proton–antiproton pair ($p + \bar p$) instead of an electron–positron pair, given the proton rest energy $m_pc^2 = 938\ \text{MeV}$, and compare the required photon wavelength to that found for electron–positron pair production in Problem 13.
 :::
 
-:::{solution} ex-particle-properties-of-waves-16
-:label: sol-particle-properties-of-waves-16
+:::{solution} ex:particle-properties-of-waves:16
+:label: sol:particle-properties-of-waves:16
 :class: dropdown
 
 The threshold is $2m_pc^2=2(938\ \text{MeV})=1876\ \text{MeV}=1.876\ \text{GeV}$.  Its wavelength is
@@ -752,15 +752,15 @@ Compared with the electron-pair threshold wavelength $1.21\ \text{pm}$, this is 
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-17
+:label: ex:particle-properties-of-waves:17
 
 *(Challenging)*
 
 A $0.662\ \text{MeV}$ gamma ray (a characteristic energy emitted by the common radioactive source cesium-137) Compton-scatters inside a detector. (a) Find the maximum possible energy, $\Delta E_{\max}$, that can be deposited by a single Compton-scattering event (i.e., the location of the Compton edge), using the $\theta=180°$ result from Problem 10. (b) Find the photopeak energy, i.e., the energy deposited if the photon instead undergoes full photoelectric absorption. (c) Explain, in one or two sentences, why a real detector's measured spectrum for this source shows both features.
 :::
 
-:::{solution} ex-particle-properties-of-waves-17
-:label: sol-particle-properties-of-waves-17
+:::{solution} ex:particle-properties-of-waves:17
+:label: sol:particle-properties-of-waves:17
 :class: dropdown
 
 For $180^\circ$ scattering, $E'=E/[1+2E/(m_ec^2)]$.  Hence
@@ -772,7 +772,7 @@ $$\Delta E_{\max}=0.662\ \text{MeV}-0.184\ \text{MeV}=0.478\ \text{MeV}.$$
 Full photoelectric absorption deposits $0.662\ \text{MeV}$.
 
 ```{figure} ../images/ch06-sol-compton-spectrum.svg
-:label: fig:ch06-sol-compton-spectrum
+:label: fig:ch06:sol-compton-spectrum
 :alt: Idealized gamma-ray energy-deposition spectrum showing a continuum of energies rising toward a Compton edge at 0.478 megaelectronvolts, and a separate sharp photopeak at 0.662 megaelectronvolts.
 
 A real detector shows both features side by side: a continuum of partial-absorption events ending at the $180^\circ$ Compton edge, and a separate sharp photopeak from full photoelectric absorption. (Continuum shape is schematic, not the exact Klein–Nishina cross section.)
@@ -782,15 +782,15 @@ Therefore, the Compton edge is $0.478\ \text{MeV}$ and the photopeak is $0.662\ 
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-18
+:label: ex:particle-properties-of-waves:18
 
 *(Challenging)*
 
 Explain, using the discussion of photomultiplier tubes, why a single visible-light photon (energy of order a few eV) can trigger a measurable macroscopic current pulse, even though a single electron's charge ($1.6\times10^{-19}\ \text{C}$) is far too small to detect directly with ordinary circuitry; estimate the number of electrons that must reach the final dynode stage to constitute a charge pulse of $1.0\times10^{-12}\ \text{C}$ (a typical minimum detectable pulse), and comment on whether a cascade of ten dynode stages, each multiplying the electron count by a factor of $4$, is sufficient to produce a pulse of this size starting from one photoelectron.
 :::
 
-:::{solution} ex-particle-properties-of-waves-18
-:label: sol-particle-properties-of-waves-18
+:::{solution} ex:particle-properties-of-waves:18
+:label: sol:particle-properties-of-waves:18
 :class: dropdown
 
 The charge needed is $Q=1.0\times10^{-12}\ \text{C}$, so
@@ -801,30 +801,30 @@ Ten stages multiplying by four give $4^{10}=1.05\times10^6$ electrons, or $1.68\
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-19
+:label: ex:particle-properties-of-waves:19
 
 *(Challenging)*
 
 Explain why the ultraviolet catastrophe (Rayleigh–Jeans law) and Lenard's photoelectric puzzle are, at first glance, very different experimental problems (one about the color and intensity of thermal glow, the other about ejected electrons), yet both are resolved by exactly the same hypothesis. Identify precisely which physical assumption is shared by both classical (failed) treatments, and which single quantization postulate replaces it in both cases.
 :::
 
-:::{solution} ex-particle-properties-of-waves-19
-:label: sol-particle-properties-of-waves-19
+:::{solution} ex:particle-properties-of-waves:19
+:label: sol:particle-properties-of-waves:19
 :class: dropdown
 
 Classical treatments assume electromagnetic energy is continuously divisible: cavity modes can receive the continuous equipartition energy $k_BT$, and a brighter wave can transfer energy continuously to an electron.  The linked quantum postulates replace this assumption with exchanges in indivisible packets of size $hf$: Planck applied the quantization first to the cavity-wall oscillators, suppressing high-frequency modes, and Einstein extended the same quantum of energy to the radiation itself, so one electron receives one photon's energy at a time.  Thus both puzzles share the same cure — energy exchange in units of $hf$ — even though the photoelectric effect requires the stronger claim that the radiation field itself is quantized.
 :::
 
 :::{exercise}
-:label: ex-particle-properties-of-waves-20
+:label: ex:particle-properties-of-waves:20
 
 *(Challenging)*
 
 Silicon, used in most solar cells, has a band gap of about $1.1\ \text{eV}$. (a) Find the longest wavelength of light that can produce a usable electron–hole pair in a silicon photovoltaic cell, and identify the region of the spectrum in which it lies. (b) Explain, using the photoelectric equation as a guide, why photons with much *more* than the band-gap energy do not produce proportionally more usable electrical energy per photon, even though they carry more energy each.
 :::
 
-:::{solution} ex-particle-properties-of-waves-20
-:label: sol-particle-properties-of-waves-20
+:::{solution} ex:particle-properties-of-waves:20
+:label: sol:particle-properties-of-waves:20
 :class: dropdown
 
 The threshold condition is $E_\gamma\ge E_g$, so

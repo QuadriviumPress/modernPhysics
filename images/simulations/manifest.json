@@ -161,6 +161,27 @@
       "screens": "1,2,3",
       "initialScreen": "2",
       "file": "simplified-mri-1-2-3.png"
+    },
+    {
+      "repository": "Lasers",
+      "screens": "1,2",
+      "initialScreen": "2",
+      "file": "lasers-1-2.png"
+    },
+    {
+      "repository": "NuclideChart",
+      "screens": "2",
+      "file": "nuclide-chart-2.png"
+    },
+    {
+      "repository": "NuclideChart",
+      "screens": "3",
+      "file": "nuclide-chart-3.png"
+    },
+    {
+      "repository": "NuclideChart",
+      "screens": "6",
+      "file": "nuclide-chart-6.png"
     }
   ]
 }

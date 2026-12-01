@@ -1,8 +1,38 @@
 # Simulation audit and implementation record
 
-Updated 2026-11-11 after the approved additions. The initial review covered all
-14 chapters and 54 embeds. The book now contains **76 embeds: 25 PhET HTML5,
-45 OpenLyceum and 6 PhET Java/CheerpJ**.
+Updated 2026-12-01 after a refresh against the current OpenLyceum and PhET
+catalogs. The initial review covered all 14 chapters and 54 embeds. The book
+now contains **79 embeds: 25 PhET HTML5, 49 OpenLyceum and 5 PhET
+Java/CheerpJ**.
+
+## Catalog refresh (2026-12-01)
+
+Both catalogs were re-read: OpenLyceum's
+[`repos.json`](https://github.com/OpenLyceum/Baton/blob/main/structure/repos.json)
+(schema 1.4.0, 99 simulations, 90 deployed) and PhET's HTML5 metadata service (128
+simulations). Every embedded `{phet}` and `{openlyceum}` id is still listed.
+
+| Change | Chapter | Detail |
+| --- | --- | --- |
+| Replaced | 11 | PhET Java Lasers → OpenLyceum `Lasers`, a SceneryStack port of the same model (one atom; multiple atoms with two/three levels, pump, mirrors and lasing threshold). Opens on Multiple Atoms. `fig:ch11:laser-sim` is preserved. |
+| Added | 13 | OpenLyceum `NuclideChart` screen 2, Binding Energy: measured $B/A$ from AME2020 against the semi-empirical mass formula, term toggles, refits and residuals (`fig:ch13:mass-formula-sim`). |
+| Added | 13 | `NuclideChart` screen 3, Shells: separation energies with drops after the magic numbers (`fig:ch13:shells-sim`). |
+| Added | 13 | `NuclideChart` screen 6, Decay Chains: natural series, Bateman activities, secular equilibrium and Pb/U dating (`fig:ch13:decay-chains-sim`). |
+
+Each addition has a prediction prompt, alt text and a local screen capture
+recorded in the manifest.
+
+### Reviewed and not added
+
+| Simulation | Reason |
+| --- | --- |
+| OpenLyceum `SpecialRelativity` screens 3–5 | Already reachable from the all-screens embed `fig:ch02:sr-sim`, whose caption names all five screens. |
+| OpenLyceum `QuantumScattering` | Still a draft with no deployment; Java Quantum Tunneling stays. |
+| OpenLyceum `RadioactivityAndStatistics` | Counting statistics does not replace the dating game; candidate for a ch. 13 problem on Poisson counting. |
+| OpenLyceum `NuclideChart` screens 1, 4, 5 | Chart, isobar parabolas and half-life/Geiger–Nuttall views duplicate Build a Nucleus and Alpha Decay; candidates if ch. 13 gains a beta-stability or Geiger–Nuttall subsection. |
+| OpenLyceum `QubitSketch`, `GravitationalWaves`, `FourierOptics`, `LockInAmplifier` | Outside the current chapter scope (quantum computing, general relativity, Fourier optics, instrumentation). `FourierOptics` could supplement ch. 5. |
+| PhET `quantum-coin-toss` | A stand-alone version of the Coins screen in the embedded Quantum Measurement. |
+| PhET Java ports | No HTML5 versions of Davisson–Germer, Quantum Tunneling, Discharge Lamps, Radioactive Dating Game or Nuclear Fission exist in either catalog. |
 
 ## Approved scope
 
@@ -44,7 +74,7 @@ The manifest and capture script record the source and screen selection.
 | Radioactive dating | Retain PhET's Java dating game and its carbon-14 worked-example references. Counting statistics and alpha decay do not replace dating. |
 | Photoelectric effect | Use PhET's HTML5 Photoelectric Effect (`photoelectric-effect`). |
 | Davisson–Germer | Retain Java; optical diffraction and slit interference do not replace electron scattering from a crystal. |
-| Lasers | Retain Java for pumping, population inversion and threshold. The added passive Fabry–Pérot cavity supplies only cavity resonance. |
+| Lasers | Replaced on 2026-12-01 by OpenLyceum's HTML5 port, which keeps pumping, population inversion and threshold. The passive Fabry–Pérot cavity still supplies only cavity resonance. |
 | Nuclear fission | Retain Java; composition, stability and decay models do not replace chain reactions and reactor control. |
 
 Alpha Decay, Beta Decay, Quantum Wave Interference, Quantum Bound States,
@@ -81,13 +111,13 @@ for known HTML5 titles; this was not interpreted as proof that a title is absent
 
 ## Current embed inventory
 
-Line numbers refer to the source after this implementation.
+Line numbers refer to the source after the 2026-12-01 refresh.
 
 | Chapter | Source line | Provider | Simulation | Selected screens | Figure label |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [75](chapters/ch-01-the-need-for-relativity.md#L75) | `phet` | `waves-intro` | All / default | `fig:ch01:waves-sim` |
 | 1 | [149](chapters/ch-01-the-need-for-relativity.md#L149) | `openlyceum` | `InterferometryLab` | All / default | `fig:ch01:interferometry-sim` |
-| 2 | [111](chapters/ch-02-special-relativity.md#L111) | `openlyceum` | `SpecialRelativity` | 1 | `fig:ch02:light-clock-sim` |
+| 2 | [111](chapters/ch-02-special-relativity.md#L111) | `openlyceum` | `SpecialRelativity` | All / default | `fig:ch02:light-clock-sim` |
 | 2 | [301](chapters/ch-02-special-relativity.md#L301) | `openlyceum` | `DopplerEffect` | All / default | `fig:ch02:classical-doppler-sim` |
 | 2 | [373](chapters/ch-02-special-relativity.md#L373) | `openlyceum` | `SpecialRelativity` | All / default | `fig:ch02:sr-sim` |
 | 3 | [202](chapters/ch-03-relativistic-dynamics.md#L202) | `openlyceum` | `RelativisticDynamics` | 2 | `fig:ch03:energy-momentum-sim` |
@@ -96,12 +126,12 @@ Line numbers refer to the source after this implementation.
 | 3 | [291](chapters/ch-03-relativistic-dynamics.md#L291) | `openlyceum` | `RelativisticDynamics` | 4 | `fig:ch03:thresholds-sim` |
 | 3 | [313](chapters/ch-03-relativistic-dynamics.md#L313) | `openlyceum` | `RelativisticDynamics` | 1 | `fig:ch03:accelerate-sim` |
 | 4 | [95](chapters/ch-04-interference-of-light.md#L95) | `openlyceum` | `LightPropagation` | All / default | `fig:ch04:em-wave-sim` |
-| 4 | [259](chapters/ch-04-interference-of-light.md#L259) | `phet` | `wave-interference` | 3 | `fig:ch04:double-slit-sim` |
+| 4 | [259](chapters/ch-04-interference-of-light.md#L259) | `phet` | `wave-interference` | All / default | `fig:ch04:double-slit-sim` |
 | 4 | [542](chapters/ch-04-interference-of-light.md#L542) | `openlyceum` | `DiffractionLab` | 1 | `fig:ch04:n-slit-sim` |
-| 4 | [581](chapters/ch-04-interference-of-light.md#L581) | `openlyceum` | `StandingWaves` | 1 | `fig:ch04:reflection-sim` |
+| 4 | [581](chapters/ch-04-interference-of-light.md#L581) | `openlyceum` | `StandingWaves` | All / default | `fig:ch04:reflection-sim` |
 | 4 | [733](chapters/ch-04-interference-of-light.md#L733) | `openlyceum` | `InterferometryLab` | All / default | `fig:ch04:interferometry-sim` |
 | 4 | [782](chapters/ch-04-interference-of-light.md#L782) | `openlyceum` | `InterferometryLab` | 2 | `fig:ch04:single-photon-interferometer-sim` |
-| 5 | [139](chapters/ch-05-diffraction-of-light.md#L139) | `phet` | `wave-interference` | 4 | `fig:ch05:diffraction-sim` |
+| 5 | [139](chapters/ch-05-diffraction-of-light.md#L139) | `phet` | `wave-interference` | All / default | `fig:ch05:diffraction-sim` |
 | 5 | [299](chapters/ch-05-diffraction-of-light.md#L299) | `openlyceum` | `DiffractionLab` | 1 | `fig:ch05:gratings-sim` |
 | 5 | [364](chapters/ch-05-diffraction-of-light.md#L364) | `openlyceum` | `DiffractionLab` | 2 | `fig:ch05:grating-resolution-sim` |
 | 5 | [475](chapters/ch-05-diffraction-of-light.md#L475) | `openlyceum` | `DiffractionLab` | 3 | `fig:ch05:airy-resolution-sim` |
@@ -114,9 +144,9 @@ Line numbers refer to the source after this implementation.
 | 6 | [314](chapters/ch-06-particle-properties-of-waves.md#L314) | `openlyceum` | `PhotonInteractions` | 1 | `fig:ch06:compton-sim` |
 | 6 | [352](chapters/ch-06-particle-properties-of-waves.md#L352) | `openlyceum` | `PhotonInteractions` | 3,4 | `fig:ch06:pair-annihilation-sim` |
 | 7 | [96](chapters/ch-07-wave-properties-of-particles.md#L96) | `phet-legacy` | `quantum-wave-interference/davisson-germer` | All / default | `fig:ch07:davisson-germer-sim` |
-| 7 | [139](chapters/ch-07-wave-properties-of-particles.md#L139) | `openlyceum` | `StandingWaves` | 3 | `fig:ch07:standing-wave-sim` |
-| 7 | [166](chapters/ch-07-wave-properties-of-particles.md#L166) | `phet` | `quantum-wave-interference` | 3 | `fig:ch07:single-particle-sim` |
-| 7 | [223](chapters/ch-07-wave-properties-of-particles.md#L223) | `phet` | `fourier-making-waves` | 3 | `fig:ch07:wave-packet-sim` |
+| 7 | [139](chapters/ch-07-wave-properties-of-particles.md#L139) | `openlyceum` | `StandingWaves` | All / default | `fig:ch07:standing-wave-sim` |
+| 7 | [166](chapters/ch-07-wave-properties-of-particles.md#L166) | `phet` | `quantum-wave-interference` | All / default | `fig:ch07:single-particle-sim` |
+| 7 | [223](chapters/ch-07-wave-properties-of-particles.md#L223) | `phet` | `fourier-making-waves` | All / default | `fig:ch07:wave-packet-sim` |
 | 7 | [317](chapters/ch-07-wave-properties-of-particles.md#L317) | `openlyceum` | `WaveComposer` | All / default | `fig:ch07:bandwidth-sim` |
 | 8 | [55](chapters/ch-08-the-schrodinger-equation.md#L55) | `phet` | `quantum-measurement` | All / default | `fig:ch08:measurement-sim` |
 | 8 | [187](chapters/ch-08-the-schrodinger-equation.md#L187) | `phet` | `particle-in-a-box` | All / default | `fig:ch08:particle-in-a-box-sim` |
@@ -138,8 +168,8 @@ Line numbers refer to the source after this implementation.
 | 11 | [190](chapters/ch-11-many-electron-atoms.md#L190) | `openlyceum` | `PeriodicTrends` | All / default | `fig:ch11:periodic-trends-sim` |
 | 11 | [244](chapters/ch-11-many-electron-atoms.md#L244) | `openlyceum` | `PhotonInteractions` | 2 | `fig:ch11:moseley-sim` |
 | 11 | [271](chapters/ch-11-many-electron-atoms.md#L271) | `phet-legacy` | `discharge-lamps` | All / default | `fig:ch11:discharge-sim` |
-| 11 | [292](chapters/ch-11-many-electron-atoms.md#L292) | `phet-legacy` | `lasers` | All / default | `fig:ch11:laser-sim` |
-| 11 | [318](chapters/ch-11-many-electron-atoms.md#L318) | `openlyceum` | `InterferometryLab` | 3 | `fig:ch11:laser-cavity-sim` |
+| 11 | [292](chapters/ch-11-many-electron-atoms.md#L292) | `openlyceum` | `Lasers` | 1,2 | `fig:ch11:laser-sim` |
+| 11 | [322](chapters/ch-11-many-electron-atoms.md#L322) | `openlyceum` | `InterferometryLab` | 3 | `fig:ch11:laser-cavity-sim` |
 | 12 | [47](chapters/ch-12-molecular-structure.md#L47) | `phet` | `molecule-polarity` | All / default | `fig:ch12:polarity-sim` |
 | 12 | [90](chapters/ch-12-molecular-structure.md#L90) | `phet` | `molecule-shapes` | All / default | `fig:ch12:shapes-sim` |
 | 12 | [96](chapters/ch-12-molecular-structure.md#L96) | `openlyceum` | `QuantumAtom3D` | 2 | `fig:ch12:hybrid-orbitals-sim` |
@@ -152,10 +182,13 @@ Line numbers refer to the source after this implementation.
 | 12 | [402](chapters/ch-12-molecular-structure.md#L402) | `openlyceum` | `QuantumPotential` | 2 | `fig:ch12:morse-potential-sim` |
 | 13 | [45](chapters/ch-13-nuclear-physics.md#L45) | `phet` | `isotopes-and-atomic-mass` | All / default | `fig:ch13:isotopes-sim` |
 | 13 | [77](chapters/ch-13-nuclear-physics.md#L77) | `phet` | `rutherford-scattering` | All / default | `fig:ch13:rutherford-sim` |
-| 13 | [236](chapters/ch-13-nuclear-physics.md#L236) | `phet-legacy` | `nuclear-physics/radioactive-dating-game` | All / default | `fig:ch13:decay-sim` |
-| 13 | [314](chapters/ch-13-nuclear-physics.md#L314) | `phet` | `alpha-decay` | All / default | `fig:ch13:alpha-decay-sim` |
-| 13 | [334](chapters/ch-13-nuclear-physics.md#L334) | `phet` | `build-a-nucleus` | All / default | `fig:ch13:nucleus-sim` |
-| 13 | [370](chapters/ch-13-nuclear-physics.md#L370) | `phet-legacy` | `nuclear-physics/nuclear-fission` | All / default | `fig:ch13:fission-sim` |
+| 13 | [180](chapters/ch-13-nuclear-physics.md#L180) | `openlyceum` | `NuclideChart` | 2 | `fig:ch13:mass-formula-sim` |
+| 13 | [225](chapters/ch-13-nuclear-physics.md#L225) | `openlyceum` | `NuclideChart` | 3 | `fig:ch13:shells-sim` |
+| 13 | [262](chapters/ch-13-nuclear-physics.md#L262) | `phet-legacy` | `nuclear-physics/radioactive-dating-game` | All / default | `fig:ch13:decay-sim` |
+| 13 | [304](chapters/ch-13-nuclear-physics.md#L304) | `openlyceum` | `NuclideChart` | 6 | `fig:ch13:decay-chains-sim` |
+| 13 | [353](chapters/ch-13-nuclear-physics.md#L353) | `phet` | `alpha-decay` | All / default | `fig:ch13:alpha-decay-sim` |
+| 13 | [373](chapters/ch-13-nuclear-physics.md#L373) | `phet` | `build-a-nucleus` | All / default | `fig:ch13:nucleus-sim` |
+| 13 | [409](chapters/ch-13-nuclear-physics.md#L409) | `phet-legacy` | `nuclear-physics/nuclear-fission` | All / default | `fig:ch13:fission-sim` |
 | 14 | [87](chapters/ch-14-elementary-particles-and-the-standard-model.md#L87) | `phet` | `beta-decay` | All / default | `fig:ch14:beta-decay-sim` |
 | 14 | [133](chapters/ch-14-elementary-particles-and-the-standard-model.md#L133) | `openlyceum` | `ParticleZoo` | 4 | `fig:ch14:reaction-court-sim` |
 | 14 | [172](chapters/ch-14-elementary-particles-and-the-standard-model.md#L172) | `openlyceum` | `ColliderLab` | 1,2,3 | `fig:ch14:collider-lab-sim` |

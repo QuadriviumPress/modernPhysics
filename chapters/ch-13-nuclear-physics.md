@@ -175,6 +175,19 @@ Because this comes from setting a first derivative to zero, it locates a maximum
 
 The **pairing term** $\delta(A,Z)$ captures a purely quantum effect with no analog in the volume, surface, or Coulomb terms: nucleons of the same type couple preferentially in spin-paired twos (much as the two electrons of a filled atomic orbital pair their spins, [Chapter 11](#ch-many-electron-atoms)), each pair contributing extra binding beyond what the smooth terms above predict. An **even–even** nuclide (even $Z$, even $N$) has every nucleon paired and gains the full pairing bonus; an **odd–odd** nuclide has one unpaired proton and one unpaired neutron and loses it; an odd-$A$ nuclide (one odd, one even) is intermediate and conventionally assigned $\delta=0$. The consequence is stark and directly observable in the chart of the nuclides: of the roughly 260 stable nuclides, about 150 are even–even, roughly 100 are odd-$A$, and only four are odd–odd ($^2_1\text{H}$, $^6_3\text{Li}$, $^{10}_5\text{B}$, and $^{14}_7\text{N}$, all among the very lightest nuclei, where the Coulomb penalty for the proton-rich $N=Z$ arrangement is still modest) — essentially every heavier odd–odd combination is unstable, decaying by beta emission toward an even–even or odd-$A$ neighbor of lower mass.
 
+Each term of the formula can be tested against every measured mass at once in {numref}`Figure %s <fig:ch13:mass-formula-sim>`, which plots real binding energies from the IAEA's 2020 atomic-mass evaluation. Before switching any term off, predict which part of the $E_B/A$ curve each one shapes: the surface term should matter most for light nuclei and the Coulomb term for heavy ones. Then zoom into the peak, where $^{62}	ext{Ni}$ edges out $^{58}	ext{Fe}$ and $^{56}	ext{Fe}$, and plot the residuals, measured minus formula, to find where the smooth liquid drop fails.
+
+```{openlyceum} NuclideChart
+:screens: 2
+:screen: 2
+:sim-name: Nuclide Chart: Binding Energy
+:label: fig:ch13:mass-formula-sim
+:placeholder: /images/simulations/nuclide-chart-2.png
+:alt: Binding energy per nucleon against mass number for every measured nuclide, with the semi-empirical mass formula curve and controls for each of its terms.
+
+Measured binding energy per nucleon for every known ground state, compared with the semi-empirical mass formula. Switch the volume, surface, Coulomb, symmetry and pairing terms on and off, adjust or refit the coefficients, and compare the energy released by $^{235}	ext{U}$ fission estimated from the curve with the value from the masses.
+```
+
 #### Worked Example: Binding Energy from the Semi-Empirical Mass Formula
 
 Apply the semi-empirical mass formula to $^{56}_{26}\text{Fe}$ ($A=56$, $Z=26$, $N=30$, even–even) and compare to the measured value. Term by term,
@@ -206,6 +219,19 @@ The measured value, computed from $^{56}_{26}\text{Fe}$'s tabulated atomic mass 
 The semi-empirical mass formula treats the nucleus as a featureless liquid drop and, term by term, does remarkably well — but it is not the whole story. Certain nuclides, with $Z$ or $N$ equal to one of the **magic numbers** $2, 8, 20, 28, 50, 82, 126$, are measurably more tightly bound, more abundant, and more resistant to further reaction (larger energy gap to the first excited state, smaller neutron-capture cross section) than the smooth semi-empirical formula predicts — $^4_2\text{He}$, $^{16}_8\text{O}$, $^{40}_{20}\text{Ca}$, and $^{208}_{82}\text{Pb}$ (with $N=126$) all sit at pronounced local peaks of the true binding-energy surface, and "doubly magic" nuclides such as $^{208}_{82}\text{Pb}$ (magic in both $Z$ and $N$) are exceptionally stable for their mass. $Z=50$ (tin) is a magic proton number too: tin has ten stable isotopes, more than any other element, a record set jointly by its magic-number proton-shell closure and (since $Z=50$ is even) the full pairing bonus of an even-$Z$ nuclide — in sharp contrast to its odd-$Z$ neighbor antimony ($Z=51$), which has only two. This is the nuclear analog of the noble-gas closed-shell stability seen in atomic electron structure ([Chapter 11](#ch-many-electron-atoms)): just as an atom with a filled electron shell ($Z=2,10,18,\ldots$) is unusually inert, a nucleus with a filled proton or neutron shell is unusually well bound, for the same underlying reason — a large energy gap separates the top of a filled shell from the next available single-particle state, so removing or adding one more nucleon costs (or gains) far more energy than for a nucleus with a partially filled shell.
 
 The **nuclear shell model** treats each nucleon, to a first approximation, as moving independently in an average central potential produced by all the other nucleons combined — conceptually similar to the mean-field treatment used for atomic electrons ([Chapter 11](#ch-many-electron-atoms)), though for a very different potential shape. As previewed in [Chapter 9](#ch-quantum-mechanics-in-three-dimensions), the isotropic three-dimensional harmonic oscillator is a convenient starting point for this average potential (its energy levels and degeneracies are exactly solvable), but the oscillator's own degeneracies alone reproduce only the lightest magic numbers ($2, 8, 20$); reproducing the full sequence up to $126$ requires an additional **spin-orbit coupling** term (splitting each oscillator level by the nucleon's intrinsic spin coupled to its orbital motion, an effect far stronger, relative to the level spacing, than the analogous fine-structure splitting in atoms), first added by Maria Goeppert Mayer and, independently, J. Hans D. Jensen in 1949 — work for which they shared the 1963 Nobel Prize in Physics. With the spin-orbit term included, the shell model correctly reorders the single-particle levels so that the cumulative count of states filled at each major shell closure lands exactly on the observed magic numbers, explaining not only the extra binding at magic $Z$ or $N$ but also finer details such as the nuclear spins and magnetic moments of odd-$A$ nuclides (set, in the simplest version of the model, entirely by the single unpaired nucleon outside an otherwise paired, spherically symmetric core).
+
+The magic numbers are clearest in the energy needed to remove nucleons. {numref}`Figure %s <fig:ch13:shells-sim>` plots two-neutron separation energies $S_{2n}$ from measured masses, one line per element. Predict what each line should do when $N$ passes $28$, $50$, $82$ or $126$, then find the nuclide just past each closure: adding two more neutrons beyond a filled shell gains far less binding energy than the pair before it.
+
+```{openlyceum} NuclideChart
+:screens: 3
+:screen: 3
+:sim-name: Nuclide Chart: Shells
+:label: fig:ch13:shells-sim
+:placeholder: /images/simulations/nuclide-chart-3.png
+:alt: Two-neutron separation energy plotted against neutron number, one line per element, with sharp drops just after the magic neutron numbers.
+
+Separation energies $S_{2n}$, $S_n$, $S_{2p}$ and $S_p$ computed from measured masses, plotted per element or per isotone. The sudden drop after each magic number is the nuclear counterpart of the ionization-energy drop after a noble gas.
+```
 
 ## Radioactive Decay
 
@@ -272,6 +298,19 @@ $$
 In all, the full chain from $^{238}\text{U}$ to $^{206}\text{Pb}$ involves eight alpha decays and six beta-minus decays — a bookkeeping check confirms it must: eight alpha decays remove $8\times4=32$ from the mass number ($238-32=206$, matching $^{206}\text{Pb}$ exactly) and $8\times2=16$ from the atomic number, while six beta-minus decays each raise $Z$ by one without changing $A$, for a net $\Delta Z = -16+6=-10$ ($92-10=82$, matching lead exactly). Each step has its own half-life, ranging from the parent's $4.5\times10^9\ \text{years}$ (comparable to the age of the solar system, which is why primordial $^{238}\text{U}$ is still present in Earth's crust at all) down to a fraction of a second for the shortest-lived member of the chain — a span of many orders of magnitude in half-life among nuclides connected by nothing more exotic than successive alpha and beta emissions.
 
 Because every step in a chain like this decays at its own fixed rate while simultaneously being *replenished* by the decay of its parent, a chain that has run undisturbed for a time long compared to every half-life except the first settles into **secular equilibrium**: each intermediate's activity ($\lambda N$ for that nuclide) becomes equal to the activity of the slowly decaying parent feeding it, even though the intermediate's own $N$ can be wildly different from the parent's. This is why an old, undisturbed sample of uranium ore contains measurable, steady quantities of highly radioactive but short-lived daughters such as radium and radon: they are being produced by $^{238}\text{U}$ decay just as fast as they themselves decay away.
+
+{numref}`Figure %s <fig:ch13:decay-chains-sim>` traces the $^{238}\text{U}$ series and the other three natural chains on the chart of nuclides and computes each member's activity from the exact solution of the coupled decay equations. Start from pure $^{238}\text{U}$ and predict which daughter reaches equilibrium first; then watch the activities rise until each matches the parent's. The same screen reads the accumulated $^{206}\text{Pb}/^{238}\text{U}$ ratio as a clock.
+
+```{openlyceum} NuclideChart
+:screens: 6
+:screen: 6
+:sim-name: Nuclide Chart: Decay Chains
+:label: fig:ch13:decay-chains-sim
+:placeholder: /images/simulations/nuclide-chart-6.png
+:alt: The uranium-238 decay series drawn as alpha and beta steps on the chart of nuclides, beside a plot of each member's activity against time.
+
+The four natural decay series traced on the chart of nuclides, with Bateman activities rising to secular equilibrium and the lead-to-uranium ratio as a dating clock. A fission-product view shows the two-humped yield curve and the $\beta^-$ chains that follow fission.
+```
 
 #### Worked Example: Activity of a Radium-226 Sample
 

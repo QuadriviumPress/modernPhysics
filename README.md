@@ -132,19 +132,20 @@ that works in an iframe can be embedded, not only simulations from
 fallback works.
 
 `{phet-legacy}` reaches PhET's pre-HTML5 Java simulations through CheerpJ.
-The book retains Davisson–Germer, Quantum Tunneling, Discharge Lamps, Lasers,
+The book retains Davisson–Germer, Quantum Tunneling, Discharge Lamps,
 Radioactive Dating Game and Nuclear Fission. The scattering and discharge-lamp
-replacements are deferred; dating has no equivalent here. Photoelectric Effect,
-Alpha Decay, Beta Decay and the Quantum Bound States suite use HTML5 through
-`{phet}`.
+replacements are deferred; dating has no equivalent here. Lasers now uses
+OpenLyceum's HTML5 port of the Java simulation. Photoelectric Effect, Alpha
+Decay, Beta Decay and the Quantum Bound States suite use HTML5 through `{phet}`.
 
 Chapter 10 includes OpenLyceum's Simplified MRI, with NMR, MRI and relaxation
 screens and a local screenshot for PDF, Word and print. It opens on the MRI
 screen to connect radio-frequency resonance with spatial field gradients.
 
-Chapters 4, 5, 6, 9, 11, 12 and 14 include focused OpenLyceum activities for
+Chapters 4, 5, 6, 9, 11, 12, 13 and 14 include focused OpenLyceum activities for
 phasors and diffraction, photon interactions, three-dimensional quantum
-states, spectroscopy and particle physics. Their screen-specific PNG
+states, lasers, spectroscopy, nuclear binding and decay chains, and particle
+physics. Their screen-specific PNG
 fallbacks live in [`images/simulations/`](images/simulations/); the capture
 manifest records the selected screens. Refresh them with:
 

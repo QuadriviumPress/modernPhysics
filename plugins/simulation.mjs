@@ -120,11 +120,12 @@ const PROVIDERS = {
     // 100vw/100vh) but were laid out for a 4:3 window, so give them one.
     aspect: '4:3',
     /**
-     * PhET's pre-HTML5 catalogue -- Quantum Tunneling, Lasers, radioactive
-     * dating, nuclear fission, and a few others -- is still the best
-     * interactive treatment of several topics in this book and has no HTML5
-     * replacement. Photoelectric Effect, Alpha Decay and Beta Decay are HTML5;
-     * embed those with `phet`, not here. The remaining Java sims run in the
+     * PhET's pre-HTML5 catalogue -- Quantum Tunneling, radioactive dating,
+     * nuclear fission, and a few others -- is still the best interactive
+     * treatment of several topics in this book and has no HTML5 replacement.
+     * Photoelectric Effect, Alpha Decay and Beta Decay are HTML5; embed those
+     * with `phet`, not here. Lasers has an HTML5 port at OpenLyceum; embed it
+     * with `openlyceum`. The remaining Java sims run in the
      * browser by CheerpJ, and are served from a launcher that takes the
      * *project* in the path and the *simulation* in the query string. The two
      * usually coincide; where they do not, write them as `project/sim`, e.g.

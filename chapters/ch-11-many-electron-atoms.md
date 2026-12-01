@@ -289,10 +289,14 @@ The **ruby laser**, built by Theodore Maiman in 1960 (the first laser of any kin
 
 Every ingredient of that description is separately adjustable in {numref}`Figure %s <fig:ch11:laser-sim>`, which is the best way to see that a laser is a threshold device rather than a bright lamp. Pump a two-level medium as hard as you like and it will not lase: absorption and stimulated emission from a two-level system saturate at equal populations, so no inversion is possible. Switch to three levels, so that atoms accumulate in a metastable state, and the inversion appears; add the cavity mirrors and, above a pump rate that the simulation makes it easy to bracket from below, the output collapses from a random scatter of spontaneous photons into a single coherent beam.
 
-```{phet-legacy} lasers
+```{openlyceum} Lasers
+:screens: 1,2
+:screen: 2
 :label: fig:ch11:laser-sim
+:placeholder: /images/simulations/lasers-1-2.png
+:alt: Laser model with a pump lamp, moving atoms in a gain medium between two mirrors, an adjustable three-level energy diagram and live population counts.
 
-A laser assembled from its parts: a pump, a two- or three-level gain medium, and an optical cavity. Population inversion is displayed directly, so the threshold for lasing can be found by experiment rather than asserted.
+A laser assembled from its parts: a pump, a two- or three-level gain medium, and an optical cavity. Population inversion is displayed directly, so the threshold for lasing can be found by experiment rather than asserted. Predict whether a two-level medium can lase, then switch to three levels, add the mirrors and raise the pump rate until the beam appears. The One Atom screen isolates absorption, spontaneous emission and stimulated emission for a single atom.
 ```
 
 #### Worked Example: Population Inversion Requires Active Pumping

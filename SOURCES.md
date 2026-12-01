@@ -99,7 +99,11 @@ attribution and receive it through that link:
   addresses its pre-HTML5 Java simulations, which PhET now runs in the browser
   through CheerpJ and which remain the only interactive treatment of several
   topics in this book.
-- **OpenLyceum**, AGPL-3.0, via the `{openlyceum}` directive.
+- **OpenLyceum**, AGPL-3.0, via the `{openlyceum}` directive. OpenLyceum's
+  Lasers is a port of PhET's retired Java Lasers; it keeps the University of
+  Colorado attribution and GPL notice for the PhET-derived behavior. Nuclide
+  Chart bundles IAEA Live Chart of Nuclides data (ENSDF, NUBASE2020, AME2020)
+  under the IAEA Nuclear Data Section's terms.
 
 | Chapter | Simulations |
 |---|---|
@@ -113,9 +117,9 @@ attribution and receive it through that link:
 | 8. The Schrödinger Equation | Quantum Measurement (PhET); Particle in a Box (PhET); Quantum Bound States (PhET); Bound State Superposition (PhET); Quantum Tunneling (PhET, Java) |
 | 9. Quantum Mechanics in Three Dimensions | Stern–Gerlach; Precession; Quantum Atom 3D ×3 — spherical harmonics, angular momentum and 3D oscillator (OpenLyceum) |
 | 10. The Hydrogen Atom | Models of the Hydrogen Atom (PhET); Quantum Atom 3D, orbitals and Zeeman; Light and Atoms, hydrogen; Simplified MRI (OpenLyceum) |
-| 11. Many-Electron Atoms | Build an Atom (PhET); Electron Configuration; Periodic Trends; Photon Interactions, X-ray tube / Moseley; Interferometry Lab, passive Fabry–Pérot cavity (OpenLyceum); Neon Lights & Other Discharge Lamps; Lasers (PhET, Java) |
+| 11. Many-Electron Atoms | Build an Atom (PhET); Electron Configuration; Periodic Trends; Photon Interactions, X-ray tube / Moseley; Interferometry Lab, passive Fabry–Pérot cavity (OpenLyceum); Lasers, one atom and multiple atoms (OpenLyceum port of PhET's Java Lasers); Neon Lights & Other Discharge Lamps (PhET, Java) |
 | 12. Molecular Structure | Molecule Polarity; Molecule Shapes; Double Wells and Covalent Bonds; Band Structure; Atomic Interactions; Molecules and Light (PhET); Quantum Atom 3D, hybrid superpositions; Spectroscopy Lab, UV-Vis and IR; Quantum Potential, harmonic / Morse comparison (OpenLyceum) |
-| 13. Nuclear Physics | Isotopes and Atomic Mass (PhET); Rutherford Scattering (PhET); Radioactive Dating Game (PhET, Java); Alpha Decay (PhET); Build a Nucleus (PhET); Nuclear Fission (PhET, Java) |
+| 13. Nuclear Physics | Isotopes and Atomic Mass (PhET); Rutherford Scattering (PhET); Nuclide Chart ×3 — binding energy and mass formula, shell closures, decay chains (OpenLyceum); Radioactive Dating Game (PhET, Java); Alpha Decay (PhET); Build a Nucleus (PhET); Nuclear Fission (PhET, Java) |
 | 14. Elementary Particles and the Standard Model | Beta Decay (PhET); Collider Lab, event display / dimuon mass / energy frontier; Particle Zoo ×3 — reactions and vertices, hadrons / Eightfold Way, confinement (OpenLyceum) |
 
 ### Screen captures for print and Word
@@ -131,8 +135,10 @@ The source repositories are [Diffraction Lab](https://github.com/OpenLyceum/Diff
 [Quantum Potential](https://github.com/OpenLyceum/QuantumPotential),
 [Spectroscopy Lab](https://github.com/OpenLyceum/SpectroscopyLab),
 [Collider Lab](https://github.com/OpenLyceum/ColliderLab),
-[Simplified MRI](https://github.com/OpenLyceum/SimplifiedMRI), and
-[Particle Zoo](https://github.com/OpenLyceum/ParticleZoo).
+[Simplified MRI](https://github.com/OpenLyceum/SimplifiedMRI),
+[Particle Zoo](https://github.com/OpenLyceum/ParticleZoo),
+[Lasers](https://github.com/OpenLyceum/Lasers), and
+[Nuclide Chart](https://github.com/OpenLyceum/NuclideChart).
 Each simulation figure also links to its running source.
 
 The Simplified MRI figure uses a capture of its MRI screen, with NMR and

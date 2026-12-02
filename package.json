@@ -31,9 +31,9 @@
     "build:docx": "scripts/build-exports.sh docx"
   },
   "devDependencies": {
-    "mystmd": "1.12.0",
+    "fflate": "^0.8.2",
+    "mystmd": "1.15.0",
     "sharp": "0.35.5",
-    "yaml": "2.9.1",
-    "fflate": "^0.8.2"
+    "yaml": "2.9.1"
   }
 }

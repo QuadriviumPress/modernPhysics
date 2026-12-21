@@ -52,15 +52,19 @@
   padding-bottom: 100% !important;
 }
 
+/* Leave room for wrapped controls and a legible plot on phones. */
 .animation-aspect-2x1 > div {
-  padding-bottom: 50% !important;
+  padding-bottom: max(50%, 360px) !important;
 }
 
 .animation-aspect-1x1 > div {
   padding-bottom: 100% !important;
 }
 
-.animation-aspect-4x3 > div,
+.animation-aspect-4x3 > div {
+  padding-bottom: max(75%, 360px) !important;
+}
+
 .video-aspect-4x3 > div {
   padding-bottom: 75% !important;
 }

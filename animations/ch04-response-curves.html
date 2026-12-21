@@ -107,7 +107,7 @@ function drawOscillator( ctx, t, width, height, ratio ) {
   ctx.save();
   ctx.fillStyle = COLORS.gray;
   ctx.font = 'bold 11px sans-serif';
-  ctx.fillText( 'driven oscillator (Q = 5)', 7, 14 );
+  ctx.fillText( width < 150 ? 'oscillator Q = 5' : 'driven oscillator (Q = 5)', 7, 14 );
   ctx.font = '10.5px sans-serif';
   ctx.fillText( `f/f₀ = ${ ratio.toFixed( 2 ) }`, 7, 31 );
   ctx.fillStyle = Math.abs( ratio - 1 ) < 0.08 ? COLORS.orange : COLORS.gray;
@@ -146,12 +146,13 @@ function drawOscillator( ctx, t, width, height, ratio ) {
 
   // The force direction oscillates, but its maximum length remains unchanged.
   const forceY = centerY - 50;
-  const forceLength = 35 * drive;
+  const forceScale = Math.min( 35, width * 0.22 );
+  const forceLength = forceScale * drive;
   ctx.strokeStyle = COLORS.red;
   ctx.globalAlpha = 0.25;
   ctx.beginPath();
-  ctx.moveTo( equilibriumX - 35, forceY );
-  ctx.lineTo( equilibriumX + 35, forceY );
+  ctx.moveTo( equilibriumX - forceScale, forceY );
+  ctx.lineTo( equilibriumX + forceScale, forceY );
   ctx.stroke();
   ctx.globalAlpha = 1;
   if ( Math.abs( forceLength ) > 2 ) {
@@ -159,7 +160,7 @@ function drawOscillator( ctx, t, width, height, ratio ) {
   }
   ctx.fillStyle = COLORS.red;
   ctx.font = '10px sans-serif';
-  ctx.fillText( 'constant-strength drive F(t)', 7, centerY - 61 );
+  ctx.fillText( width < 150 ? 'drive F(t)' : 'constant-strength drive F(t)', 7, centerY - 61 );
 
   // Show the full displacement envelope even while the mass crosses zero.
   const bracketY = centerY + 54;
@@ -177,7 +178,7 @@ function drawOscillator( ctx, t, width, height, ratio ) {
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.green;
   ctx.font = '10.5px sans-serif';
-  ctx.fillText( `response amplitude = ${ amplitude.toFixed( 2 ) }×`, equilibriumX, bracketY + 17 );
+  ctx.fillText( `${ width < 165 ? 'A' : 'response amplitude' } = ${ amplitude.toFixed( 2 ) }×`, equilibriumX, bracketY + 17 );
   ctx.fillStyle = COLORS.gray;
   ctx.fillText( `lag = ${ lag.toFixed( 0 ) }°`, equilibriumX, bracketY + 33 );
   ctx.restore();
@@ -211,7 +212,7 @@ function drawCurves( ctx, width, height, ratio ) {
   plotPoint( ctx, topMapper, ratio, Math.log10( trackedAmplitude ), { color: COLORS.green, radius: 5.5 } );
   ctx.fillStyle = COLORS.gray;
   ctx.font = '11px sans-serif';
-  ctx.fillText( 'amplitude (log scale)', 6, 14 );
+  ctx.fillText( width < 205 ? 'log scale' : 'amplitude (log scale)', 6, 14 );
   ctx.restore();
 
   // Bottom: phase lag.
@@ -245,7 +246,7 @@ function drawCurves( ctx, width, height, ratio ) {
 
 function draw( ctx, t, width, height ) {
   const ratio = sweepRatio( t );
-  const oscillatorWidth = Math.min( 250, width * 0.33 );
+  const oscillatorWidth = Math.min( 250, Math.max( 105, width * 0.33 ) );
 
   drawOscillator( ctx, t, oscillatorWidth, height, ratio );
 

@@ -47,18 +47,25 @@ export function prefersReducedMotion() {
  * so strokes stay crisp on high-DPI screens, and keeps it in sync on resize.
  *
  * @param {HTMLCanvasElement} canvas
+ * @param {function(): void} [onResize] - Request a fresh drawing after resizing.
  * @returns {CanvasRenderingContext2D}
  */
-export function setupCanvas( canvas ) {
+export function setupCanvas( canvas, onResize = () => {} ) {
   const ctx = canvas.getContext( '2d' );
   const resize = () => {
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
-    canvas.width = Math.max( 1, Math.round( rect.width * dpr ) );
-    canvas.height = Math.max( 1, Math.round( rect.height * dpr ) );
+    const width = Math.max( 1, Math.round( rect.width * dpr ) );
+    const height = Math.max( 1, Math.round( rect.height * dpr ) );
+    if ( canvas.width !== width || canvas.height !== height ) {
+      canvas.width = width;
+      canvas.height = height;
+    }
     ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
+    onResize();
   };
   resize();
+  new ResizeObserver( resize ).observe( canvas );
   window.addEventListener( 'resize', resize );
   return ctx;
 }
@@ -80,12 +87,20 @@ export function setupCanvas( canvas ) {
  * @returns {{setPlaying: function(boolean): void, isPlaying: function(): boolean}}
  */
 export function startLoop( { canvas, draw, controls, speed = 1 } ) {
-  const ctx = setupCanvas( canvas );
+  let pending = false;
+  function requestDraw() {
+    if ( !pending ) {
+      pending = true;
+      requestAnimationFrame( frame );
+    }
+  }
+  const ctx = setupCanvas( canvas, requestDraw );
   let playing = !prefersReducedMotion();
   let t = 0;
   let last = null;
 
   function frame( now ) {
+    pending = false;
     if ( last === null ) {
       last = now;
     }
@@ -97,16 +112,18 @@ export function startLoop( { canvas, draw, controls, speed = 1 } ) {
     const rect = canvas.getBoundingClientRect();
     ctx.clearRect( 0, 0, rect.width, rect.height );
     draw( ctx, t, rect.width, rect.height );
-    requestAnimationFrame( frame );
+    if ( playing ) requestDraw();
   }
-  requestAnimationFrame( frame );
+
+  // A hidden tab should resume from the same point in the demonstration.
+  document.addEventListener( 'visibilitychange', () => { last = null; } );
 
   function setPlaying( value ) {
     playing = value;
+    if ( playing ) requestDraw();
     last = null;
     if ( button ) {
       button.textContent = playing ? 'Pause' : 'Play';
-      button.setAttribute( 'aria-pressed', String( !playing ) );
     }
   }
 
@@ -115,7 +132,8 @@ export function startLoop( { canvas, draw, controls, speed = 1 } ) {
     button = document.createElement( 'button' );
     button.type = 'button';
     button.className = 'anim-toggle';
-    button.setAttribute( 'aria-pressed', String( !playing ) );
+    controls.addEventListener( 'input', requestDraw );
+    controls.addEventListener( 'change', requestDraw );
     button.textContent = playing ? 'Pause' : 'Play';
     button.addEventListener( 'click', () => setPlaying( !playing ) );
     controls.appendChild( button );

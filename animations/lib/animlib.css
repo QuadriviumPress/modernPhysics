@@ -26,10 +26,10 @@ html, body {
 }
 
 .anim-canvas {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   width: 100%;
   min-height: 0;
-  touch-action: none;
+  min-width: 0;
 }
 
 .anim-controls {
@@ -91,4 +91,10 @@ html, body {
 
 .anim-control input[type="range"] {
   width: min(9rem, 24vw);
+}
+
+/* Keep the controls on the same row as a slider gains a digit. */
+.anim-control output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
 }

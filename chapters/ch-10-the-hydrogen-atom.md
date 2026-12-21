@@ -160,9 +160,11 @@ is the **Bohr radius** — reappearing here not as the radius of a Bohr orbit bu
 Written out in full, with proper normalization, the lowest few radial wave functions are
 
 $$
-R_{10}(r) = \frac{2}{a_0^{3/2}}\,e^{-r/a_0}, \qquad
-R_{20}(r) = \frac{1}{2\sqrt2\,a_0^{3/2}}\left(2-\frac{r}{a_0}\right)e^{-r/2a_0}, \qquad
-R_{21}(r) = \frac{1}{2\sqrt6\,a_0^{3/2}}\,\frac{r}{a_0}\,e^{-r/2a_0},
+\begin{aligned}
+R_{10}(r) &= \frac{2}{a_0^{3/2}}\,e^{-r/a_0}, \\
+R_{20}(r) &= \frac{1}{2\sqrt2\,a_0^{3/2}}\left(2-\frac{r}{a_0}\right)e^{-r/2a_0}, \\
+R_{21}(r) &= \frac{1}{2\sqrt6\,a_0^{3/2}}\,\frac{r}{a_0}\,e^{-r/2a_0},
+\end{aligned}
 $$
 
 each verified against the standard hydrogen wave-function table (e.g. OpenStax Vol. 3, §8.2). The pattern generalizes: every $R_{n\ell}(r)$ is an exponential $e^{-r/na_0}$ (decay rate set only by $n$) multiplied by a polynomial in $r$ of degree $n-1$, and the number of interior zeros of that polynomial — the **radial nodes** counted below — is exactly $n_r = n-\ell-1$, the same integer introduced above via $n=n_r+\ell+1$. $R_{10}$ ($n_r=0$) is a bare exponential with no node; $R_{20}$ ($n_r=1$) has one node, at $r=2a_0$, exactly where its parenthetical factor vanishes; $R_{21}$ ($n_r=0$, since its higher $\ell$ "uses up" the node budget at fixed $n=2$) is a bare power of $r$ times an exponential, with no node at all despite sharing $n=2$ with $R_{20}$.
@@ -360,7 +362,10 @@ where $\alpha$, the dimensionless **fine-structure constant**, measures the intr
 Estimate the fine-structure splitting of hydrogen's $n=2$ level, and compare it to the actual measured splitting of the $2p$ levels, $\Delta E_{\text{fine}}\approx4.5\times10^{-5}\ \text{eV}$ (equivalently, about $10.9\ \text{GHz}$).
 
 $$
-E_2 = -\frac{13.6\ \text{eV}}{4} = -3.40\ \text{eV} \quad\Longrightarrow\quad \Delta E_{\text{fine}} \sim \alpha^2|E_2| = (7.30\times10^{-3})^2(3.40\ \text{eV}) \approx 1.8\times10^{-4}\ \text{eV},
+\begin{aligned}
+E_2 &= -\frac{13.6\ \text{eV}}{4} = -3.40\ \text{eV} \\
+&\Longrightarrow\quad \Delta E_{\text{fine}} \sim \alpha^2|E_2| = (7.30\times10^{-3})^2(3.40\ \text{eV}) \approx 1.8\times10^{-4}\ \text{eV},
+\end{aligned}
 $$
 
 within about a factor of four of the measured value — entirely appropriate for an order-of-magnitude estimate that drops the numerical factors ($j$-dependence and other combinatorics supplied only by a full relativistic treatment) while correctly capturing the essential physical scale: fine structure is smaller than the gross level spacing $|E_n|$ by a factor of $\alpha^2\approx5\times10^{-5}$, the same small parameter that controls, order by order, essentially every relativistic correction in atomic physics.

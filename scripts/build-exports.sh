@@ -11,10 +11,9 @@
 #         npm run build:exports            (all of it)
 #         npm run build:pdf                (the two book PDFs only)
 #
-# Requires: Node 26 + npm 11.20.0, a TeX Live with XeLaTeX and latexmk, and Inkscape
-# (MyST converts SVG figures to PDF with it and with nothing else). The DOCX
-# additionally needs pandoc and poppler-utils; ImageMagick is an optional local
-# fallback for rasterization. See README.md.
+# Requires Node 26, npm 11.20.0, TeX Live with XeLaTeX and latexmk, Inkscape
+# for SVG conversion and poppler-utils for PDF validation. The DOCX also
+# requires Pandoc. See README.md.
 #
 # Two environment variables steer plugins/export.mjs; neither is set for the
 # website build, where the plugin is inert:
@@ -27,6 +26,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Keep concurrent Inkscape conversions independent of the desktop session.
+unset DISPLAY WAYLAND_DISPLAY
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null
+
 TARGET="${1:-all}"
 SITE_URL="${MYST_SITE_URL:-https://quadriviumpress.github.io/modernPhysics}"
 OUT="exports"
@@ -37,6 +40,16 @@ BOOK="$OUT/modern-physics.pdf"
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 
+build_book_pdf() {
+  MYST_PRINT="$1" MYST_SITE_URL= npx myst build --strict --tex
+  # MyST can return success even when XeLaTeX produces a partial PDF.
+  pdfinfo "$BOOK" >/dev/null
+  local log="$OUT/modern-physics_pdf_logs/modern-physics.log"
+  if [[ -f "$log" ]] && grep -E 'LaTeX Error:|^! ' "$log" >&2; then
+    return 1
+  fi
+}
+
 build_book() {
   step "Complete edition (worked solutions included)"
   # --tex rather than --pdf: the export is `pdf+tex`, so this still produces the
@@ -45,12 +58,12 @@ build_book() {
   # MYST_SITE_URL is emptied, not just left alone: CI exports it for the
   # offprint step, and inheriting it here would push the book's own
   # chapter cross-references out to the web instead of jumping within the PDF.
-  MYST_PRINT=full MYST_SITE_URL= npx myst build --tex
+  build_book_pdf full
 }
 
 build_student() {
   step "Student edition (exercises without solutions)"
-  MYST_PRINT=student MYST_SITE_URL= npx myst build --tex
+  build_book_pdf student
   mv "$BOOK" "$OUT/modern-physics-student.pdf"
 }
 
@@ -60,7 +73,7 @@ build_chapters() {
   # holds one chapter, so its cross-chapter references have to leave the file.
   # Setting this while building the book would send the book's own internal
   # links out to the web as well.
-  MYST_PRINT=full MYST_SITE_URL="$SITE_URL" npx myst build --pdf chapters/*.md
+  MYST_PRINT=full MYST_SITE_URL="$SITE_URL" npx myst build --strict --pdf chapters/*.md
 }
 
 build_docx() {
@@ -93,4 +106,5 @@ case "$TARGET" in
 esac
 
 step "Done"
-ls -lh "$OUT"/*.pdf "$OUT"/*.docx 2>/dev/null | awk '{printf "  %-52s %s\n", $9, $5}'
+shopt -s nullglob
+ls -lh "$OUT"/*.pdf "$OUT"/*.docx | awk '{printf "  %-52s %s\n", $9, $5}'

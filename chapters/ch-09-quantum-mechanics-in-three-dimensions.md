@@ -66,7 +66,10 @@ Before grinding through a degeneracy count case by case, look at the potential's
 A semiconductor quantum dot confines an electron in a box with $L_x = L_y = 5.0\ \text{nm}$ but $L_z = 10.0\ \text{nm}$ (a "square" cross-section, but elongated along $z$) — a shape with less symmetry than a cube, but more than a fully generic box. Using $E_n(\text{eV}) = 0.376\ \text{eV}\cdot\text{nm}^2 \times n^2/L^2(\text{nm})$ (a convenient rewriting of Equation {eq}`eq:ch09:box-energy` for an electron), the ground state has
 
 $$
-E_{1,1,1} = (0.376\ \text{eV}\cdot\text{nm}^2)\left[\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(10.0\ \text{nm})^2}\right] = (0.376\ \text{eV}\cdot\text{nm}^2)(0.090\ \text{nm}^{-2}) \approx 34\ \text{meV},
+\begin{aligned}
+E_{1,1,1} &= (0.376\ \text{eV}\cdot\text{nm}^2)\left[\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(5.0\ \text{nm})^2}+\frac{1}{(10.0\ \text{nm})^2}\right] \\
+&= (0.376\ \text{eV}\cdot\text{nm}^2)(0.090\ \text{nm}^{-2}) \approx 34\ \text{meV},
+\end{aligned}
 $$
 
 a confinement energy of a few tens of millielectronvolts, comparable to $k_BT$ at room temperature ($\approx 26\ \text{meV}$) — which is why quantum-dot devices are often cooled to enhance the visibility of their discrete energy levels. Because $L_x=L_y \ne L_z$, the box retains a *partial* symmetry: states $(n_x,n_y,n_z)$ and $(n_y,n_x,n_z)$ are degenerate for any choice of $n_z$ (swapping the two equal dimensions changes nothing), but states that instead permute the unequal dimension, such as $(1,1,2)$ versus $(2,1,1)$, are generally *not* degenerate with $(1,1,1)$ or with each other. A box with $L_x=L_y=L_z$ would restore full degeneracy among all permutations of a given $(n_x,n_y,n_z)$ triple, while a fully generic box ($L_x \ne L_y \ne L_z$) would show no degeneracy at all — the amount of degeneracy is a direct fingerprint of how much geometric symmetry the confining potential actually has.

@@ -220,6 +220,12 @@ function openDetails( node ) {
 function rewrite( node ) {
   switch ( node.type ) {
 
+    // MyST registers glossary entries in the TeX preamble but only prints
+    // terms explicitly cited with a glossary command. Keep the definitions
+    // in the chapter so the PDF and Pandoc both see their text and math.
+    case 'glossary':
+      return node.children ?? [];
+
     // The live simulation. plugins/simulation.mjs already emitted a screenshot
     // and a caption link beside it, so dropping this loses nothing -- and it
     // spares every export 41 `tex-renders` errors.

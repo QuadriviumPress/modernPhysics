@@ -36,6 +36,7 @@ Run it after ``MYST_PRINT=... myst build --tex``, or let
 from __future__ import annotations
 
 import argparse
+from itertools import count
 import re
 import shutil
 import subprocess
@@ -60,14 +61,13 @@ PREAMBLE = "\n".join(
         r"\usepackage{graphicx}",
         r"\usepackage{hyperref}",
         *[rf"\newcommand{{\{name}}}{{}}" for name in STUB_COMMANDS],
-        r"\begin{document}",
         "",
     ]
 )
 
 
 def flatten(master: Path) -> str:
-    """Return the document body of *master* with every ``\\include`` resolved."""
+    """Return the title metadata and body of *master* with every ``\\include`` resolved."""
     source = master.read_text(encoding="utf-8")
     start = source.index(r"\begin{document}") + len(r"\begin{document}")
     body = source[start : source.rindex(r"\end{document}")]
@@ -76,6 +76,9 @@ def flatten(master: Path) -> str:
         included = master.parent / f"{match.group(1)}.tex"
         return included.read_text(encoding="utf-8")
 
+    # Keep the template's single-line title declarations for Word's title block.
+    metadata = re.findall(r"^\\(?:title|author|date)\{.*\}$", source[:start], re.M)
+    body = "\n".join([*metadata, r"\begin{document}", body])
     return re.sub(r"\\include\{([^}]+)\}", substitute, body)
 
 
@@ -106,7 +109,25 @@ def sanitize_for_pandoc(body: str) -> str:
             body = pattern.sub(replacement, body)
         else:
             body = body.replace(pattern, replacement)
-    return body
+    # Pandoc otherwise treats parts as level one and numbers Chapter 1 as 1.1.
+    # A starred chapter keeps each part in the outline without advancing counters.
+    parts = count(1)
+
+    def part_heading(match: re.Match[str]) -> str:
+        number = next(parts)
+        roman = ""
+        for value, symbol in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+                              (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+                              (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+            repetitions, number = divmod(number, value)
+            roman += symbol * repetitions
+        return rf"\chapter*{{Part {roman} --- {match[1]}}}"
+
+    front, boundary, main = body.partition("\n\\mainmatter\n")
+    if boundary:
+        front = re.sub(r"^\\(chapter|section)\{", r"\\\1*{", front, flags=re.M)
+    body = re.sub(r"^\\part\{(.+)\}$", part_heading, front + boundary + main, flags=re.M)
+    return re.sub(r"^\\(subsection|subsubsection)\{", r"\\\1*{", body, flags=re.M)
 
 
 def rasterize(body: str, tex_dir: Path, out_dir: Path, dpi: int) -> str:
@@ -203,12 +224,15 @@ def main() -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     print(f"Converting to {args.output}")
+    bibliography = (args.tex_dir / "main.bib").resolve()
     result = subprocess.run(
         [
             "pandoc",
             "--from=latex",
             "--to=docx",
             "--fail-if-warnings",
+            # Pandoc drops LaTeX citations without a citation processor.
+            *(["--citeproc", "--bibliography", str(bibliography)] if bibliography.is_file() else []),
             "--toc",
             "--toc-depth=2",
             # Numbered headings, so the Word file's 4.1, 4.2 ... match the PDF's

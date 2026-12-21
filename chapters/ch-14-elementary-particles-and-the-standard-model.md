@@ -206,7 +206,10 @@ $$
 so the threshold *kinetic* energy is
 
 $$
-K_1 = E_1 - m_pc^2 = 2m_{\pi^0}c^2 + \frac{(m_{\pi^0}c^2)^2}{2m_pc^2} = 2(135.0\ \text{MeV}) + \frac{(135.0\ \text{MeV})^2}{2(938.3\ \text{MeV})} \approx 270.0\ \text{MeV} + 9.7\ \text{MeV} = 280\ \text{MeV}.
+\begin{aligned}
+K_1 &= E_1 - m_pc^2 = 2m_{\pi^0}c^2 + \frac{(m_{\pi^0}c^2)^2}{2m_pc^2} \\
+&= 2(135.0\ \text{MeV}) + \frac{(135.0\ \text{MeV})^2}{2(938.3\ \text{MeV})} \approx 270.0\ \text{MeV} + 9.7\ \text{MeV} = 280\ \text{MeV}.
+\end{aligned}
 $$
 
 This is dramatically less demanding than the $6m_pc^2 \approx 5.6\ \text{GeV}$ threshold found for antiproton production in [Chapter 3](#ch-relativistic-dynamics), consistent with pion physics having been accessible to the very first generation of proton accelerators in the late 1940s and early 1950s, well before the antiproton search motivated the Bevatron. Reaching successively higher thresholds like these — hundreds of $\text{MeV}$ for pions, several $\text{GeV}$ for antiprotons and strange particles, hundreds of $\text{GeV}$ for the Higgs boson, and $\text{TeV}$-scale collision energies for direct searches beyond the Standard Model — is the entire history of why particle accelerators have grown, generation after generation, from tabletop devices to the 27-kilometer LHC.

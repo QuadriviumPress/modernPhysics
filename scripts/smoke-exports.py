@@ -20,6 +20,19 @@ def main():
         shutil.copytree(ROOT / "templates", work / "templates")
         shutil.copytree(ROOT / "plugins", work / "plugins")
         shutil.copy(ROOT / "tests/fixtures/exports/chapter.md", work / "chapter.md")
+        (work / "preface.md").write_text(r"""---
+title: Preface
+---
+
+## Getting started
+
+```{raw:latex}
+\mainmatter
+```
+""")
+        (work / "fixture.bib").write_text(
+            "@book{fixture, author={Smith, Jane}, title={ReferenceSentinel}, year={2024}, publisher={Press}}"
+        )
         (work / "images").mkdir()
         shutil.copy(ROOT / "images/simulation-placeholder.png", work / "images")
         (work / "plot.tex").write_text(
@@ -28,7 +41,9 @@ def main():
         subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "plot.tex"], cwd=work, check=True, stdout=subprocess.DEVNULL)
         (work / "myst.yml").write_text("""version: 1
 project:
-  title: Export regression fixture
+  title: Export test book
+  date: 2026-01-01
+  bibliography: [fixture.bib]
   authors:
     - name: Modern Physics
   plugins:
@@ -40,15 +55,25 @@ project:
       template: ./templates/book
       output: exports/smoke.pdf
       articles:
+        - file: preface.md
+          level: 0
+        - title: Test part
+          level: -1
         - file: chapter.md
           level: 0
   toc:
+    - file: preface.md
     - file: chapter.md
 """)
         for edition in ("student", "full"):
             env = {**os.environ, "MYST_PRINT": edition, "MYST_SITE_URL": ""}
             subprocess.run([str(ROOT / "node_modules/.bin/myst"), "build", "--tex"], cwd=work, env=env, check=True)
             text = subprocess.check_output(["pdftotext", str(work / "exports/smoke.pdf"), "-"], text=True)
+            assert "2026" in text.split("\f")[0] and "[object Object]" not in text
+            assert "0.1 Getting started" not in text
+            assert "1.1 Equations and figures" in text
+            assert "DefinitionSentinel" in text, "Missing glossary entry"
+            assert "ReferenceSentinel" in text, "Missing bibliography entry"
             assert "ExerciseSentinel" in text, "PDF lost the exercise"
             assert ("SolutionSentinel" in text) == (edition == "full"), f"Wrong solution visibility in {edition} PDF"
             assert "Simulation fallback caption" in text, "PDF lost simulation caption"
@@ -62,7 +87,19 @@ project:
             assert len(document.findall(".//m:oMath", ns)) >= 2, "Word lost native equations"
             assert document.find(".//m:f", ns) is not None, "Word fraction is not native OMML"
             assert len(document.findall(".//w:drawing", ns)) >= 3, "Word lost figures"
+            headings = {}
+            for paragraph in document.findall(".//w:p", ns):
+                style = paragraph.find("w:pPr/w:pStyle", ns)
+                if style is not None:
+                    name = style.get(f"{{{ns['w']}}}val")
+                    headings.setdefault(name, []).append("".join(t.text or "" for t in paragraph.findall(".//w:t", ns)))
+            assert "Export test book" in headings["Title"]
+            assert "Preface" in headings["Heading1"]
+            assert "1Export regression fixture" in headings["Heading1"]
+            assert "1.1Equations and figures" in headings["Heading2"]
             text = "".join(document.itertext())
+            assert "DefinitionSentinel" in text, "Missing glossary entry"
+            assert "ReferenceSentinel" in text, "Missing bibliography entry"
             assert "ExerciseSentinel" in text and "SolutionSentinel" in text, "Word lost exercise or solution"
             assert len([name for name in archive.namelist() if name.startswith("word/media/")]) >= 2, "Word images were not embedded"
         print("Export smoke test passed: student/full PDFs and Word equations, figures, and solutions.")

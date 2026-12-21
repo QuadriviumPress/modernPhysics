@@ -290,7 +290,10 @@ showing that tunneling probability falls off exponentially with both the barrier
 A scanning tunneling microscope (STM) images a conducting surface by scanning a sharp metal tip a fraction of a nanometer above it and measuring the tunneling current of electrons crossing the vacuum gap — a gap that acts as a potential barrier of height roughly equal to the metal's work function, here taken as $V_0 - E \approx 4.0\ \text{eV}$. The decay constant is
 
 $$
-\kappa = \frac{\sqrt{2m_e(V_0-E)}}{\hbar} = \frac{\sqrt{2(9.11\times10^{-31}\ \text{kg})[(4.0\ \text{eV})(1.60\times10^{-19}\ \text{J/eV})]}}{1.055\times10^{-34}\ \text{J}\cdot\text{s}} \approx 1.02\times10^{10}\ \text{m}^{-1} \approx 10.2\ \text{nm}^{-1}.
+\begin{aligned}
+\kappa &= \frac{\sqrt{2m_e(V_0-E)}}{\hbar} = \frac{\sqrt{2(9.11\times10^{-31}\ \text{kg})[(4.0\ \text{eV})(1.60\times10^{-19}\ \text{J/eV})]}}{1.055\times10^{-34}\ \text{J}\cdot\text{s}} \\
+&\approx 1.02\times10^{10}\ \text{m}^{-1} \approx 10.2\ \text{nm}^{-1}.
+\end{aligned}
 $$
 
 Since $T \propto e^{-2\kappa L}$, increasing the tip–surface gap by just $\Delta L = 0.10\ \text{nm}$ (one angstrom) changes the transmission probability, and hence the measured tunneling current, by a factor of

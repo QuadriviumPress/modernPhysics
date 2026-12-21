@@ -250,8 +250,9 @@ sudo apt-get install -y --no-install-recommends \
 
 **Inkscape is not optional.** MyST converts SVG to PDF with Inkscape and with
 nothing else, and most of the book's figures are SVG; without it they are
-missing from the PDF. `pandoc` and `poppler-utils` are needed only for
-the Word edition.
+missing from the PDF. The book build uses `pdfinfo` from `poppler-utils` to check
+both PDFs before publishing. The Word edition also uses `pdftoppm` from that
+package to rasterize figures and `pandoc` to convert the book.
 
 ### How it works
 

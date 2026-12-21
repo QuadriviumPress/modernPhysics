@@ -215,11 +215,17 @@ Two events occur in frame $S$: event 1 at $(x_1, t_1) = (0, 0)$, and event 2 at 
 First, $\gamma = 1/\sqrt{1-0.36} = 1/\sqrt{0.64} = 1.25$. Event 1 is at the shared origin, so $(x_1', t_1') = (0,0)$ trivially. For event 2,
 
 $$
-x_2' = \gamma(x_2 - vt_2) = 1.25\left[600\ \text{m} - (0.60)(3.00\times10^8\ \text{m/s})(1.00\times10^{-6}\ \text{s})\right] = 1.25(600\ \text{m} - 180\ \text{m}) = 525\ \text{m},
+\begin{aligned}
+x_2' &= \gamma(x_2 - vt_2) = 1.25\left[600\ \text{m} - (0.60)(3.00\times10^8\ \text{m/s})(1.00\times10^{-6}\ \text{s})\right] \\
+&= 1.25(600\ \text{m} - 180\ \text{m}) = 525\ \text{m},
+\end{aligned}
 $$
 
 $$
-t_2' = \gamma\left(t_2 - \frac{vx_2}{c^2}\right) = 1.25\left[1.00\times10^{-6}\ \text{s} - \frac{(0.60)(600\ \text{m})}{3.00\times10^8\ \text{m/s}}\right] = 1.25(1.00\times10^{-6}\ \text{s} - 1.20\times10^{-6}\ \text{s}) = -0.25\ \mu\text{s}.
+\begin{aligned}
+t_2' &= \gamma\left(t_2 - \frac{vx_2}{c^2}\right) = 1.25\left[1.00\times10^{-6}\ \text{s} - \frac{(0.60)(600\ \text{m})}{3.00\times10^8\ \text{m/s}}\right] \\
+&= 1.25(1.00\times10^{-6}\ \text{s} - 1.20\times10^{-6}\ \text{s}) = -0.25\ \mu\text{s}.
+\end{aligned}
 $$
 
 In $S$, the interval is $(\Delta s)^2 = c^2(\Delta t)^2 - (\Delta x)^2 = (300\ \text{m})^2 - (600\ \text{m})^2 = -270{,}000\ \text{m}^2$ (using $c\,\Delta t = 300\ \text{m}$). In $S'$, $c\,\Delta t' = (3.00\times10^8\ \text{m/s})(-0.25\times10^{-6}\ \text{s}) = -75\ \text{m}$, so $(\Delta s')^2 = (-75\ \text{m})^2 - (525\ \text{m})^2 = 5625\ \text{m}^2 - 275{,}625\ \text{m}^2 = -270{,}000\ \text{m}^2$ — the same value, confirming invariance. Note also that $t_2' < 0$: event 2 occurs *before* event 1 in $S'$, even though event 2 occurs after event 1 in $S$. This is only possible because, as the next section shows, the interval between these two events is spacelike.
@@ -739,10 +745,12 @@ Light travels through a block of glass with refractive index $n = 1.50$ moving a
 In the glass rest frame the light speed is $u'=c/n=2.00\times10^8\ \text{m/s}$.  Exact velocity addition gives
 
 $$
-u=\frac{u'+v}{1+u'v/c^2}
+\begin{aligned}
+u&=\frac{u'+v}{1+u'v/c^2}
 =\frac{2.00\times10^8\ \text{m/s}+20\ \text{m/s}}
- {1+(2.00\times10^8\ \text{m/s})(20\ \text{m/s})/(3.00\times10^8\ \text{m/s})^2}
-=2.00000011111\times10^8\ \text{m/s}.
+ {1+(2.00\times10^8\ \text{m/s})(20\ \text{m/s})/(3.00\times10^8\ \text{m/s})^2} \\
+&=2.00000011111\times10^8\ \text{m/s}.
+\end{aligned}
 $$
 
 The Fizeau approximation gives

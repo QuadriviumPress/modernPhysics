@@ -387,7 +387,10 @@ $$
 Using $M(^{238}\text{U})=238.050788\ \text{u}$, $M(^{234}\text{Th})=234.043601\ \text{u}$, and $M(^4\text{He})=4.002602\ \text{u}$,
 
 $$
-Q = \left[238.050788 - 234.043601 - 4.002602\right]\text{u} \times 931.494\ \text{MeV/u} = (0.004585\ \text{u})(931.494\ \text{MeV/u}) \approx 4.27\ \text{MeV},
+\begin{aligned}
+Q &= \left[238.050788 - 234.043601 - 4.002602\right]\text{u} \times 931.494\ \text{MeV/u} \\
+&= (0.004585\ \text{u})(931.494\ \text{MeV/u}) \approx 4.27\ \text{MeV},
+\end{aligned}
 $$
 
 in close agreement with the measured value. Because momentum must also be conserved and the thorium daughter recoils, the alpha particle itself carries slightly less than the full $Q$: momentum conservation splits $Q$ between the two products in inverse proportion to their masses, so the much lighter alpha particle ($m_\alpha \ll M_{\text{Th}}$) carries away the large majority of it, close to the experimentally observed $4.20\ \text{MeV}$ alpha kinetic energy for this decay, with the small remainder appearing as the recoiling thorium nucleus's kinetic energy.

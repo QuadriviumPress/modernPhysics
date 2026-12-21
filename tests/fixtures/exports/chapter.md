@@ -40,3 +40,10 @@ SolutionSentinel: use the energy equation.
 A figure inside a solution must survive the full export.
 ```
 ````
+
+See [@fixture].
+
+:::{glossary}
+test term
+: DefinitionSentinel contains $E=mc^2$.
+:::

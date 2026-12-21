@@ -11,9 +11,9 @@ export MPLCONFIGDIR="$work/.matplotlib"
 
 python3 - <<'PY'
 import matplotlib
-if matplotlib.__version__ != "3.11.1":
+if matplotlib.__version__ != "3.11.2":
     raise SystemExit(
-        f"Matplotlib 3.11.1 is required for deterministic SVGs; found {matplotlib.__version__}. "
+        f"Matplotlib 3.11.2 is required for deterministic SVGs; found {matplotlib.__version__}. "
         "Install requirements-figures.txt first."
     )
 PY

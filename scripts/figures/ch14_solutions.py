@@ -27,7 +27,7 @@ def conservation_checklist():
 
     fig, ax = plt.subplots(figsize=(6.6, 3.6))
     for j, col in enumerate(cols):
-        ax.text(j + 1, len(rows) + 0.3, col, ha="center", fontsize=11, fontweight="bold", color=DARK)
+        ax.text(j + 1, len(rows) + 0.5, r"$L_e, L_\mu$" if col == "L" else col, ha="center", fontsize=11, fontweight="bold", color=DARK)
     for i, (label, verdicts) in enumerate(rows):
         y = len(rows) - i
         ax.text(-0.15, y, label, ha="right", va="center", fontsize=9.5, color=DARK)
@@ -46,7 +46,7 @@ def conservation_checklist():
     ax.set_xlim(-2.6, 5.0)
     ax.set_ylim(0.2, len(rows) + 1.0)
     ax.axis("off")
-    ax.set_title("Charge, baryon number, lepton number, strangeness: pass or fail per reaction", fontsize=11)
+    ax.set_title("Conservation of charge, baryon number, lepton flavors and strangeness", fontsize=11)
     save(fig, "ch14-sol-conservation-checklist")
 
 

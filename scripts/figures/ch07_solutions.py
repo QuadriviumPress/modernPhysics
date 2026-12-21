@@ -76,18 +76,18 @@ def linewidth():
 
     fig, ax = plt.subplots(figsize=(6.8, 4.0))
     ax.plot(E, lorentzian, color=BLUE, lw=1.8)
-    ax.axvline(-dE / 2, color=GRAY, lw=0.9, ls="--")
-    ax.axvline(dE / 2, color=GRAY, lw=0.9, ls="--")
-    ax.annotate("", xy=(-dE / 2, 0.35), xytext=(dE / 2, 0.35),
+    ax.vlines(-dE / 2, 0, 0.5, color=GRAY, lw=0.9, ls="--")
+    ax.vlines(dE / 2, 0, 0.5, color=GRAY, lw=0.9, ls="--")
+    ax.annotate("", xy=(-dE / 2, 0.5), xytext=(dE / 2, 0.5),
                 arrowprops=dict(arrowstyle="<->", color=RED, lw=1.2))
-    ax.text(0, 1.18, r"FWHM $=\Delta E\sim\hbar/(2\Delta t)$", ha="center", fontsize=10, color=RED)
+    ax.text(0, 1.18, r"FWHM $=\hbar/\tau$", ha="center", fontsize=10, color=RED)
     ax.set_xlim(-6, 6)
     ax.set_ylim(0, 1.3)
     ax.set_xticks([])
     ax.set_yticks([])
     ax.set_xlabel(r"energy, relative to line center $E_0$")
     ax.set_ylabel("emission intensity")
-    ax.set_title(r"A finite lifetime $\Delta t$ smears a sharp level into a Lorentzian of width $\Delta E$")
+    ax.set_title(r"Natural linewidth for an excited state of mean lifetime $\tau$")
     save(fig, "ch07-sol-linewidth")
 
 

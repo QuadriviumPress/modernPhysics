@@ -257,29 +257,29 @@ def thin_film():
     ax.text(4.3, t / 2, r"film, $n_{\rm film}$", fontsize=11, color=BLUE,
             ha="right", va="center")
     ax.text(-3.5, t + 0.62, r"air, $n_{\rm air} < n_{\rm film}$", fontsize=10, color=GRAY)
-    ax.text(-3.5, -0.42, r"air (or glass) below", fontsize=10, color=GRAY)
+    ax.text(-3.5, -0.42, r"air below", fontsize=10, color=GRAY)
 
-    hit = np.array([-1.2, t])
+    hit = np.array([-0.6, t])
     inner_b = np.array([0.0, 0.0])
-    exit_p = np.array([1.2, t])
+    exit_p = np.array([0.6, t])
 
-    ax.annotate("", xy=tuple(hit), xytext=(-2.6, t + 1.4),
+    ax.annotate("", xy=tuple(hit), xytext=(-2.0, t + 1.4),
                 arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2))
-    ax.text(-2.72, t + 1.5, "incident", fontsize=10, color=ORANGE, ha="center")
+    ax.text(-2.12, t + 1.5, "incident", fontsize=10, color=ORANGE, ha="center")
 
     # ray 1: straight back off the front surface
-    ax.annotate("", xy=(0.2, t + 1.4), xytext=tuple(hit),
+    ax.annotate("", xy=(0.8, t + 1.4), xytext=tuple(hit),
                 arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
-    ax.text(0.30, t + 1.45, "ray 1\n(front surface)", fontsize=9.5, color=RED, ha="left")
+    ax.text(0.65, t + 1.55, "ray 1\n(front surface)", fontsize=9.5, color=RED, ha="left")
     ax.plot(*hit, marker="o", ms=7, color=RED, zorder=5)
     ax.text(-1.42, t + 0.30, r"$\pi$ shift" "\n" r"(air $\to$ denser)",
             fontsize=9, color=RED, ha="right", va="center")
 
     # ray 2: down through the film, off the back, out again
-    for p0, p1 in [(hit, inner_b), (inner_b, exit_p), (exit_p, np.array([2.6, t + 1.4]))]:
+    for p0, p1 in [(hit, inner_b), (inner_b, exit_p), (exit_p, np.array([2.0, t + 1.4]))]:
         ax.annotate("", xy=tuple(p1), xytext=tuple(p0),
                     arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2))
-    ax.text(2.72, t + 1.45, "ray 2\n(back surface)", fontsize=9.5, color=GREEN, ha="left")
+    ax.text(2.32, t + 1.55, "ray 2\n(back surface)", fontsize=9.5, color=GREEN, ha="left")
     ax.plot(*inner_b, marker="o", ms=7, color=GREEN, zorder=5)
     ax.text(0.24, -0.42, "no shift" "\n" r"(film $\to$ rarer)",
             fontsize=9, color=GREEN, ha="left", va="center")
@@ -288,8 +288,8 @@ def thin_film():
                 arrowprops=dict(arrowstyle="<->", color=DARK, lw=1.2))
     ax.text(-3.25, t / 2, "$t$", fontsize=12, color=DARK, ha="right", va="center")
 
-    ax.text(-1.3, -1.75,
-            r"extra optical path of ray 2:  $2 n_{\rm film} t$"
+    ax.text(0, -1.75,
+            r"At normal incidence, extra optical path:  $2 n_{\rm film} t$"
             "\n"
             r"net phase difference:  $\dfrac{2\pi}{\lambda}\,2n_{\rm film}t \; + \; \pi$",
             ha="center", fontsize=11, color=DARK)

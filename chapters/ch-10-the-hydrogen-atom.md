@@ -600,7 +600,7 @@ $$z=\tfrac12at_1^2+(at_1)t_2=2.16\times10^{-4}\ \text{m}=0.216\ \text{mm}.$$
 
 ```{figure} ../images/ch10-sol-stern-gerlach.svg
 :label: fig:ch10:sol-stern-gerlach
-:alt: Schematic of a beam entering an inhomogeneous magnet and splitting into two straight paths that reach the screen separated by 0.432 millimeters, one for each spin projection.
+:alt: Schematic of a beam entering an inhomogeneous magnet and curving in opposite directions inside the magnet and then following straight paths that reach the screen separated by 0.432 millimeters, one for each spin projection.
 
 The two spin states feel opposite forces inside the magnet, coast in straight lines afterward, and arrive at the screen separated by $2z$. (The deflection is exaggerated for visibility; the real displacement is a fraction of a millimeter.)
 ```

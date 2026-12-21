@@ -926,12 +926,12 @@ L 495.870612 243.039647
 " clip-path="url(#p8dfb68e6d7)" style="fill: none; stroke: #2e7d5b; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="patch_7">
-    <path d="M 438.44111 128.475118 
-Q 438.44111 180.738363 438.44111 230.541933 
+    <path d="M 438.44111 233.003869 
+Q 438.44111 180.740624 438.44111 130.937054 
 " style="fill: none; stroke: #2e7d5b; stroke-width: 2.2; stroke-linecap: round"/>
-    <path d="M 440.64111 226.141933 
-L 438.44111 230.541933 
-L 436.24111 226.141933 
+    <path d="M 436.24111 135.337054 
+L 438.44111 130.937054 
+L 440.64111 135.337054 
 z
 " style="fill: #2e7d5b; stroke: #2e7d5b; stroke-width: 2.2; stroke-linecap: round"/>
    </g>

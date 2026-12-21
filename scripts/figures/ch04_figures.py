@@ -37,9 +37,10 @@ def two_slit_intensity():
     save(fig, "ch04-two-slit-intensity")
 
 
+@plt.rc_context({"path.simplify_threshold": 0.015})
 def n_slit_intensity():
     """Principal maxima sharpen as N^-1 and brighten as N^2 as slits are added."""
-    x = np.linspace(-2.15, 2.15, 5000)       # x = d sin(theta) / lambda
+    x = np.linspace(-2.15, 2.15, 8601)       # x = d sin(theta) / lambda
     phi = 2 * np.pi * x
 
     fig, axes = plt.subplots(4, 1, figsize=(7.6, 7.2), sharex=True)
@@ -58,7 +59,7 @@ def n_slit_intensity():
             ax.annotate("", xy=(half, 0.5), xytext=(-half, 0.5),
                         arrowprops=dict(arrowstyle="<->", color=GRAY, lw=0.9))
             if n < 10:
-                ax.text(0.0, 0.58, r"width $\propto 1/N$", ha="center", fontsize=9, color=GRAY)
+                ax.text(0.0, 1.13, r"width $\propto 1/N$", ha="center", fontsize=9, color=GRAY)
             else:
                 ax.annotate(r"width $\propto 1/N$", xy=(half, 0.5), xytext=(0.22, 1.16),
                             fontsize=9, color=GRAY,

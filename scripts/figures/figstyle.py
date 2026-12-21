@@ -72,6 +72,7 @@ def save(fig, name):
     fig.savefig(
         path,
         format="svg",
+        dpi=300,  # Resolution of embedded intensity maps. Paths stay vector.
         bbox_inches="tight",
         pad_inches=0.12,
         metadata={"Date": "2026-01-01"},

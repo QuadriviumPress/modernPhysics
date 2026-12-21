@@ -189,7 +189,7 @@ def rovibrational_spectrum():
     ax.plot(x_R, I_R, "o", color=BLUE, ms=3)
 
     # Missing Q branch (Delta J = 0) at the band origin.
-    ax.axvline(0, color=GRAY, lw=1.2, ls="--")
+    ax.vlines(0, -0.08, 1.22, color=GRAY, lw=1.2, ls="--")
     ax.text(0, 1.30, r"$Q$ branch: forbidden" "\n" r"($\Delta J = 0$)",
             ha="center", va="bottom", fontsize=9.5, color=GRAY)
 

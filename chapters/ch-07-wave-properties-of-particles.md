@@ -569,9 +569,9 @@ Since $E=hc/\lambda$, $|\Delta\lambda|\simeq\lambda^2\Delta E/(hc)$, giving $\De
 
 ```{figure} ../images/ch07-sol-linewidth.svg
 :label: fig:ch07:sol-linewidth
-:alt: A Lorentzian-shaped emission line with its full width at half maximum marked and labeled as the energy uncertainty set by the state's finite lifetime.
+:alt: A Lorentzian-shaped emission line with its full width at half maximum marked between the two half-intensity points.
 
-A finite-lifetime state cannot have a perfectly sharp energy: the emitted line has a Lorentzian shape whose width is set by $\Delta E\sim\hbar/(2\Delta t)$.
+For exponential decay with mean lifetime $\tau=\Delta t$ to a stable lower state, the natural Lorentzian line has full width at half maximum $\hbar/\tau$. The uncertainty estimate above corresponds to the half-width, $\hbar/(2\tau)$.
 ```
 
 Therefore, the lifetime implies an energy-spread estimate of about $3.3\times10^{-8}\ \text{eV}$ or $6.6\times10^{-6}\ \text{nm}$ in wavelength. The precise linewidth and its numerical factor depend on the line-shape and width convention; the uncertainty relation fixes the scale rather than a universal FWHM.

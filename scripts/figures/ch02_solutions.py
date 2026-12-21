@@ -34,7 +34,7 @@ def muon_two_frames():
     ax.add_patch(Rectangle((-0.55, 0), 1.1, 0.948, facecolor="#e8f2f8", edgecolor=BLUE, lw=1.1))
     ax.plot([-0.8, 0.8], [0, 0], color=GREEN, lw=3.0)
     ax.plot([0], [0.948], "o", color=RED, ms=7, zorder=5)
-    ax.annotate("", xy=(0, 0.06), xytext=(0, 0.87),
+    ax.annotate("", xy=(0, 0.87), xytext=(0, 0.06),
                 arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
     ax.text(0.1, 0.48, r"ground approaches at $0.998c$", fontsize=9.5, color=GREEN, va="center")
     ax.text(0, 1.18, "muon at rest", ha="center", fontsize=9.5, color=RED)
@@ -84,16 +84,16 @@ def twin_worldlines():
     ax.plot([0, 8, 0], [0, 10, 20], color=RED, lw=2.6, label="Bob")
     ax.plot([8, 8], [0, 20], color=GRAY, lw=1.5, ls="--", label="star")
     ax.plot([8], [10], "o", color=ORANGE, ms=8, zorder=5)
-    ax.annotate("turnaround\n(frame change)", xy=(8, 10), xytext=(4.45, 12.8), color=ORANGE, fontsize=10,
+    ax.annotate("turnaround\n(frame change)", xy=(8, 10), xytext=(3.3, 9.6), color=ORANGE, fontsize=10,
                 arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.0))
-    ax.text(0.2, 17.8, "Alice: 20 y", color=GREEN, fontsize=10)
-    ax.text(3.7, 6.2, "Bob: 12 y proper time", color=RED, fontsize=10, rotation=51)
+    ax.text(0.25, 15.5, "Alice: 20 y", color=GREEN, fontsize=10)
+    ax.text(3.4, 2.0, "Bob: 12 y proper time", color=RED, fontsize=10)
     ax.set_xlim(-0.7, 9.3)
     ax.set_ylim(-0.7, 21.2)
     ax.set_xlabel("distance from Earth (light-years)")
     ax.set_ylabel("Earth-frame time (years)")
     ax.set_title("Twin trip in Earth's frame: Bob's non-inertial turn breaks the symmetry")
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="upper right", bbox_to_anchor=(0.84, 1), fontsize=9)
     ax.grid(color="#d7dfe5", lw=0.8)
     save(fig, "ch02-sol-twin-worldlines")
 

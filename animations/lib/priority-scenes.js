@@ -162,10 +162,14 @@ function thinFilmScene() {
     const intensities = wavelengths.map( lambda => Math.sin( TAU * n * thickness / lambda ) ** 2 );
     const rgb = intensities.reduce( ( acc, value, i ) => { const c = wavelengthRgb( wavelengths[ i ] ); return acc.map( ( v, j ) => v + value * c[ j ] ); }, [ 0, 0, 0 ] ).map( v => Math.min( 255, Math.round( v / 1.4 ) ) );
     ctx.fillStyle = `rgb(${ rgb.join( ',' ) })`; ctx.globalAlpha = 0.28; ctx.fillRect( 18, top, leftW - 35, filmPx ); ctx.globalAlpha = 1; line( ctx, 18, top, leftW - 17, top, COLORS.blue, 2 ); line( ctx, 18, top + filmPx, leftW - 17, top + filmPx, COLORS.blue, 2 );
-    const p0 = [ leftW * 0.16, 12 ], p1 = [ leftW * 0.35, top ], p2 = [ leftW * 0.55, top + filmPx ], p3 = [ leftW * 0.75, top ], p4 = [ leftW * 0.92, 15 ];
-    const r1 = [ p0, p1, [ leftW * 0.58, 12 ] ]; const r2 = [ p0, p1, p2, p3, p4 ]; const trace = clamp( ( time % 3.4 ) / 3.0 );
+    // Exaggerate the angle for visibility. The curves use normal incidence.
+    const hit = leftW * 0.35;
+    const run = leftW * 0.18;
+    const step = filmPx * Math.tan( Math.asin( Math.sin( Math.atan2( run, top - 30 ) ) / n ) );
+    const p0 = [ hit - run, 30 ], p1 = [ hit, top ], p2 = [ hit + step, top + filmPx ], p3 = [ hit + 2 * step, top ], p4 = [ hit + 2 * step + run, 30 ];
+    const r1 = [ p0, p1, [ hit + run, 30 ] ]; const r2 = [ p0, p1, p2, p3, p4 ]; const trace = clamp( ( time % 3.4 ) / 3.0 );
     polyline( ctx, r1, COLORS.red, 2.4, trace ); polyline( ctx, r2, COLORS.orange, 2.4, trace );
-    text( ctx, 'ray 1: reflection adds π', leftW * 0.32, 17, COLORS.red, '10px sans-serif' ); text( ctx, 'ray 2: extra path 2nt', leftW * 0.48, top + filmPx + 17, COLORS.orange, '10px sans-serif' );
+    text( ctx, 'ray 1: reflection adds π', leftW * 0.32, 17, COLORS.red, '10px sans-serif' ); text( ctx, 'normal incidence: extra path 2nt', 18, top + filmPx + 17, COLORS.orange, '10px sans-serif' );
     text( ctx, `film drains: t = ${ thickness.toFixed( 0 ) } nm`, 10, h - 12, COLORS.blue, 'bold 11px sans-serif' );
     ctx.save(); ctx.translate( leftW, 0 ); const panelW = w - leftW; const mapper = makeMapper( { width: panelW, height: h * 0.72, xMin: 0, xMax: 320, yMin: 0, yMax: 1.12, margin: 25 } );
     drawAxes( ctx, mapper, 0, 320, 0, 1.05, 'film thickness (nm)', 'reflectance' ); const xs = linspace( 0, 320, 240 );

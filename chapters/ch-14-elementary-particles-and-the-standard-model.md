@@ -485,9 +485,9 @@ For (a), the initial proton has $(Q,B,L)=(+1,+1,0)$, while $e^++\gamma$ has $(+1
 
 ```{figure} ../images/ch14-sol-conservation-checklist.svg
 :label: fig:ch14:sol-conservation-checklist
-:alt: Table of four proposed reactions against charge, baryon number, and lepton number, marked pass or fail, plus a fifth row for the K minus plus p reaction from Problem 8 checked against charge, baryon number, and strangeness.
+:alt: Table of four proposed reactions against charge, baryon number, and individual lepton-family numbers, marked pass or fail, plus a fifth row for the K minus plus p reaction from Problem 8 checked against charge, baryon number, and strangeness.
 
-Reading conservation laws as a pass/fail table: (a) fails on two counts, (c) fails on lepton number alone, and (b), (d), and [Problem 8](#ex:elementary-particles-and-the-standard-model:8)'s reaction pass everything asked of them.
+Reading conservation laws as a pass/fail table: (a) fails on two counts, (c) conserves total lepton number but changes both $L_e$ and $L_\mu$, and (b), (d), and [Problem 8](#ex:elementary-particles-and-the-standard-model:8)'s reaction pass everything asked of them.
 ```
 
 Therefore, (b) and (d) conserve all listed quantum numbers, whereas (a) violates $B$ and $L$ and (c) violates muon lepton number in the ordinary flavor-conserving approximation.

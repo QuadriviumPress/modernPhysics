@@ -738,9 +738,9 @@ z
      <use xlink:href="#mc7bcfa3a9c" x="564.417391" y="238.521951" style="fill: #1769aa; stroke: #1769aa"/>
     </g>
    </g>
-   <g id="line2d_3">
-    <path d="M 286.528696 285.918125 
-L 286.528696 23.758125 
+   <g id="LineCollection_3">
+    <path d="M 286.528696 250.371006 
+L 286.528696 57.824114 
 " clip-path="url(#pe643e2b91c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.2"/>
    </g>
    <g id="patch_3">

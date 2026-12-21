@@ -208,14 +208,14 @@ def finite_well_bound_states():
             if np.isfinite(diff[c]) and np.isfinite(diff[c + 1]):
                 count += 1
                 ax.plot([z[c]], [circle[c]], marker="o", ms=6, color=color, zorder=5)
-        ax.text(z0 * 0.35, np.sqrt(z0 ** 2) * 0.55, f"{count} bound\nstate(s)", color=color,
+        ax.text(0.46 if count == 1 else 2.1, z0 * 0.55, f"{count} even\nstate" + ("s" if count != 1 else ""), color=color,
                 fontsize=9, ha="center")
 
     ax.set_xlim(0, 9.5)
     ax.set_ylim(0, 8)
     ax.set_xlabel(r"$z = kL/2$")
     ax.set_ylabel(r"$z\tan z$  or  $\sqrt{z_0^2-z^2}$")
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="upper right", fontsize=9, frameon=True, framealpha=1)
     ax.set_title(r"Larger $V_0$ (larger $z_0=\sqrt{2mV_0}\,L/2\hbar$) crosses more branches")
     save(fig, "ch08-sol-finite-well-bound-states")
 

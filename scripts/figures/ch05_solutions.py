@@ -23,7 +23,7 @@ def grating_order_overlap():
 
     ax.axhspan(46.1, 57.1, color=GRAY, alpha=0.15, lw=0)
     ax.annotate("overlap: 2nd order at 600 nm\ncoincides with 3rd order at 400 nm",
-                xy=(600, 46.1), xytext=(430, 66),
+                xy=(600, 46.1), xytext=(630, 70), ha="center",
                 fontsize=9.5, color=DARK,
                 arrowprops=dict(arrowstyle="->", color=GRAY, lw=1.0))
     ax.plot([600], [46.1], marker="o", ms=6, color=GREEN, zorder=5)
@@ -98,16 +98,17 @@ def cd_dvd_orders():
                                                      (740.0, "DVD, $d=0.74\\ \\mu\\mathrm{m}$", RED)]):
         arg = m * lam / d
         valid = arg <= 1.0
-        theta = np.degrees(np.arcsin(np.clip(arg, None, 1.0)))
-        colors = [color if v else "#d9d9d9" for v in valid]
-        ax.bar(m + offset * width / 2, theta, width=width, color=colors,
+        positions = m + offset * width / 2
+        for x in positions[~valid]:
+            ax.text(x, 4, "No order", color=color, ha="center", rotation=90, fontsize=9)
+        ax.bar(positions[valid], np.degrees(np.arcsin(arg[valid])), width=width, color=color,
                edgecolor=DARK, label=label, zorder=3)
 
+    ax.set_xlim(0.5, 3.5)
     ax.set_xticks(m)
     ax.set_xlabel("order $m$")
     ax.set_ylabel(r"diffraction angle $\theta$ (deg)")
     ax.set_ylim(0, 100)
-    ax.axhline(90, color=GRAY, lw=0.8, ls=":")
     ax.legend(loc="upper left", fontsize=9)
     ax.set_title("Smaller track spacing sends every order to a larger angle")
     save(fig, "ch05-sol-cd-dvd-orders")

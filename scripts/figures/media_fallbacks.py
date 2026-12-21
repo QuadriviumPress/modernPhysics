@@ -30,7 +30,7 @@ def path_to_phase():
     graph.scatter(np.arange(4), np.ones(4), color=GREEN, zorder=3, label="constructive")
     graph.scatter(np.arange(0.5, 3, 1), np.zeros(3), color=RED, zorder=3, label="destructive")
     graph.set(xlabel=r"path difference $\Delta r/\lambda$", ylabel=r"$I/I_{\max}$", ylim=(-0.08, 1.15))
-    graph.legend(loc="upper right")
+    graph.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2, fontsize=9)
     fig.tight_layout()
     save(fig, "ch04-path-to-phase")
 

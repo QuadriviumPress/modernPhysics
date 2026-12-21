@@ -612,22 +612,22 @@ z
     </g>
    </g>
    <g id="patch_5">
-    <path d="M 359.302482 77.420061 
-Q 301.528462 114.252969 245.451377 150.004023 
+    <path d="M 383.819607 77.420061 
+Q 326.045587 114.252969 269.968502 150.004023 
 " style="fill: none; stroke: #2e7d5b; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 250.344191 149.493752 
-L 245.451377 150.004023 
-L 247.978849 145.783609 
+    <path d="M 274.861316 149.493752 
+L 269.968502 150.004023 
+L 272.495974 145.783609 
 z
 " style="fill: #2e7d5b; stroke: #2e7d5b; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
-    <path d="M 114.425 81.120617 
-Q 114.425 114.252796 114.425 145.372515 
+    <path d="M 140.2325 81.120617 
+Q 140.2325 114.252796 140.2325 145.372515 
 " style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 116.625 140.972515 
-L 114.425 145.372515 
-L 112.225 140.972515 
+    <path d="M 142.4325 140.972515 
+L 140.2325 145.372515 
+L 138.0325 140.972515 
 z
 " style="fill: #b33a3a; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8; stroke-linecap: round"/>
    </g>

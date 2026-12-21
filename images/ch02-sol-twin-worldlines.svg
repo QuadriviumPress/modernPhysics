@@ -1033,17 +1033,17 @@ L 436.505625 312.046125
 " style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 324.654561 140.60641 
-Q 355.377783 155.463835 385.094485 169.834517 
+    <path d="M 293.625802 168.898762 
+Q 339.765008 170.021592 384.786512 171.117222 
 " style="fill: none; stroke: #d97706; stroke-linecap: round"/>
-    <path d="M 382.364162 166.292578 
-L 385.094485 169.834517 
-L 380.62274 169.893612 
+    <path d="M 380.836353 169.0205 
+L 384.786512 171.117222 
+L 380.739039 173.019316 
 " style="fill: none; stroke: #d97706; stroke-linecap: round"/>
    </g>
    <g id="text_17">
     <!-- turnaround -->
-    <g style="fill: #d97706" transform="translate(255.183525 122.33161) scale(0.1 -0.1)">
+    <g style="fill: #d97706" transform="translate(212.189625 164.455884) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-58" d="M 544 1381 
 L 544 3500 
@@ -1080,7 +1080,7 @@ z
      <use xlink:href="#DejaVuSans-47" transform="translate(493.4375 0)"/>
     </g>
     <!-- (frame change) -->
-    <g style="fill: #d97706" transform="translate(255.183525 134.334344) scale(0.1 -0.1)">
+    <g style="fill: #d97706" transform="translate(212.189625 176.458618) scale(0.1 -0.1)">
      <use xlink:href="#DejaVuSans-b"/>
      <use xlink:href="#DejaVuSans-49" transform="translate(39.015625 0)"/>
      <use xlink:href="#DejaVuSans-55" transform="translate(74.21875 0)"/>
@@ -1099,7 +1099,7 @@ z
    </g>
    <g id="text_18">
     <!-- Alice: 20 y -->
-    <g style="fill: #2e7d5b" transform="translate(96.293025 68.515166) scale(0.1 -0.1)">
+    <g style="fill: #2e7d5b" transform="translate(98.162325 98.791988) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-24" d="M 2188 4044 
 L 1331 1722 
@@ -1146,7 +1146,7 @@ z
    </g>
    <g id="text_19">
     <!-- Bob: 12 y proper time -->
-    <g style="fill: #b33a3a" transform="translate(233.04912 222.106159) rotate(-51) scale(0.1 -0.1)">
+    <g style="fill: #b33a3a" transform="translate(215.928225 276.503769) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-25" d="M 1259 2228 
 L 1259 519 
@@ -1827,14 +1827,14 @@ z
    </g>
    <g id="legend_1">
     <g id="line2d_33">
-     <path d="M 348.675469 35.546719 
-L 357.675469 35.546719 
-L 366.675469 35.546719 
+     <path d="M 288.857869 35.546719 
+L 297.857869 35.546719 
+L 306.857869 35.546719 
 " style="fill: none; stroke: #2e7d5b; stroke-width: 2.4; stroke-linecap: square"/>
     </g>
     <g id="text_21">
      <!-- Alice / Earth -->
-     <g transform="translate(373.875469 38.696719) scale(0.09 -0.09)">
+     <g transform="translate(314.057869 38.696719) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-12" d="M 1625 4666 
 L 2156 4666 
@@ -1860,28 +1860,28 @@ z
      </g>
     </g>
     <g id="line2d_34">
-     <path d="M 348.675469 49.047422 
-L 357.675469 49.047422 
-L 366.675469 49.047422 
+     <path d="M 288.857869 49.047422 
+L 297.857869 49.047422 
+L 306.857869 49.047422 
 " style="fill: none; stroke: #b33a3a; stroke-width: 2.6; stroke-linecap: square"/>
     </g>
     <g id="text_22">
      <!-- Bob -->
-     <g transform="translate(373.875469 52.197422) scale(0.09 -0.09)">
+     <g transform="translate(314.057869 52.197422) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-25"/>
       <use xlink:href="#DejaVuSans-52" transform="translate(68.609375 0)"/>
       <use xlink:href="#DejaVuSans-45" transform="translate(129.796875 0)"/>
      </g>
     </g>
     <g id="line2d_35">
-     <path d="M 348.675469 62.548125 
-L 357.675469 62.548125 
-L 366.675469 62.548125 
+     <path d="M 288.857869 62.548125 
+L 297.857869 62.548125 
+L 306.857869 62.548125 
 " style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
     </g>
     <g id="text_23">
      <!-- star -->
-     <g transform="translate(373.875469 65.698125) scale(0.09 -0.09)">
+     <g transform="translate(314.057869 65.698125) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-56"/>
       <use xlink:href="#DejaVuSans-57" transform="translate(52.09375 0)"/>
       <use xlink:href="#DejaVuSans-44" transform="translate(91.296875 0)"/>

@@ -1063,17 +1063,17 @@ L 467.557578 267.694125
 " style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
-    <path d="M 204.989294 94.776883 
-Q 264.663142 118.392623 323.297403 141.59695 
+    <path d="M 359.809696 84.926894 
+Q 343.505234 112.972969 327.762683 140.052475 
 " style="fill: none; stroke: #555555; stroke-linecap: round"/>
-    <path d="M 320.463194 138.431945 
-L 323.297403 141.59695 
-L 319.064874 141.965315 
+    <path d="M 331.315117 137.722194 
+L 327.762683 140.052475 
+L 328.029919 135.812359 
 " style="fill: none; stroke: #555555; stroke-linecap: round"/>
    </g>
    <g id="text_20">
     <!-- overlap: 2nd order at 600 nm -->
-    <g style="fill: #333333" transform="translate(85.885578 77.405127) scale(0.095 -0.095)">
+    <g style="fill: #333333" transform="translate(298.426555 66.563527) scale(0.095 -0.095)">
      <defs>
       <path id="DejaVuSans-53" d="M 1159 525 
 L 1159 -1331 
@@ -1145,7 +1145,7 @@ z
      <use xlink:href="#DejaVuSans-50" transform="translate(1380.046875 0)"/>
     </g>
     <!-- coincides with 3rd order at 400 nm -->
-    <g style="fill: #333333" transform="translate(85.885578 88.807725) scale(0.095 -0.095)">
+    <g style="fill: #333333" transform="translate(285.228234 77.966125) scale(0.095 -0.095)">
      <defs>
       <path id="DejaVuSans-56" d="M 2834 3397 
 L 2834 2853 

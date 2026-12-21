@@ -97,7 +97,8 @@ def wavelength_coincidence():
                               gridspec_kw=dict(height_ratios=[1, 1], hspace=0.12))
     axes[0].plot(y * 100, I1, color=BLUE, lw=1.3, label=r"$\lambda_1=480\ \mathrm{nm}$")
     axes[0].plot(y * 100, I2, color=RED, lw=1.3, label=r"$\lambda_2=600\ \mathrm{nm}$")
-    axes[0].legend(loc="upper right", fontsize=9, ncol=2)
+    axes[0].set_ylim(-0.05, 1.4)
+    axes[0].legend(loc="upper center", fontsize=9, ncol=2)
     axes[0].set_ylabel(r"$I/I_0$")
     axes[0].set_yticks([0, 1])
 
@@ -127,23 +128,28 @@ def thin_film_cases():
     ]
     for ax, title, n0, n1, n2, shift_top, shift_bot, formula in layers:
         ax.add_patch(Rectangle((-1.5, 0), 3.0, 1.0, facecolor="#cfe3f2", edgecolor=BLUE, lw=1.2))
-        ax.text(1.65, 1.35, f"$n_0={n0:.2f}$ (air)", fontsize=9.5, color=GRAY, ha="right")
-        ax.text(1.65, 0.5, f"$n_1={n1:.2f}$ (oil)", fontsize=9.5, color=BLUE, ha="right", va="center")
+        ax.text(1.46, 1.12, f"$n_0={n0:.2f}$ (air)", fontsize=9.5, color=GRAY, ha="right")
+        ax.text(1.46, 0.5, f"$n_1={n1:.2f}$ (oil)", fontsize=9.5, color=BLUE, ha="right", va="center")
         ax.text(1.65, -0.35, f"$n_2={n2:.2f}$", fontsize=9.5, color=GRAY, ha="right")
 
-        ax.annotate("", xy=(-0.5, 1.0), xytext=(-1.1, 1.9),
+        ax.annotate("", xy=(-0.9, 1.0), xytext=(-1.5, 1.9),
                     arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
-        ax.annotate("", xy=(0.1, 1.9), xytext=(-0.5, 1.0),
+        ax.annotate("", xy=(-0.3, 1.9), xytext=(-0.9, 1.0),
                     arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.8))
-        ax.text(-0.05, 1.55, shift_top, fontsize=9.5, color=RED, ha="left")
+        ax.text(-1.75, 1.08, shift_top, fontsize=9.5, color=RED, ha="left")
 
-        ax.annotate("", xy=(0.3, 0.0), xytext=(-0.5, 1.0),
+        # Snell's law and equal angles at the lower interface.
+        step = np.tan(np.arcsin(n0 / n1 * np.sin(np.arctan2(0.6, 0.9))))
+        bounce = -0.9 + step
+        exit_x = bounce + step
+        ax.annotate("", xy=(bounce, 0.0), xytext=(-0.9, 1.0),
                     arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.4, ls="--"))
-        ax.annotate("", xy=(0.9, 1.9), xytext=(0.3, 0.0),
+        ax.plot([bounce, exit_x], [0, 1], color=GREEN, lw=1.8)
+        ax.annotate("", xy=(exit_x + 0.6, 1.9), xytext=(exit_x, 1.0),
                     arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.8))
-        ax.text(0.55, -0.55, shift_bot, fontsize=9.5, color=GREEN, ha="center")
+        ax.text(bounce, -0.42, shift_bot, fontsize=9.5, color=GREEN, ha="center")
 
-        ax.text(0.0, -1.15, formula, fontsize=11, color=DARK, ha="center")
+        ax.text(0.0, -1.15, "Normal incidence\n" + formula, fontsize=11, color=DARK, ha="center")
         ax.set_title(title, fontsize=11)
         ax.set_xlim(-1.8, 2.0)
         ax.set_ylim(-1.6, 2.1)

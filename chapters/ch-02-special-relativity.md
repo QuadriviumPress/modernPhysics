@@ -395,6 +395,18 @@ Now view the same situation from a frame in which the test charge is at rest (eq
 
 Both descriptions—magnetic force in one frame and electric force from a net charge density in another—refer to the same underlying physical event, and both observers must agree on the test charge's worldline. Requiring this agreement forces the electric and magnetic fields to mix under a change of frame, consistently with the Lorentz transformation. In this setup, magnetism is the part of the electromagnetic interaction that appears when charges and the observer are in relative motion; electric and magnetic fields are not separate forces but frame-dependent components of one electromagnetic field. This unification is one of the clearest illustrations that relativity is not a remote, exotic correction confined to particle accelerators and GPS satellites, but a structural feature of the electromagnetic force that operates, imperceptibly, in every electric motor and every compass needle.
 
+The simulation in {numref}`Figure %s <fig:ch02:magnetism-sim>` lets you change frames continuously, with a slider that carries the observer from the lab frame to the frame in which the test charge is at rest. Before moving it, predict what acts on the charge at the far end: there it has no velocity, so whatever the magnetic field may be, the magnetic force is zero. As the slider moves, the two rows of charge contract by different amounts, the wire acquires a net charge, and the electric force grows as the magnetic force fades. The magnetic *field* does not vanish; only the force does. Compare the total force at the two ends as well. It is larger in the charge's frame, by $\gamma_u = 1/\sqrt{1-u^2/c^2}$ for a charge moving at speed $u$ in the lab, because the two frames measure time differently. What the observers agree on is the motion: release the charge, and every frame records the same distance from the wire at each reading of the charge's own clock.
+
+```{openlyceum} RelativisticMagnetism
+:screens: 1,2
+:screen: 1
+:label: fig:ch02:magnetism-sim
+:placeholder: /images/simulations/relativistic-magnetism-1-2.png
+:alt: Two rows of opposite charge seen from the test charge's rest frame. The negative row is more closely spaced than the positive row, and the force on the test charge is entirely electric.
+
+One wire and one test charge, seen from any frame between the lab and the charge's own rest frame. The first screen uses the two oppositely moving rows of charge described above. The second repeats the argument for a copper wire, where the electrons drift at about $0.1\ \text{mm/s}$: for a test charge moving at that same speed, the imbalance is only about one part in $10^{25}$. For faster charges the force becomes appreciable because even a tiny fraction multiplies an enormous amount of mobile charge, more than $10^4\ \text{C}$ in each meter of wire.
+```
+
 ```{video} https://www.youtube.com/watch?v=1TKSfAkWWN0
 :video-title: How Special Relativity Makes Magnets Work
 :label: fig:ch02:relativity-magnetism-video

@@ -108,7 +108,7 @@ attribution and receive it through that link:
 | Chapter | Simulations |
 |---|---|
 | 1. The Need for Relativity | Waves Intro (PhET); Interferometry Lab (OpenLyceum) |
-| 2. Special Relativity | Special Relativity ×2 — light clock and spacetime diagram (OpenLyceum); Doppler Effect (OpenLyceum) |
+| 2. Special Relativity | Special Relativity ×2 — light clock and spacetime diagram (OpenLyceum); Doppler Effect (OpenLyceum); Relativistic Magnetism, two frames and real wire (OpenLyceum) |
 | 3. Relativistic Dynamics | Collision Lab (PhET); Relativistic Dynamics ×4 — energy–momentum, collisions, thresholds and acceleration (OpenLyceum) |
 | 4. Interference of Light | Light Propagation; Standing Waves, reflection; Interferometry Lab, interferometers and single-photon Mach–Zehnder; Diffraction Lab, N-slit phasors (OpenLyceum); Wave Interference, slits (PhET) |
 | 5. Diffraction of Light | Wave Interference, diffraction (PhET); Crystal Lattice; Diffraction Lab ×4 — gratings, resolving power, circular aperture and holography (OpenLyceum) |
@@ -137,8 +137,9 @@ The source repositories are [Diffraction Lab](https://github.com/OpenLyceum/Diff
 [Collider Lab](https://github.com/OpenLyceum/ColliderLab),
 [Simplified MRI](https://github.com/OpenLyceum/SimplifiedMRI),
 [Particle Zoo](https://github.com/OpenLyceum/ParticleZoo),
-[Lasers](https://github.com/OpenLyceum/Lasers), and
-[Nuclide Chart](https://github.com/OpenLyceum/NuclideChart).
+[Lasers](https://github.com/OpenLyceum/Lasers),
+[Nuclide Chart](https://github.com/OpenLyceum/NuclideChart), and
+[Relativistic Magnetism](https://github.com/OpenLyceum/RelativisticMagnetism).
 Each simulation figure also links to its running source.
 
 The Simplified MRI figure uses a capture of its MRI screen, with NMR and

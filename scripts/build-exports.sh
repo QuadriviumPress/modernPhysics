@@ -73,7 +73,14 @@ build_chapters() {
   # holds one chapter, so its cross-chapter references have to leave the file.
   # Setting this while building the book would send the book's own internal
   # links out to the web as well.
-  MYST_PRINT=full MYST_SITE_URL="$SITE_URL" npx myst build --strict --pdf chapters/*.md
+  #
+  # One chapter at a time: given all of them, MyST converts figures and downloads
+  # screenshots for every chapter at once, and the build crashes when a request
+  # times out under that load.
+  local chapter
+  for chapter in chapters/*.md; do
+    MYST_PRINT=full MYST_SITE_URL="$SITE_URL" npx myst build --strict --pdf "$chapter"
+  done
 }
 
 build_docx() {

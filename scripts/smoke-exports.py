@@ -44,6 +44,8 @@ project:
   title: Export test book
   date: 2026-01-01
   bibliography: [fixture.bib]
+  abbreviations:
+    ABC: Alphabet Broadcasting Company
   authors:
     - name: Modern Physics
   plugins:
@@ -100,6 +102,8 @@ project:
             text = "".join(document.itertext())
             assert "DefinitionSentinel" in text, "Missing glossary entry"
             assert "ReferenceSentinel" in text, "Missing bibliography entry"
+            assert "Figure 1.1: Rasterized PDF figure" in text, "Word caption lost its number"
+            assert "AbbreviationSentinel ABC" in text, "Word lost the case of an abbreviation"
             assert "ExerciseSentinel" in text and "SolutionSentinel" in text, "Word lost exercise or solution"
             assert len([name for name in archive.namelist() if name.startswith("word/media/")]) >= 2, "Word images were not embedded"
         print("Export smoke test passed: student/full PDFs and Word equations, figures, and solutions.")

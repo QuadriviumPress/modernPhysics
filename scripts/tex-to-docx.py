@@ -13,7 +13,7 @@ Pandoc's LaTeX reader converts the same math to OMML, which Word renders and
 edits natively. So the DOCX is built from the ``.tex`` that already produced the
 PDF -- one source, one set of numbers, one set of cross-references.
 
-Three things have to be fixed up before pandoc will take that file:
+Five things have to be fixed up before pandoc will take that file:
 
 1. **The preamble.** Pandoc cannot parse the template's ``\\renewenvironment``
    for quotes, and does not need to: it is asked to read a body, so it is given
@@ -24,6 +24,10 @@ Three things have to be fixed up before pandoc will take that file:
    which resolves paths relative to the working directory.
 3. **Figures.** LaTeX takes PDF images; Word cannot display them. Every
    referenced PDF is rasterized to PNG and the reference rewritten.
+4. **Caption numbers.** Pandoc resolves ``\\ref`` to "2.8" but writes captions
+   without a number, so "Figure 2.8" is written into each caption here.
+5. **Acronyms.** They are defined in the preamble pandoc never sees, and it
+   prints the lowercase key ("gps") for an acronym it does not know.
 
 Usage::
 
@@ -79,7 +83,50 @@ def flatten(master: Path) -> str:
     # Keep the template's single-line title declarations for Word's title block.
     metadata = re.findall(r"^\\(?:title|author|date)\{.*\}$", source[:start], re.M)
     body = "\n".join([*metadata, r"\begin{document}", body])
-    return re.sub(r"\\include\{([^}]+)\}", substitute, body)
+    body = re.sub(r"\\include\{([^}]+)\}", substitute, body)
+    return expand_acronyms(body, source[:start])
+
+
+def expand_acronyms(body: str, preamble: str) -> str:
+    """Replace acronym commands with the text the PDF prints for them."""
+    acronyms = {
+        key: (short, full)
+        for key, short, full in re.findall(
+            r"^\\newacronym\{([^}]+)\}\{([^}]+)\}\{(.+)\}$", preamble, re.M
+        )
+    }
+
+    def expand(match: re.Match[str]) -> str:
+        # An undefined key raises KeyError: better no Word file than a wrong word.
+        short, full = acronyms[match[2]]
+        return {"short": short, "long": full, "full": f"{full} ({short})"}[match[1]]
+
+    return re.sub(r"\\acr(short|long|full)\{([^}]+)\}", expand, body)
+
+
+def number_captions(body: str) -> str:
+    """Write "Figure 2.8:" into each caption, numbered by chapter as in the PDF."""
+    front, boundary, main = body.partition("\n\\mainmatter\n")
+    if not boundary:
+        return body
+    chapter = 0
+    floats = {"figure": 0, "table": 0}
+    kind = "figure"
+
+    def advance(match: re.Match[str]) -> str:
+        nonlocal chapter, kind
+        if match[0].startswith(r"\chapter"):
+            chapter += 1
+            floats.update(figure=0, table=0)
+            return match[0]
+        if match[1]:
+            kind = match[1]
+            return match[0]
+        floats[kind] += 1
+        return rf"{match[0]}\textbf{{{kind.capitalize()} {chapter}.{floats[kind]}:}} "
+
+    pattern = r"^\\chapter\{|\\begin\{(figure|table)\}|\\caption(?:\[[^\]]*\])?\{"
+    return front + boundary + re.sub(pattern, advance, main, flags=re.M)
 
 
 # myst-to-tex turns a Markdown thematic break into this; pandoc's LaTeX reader
@@ -218,7 +265,7 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
 
     print(f"Assembling {master} for pandoc")
-    body = sanitize_for_pandoc(rasterize(flatten(master), args.tex_dir, work, args.dpi))
+    body = sanitize_for_pandoc(rasterize(number_captions(flatten(master)), args.tex_dir, work, args.dpi))
     flat = work / "flat.tex"
     flat.write_text(PREAMBLE + body + "\n\\end{document}\n", encoding="utf-8")
 

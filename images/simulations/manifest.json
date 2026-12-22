@@ -182,6 +182,15 @@
       "repository": "NuclideChart",
       "screens": "6",
       "file": "nuclide-chart-6.png"
+    },
+    {
+      "repository": "RelativisticMagnetism",
+      "screens": "1,2",
+      "initialScreen": "1",
+      "file": "relativistic-magnetism-1-2.png",
+      "actions": [
+        { "role": "slider", "name": "Observer's frame", "key": "End" }
+      ]
     }
   ]
 }

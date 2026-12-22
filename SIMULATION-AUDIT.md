@@ -2,8 +2,14 @@
 
 Updated 2026-12-01 after a refresh against the current OpenLyceum and PhET
 catalogs. The initial review covered all 14 chapters and 54 embeds. The book
-now contains **79 embeds: 25 PhET HTML5, 49 OpenLyceum and 5 PhET
+now contains **80 embeds: 25 PhET HTML5, 50 OpenLyceum and 5 PhET
 Java/CheerpJ**.
+
+## Addition (2026-12-22)
+
+| Change | Chapter | Detail |
+| --- | --- | --- |
+| Added | 2 | OpenLyceum `RelativisticMagnetism`, both screens, opening on Two Frames: the chapter's oppositely moving rows of charge seen from any frame between the lab and the test charge's rest frame, then the same argument for copper (`fig:ch02:magnetism-sim`). |
 
 ## Catalog refresh (2026-12-01)
 
@@ -111,7 +117,8 @@ for known HTML5 titles; this was not interpreted as proof that a title is absent
 
 ## Current embed inventory
 
-Line numbers refer to the source after the 2026-12-01 refresh.
+Line numbers refer to the source after the 2026-12-01 refresh, except the
+`RelativisticMagnetism` row, added 2026-12-22.
 
 | Chapter | Source line | Provider | Simulation | Selected screens | Figure label |
 | --- | --- | --- | --- | --- | --- |
@@ -120,6 +127,7 @@ Line numbers refer to the source after the 2026-12-01 refresh.
 | 2 | [111](chapters/ch-02-special-relativity.md#L111) | `openlyceum` | `SpecialRelativity` | All / default | `fig:ch02:light-clock-sim` |
 | 2 | [301](chapters/ch-02-special-relativity.md#L301) | `openlyceum` | `DopplerEffect` | All / default | `fig:ch02:classical-doppler-sim` |
 | 2 | [373](chapters/ch-02-special-relativity.md#L373) | `openlyceum` | `SpecialRelativity` | All / default | `fig:ch02:sr-sim` |
+| 2 | [400](chapters/ch-02-special-relativity.md#L400) | `openlyceum` | `RelativisticMagnetism` | 1–2 (opens on 1) | `fig:ch02:magnetism-sim` |
 | 3 | [202](chapters/ch-03-relativistic-dynamics.md#L202) | `openlyceum` | `RelativisticDynamics` | 2 | `fig:ch03:energy-momentum-sim` |
 | 3 | [239](chapters/ch-03-relativistic-dynamics.md#L239) | `phet` | `collision-lab` | All / default | `fig:ch03:collision-sim` |
 | 3 | [247](chapters/ch-03-relativistic-dynamics.md#L247) | `openlyceum` | `RelativisticDynamics` | 3 | `fig:ch03:relativistic-collision-sim` |

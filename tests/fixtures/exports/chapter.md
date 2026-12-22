@@ -12,6 +12,7 @@ $$
 $$
 
 ```{figure} plot.pdf
+:label: fig:smoke:plot
 :alt: A horizontal rule representing a test plot
 
 Rasterized PDF figure.
@@ -41,7 +42,7 @@ A figure inside a solution must survive the full export.
 ```
 ````
 
-See [@fixture].
+See [@fixture]. AbbreviationSentinel ABC.
 
 :::{glossary}
 test term

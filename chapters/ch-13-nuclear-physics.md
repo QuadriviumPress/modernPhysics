@@ -175,7 +175,7 @@ Because this comes from setting a first derivative to zero, it locates a maximum
 
 The **pairing term** $\delta(A,Z)$ captures a purely quantum effect with no analog in the volume, surface, or Coulomb terms: nucleons of the same type couple preferentially in spin-paired twos (much as the two electrons of a filled atomic orbital pair their spins, [Chapter 11](#ch-many-electron-atoms)), each pair contributing extra binding beyond what the smooth terms above predict. An **even–even** nuclide (even $Z$, even $N$) has every nucleon paired and gains the full pairing bonus; an **odd–odd** nuclide has one unpaired proton and one unpaired neutron and loses it; an odd-$A$ nuclide (one odd, one even) is intermediate and conventionally assigned $\delta=0$. The consequence is stark and directly observable in the chart of the nuclides: of the roughly 260 stable nuclides, about 150 are even–even, roughly 100 are odd-$A$, and only four are odd–odd ($^2_1\text{H}$, $^6_3\text{Li}$, $^{10}_5\text{B}$, and $^{14}_7\text{N}$, all among the very lightest nuclei, where the Coulomb penalty for the proton-rich $N=Z$ arrangement is still modest) — essentially every heavier odd–odd combination is unstable, decaying by beta emission toward an even–even or odd-$A$ neighbor of lower mass.
 
-Each term of the formula can be tested against every measured mass at once in {numref}`Figure %s <fig:ch13:mass-formula-sim>`, which plots real binding energies from the IAEA's 2020 atomic-mass evaluation. Before switching any term off, predict which part of the $E_B/A$ curve each one shapes: the surface term should matter most for light nuclei and the Coulomb term for heavy ones. Then zoom into the peak, where $^{62}	ext{Ni}$ edges out $^{58}	ext{Fe}$ and $^{56}	ext{Fe}$, and plot the residuals, measured minus formula, to find where the smooth liquid drop fails.
+Each term of the formula can be tested against every measured mass at once in {numref}`Figure %s <fig:ch13:mass-formula-sim>`, which plots real binding energies from the IAEA's 2020 atomic-mass evaluation. Before switching any term off, predict which part of the $E_B/A$ curve each one shapes: the surface term should matter most for light nuclei and the Coulomb term for heavy ones. Then zoom into the peak, where $^{62}\text{Ni}$ edges out $^{58}\text{Fe}$ and $^{56}\text{Fe}$, and plot the residuals, measured minus formula, to find where the smooth liquid drop fails.
 
 ```{openlyceum} NuclideChart
 :screens: 2
@@ -185,7 +185,7 @@ Each term of the formula can be tested against every measured mass at once in {n
 :placeholder: /images/simulations/nuclide-chart-2.png
 :alt: Binding energy per nucleon against mass number for every measured nuclide, with the semi-empirical mass formula curve and controls for each of its terms.
 
-Measured binding energy per nucleon for every known ground state, compared with the semi-empirical mass formula. Switch the volume, surface, Coulomb, symmetry and pairing terms on and off, adjust or refit the coefficients, and compare the energy released by $^{235}	ext{U}$ fission estimated from the curve with the value from the masses.
+Measured binding energy per nucleon for every known ground state, compared with the semi-empirical mass formula. Switch the volume, surface, Coulomb, symmetry and pairing terms on and off, adjust or refit the coefficients, and compare the energy released by $^{235}\text{U}$ fission estimated from the curve with the value from the masses.
 ```
 
 #### Worked Example: Binding Energy from the Semi-Empirical Mass Formula

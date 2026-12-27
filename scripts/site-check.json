@@ -1,0 +1,4 @@
+{
+  "staticDirs": ["animations", "h5p"],
+  "required": ["animations/lib/animlib.js", "h5p/embed.html"]
+}

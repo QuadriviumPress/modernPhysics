@@ -40,3 +40,15 @@ npm run build:docx
 Learning objectives use titled `{note}` callouts. Problems use `{exercise}` with `{solution}` dropdowns.
 Figure and equation labels use `chNN` as the chapter token. Exercise and solution labels
 use the existing chapter slug and problem number to preserve published fragment links.
+
+## Prediction cards and asset checks
+
+Chapter 5 uses a prediction card. The print plugin retains its title and body
+in both editions. Check the adjacent heading selector in simulation.css if the
+heading changes, since book-theme currently omits the card class in HTML.
+
+Both `build` and `check` run `scripts/check-site.mjs`. This checks
+MyST's public.json against published files, including the stable animation and
+H5P paths, and reports total bytes including any available exports. The
+service worker caches visited resources on demand. Passing this check does
+not mean a reader has already downloaded every chapter.

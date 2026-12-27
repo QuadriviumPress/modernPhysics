@@ -2,12 +2,13 @@
  * @fileoverview MyST plugin that makes the book survive a static export.
  *
  * `myst-to-tex` renders a fixed set of node types and reports anything else as
- * `Unhandled LaTeX conversion for node of "<type>"` -- then drops it. Five of
+ * `Unhandled LaTeX conversion for node of "<type>"` -- then drops it. Six of
  * the types this book leans on are not in that set:
  *
  *   exercise          the entire Problems section of every chapter
  *   solution          every worked solution
  *   aside             every `{margin}` note
+ *   card              prediction prompts
  *   details           every `{dropdown}`
  *   iframe            every simulation (intentional; see plugins/simulation.mjs)
  *
@@ -188,17 +189,18 @@ function toBlock( node, prefix, macro ) {
 }
 
 /**
- * Flattens a `{dropdown}` into its summary and its body.
+ * Flattens a dropdown or card into its summary and its body.
  *
  * Collapsing is a screen affordance; on paper the content is simply there. The
  * summary becomes a bold lead-in paragraph so the two still read as a unit.
  *
- * @param {Object} node - A `details` node.
+ * @param {Object} node - A details or card node.
+ * @param {string} titleType - The child node containing the heading.
  * @returns {Array<Object>} The nodes that replace it.
  */
-function openDetails( node ) {
+function openPanel( node, titleType = 'summary' ) {
   const children = node.children ?? [];
-  const summary = children.find( child => child.type === 'summary' );
+  const summary = children.find( child => child.type === titleType );
   const body = children.filter( child => child !== summary );
   if ( !summary ) {
     return body;
@@ -325,8 +327,16 @@ function rewrite( node ) {
       ];
     }
 
+    // The book template runs BibTeX and the Word converter uses citeproc.
+    // This node is the website's list, separate from inline citation nodes.
+    case 'bibliography':
+      return [];
+
     case 'details':
-      return openDetails( node );
+      return openPanel( node, 'summary' );
+
+    case 'card':
+      return openPanel( node, 'cardTitle' );
 
     default:
       return null;
@@ -432,4 +442,4 @@ export default plugin;
 
 // Named exports keep the transformation logic independently testable. MyST
 // continues to consume only the default plugin export.
-export { openDetails, rewrite, walk, pageLabel, tex, toBlock };
+export { openPanel as openDetails, rewrite, walk, pageLabel, tex, toBlock };

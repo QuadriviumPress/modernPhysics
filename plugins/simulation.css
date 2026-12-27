@@ -295,3 +295,12 @@
     display: block;
   }
 }
+
+/* Keep prediction prompts visible in both reading themes and on paper. */
+/* book-theme currently omits the class on the rendered card. */
+.qp-prediction,
+#the-width-of-the-central-maximum + .myst-card {
+  border-inline-start: 0.3rem solid #0d9488;
+  background-color: color-mix(in srgb, #0d9488 8%, transparent);
+  break-inside: avoid;
+}

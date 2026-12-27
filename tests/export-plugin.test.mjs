@@ -61,3 +61,21 @@ test('offprint links become absolute website links', async () => {
   });
   assert.match(output[0].tex, /https:\/\/example\.test\/book\/chapter-two/);
 });
+
+test('prediction cards keep their heading and prompt in both editions', async () => {
+  for (const name of ['full', 'student']) {
+    const { rewrite } = await edition(name);
+    const title = [{ type: 'text', value: 'Predict' }];
+    const prompt = { type: 'paragraph', children: [{ type: 'text', value: 'How wide?' }] };
+    const result = rewrite({ type: 'card', children: [{ type: 'cardTitle', children: title }, prompt] });
+    assert.deepEqual(result, [
+      { type: 'paragraph', children: [{ type: 'strong', children: title }] }, prompt
+    ]);
+  }
+});
+
+test('print delegates the bibliography to the export tools and keeps citations', async () => {
+  const { rewrite } = await edition('full');
+  assert.deepEqual(rewrite({ type: 'bibliography' }), []);
+  assert.equal(rewrite({ type: 'cite' }), null);
+});

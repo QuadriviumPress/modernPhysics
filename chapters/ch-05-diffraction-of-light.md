@@ -115,6 +115,12 @@ Two things about this formula regularly trip people up, and both are worth stati
 
 #### The Width of the Central Maximum
 
+```{card} Predict the width of the bright band
+:class: qp-prediction
+
+A laser shines through a slit onto a distant screen. The first dark fringes are 4 mm apart. You halve the slit width while keeping the wavelength and screen distance fixed. Will the dark fringes now be about 2 mm, 4 mm, or 8 mm apart? Sketch both patterns before you calculate.
+```
+
 The central maximum is bounded by the first minima on either side, at $\sin\theta = \pm\lambda/a$. Its angular half-width is therefore
 
 $$
@@ -122,6 +128,8 @@ $$
 $$
 
 exactly the $\lambda/a$ scaling that the dimensional argument of [Chapter 4](#ch-interference-of-light) demanded. Note that in $\sin\theta$ the central maximum runs from $-\lambda/a$ to $+\lambda/a$, while every other maximum spans only $\lambda/a$: the central peak is **twice as wide** as the rest, in addition to being far brighter.
+
+For the laser above, the distance between the first dark fringes is approximately $2L\lambda/a$ on a screen a distance $L$ away at small angles. Halving $a$ doubles the separation to **8 mm**.
 
 The most important qualitative consequence is that *narrowing the slit widens the pattern*, as {numref}`Figure %s <fig:ch05:scaling>` shows.
 

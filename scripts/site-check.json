@@ -9,7 +9,8 @@
   ],
   "search": {
     "ch-01-the-need-for-relativity": true,
-    "appendix-teaching-guide": false
+    "appendix-teaching-guide": false,
+    "sources": false
   },
   "maxWebBytes": 36000000,
   "maxExportBytes": 150000000

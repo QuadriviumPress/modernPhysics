@@ -1,4 +1,16 @@
 {
-  "staticDirs": ["animations", "h5p"],
-  "required": ["animations/lib/animlib.js", "h5p/embed.html"]
+  "staticDirs": [
+    "animations",
+    "h5p"
+  ],
+  "required": [
+    "animations/lib/animlib.js",
+    "h5p/embed.html"
+  ],
+  "search": {
+    "ch-01-the-need-for-relativity": true,
+    "appendix-teaching-guide": false
+  },
+  "maxWebBytes": 36000000,
+  "maxExportBytes": 150000000
 }

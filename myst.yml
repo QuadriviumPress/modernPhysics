@@ -194,12 +194,15 @@ project:
     - file: chapters/ch-13-nuclear-physics.md
     - file: chapters/ch-14-elementary-particles-and-the-standard-model.md
     - file: appendix-teaching-guide.md
+      searchable: false
     - file: back/glossary.md
     - file: back/references.md
 site:
   template: book-theme
   title: Modern Physics
   nav:
+    - title: Book catalogue
+      url: https://quadriviumpress.github.io/
     - title: Sources & Attribution
       url: https://github.com/QuadriviumPress/modernPhysics/blob/main/SOURCES.md
   actions:

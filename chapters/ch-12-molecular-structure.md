@@ -20,6 +20,12 @@ exports:
     chapter: 12
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-12-summary) · [Check your understanding](#review-12-check) · [Conceptual questions](#review-12-questions) · [Problems](#review-12-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -416,6 +422,7 @@ Compare the harmonic-oscillator and Morse potentials. Predict which model has a 
 A bond's dissociation energy — the energy needed to pull two bonded atoms apart to infinite separation — is the molecular-scale instance of a pattern that reappears, at a vastly different energy and length scale, when the same nuclei are pulled apart from *within*. See [](#ch-nuclear-physics) for the nuclear binding energy, where the same logic (a bound system has lower total energy, and hence lower total mass, than its separated constituents) explains why nuclei resist being split or fused apart, on a scale of $\text{MeV}$ rather than $\text{kJ/mol}$.
 :::
 
+(review-12-summary)=
 ## Summary
 
 - Chemical bonds lower a molecule's total energy relative to separated atoms; **ionic bonding** (electron transfer, electrostatic attraction) and **covalent bonding** (shared electron pairs, enhanced internuclear electron density) are limiting cases of a continuum set by electronegativity difference.
@@ -426,6 +433,7 @@ A bond's dissociation energy — the energy needed to pull two bonded atoms apar
 - **Intermolecular forces** — London dispersion (universal, grows with polarizability), dipole–dipole (permanent dipoles), and **hydrogen bonding** (an unusually strong dipole–dipole interaction specific to H bonded to N, O, or F) — act *between* already-bonded molecules and set melting and boiling points; comparing molecules of similar size isolates each contribution.
 - A **rovibrational spectrum** combines a vibrational transition with a simultaneous rotational one, producing $R$-branch ($\Delta J=+1$) and $P$-branch ($\Delta J=-1$) lines spaced by $2B=\hbar^2/I$, with a missing central $Q$ branch ($\Delta J=0$, forbidden for a diatomic); **anharmonicity** of the real interatomic potential crowds vibrational levels together at high $v$ and permits weak overtone transitions.
 
+(review-12-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on molecular-orbital diagrams for nitrogen and oxygen.
@@ -441,6 +449,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two intermolecular-force statements. “London dispersion acts between all atoms and molecules, while especially strong hydrogen bonding requires hydrogen bonded to nitrogen, oxygen, or fluorine.”
 :::
 
+(review-12-questions)=
 ## Conceptual Questions
 
 1. Contrast valence-bond and molecular-orbital descriptions of where bonding electrons reside.
@@ -455,6 +464,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Why does a diatomic molecule's infrared spectrum contain many rotational lines around each vibrational transition?
 
+(review-12-problems)=
 ## Problems
 
 :::{exercise}

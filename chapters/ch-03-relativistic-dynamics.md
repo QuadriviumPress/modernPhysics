@@ -20,6 +20,12 @@ exports:
     chapter: 3
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-03-summary) · [Check your understanding](#review-03-check) · [Conceptual questions](#review-03-questions) · [Problems](#review-03-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -340,6 +346,7 @@ so $p = 2.458\ \text{MeV}/c$.
 
 Note that a Newtonian calculation of the speed from $K = \tfrac12 mu^2$ would give $u = c\sqrt{2K/mc^2} = c\sqrt{2(2.00\ \text{MeV})/(0.511\ \text{MeV})} \approx 2.8c$ — an unphysical result exceeding $c$, and a sharp reminder that the Newtonian kinetic-energy formula must not be used once $K$ is comparable to or larger than $mc^2$.
 
+(review-03-summary)=
 ## Summary
 
 - Because momentum must be conserved in every inertial frame under the Lorentz transformation, the correct definition is $\vec p = \gamma m\vec u$, not the Newtonian $m\vec u$. This can be derived by analyzing a symmetric elastic collision in two frames related by a boost: requiring conservation of transverse momentum, together with the Lorentz-transformation rule for transverse velocities, forces a moving particle's effective inertia to scale as $\gamma(u)m$.
@@ -353,6 +360,7 @@ Note that a Newtonian calculation of the speed from $K = \tfrac12 mu^2$ would gi
 - Combining the divergence of $p=\gamma m u$ as $u\to c$ with the causality argument of [Chapter 2](#ch-special-relativity) rules out faster-than-light motion for ordinary massive particles and shows why controllable faster-than-light signals would create causal paradoxes.
 - Newtonian expressions for momentum and kinetic energy are the $u \ll c$ (equivalently $K \ll mc^2$) limit of the relativistic expressions and must not be used when this condition fails.
 
+(review-03-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the energy–momentum diagram.
@@ -368,6 +376,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the frame and system property used most directly in a threshold calculation. “In the center-of-momentum frame the total momentum is zero, and the system’s invariant mass determines which final-state rest masses can be created.”
 :::
 
+(review-03-questions)=
 ## Conceptual Questions
 
 1. Why does applying a constant force fail to accelerate a massive particle through the speed of light?
@@ -382,6 +391,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Why must momentum as well as energy be conserved when predicting whether a reaction is possible?
 
+(review-03-problems)=
 ## Problems
 
 :::{exercise}

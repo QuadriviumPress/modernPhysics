@@ -20,6 +20,12 @@ exports:
     chapter: 13
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-13-summary) · [Check your understanding](#review-13-check) · [Conceptual questions](#review-13-questions) · [Problems](#review-13-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -486,6 +492,7 @@ $$
 
 in agreement with the accepted value. Conservation of momentum (the reacting nuclei have small initial momentum compared to the products' final momenta) splits this energy between the two products in inverse proportion to their masses, giving the alpha particle about $3.5\ \text{MeV}$ and the neutron about $14.1\ \text{MeV}$ of kinetic energy — a single D-T event releasing, in one step, roughly four times the energy of the U-238 alpha decay computed above, from a reaction between two of the lightest nuclei that exist rather than one of the heaviest.
 
+(review-13-summary)=
 ## Summary
 
 - A nucleus $^A_ZX$ contains $Z$ protons and $N=A-Z$ neutrons; nuclear radius scales as $R = R_0A^{1/3}$, consistent with a roughly incompressible liquid-drop model of tightly packed nucleons.
@@ -497,6 +504,7 @@ in agreement with the accepted value. Conservation of momentum (the reacting nuc
 - A radioactive **decay chain** links successive unstable nuclides (e.g. $^{238}\text{U}$ through fourteen alpha and beta decays to stable $^{206}\text{Pb}$) until a stable nuclide is reached, reaching **secular equilibrium** when run undisturbed for long enough; the same exponential decay law underlies **radiocarbon dating** of once-living material.
 - **Fusion** proceeds in stars via the multi-step **proton-proton chain** ($4\,{}^1\text{H}\to{}^4\text{He}+2e^++2\nu_e$, net $26.7\ \text{MeV}$) and in terrestrial reactors via the faster **deuterium-tritium reaction** ($17.6\ \text{MeV}$ per event), the latter pursued in magnetic-confinement devices such as tokamaks.
 
+(review-13-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the binding-energy curve.
@@ -512,6 +520,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two processes that move nuclei toward the binding-energy peak. “Energy can be released by fusion of light nuclei and by fission of very heavy nuclei. Both produce more tightly bound products.”
 :::
 
+(review-13-questions)=
 ## Conceptual Questions
 
 1. Why does the short range of the strong force lead to approximately constant nuclear density?
@@ -526,6 +535,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Fusion releases energy, yet positively charged nuclei repel. What physical barrier must a reactor or star overcome?
 
+(review-13-problems)=
 ## Problems
 
 :::{exercise}

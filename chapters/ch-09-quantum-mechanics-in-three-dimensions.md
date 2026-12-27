@@ -20,6 +20,12 @@ exports:
     chapter: 9
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-09-summary) · [Check your understanding](#review-09-check) · [Conceptual questions](#review-09-questions) · [Problems](#review-09-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -288,6 +294,7 @@ It is worth pausing to compare the degeneracy patterns of the three central (or 
 Count the Cartesian states in shells $N=1$ and $N=2$ before revealing their spherical-basis counterparts. Compare the total with $(N+1)(N+2)/2$ and the allowed pairs satisfying $N=2n_r+\ell$. The basis changes while the shell energy and total number of states remain the same.
 ```
 
+(review-09-summary)=
 ## Summary
 
 - The 3D Schrödinger equation, $-\dfrac{\hbar^2}{2m}\nabla^2\psi + V\psi = E\psi$, reduces to three independent 1D equations for a Cartesian-separable potential (e.g., the 3D infinite box), which can produce **degeneracy** — distinct quantum states sharing the same energy — as a signature of underlying symmetry; a box with partial symmetry (e.g., a square cross-section but different height) shows partial degeneracy, while a fully generic box shows none.
@@ -297,6 +304,7 @@ Count the Cartesian states in shells $N=1$ and $N=2$ before revealing their sphe
 - Three quantum numbers, $n_r$, $\ell$, $m_\ell$, characterize a bound state in a central potential; for the Coulomb potential, the radial and angular labels are often reorganized as $n=n_r+\ell+1$, $\ell$, $m_\ell$. States are conventionally labeled $s,p,d,f,\ldots$ for $\ell=0,1,2,3,\ldots$. The magnetic quantum number $m_\ell$ controls how a state's energy shifts in an external magnetic field (the Zeeman effect), which is the origin of its name.
 - The **isotropic 3D harmonic oscillator**, $V(r)=\tfrac12m\omega^2r^2$, is a second exactly solvable central potential, with energies $E_N=(N+\tfrac32)\hbar\omega$ depending only on $N=n_x+n_y+n_z=2n_r+\ell$ and highly degenerate levels — the starting point for the nuclear shell model of [Chapter 13](#ch-nuclear-physics).
 
+(review-09-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats.
@@ -312,6 +320,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the pair of orbital-angular-momentum quantities that can be sharp simultaneously. “A central-potential state may have sharp $L^2$ and Lz. The noncommuting Cartesian components Lx and Ly cannot all be sharp at the same time.”
 :::
 
+(review-09-questions)=
 ## Conceptual Questions
 
 1. Why can a three-dimensional wave function be separated into radial and angular parts for a central potential?
@@ -326,6 +335,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. How would breaking spherical symmetry with an external field affect that degeneracy?
 
+(review-09-problems)=
 ## Problems
 
 :::{exercise}

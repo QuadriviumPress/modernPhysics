@@ -20,6 +20,12 @@ exports:
     chapter: 7
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-07-summary) · [Check your understanding](#review-07-check) · [Conceptual questions](#review-07-questions) · [Problems](#review-07-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -359,6 +365,7 @@ $$
 
 Since this is small enough that the electron remains nonrelativistic, its kinetic energy is $K \sim (\Delta p)^2/2m_e \approx (1.0\times10^{-24}\ \text{kg}\cdot\text{m/s})^2/[2(9.11\times10^{-31}\ \text{kg})] \approx 5.5\times10^{-19}\ \text{J} \approx 3.4\ \text{eV}$ — the right order of magnitude for atomic binding and ionization energies (a few to a few tens of eV), even though the precise numerical value requires the full machinery of Chapters [9](#ch-quantum-mechanics-in-three-dimensions)–[10](#ch-the-hydrogen-atom). This is a recurring pattern in quantum mechanics: the uncertainty principle alone, applied as an order-of-magnitude estimate, correctly anticipates the characteristic energy scale of a confined system, well before an exact calculation is carried out.
 
+(review-07-summary)=
 ## Summary
 
 - The **de Broglie hypothesis** assigns every particle of momentum $p$ a wavelength $\lambda = h/p$, extending the photon relation of [Chapter 6](#ch-particle-properties-of-waves) to all matter, and for an electron accelerated through voltage $V$ gives $\lambda \approx 1.226\ \text{nm}/\sqrt{V[\text{volts}]}$.
@@ -368,6 +375,7 @@ Since this is small enough that the electron remains nonrelativistic, its kineti
 - A localized particle is represented by a **wave packet**, a superposition of waves over a range of wave numbers $\Delta k$; its envelope moves at the **group velocity** $v_g = d\omega/dk$, which equals the particle's classical velocity, distinct from the **phase velocity** $v_p = \omega/k$ of the individual wave crests.
 - The **Heisenberg uncertainty principle**, $\Delta x\,\Delta p_x \geq \hbar/2$ (and analogously $\Delta E\,\Delta t \geq \hbar/2$), is a fundamental limit on the simultaneous precision of conjugate quantities, rooted in the wave nature of matter, not a limitation of measuring instruments, and correctly predicts the order of magnitude of confinement energies from nuclear to atomic scales.
 
+(review-07-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on a wave-packet envelope.
@@ -383,6 +391,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two experimental signatures of matter waves. “Electrons produce crystal diffraction peaks and individual particles build up a two-path interference pattern. A localized detector click is the particle-like part of the same experiment.”
 :::
 
+(review-07-questions)=
 ## Conceptual Questions
 
 1. Why is electron diffraction evidence for a wave property rather than merely complicated particle scattering?
@@ -397,6 +406,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Why does a short-lived state have an intrinsic energy width even with a perfect spectrometer?
 
+(review-07-problems)=
 ## Problems
 
 :::{exercise}

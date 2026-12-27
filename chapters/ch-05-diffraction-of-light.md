@@ -20,6 +20,12 @@ exports:
     chapter: 5
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-05-summary) · [Check your understanding](#review-05-check) · [Conceptual questions](#review-05-questions) · [Problems](#review-05-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -619,6 +625,7 @@ The width of the slit has canceled out. Squeeze the slit to pin down the photon'
 
 This is the **Heisenberg uncertainty principle**, arrived at from nothing but classical wave optics and one quantum fact ($p = h/\lambda$). [Chapter 7](#ch-wave-properties-of-particles) derives it properly, shows that it applies to electrons and every other particle, and works out its consequences. But it is worth seeing now, in this chapter, that its origin lies in the ordinary mathematics of diffraction — that the strangest feature of quantum mechanics is, at bottom, the same phenomenon that spreads light behind a narrow slit.
 
+(review-05-summary)=
 ## Summary
 
 - Diffraction and interference are the same physics — coherent waves added as fields. The words distinguish a continuum of sources (an integral) from a discrete set (a sum), and nothing more.
@@ -633,6 +640,7 @@ This is the **Heisenberg uncertainty principle**, arrived at from nothing but cl
 - A **hologram** records the interference between an object beam and a reference beam, capturing phase as well as amplitude; illuminating it with the reference beam diffracts a reconstruction of the original wavefront.
 - Applying $\Delta y \approx a$ and $\Delta p_y \approx h/a$ to a single slit gives $\Delta y\,\Delta p_y \approx h$: the **uncertainty principle**, already visible in classical diffraction.
 
+(review-05-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on a single-slit diffraction pattern.
@@ -648,6 +656,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two changes that improve diffraction-limited resolution. “A grating resolves closer wavelengths by using more illuminated lines. A circular instrument resolves closer angular sources by using a larger aperture diameter. Narrowing an ordinary slit broadens its pattern.”
 :::
 
+(review-05-questions)=
 ## Conceptual Questions
 
 1. State, in one sentence each, the physical difference between the conditions $d\sin\theta = m\lambda$ for a double slit and $a\sin\theta = m\lambda$ for a single slit. Why do two nearly identical formulas describe opposite things?
@@ -666,6 +675,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 8. A camera lens is stopped down from $f/2$ to $f/16$, reducing the aperture diameter by a factor of $8$. Aberrations improve when a lens is stopped down, but diffraction gets worse. Explain the trade-off, and state which effect dominates at very small apertures.
 
+(review-05-problems)=
 ## Problems
 
 :::{exercise}

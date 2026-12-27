@@ -20,6 +20,12 @@ exports:
     chapter: 4
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-04-summary) · [Check your understanding](#review-04-check) · [Conceptual questions](#review-04-questions) · [Problems](#review-04-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -794,6 +800,7 @@ A Mach–Zehnder interferometer tests the same superposition principle in a two-
 
 For now, the wave description stands on its own, and the next chapter completes it.
 
+(review-04-summary)=
 ## Summary
 
 - **Light is an electromagnetic wave.** Detectors measure the time-averaged intensity, $I \propto E_0^2$, so *amplitudes* superpose and the intensity is the square of the sum — never the sum of the intensities. In a medium of index $n$, the wavelength shrinks to $\lambda/n$, and what governs interference is the **optical path length** $nd$.
@@ -807,6 +814,7 @@ For now, the wave description stands on its own, and the next chapter completes 
 - **Thin films** interfere via the extra optical path $2n_{\text{film}}t$ plus any $\pi$ shift from reflection at a boundary where the index increases. Count the shifts first: one flip gives constructive reflection at $2n_{\text{film}}t = (m+\frac12)\lambda$; zero or two flips reverse the conditions. This explains soap-film colors, the black film, quarter-wave antireflection coatings, wedge fringes, and Newton's rings ($r_m = \sqrt{m\lambda R}$).
 - **The Michelson interferometer** converts a mirror displacement $\delta$ into a fringe count $\Delta N = 2\delta/\lambda$, giving nanometer sensitivity. It produced the null result of [Chapter 1](#ch-need-for-relativity), and, scaled to kilometers, the first detection of gravitational waves.
 
+(review-04-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on a double-slit intensity pattern.
@@ -822,6 +830,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two statements that explain coherence and energy conservation in interference. “A stable pattern requires a phase difference that remains predictable during observation. Interference redistributes energy between bright and dark regions; it does not create energy.”
 :::
 
+(review-04-questions)=
 ## Conceptual Questions
 
 1. Two flashlights are aimed at the same spot on a wall. Explain, in terms of coherence time, why no interference fringes appear, even though two light waves are certainly overlapping there.
@@ -840,6 +849,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 8. Explain why a Michelson interferometer with arms differing by several centimeters shows fringes with a laser but not with a sodium lamp, even though the sodium lamp is far from white.
 
+(review-04-problems)=
 ## Problems
 
 :::{exercise}

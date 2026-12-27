@@ -20,6 +20,12 @@ exports:
     chapter: 2
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-02-summary) · [Check your understanding](#review-02-check) · [Conceptual questions](#review-02-questions) · [Problems](#review-02-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -418,6 +424,7 @@ One wire and one test charge, seen from any frame between the lab and the charge
 A frame-by-frame animated version of the length-contraction argument above, with the current-carrying wire drawn explicitly in both frames.
 ```
 
+(review-02-summary)=
 ## Summary
 
 - Because both postulates must hold simultaneously, two events simultaneous in one inertial frame are, in general, not simultaneous in another: **simultaneity is relative**. Simultaneity within a single frame can be defined operationally by radar synchronization: bounce a light signal off a distant clock and assign it the round-trip midpoint time.
@@ -432,6 +439,7 @@ A frame-by-frame animated version of the length-contraction argument above, with
 - Spacetime diagrams represent these effects graphically: a moving observer's axes of space and time are both tilted, by an equal angle, relative to a "stationary" observer's axes, and the light cone through any event marks the boundary of what that event can causally affect or be affected by.
 - **Magnetism can be understood as a relativistic effect**: length contraction, applied unequally to the two oppositely-moving charge species in a current-carrying wire as seen from different frames, converts what looks like a purely magnetic force in one frame into a purely electric force (from a net charge density) in another.
 
+(review-02-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens by reading a spacetime diagram.
@@ -447,6 +455,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two features that every inertial observer agrees on. “Observers agree on the spacetime interval and on an event pair’s classification as timelike, spacelike, or lightlike; they need not agree on the separate distance, elapsed time, or simultaneity.”
 :::
 
+(review-02-questions)=
 ## Conceptual Questions
 
 1. Two clocks are synchronized in one frame. Why need observers moving relative to that frame not agree that they are synchronized?
@@ -461,6 +470,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Explain why the twin scenario is not symmetric once one twin turns around.
 
+(review-02-problems)=
 ## Problems
 
 :::{exercise}

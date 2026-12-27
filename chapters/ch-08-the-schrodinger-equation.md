@@ -20,6 +20,12 @@ exports:
     chapter: 8
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-08-summary) · [Check your understanding](#review-08-check) · [Conceptual questions](#review-08-questions) · [Problems](#review-08-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -375,6 +381,7 @@ The same principle explains why quantum effects are unobservable for everyday ma
 [](#ch-quantum-mechanics-in-three-dimensions) extends exactly this program — solve the time-independent Schrödinger equation subject to boundary conditions, and let quantization emerge from requiring a normalizable solution — to three dimensions, where the same separation-of-variables strategy used here for stationary states produces the quantum numbers that organize the hydrogen atom of [Chapter 10](#ch-the-hydrogen-atom).
 ::::
 
+(review-08-summary)=
 ## Summary
 
 - The wave function $\Psi(x,t)$ evolves according to the **time-dependent Schrödinger equation**; $|\Psi(x,t)|^2$ gives the probability density for finding the particle, per the Born interpretation, and $\Psi$ must be normalized, single-valued, finite, and continuous. **Expectation values** of position and momentum are computed by sandwiching the position operator ($x$) or momentum operator ($-i\hbar\,\partial/\partial x$) between $\Psi^*$ and $\Psi$ and integrating; **Ehrenfest's theorem** shows these expectation values obey Newton's second law, recovering classical mechanics as the average behavior of a narrow wave packet.
@@ -385,6 +392,7 @@ The same principle explains why quantum effects are unobservable for everyday ma
 - The **quantum harmonic oscillator** has evenly spaced levels $E_n = (n+\tfrac12)\hbar\omega$, a selection rule $\Delta n = \pm1$ for radiative transitions, and a nonzero **zero-point energy** $E_0 = \tfrac12\hbar\omega$; it is the generic small-oscillation approximation to any smooth potential near a stable minimum.
 - Bohr's **correspondence principle** — quantum predictions merge into classical ones at large quantum numbers — is a recurring consistency check across all three model systems.
 
+(review-08-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the standing-wave modes of an infinite well.
@@ -400,6 +408,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two statements that make tunneling possible. “A finite barrier permits an evanescent wave inside the classically forbidden region and the wave function can retain nonzero amplitude on the far side. The particle does not need energy greater than the barrier.”
 :::
 
+(review-08-questions)=
 ## Conceptual Questions
 
 1. Why is a wave function allowed to be complex even though every measured probability is real?
@@ -414,6 +423,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Compare the level spacing of the infinite well and harmonic oscillator. What does each reveal about its potential?
 
+(review-08-problems)=
 ## Problems
 
 :::{exercise}

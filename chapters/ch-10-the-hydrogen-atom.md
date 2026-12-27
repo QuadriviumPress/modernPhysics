@@ -20,6 +20,12 @@ exports:
     chapter: 10
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-10-summary) · [Check your understanding](#review-10-check) · [Conceptual questions](#review-10-questions) · [Problems](#review-10-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -404,6 +410,7 @@ and the magnetic quantum number must obey $\Delta m_\ell=0,\pm1$; the electron's
 When checking whether a transition is allowed, check $\Delta\ell$ first and don't spend time on $\Delta n$ — the principal selection rule places no restriction on $n$. Then check $\Delta m_\ell$ if the magnetic sublevels are specified. A quick way to keep this straight while scanning a level diagram grouped by orbital letter: an allowed electric-dipole transition always moves exactly one letter over ($s\leftrightarrow p$, $p\leftrightarrow d$, etc.), never staying within the same letter and never skipping one, regardless of how far it jumps between $n$ values.
 :::
 
+(review-10-summary)=
 ## Summary
 
 - The radial Schrödinger equation for hydrogen's $1/r$ Coulomb potential reproduces the Bohr energy levels $E_n = -13.6\ \text{eV}/n^2$, but from normalizability of $R(r)$ rather than a postulated orbit, and with the ground state having zero orbital angular momentum, unlike Bohr's model. Normalizability forces the radial series to terminate into a finite polynomial, which fixes $n$ to a positive integer and, via $n=n_r+\ell+1$ ($n_r\ge0$ the radial node count), caps $\ell$ at $n-1$.
@@ -417,6 +424,7 @@ When checking whether a transition is allowed, check $\Delta\ell$ first and don'
 - Orbital and spin angular momentum each produce a magnetic moment, in units of the Bohr magneton $\mu_B$; the spin moment carries an extra $g$-factor $\approx 2$. In an external field, the (normal) **Zeeman effect** shifts sublevels by $\Delta E \approx (m_\ell+2m_s)\mu_BB$; even with no external field, **spin–orbit coupling** produces **fine-structure** splitting of order $\alpha^2|E_n|$, where $\alpha\approx1/137$ is the fine-structure constant.
 - Single-photon electric-dipole transitions obey $\Delta\ell = \pm1$, $\Delta m_\ell=0,\pm1$, and $\Delta m_s=0$, explaining the observed pattern of hydrogen spectral lines.
 
+(review-10-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the hydrogen energy-level diagram.
@@ -432,6 +440,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two results revealed by the Stern–Gerlach experiment. “The beam separates into two discrete deflections, revealing an intrinsic spin-one-half degree of freedom. It does not produce a continuous range of orientations.”
 :::
 
+(review-10-questions)=
 ## Conceptual Questions
 
 1. Why does a hydrogen atom have discrete bound energies but a continuum above ionization?
@@ -446,6 +455,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. A transition can conserve energy but still be forbidden by a selection rule. Explain what “forbidden” means experimentally.
 
+(review-10-problems)=
 ## Problems
 
 :::{exercise}

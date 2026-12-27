@@ -20,6 +20,12 @@ exports:
     chapter: 6
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-06-summary) · [Check your understanding](#review-06-check) · [Conceptual questions](#review-06-questions) · [Problems](#review-06-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -374,6 +380,7 @@ Four seemingly unrelated phenomena — blackbody radiation, the photoelectric ef
 A closing look at just how far Einstein's photon hypothesis — introduced in this chapter for the photoelectric effect — ends up reaching.
 ```
 
+(review-06-summary)=
 ## Summary
 
 - The blackbody spectrum cannot be explained by the classical **Rayleigh–Jeans law**, $u(\lambda,T) = 8\pi k_BT/\lambda^4$, which diverges at short wavelength (the ultraviolet catastrophe); Planck's hypothesis that oscillator energy is quantized in units of $hf$ yields a radiation law matching observation at all wavelengths and reduces to the Rayleigh–Jeans law at long wavelength.
@@ -383,6 +390,7 @@ A closing look at just how far Einstein's photon hypothesis — introduced in th
 - Compton scattering — the angle-dependent wavelength shift of X-rays scattered from free electrons, $\lambda' - \lambda = (h/m_ec)(1-\cos\theta)$, derivable directly from conservation of relativistic energy and momentum — shows that photons carry momentum $p = h/\lambda$ and interact with electrons as particles in an elastic collision.
 - Pair production ($\gamma \to e^- + e^+$, requiring $hf \ge 2m_ec^2$ and a nearby massive body to conserve momentum) and pair annihilation ($e^-+e^+ \to 2\gamma$) further confirm that photons are quanta of energy and momentum interconvertible with massive particles.
 
+(review-06-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats.
@@ -398,6 +406,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two observations that support the photon model. “The photoelectric effect has a sharp threshold frequency, and Compton scattering shows an angle-dependent wavelength shift. Classical intensity alone does not explain either result.”
 :::
 
+(review-06-questions)=
 ## Conceptual Questions
 
 1. Why did the ultraviolet catastrophe show that classical equipartition could not describe blackbody radiation?
@@ -412,6 +421,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. In what sense do the photoelectric and Compton effects reveal different particle-like properties of light?
 
+(review-06-problems)=
 ## Problems
 
 :::{exercise}

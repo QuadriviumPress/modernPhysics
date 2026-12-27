@@ -20,6 +20,12 @@ exports:
     chapter: 14
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-14-summary) · [Check your understanding](#review-14-check) · [Conceptual questions](#review-14-questions) · [Problems](#review-14-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -393,6 +399,7 @@ These are not signs of failure so much as an honest map of where the frontier cu
 
 If you want the shortest reading of this chapter's ending, it is this: the Standard Model is extraordinarily precise, but it still does not explain dark matter, the matter-antimatter asymmetry, neutrino masses, or how gravity joins the quantum forces.
 
+(review-14-summary)=
 ## Summary
 
 - Particles are classified by spin as **fermions** (half-integer spin, obey the exclusion principle; matter is built from these) or **bosons** (integer spin, no exclusion restriction; forces are mediated by these).
@@ -407,6 +414,7 @@ If you want the shortest reading of this chapter's ending, it is this: the Stand
 - Gravity is negligible for individual particles: the ratio of the gravitational to the electromagnetic force between two protons is only $\sim 10^{-36}$, because mass (unlike charge) is always attractive and accumulates without limit, while ordinary bulk matter is nearly charge-neutral.
 - The Standard Model remains incomplete: **dark matter**, the **matter–antimatter asymmetry**, nonzero **neutrino mass**, and the search for a **unified** theory including gravity are among the major open questions at the current frontier of particle physics.
 
+(review-14-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the Standard Model chart.
@@ -422,6 +430,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two quantities that must balance in every allowed particle reaction. “Every reaction must conserve electric charge and baryon number. Lepton number is also conserved to excellent approximation in Standard Model reactions.”
 :::
 
+(review-14-questions)=
 ## Conceptual Questions
 
 1. Distinguish elementary particles from composite hadrons using quarks and leptons as examples.
@@ -436,6 +445,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. What role does the Higgs field play in the Standard Model, and what kinds of mass does it not by itself explain?
 
+(review-14-problems)=
 ## Problems
 
 :::{exercise}

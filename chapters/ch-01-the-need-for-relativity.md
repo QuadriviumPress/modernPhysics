@@ -20,6 +20,12 @@ exports:
     chapter: 1
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-01-summary) · [Check your understanding](#review-01-check) · [Conceptual questions](#review-01-questions) · [Problems](#review-01-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -312,6 +318,7 @@ Einstein was not working in a vacuum: Lorentz had already written down transform
 
 It is worth appreciating just how much this single change in starting point accomplishes. The Michelson–Morley null result, stellar aberration, binary-star observations, and the Fizeau drag coefficient were separate empirical constraints that simple ether and emission models struggled to accommodate together. Relativistic kinematics provides a common framework for all four, without assigning light to a material medium or introducing a separate ether parameter for each result.
 
+(review-01-summary)=
 ## Summary
 
 - The principle of relativity — that no mechanical experiment inside a closed laboratory can detect uniform motion — already applied to Newtonian mechanics before 1905 (Galileo's ship). What was not settled was whether it extended to optics and electromagnetism, where Maxwell's equations single out a specific speed $c$ naturally interpreted as a speed relative to a medium, the luminiferous ether.
@@ -322,6 +329,7 @@ It is worth appreciating just how much this single change in starting point acco
 - Proposed rescues of the ether hypothesis faced additional constraints: stellar aberration conflicts with simple complete-drag models, binary-star observations weigh against simple emission theories, and length contraction introduced solely to hide the Michelson–Morley effect was an incomplete patch. More elaborate models could evade individual objections, but only at the cost of additional assumptions.
 - Einstein's 1905 postulates take the null result at face value: the laws of physics (postulate 1) and the speed of light in particular (postulate 2) are the same in every inertial frame. Together these are incompatible with the Galilean transformation and require a new kinematics, developed in [Chapter 2](#ch-special-relativity), which reproduces all of the results above — Michelson–Morley, aberration, binary-star timing, and the Fizeau coefficient — without any adjustable ether parameters.
 
+(review-01-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens with the Michelson–Morley apparatus.
@@ -337,6 +345,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two statements that form Einstein’s postulates. “The laws of physics have the same form in every inertial frame, and the vacuum speed of light is the same for every inertial observer. An ether wind and absolute uniform motion are therefore not observable.”
 :::
 
+(review-01-questions)=
 ## Conceptual Questions
 
 1. A sealed laboratory moves uniformly through space. Explain why no internal mechanical experiment can determine the laboratory's absolute speed.
@@ -349,6 +358,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 5. Which assumption must fail if both Galilean velocity addition and invariant light speed cannot hold at once?
 
+(review-01-problems)=
 ## Problems
 
 :::{exercise}

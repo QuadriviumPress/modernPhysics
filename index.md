@@ -14,6 +14,12 @@ differ.
 
 +++ { "tags": ["no-pdf"] }
 
+## Start reading
+
+Begin with [The Need for Relativity](chapters/ch-01-the-need-for-relativity.md).
+Use Check Your Understanding for a first pass, then explain the conceptual
+questions in words before tackling the problems.
+
 ## Contents
 
 :::{toc}

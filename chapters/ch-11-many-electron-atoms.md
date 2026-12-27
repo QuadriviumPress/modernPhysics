@@ -20,6 +20,12 @@ exports:
     chapter: 11
 ---
 
++++ { "tags": ["no-pdf"] }
+
+[Summary](#review-11-summary) · [Check your understanding](#review-11-check) · [Conceptual questions](#review-11-questions) · [Problems](#review-11-problems)
+
++++
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 
@@ -332,6 +338,7 @@ The properties that make a laser beam distinctive — a single, precisely define
 The passive optical cavity can be studied separately from the gain medium. Predict how increasing mirror reflectance changes the transmission peaks, then scan the cavity spacing through resonance. This model supplies no pump or population inversion: use the Lasers simulation above for gain and lasing threshold, and this one for the cavity that selects resonant frequencies.
 ```
 
+(review-11-summary)=
 ## Summary
 
 - The **Pauli exclusion principle** forbids two electrons from sharing the same full set of quantum numbers $(n,\ell,m_\ell,m_s)$, limiting each orbital to two electrons (opposite spin) and is essential to explaining atomic structure.
@@ -341,6 +348,7 @@ The passive optical cavity can be studied separately from the gain medium. Predi
 - **Characteristic X-rays** arise from inner-shell vacancies, labeled by shell letter ($K$: $n=1$, $L$: $n=2$, $M$: $n=3$, $\ldots$); **Moseley's law**, $\sqrt f = a(Z-b)$ — a straight line when $\sqrt{f}$ is plotted against $Z$ — let X-ray spectra be used to determine atomic number directly, correctly ordering the periodic table by $Z$ and revealing the undiscovered elements $Z=43$, $61$, and $75$.
 - **Lasers** exploit stimulated emission and a **population inversion**, sustained via a **metastable state**, to produce coherent light; three-level (ruby) and four-level (helium–neon) schemes differ in how hard the lower laser level is to keep empty. Lasers underlie fiber-optic communication, laser cooling, and a range of medical applications.
 
+(review-11-check)=
 ## Check Your Understanding
 
 Five short, auto-graded questions cycle within one compact activity. The set mixes multiple choice, true/false, drag-the-words, fill-in-the-blank, and mark-the-words formats, and opens on the periodic ionization-energy trend.
@@ -356,6 +364,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 5. **Mark the words.** Mark the two general trends across a period. “Across a period, first ionization energy generally increases while atomic radius generally decreases, as effective nuclear charge grows.”
 :::
 
+(review-11-questions)=
 ## Conceptual Questions
 
 1. How does the exclusion principle generate shell structure without introducing a new force between electrons?
@@ -370,6 +379,7 @@ Five short, auto-graded questions cycle within one compact activity. The set mix
 
 6. Distinguish spontaneous emission, stimulated emission, and absorption.
 
+(review-11-problems)=
 ## Problems
 
 :::{exercise}

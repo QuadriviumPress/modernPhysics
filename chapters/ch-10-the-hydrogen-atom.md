@@ -261,7 +261,7 @@ $$
 
 Find (a) the wavelength of $\text{H}_\alpha$, the first (longest-wavelength) line of the Balmer series ($n_i=3\to n_f=2$), and (b) the Balmer series limit.
 
-For both parts the final level is fixed at $n_f=2$. The first line has the smallest possible energy drop, from the next level up. At the other extreme $1/n_i^2$ tends to zero, so the largest possible photon energy approaches $13.6/4=3.40\ \text{eV}$. The wavelength must decrease as we approach that limit.
+For both parts the final level is fixed at $n_f=2$. The first line has the smallest possible energy drop, from the next level up. At the other extreme $1/n_i^2$ tends to zero, so the largest possible photon energy approaches $(13.6\ \text{eV})/4=3.40\ \text{eV}$. The wavelength must decrease as we approach that limit.
 
 **(a)**
 
@@ -686,7 +686,7 @@ A different Stern–Gerlach apparatus uses a field gradient $\partial B_z/\parti
 :label: sol:the-hydrogen-atom:8
 :class: dropdown
 
-The force magnitude is $F=\mu_B(\partial B_z/\partial z)=(9.274\times10^{-24})(15)=1.39\times10^{-22}\ \text{N}$, so $a=F/m=777\ \text{m/s}^2$.  The magnet time is $t_1=L/v=3.33\times10^{-4}\ \text{s}$ and the drift time is $t_2=D/v=6.67\times10^{-4}\ \text{s}$.  One component deflects by
+The force magnitude is $F=\mu_B(\partial B_z/\partial z)=(9.274\times10^{-24}\ \text{J/T})(15\ \text{T/m})=1.39\times10^{-22}\ \text{N}$, so $a=F/m=777\ \text{m/s}^2$.  The magnet time is $t_1=L/v=3.33\times10^{-4}\ \text{s}$ and the drift time is $t_2=D/v=6.67\times10^{-4}\ \text{s}$.  One component deflects by
 
 $$z=\tfrac12at_1^2+(at_1)t_2=2.16\times10^{-4}\ \text{m}=0.216\ \text{mm}.$$
 
@@ -742,7 +742,7 @@ Estimate the order-of-magnitude fine-structure splitting of hydrogen's $n=3$ lev
 :label: sol:the-hydrogen-atom:10
 :class: dropdown
 
-For $n=3$, $|E_3|=13.6/9=1.51\ \text{eV}$ and $\alpha^2=(1/137)^2=5.33\times10^{-5}$.  Thus
+For $n=3$, $|E_3|=(13.6\ \text{eV})/9=1.51\ \text{eV}$ and $\alpha^2=(1/137)^2=5.33\times10^{-5}$.  Thus
 
 $$\Delta E_\mathrm{fine}\sim\alpha^2|E_3|=(5.33\times10^{-5})(1.51\ \text{eV})=8.1\times10^{-5}\ \text{eV}.$$
 

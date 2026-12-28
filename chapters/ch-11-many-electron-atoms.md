@@ -633,9 +633,9 @@ Copper's $K_\alpha$ frequency is $f_{\text{Cu}} = 1.94\times10^{18}\ \text{Hz}$ 
 
 For molybdenum, $f_\mathrm{Mo}=E/h=(17.478\times10^3\ \text{eV})/(4.1357\times10^{-15}\ \text{eV s})=4.226\times10^{18}\ \text{Hz}$.  Subtracting $\sqrt{f}=a(Z-b)$ for Cu and Mo gives
 
-$$a=\frac{\sqrt{4.226\times10^{18}}-\sqrt{1.94\times10^{18}}}{42-29}=5.10\times10^7\ \sqrt{\text{Hz}},$$
+$$a=\frac{\sqrt{4.226\times10^{18}\ \text{Hz}}-\sqrt{1.94\times10^{18}\ \text{Hz}}}{42-29}=5.10\times10^7\ \sqrt{\text{Hz}},$$
 
-$$b=29-\frac{\sqrt{1.94\times10^{18}}}{a}=1.68.$$
+$$b=29-\frac{\sqrt{1.94\times10^{18}\ \text{Hz}}}{a}=1.68.$$
 
 For silver, $\sqrt f=a(47-b)=2.31\times10^9\ \sqrt{\text{Hz}}$, so $f=5.34\times10^{18}\ \text{Hz}$ and $E=hf=22.1\ \text{keV}$, the point extrapolated in {numref}`Figure %s <fig:ch11:sol-moseley-plot>`.  Therefore, $b\approx1.68$ is of order unity and the fitted law predicts a $22.1\ \text{keV}$ silver $K_\alpha$ photon.
 :::

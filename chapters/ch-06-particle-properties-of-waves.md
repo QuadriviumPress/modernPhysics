@@ -385,7 +385,7 @@ $$
 
 so the scattered wavelength is $\lambda' = 101.2\ \text{pm}$. In photon-energy terms, the incident photon carries $E = hc/\lambda = (1240\ \text{eV}\cdot\text{nm})/(0.100\ \text{nm}) = 12.40\ \text{keV}$, while the scattered photon carries $E' = hc/\lambda' = (1240\ \text{eV}\cdot\text{nm})/(0.1012\ \text{nm}) = 12.25\ \text{keV}$. The energy transferred to the recoiling electron is therefore $\Delta E = E - E' \approx 0.15\ \text{keV} = 150\ \text{eV}$ — a small but entirely measurable fraction of the incident photon's energy, exactly the kind of energy loss Compton measured to confirm the formula.
 
-Check the size of the energy loss without subtracting two nearly equal energies. From $E'/E=\lambda/\lambda'$ we get $(E-E')/E=\Delta\lambda/\lambda'$. The fraction is $1.21/101.21\simeq0.012$, so the electron receives about $1.2\%$ of $12.40\ \text{keV}$.
+Check the size of the energy loss without subtracting two nearly equal energies. From $E'/E=\lambda/\lambda'$ we get $(E-E')/E=\Delta\lambda/\lambda'$. The fraction is $\frac{1.21\ \text{pm}}{101.21\ \text{pm}}\simeq0.012$, so the electron receives about $1.2\%$ of $12.40\ \text{keV}$.
 
 ```{figure} ../images/ch06-worked-compton.svg
 :label: fig:ch06:worked-compton
@@ -442,9 +442,9 @@ $$
 K_{e^-} + K_{e^+} \approx E_\gamma - 2m_ec^2 = 3.00\ \text{MeV} - 1.022\ \text{MeV} = 1.978\ \text{MeV}.
 $$
 
-If the pair shares the energy equally, each particle has **total** energy $3.00/2=1.50\ \text{MeV}$. Subtracting its own $0.511\ \text{MeV}$ rest energy gives $0.989\ \text{MeV}$ of kinetic energy. We get the same result by halving the available $1.978\ \text{MeV}$ because the two rest masses are equal.
+If the pair shares the energy equally, each particle has **total** energy $(3.00\ \text{MeV})/2=1.50\ \text{MeV}$. Subtracting its own $0.511\ \text{MeV}$ rest energy gives $0.989\ \text{MeV}$ of kinetic energy. We get the same result by halving the available $1.978\ \text{MeV}$ because the two rest masses are equal.
 
-Only the sum of the kinetic energies is fixed in this approximation. For example, if the electron takes $1.200\ \text{MeV}$ of kinetic energy, the positron gets $1.978-1.200=0.778\ \text{MeV}$. The nucleus can carry recoil momentum even when its kinetic energy is negligible.
+Only the sum of the kinetic energies is fixed in this approximation. For example, if the electron takes $1.200\ \text{MeV}$ of kinetic energy, the positron gets $1.978\ \text{MeV}-1.200\ \text{MeV}=0.778\ \text{MeV}$. The nucleus can carry recoil momentum even when its kinetic energy is negligible.
 
 ```{figure} ../images/ch06-worked-pair.svg
 :label: fig:ch06:worked-pair
@@ -578,9 +578,9 @@ A red giant star has surface temperature $3200\ \text{K}$ and radius $500\,R_\od
 
 The radius is $R=500(6.96\times10^8\ \text{m})=3.48\times10^{11}\ \text{m}$.  Thus
 
-$$P=4\pi R^2\sigma T^4=4\pi(3.48\times10^{11}\ \text{m})^2(5.670\times10^{-8})(3200\ \text{K})^4=9.05\times10^{30}\ \text{W}.$$
+$$P=4\pi R^2\sigma T^4=4\pi(3.48\times10^{11}\ \text{m})^2(5.670\times10^{-8}\ \text{W}\,\text{m}^{-2}\,\text{K}^{-4})(3200\ \text{K})^4=9.05\times10^{30}\ \text{W}.$$
 
-The ratio is $9.05\times10^{30}/(3.83\times10^{26})=2.36\times10^4$.  Therefore, the red giant radiates about $9.1\times10^{30}\ \text{W}$, or $2.4\times10^4$ times the Sun's luminosity.
+The ratio is $\frac{9.05\times10^{30}\ \text{W}}{3.83\times10^{26}\ \text{W}}=2.36\times10^4$.  Therefore, the red giant radiates about $9.1\times10^{30}\ \text{W}$, or $2.4\times10^4$ times the Sun's luminosity.
 :::
 
 :::{exercise}
@@ -599,7 +599,7 @@ Using $hc=1240\ \text{eV nm}$,
 
 $$E_\gamma=\frac{1240\ \text{eV nm}}{400\ \text{nm}}=3.10\ \text{eV},\qquad K_{\max}=3.10\ \text{eV}-2.28\ \text{eV}=0.82\ \text{eV}.$$
 
-Since $eV_0=K_{\max}$, $V_0=0.82\ \text{V}$.  At threshold, $\phi=hc/\lambda_0$, so $\lambda_0=1240/2.28=544\ \text{nm}$.  Therefore, the photon energy is $3.10\ \text{eV}$, the largest electron kinetic energy is $0.82\ \text{eV}$, the stopping potential is $0.82\ \text{V}$, and the threshold wavelength is $544\ \text{nm}$.
+Since $eV_0=K_{\max}$, $V_0=0.82\ \text{V}$.  At threshold, $\phi=hc/\lambda_0$, so $\lambda_0=\frac{1240\ \text{eV nm}}{2.28\ \text{eV}}=544\ \text{nm}$.  Therefore, the photon energy is $3.10\ \text{eV}$, the largest electron kinetic energy is $0.82\ \text{eV}$, the stopping potential is $0.82\ \text{V}$, and the threshold wavelength is $544\ \text{nm}$.
 :::
 
 :::{exercise}
@@ -616,9 +616,9 @@ A photoelectric-effect experiment on a certain metal gives a stopping potential 
 
 The frequencies are $f_1=c/(450\ \text{nm})=6.67\times10^{14}\ \text{Hz}$ and $f_2=c/(360\ \text{nm})=8.33\times10^{14}\ \text{Hz}$.  Subtracting $eV_0=hf-\phi$ for the two data points gives
 
-$$h=\frac{e(1.28-0.65)\ \text{V}}{f_2-f_1}=3.78\times10^{-15}\ \text{eV s}=6.06\times10^{-34}\ \text{J s}.$$
+$$h=\frac{e(1.28\ \text{V}-0.65\ \text{V})}{f_2-f_1}=3.78\times10^{-15}\ \text{eV s}=6.06\times10^{-34}\ \text{J s}.$$
 
-Then $\phi=hf_1-eV_1=(3.78\times10^{-15})(6.67\times10^{14})-0.65=1.87\ \text{eV}$.
+Then $\phi=hf_1-eV_1=(3.78\times10^{-15}\ \text{eV s})(6.67\times10^{14}\ \text{Hz})-0.65\ \text{eV}=1.87\ \text{eV}$.
 
 ```{figure} ../images/ch06-sol-photoelectric-fit.svg
 :label: fig:ch06:sol-photoelectric-fit
@@ -642,7 +642,7 @@ A photocell with a platinum surface (work function $\phi = 6.35\ \text{eV}$) is 
 :label: sol:particle-properties-of-waves:6
 :class: dropdown
 
-The incident photon energy is $E=1240/150=8.27\ \text{eV}$, which exceeds $\phi=6.35\ \text{eV}$.  Thus $K_{\max}=8.27-6.35=1.92\ \text{eV}$.  The threshold wavelength is
+The incident photon energy is $E=\frac{1240\ \text{eV nm}}{150\ \text{nm}}=8.27\ \text{eV}$, which exceeds $\phi=6.35\ \text{eV}$.  Thus $K_{\max}=8.27\ \text{eV}-6.35\ \text{eV}=1.92\ \text{eV}$.  The threshold wavelength is
 
 $$\lambda_0=\frac{1240\ \text{eV nm}}{6.35\ \text{eV}}=195\ \text{nm}.$$
 
@@ -701,7 +701,7 @@ $$\lambda'=0.0711\ \text{nm}+0.002426\ \text{nm}=0.073526\ \text{nm},$$
 
 $$E'=\frac{1240\ \text{eV nm}}{0.073526\ \text{nm}}=16.86\ \text{keV}.$$
 
-The incident energy is $1240/0.0711=17.44\ \text{keV}$, so the electron receives $17.44-16.86=0.58\ \text{keV}$.
+The incident energy is $\frac{1240\ \text{eV nm}}{0.0711\ \text{nm}}=17.44\ \text{keV}$, so the electron receives $17.44\ \text{keV}-16.86\ \text{keV}=0.58\ \text{keV}$.
 
 ```{figure} ../images/ch06-sol-compton-angle.svg
 :label: fig:ch06:sol-compton-angle
@@ -809,7 +809,7 @@ The rest-energy cost is $2m_ec^2=1.022\ \text{MeV}$, leaving
 
 $$K_\mathrm{available}=2.50\ \text{MeV}-1.022\ \text{MeV}=1.478\ \text{MeV}.$$
 
-Equal sharing gives $K_e=K_{e^+}=0.739\ \text{MeV}$ and total energy $0.739+0.511=1.250\ \text{MeV}$ for each.
+Equal sharing gives $K_e=K_{e^+}=0.739\ \text{MeV}$ and total energy $0.739\ \text{MeV}+0.511\ \text{MeV}=1.250\ \text{MeV}$ for each.
 
 ```{figure} ../images/ch06-sol-pair-production-budget.svg
 :label: fig:ch06:sol-pair-production-budget
@@ -873,7 +873,7 @@ A $0.662\ \text{MeV}$ gamma ray (a characteristic energy emitted by the common r
 
 For $180^\circ$ scattering, $E'=E/[1+2E/(m_ec^2)]$.  Hence
 
-$$E'=\frac{0.662\ \text{MeV}}{1+2(0.662/0.511)}=0.184\ \text{MeV},$$
+$$E'=\frac{0.662\ \text{MeV}}{1+2(\frac{0.662\ \text{MeV}}{0.511\ \text{MeV}})}=0.184\ \text{MeV},$$
 
 $$\Delta E_{\max}=0.662\ \text{MeV}-0.184\ \text{MeV}=0.478\ \text{MeV}.$$
 

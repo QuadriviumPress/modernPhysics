@@ -210,17 +210,23 @@ Measured binding energy per nucleon for every known ground state, compared with 
 Apply the semi-empirical mass formula to $^{56}_{26}\text{Fe}$ ($A=56$, $Z=26$, $N=30$, even–even) and compare to the measured value. Term by term,
 
 $$
-a_VA = 15.5(56) = 868.0\ \text{MeV}, \qquad a_SA^{2/3} = 16.8(56)^{2/3} = 245.9\ \text{MeV},
+\begin{aligned}
+a_VA &= (15.5\ \text{MeV})(56) = 868.0\ \text{MeV}, \\
+a_SA^{2/3} &= (16.8\ \text{MeV})(56)^{2/3} = 245.9\ \text{MeV},
+\end{aligned}
 $$
 
 $$
-a_C\frac{Z(Z-1)}{A^{1/3}} = 0.72\,\frac{26(25)}{56^{1/3}} = 122.3\ \text{MeV}, \qquad a_A\frac{(A-2Z)^2}{A} = 23\,\frac{4^2}{56} = 6.6\ \text{MeV},
+\begin{aligned}
+a_C\frac{Z(Z-1)}{A^{1/3}} &= (0.72\ \text{MeV})\,\frac{26(25)}{56^{1/3}} = 122.3\ \text{MeV}, \\
+a_A\frac{(A-2Z)^2}{A} &= (23\ \text{MeV})\,\frac{4^2}{56} = 6.6\ \text{MeV},
+\end{aligned}
 $$
 
 and, since $^{56}\text{Fe}$ is even–even, the pairing bonus $\delta=+a_PA^{-3/4}$,
 
 $$
-\delta = 34(56)^{-3/4} \approx 1.7\ \text{MeV}.
+\delta = (34\ \text{MeV})(56)^{-3/4} \approx 1.7\ \text{MeV}.
 $$
 
 Before adding, classify the terms. The volume term binds the nucleus. Surface nucleons have fewer neighbors, proton pairs repel one another, and the excess of four neutrons costs energy. These three effects reduce the binding energy. The even numbers of both protons and neutrons give a small positive pairing correction.
@@ -228,7 +234,11 @@ Before adding, classify the terms. The volume term binds the nucleus. Surface nu
 Summing with the signs shown in the formula above,
 
 $$
-E_B \approx 868.0 - 245.9 - 122.3 - 6.6 + 1.7 = 494.9\ \text{MeV}, \qquad E_B/A \approx 8.84\ \text{MeV/nucleon}.
+\begin{aligned}
+E_B &\approx 868.0\ \text{MeV} - 245.9\ \text{MeV} - 122.3\ \text{MeV}\\
+    &\quad - 6.6\ \text{MeV} + 1.7\ \text{MeV} = 494.9\ \text{MeV},\\
+E_B/A &\approx \frac{494.9\ \text{MeV}}{56\ \text{nucleons}} = 8.84\ \text{MeV/nucleon}.
+\end{aligned}
 $$
 
 ```{figure} ../images/ch13-worked-iron.svg
@@ -444,7 +454,8 @@ Using $M(^{238}\text{U})=238.050788\ \text{u}$, $M(^{234}\text{Th})=234.043601\ 
 
 $$
 \begin{aligned}
-Q &= \left[238.050788 - 234.043601 - 4.002602\right]\text{u} \times 931.494\ \text{MeV/u} \\
+Q &= \left[238.050788\ \text{u} - 234.043601\ \text{u} - 4.002602\ \text{u}\right]\\
+&\quad \times 931.494\ \text{MeV/u} \\
 &= (0.004585\ \text{u})(931.494\ \text{MeV/u}) \approx 4.27\ \text{MeV},
 \end{aligned}
 $$
@@ -550,7 +561,11 @@ pursued in magnetic-confinement **tokamak** reactors such as the ITER project in
 Using $m(^2\text{H})=2.014102\ \text{u}$, $m(^3\text{H})=3.016049\ \text{u}$, $m(^4\text{He})=4.002602\ \text{u}$, and $m_n=1.008665\ \text{u}$, the mass defect of the D-T reaction above is
 
 $$
-\Delta m = \left[2.014102+3.016049\right]-\left[4.002602+1.008665\right] = 5.030151-5.011267 = 0.018884\ \text{u},
+\begin{aligned}
+\Delta m &= (2.014102\ \text{u}+3.016049\ \text{u})\\
+&\quad -(4.002602\ \text{u}+1.008665\ \text{u})\\
+&=5.030151\ \text{u}-5.011267\ \text{u}=0.018884\ \text{u},
+\end{aligned}
 $$
 
 so the energy released is
@@ -630,9 +645,9 @@ Estimate the nuclear radius of $^{238}_{92}\text{U}$ and of $^{4}_{2}\text{He}$ 
 
 Using $R=R_0A^{1/3}$ with $R_0=1.2\ \text{fm}$,
 
-$$R_\mathrm{U}=1.2(238)^{1/3}\ \text{fm}=7.44\ \text{fm},\qquad R_\mathrm{He}=1.2(4)^{1/3}\ \text{fm}=1.90\ \text{fm}.$$
+$$R_\mathrm{U}=(1.2\ \text{fm})(238)^{1/3}=7.44\ \text{fm},\qquad R_\mathrm{He}=(1.2\ \text{fm})(4)^{1/3}=1.90\ \text{fm}.$$
 
-Their ratio is $7.44/1.90=3.91$, while $(238/4)^{1/3}=3.90$.  Therefore, uranium's radius is about $7.4\ \text{fm}$ and helium's is about $1.9\ \text{fm}$, fully consistent with $A^{1/3}$ scaling.
+Their ratio is $\frac{7.44\ \text{fm}}{1.90\ \text{fm}}=3.91$, while $(238/4)^{1/3}=3.90$.  Therefore, uranium's radius is about $7.4\ \text{fm}$ and helium's is about $1.9\ \text{fm}$, fully consistent with $A^{1/3}$ scaling.
 :::
 
 :::{exercise}
@@ -647,7 +662,7 @@ Compute the binding energy and binding energy per nucleon of $^{4}_{2}\text{He}$
 :label: sol:nuclear-physics:2
 :class: dropdown
 
-The separated-nucleon mass is $2m_p+2m_n=2(1.007276)+2(1.008665)=4.031882\ \text{u}$.  Since $M(^4_2\text{He})$ is an *atomic* mass, it includes two orbital electrons, while $m_p$ is the bare nuclear proton mass; comparing them directly would omit two electron rest masses. Removing $2m_e=2(5.49\times10^{-4}\ \text{u})=0.001097\ \text{u}$ from the atomic mass (and neglecting the much smaller atomic electron binding energy, as instructed) gives the nuclear mass $M_\mathrm{nuc}=4.002602\ \text{u}-0.001097\ \text{u}=4.001505\ \text{u}$.  Thus
+The separated-nucleon mass is $2m_p+2m_n=2(1.007276\ \text{u})+2(1.008665\ \text{u})=4.031882\ \text{u}$.  Since $M(^4_2\text{He})$ is an *atomic* mass, it includes two orbital electrons, while $m_p$ is the bare nuclear proton mass; comparing them directly would omit two electron rest masses. Removing $2m_e=2(5.49\times10^{-4}\ \text{u})=0.001097\ \text{u}$ from the atomic mass (and neglecting the much smaller atomic electron binding energy, as instructed) gives the nuclear mass $M_\mathrm{nuc}=4.002602\ \text{u}-0.001097\ \text{u}=4.001505\ \text{u}$.  Thus
 
 $$\Delta m=4.031882\ \text{u}-4.001505\ \text{u}=0.030377\ \text{u},$$
 
@@ -668,11 +683,11 @@ A radioactive sample of $^{131}_{53}\text{I}$ (half-life $8.02$ days) initially 
 :label: sol:nuclear-physics:3
 :class: dropdown
 
-Convert the half-life: $T_{1/2}=8.02(86400\ \text{s})=6.929\times10^5\ \text{s}$.  Hence
+Convert the half-life: $T_{1/2}=(8.02\ \text{d})(86400\ \text{s/d})=6.929\times10^5\ \text{s}$.  Hence
 
 $$\lambda=\frac{\ln2}{T_{1/2}}=\frac{0.693}{6.929\times10^5\ \text{s}}=1.00\times10^{-6}\ \text{s}^{-1}.$$
 
-After $t=24.0\ \text{d}$, $N=N_0 2^{-t/T_{1/2}}=10^{18}2^{-24/8.02}=1.26\times10^{17}$.  Initially,
+After $t=24.0\ \text{d}$, $N=N_0 2^{-t/T_{1/2}}=10^{18}\times 2^{-(24.0\ \text{d})/(8.02\ \text{d})}=1.26\times10^{17}$.  Initially,
 
 $$A_0=\lambda N_0=(1.00\times10^{-6}\ \text{s}^{-1})(1.00\times10^{18})=1.00\times10^{12}\ \text{Bq}.$$
 
@@ -761,11 +776,27 @@ Using the semi-empirical mass formula coefficients given in the text, compute th
 
 For $A=120$, $Z=50$, $A^{1/3}=4.932$, $A^{2/3}=24.33$, and $A-2Z=20$.  The five terms are
 
-$$15.5(120)=1860.0,\quad16.8(24.33)=408.7,\quad0.72\frac{50(49)}{4.932}=357.7,$$
+$$
+\begin{aligned}
+a_V A &= (15.5\ \text{MeV})(120)=1860.0\ \text{MeV},\\
+a_S A^{2/3} &\approx (16.8\ \text{MeV})(24.33)=408.7\ \text{MeV},\\
+a_C\frac{Z(Z-1)}{A^{1/3}} &\approx (0.72\ \text{MeV})\frac{50(49)}{4.932}=357.7\ \text{MeV},\\
+a_A\frac{(A-2Z)^2}{A} &= (23\ \text{MeV})\frac{20^2}{120}\approx76.7\ \text{MeV},\\
+\delta &= (34\ \text{MeV})(120)^{-3/4}\approx0.94\ \text{MeV}.
+\end{aligned}
+$$
 
-$$23\frac{20^2}{120}=76.7,\qquad \delta=34(120)^{-3/4}=0.94\ \text{MeV}.$$
+Combining the terms gives
 
-Thus $E_B=1860.0-408.7-357.7-76.7+0.94=1018\ \text{MeV}$ and $E_B/A=8.48\ \text{MeV/nucleon}$.  This lands squarely on the near-peak plateau of {numref}`Figure %s <fig:ch13:binding-curve>`, close to where tin's $A=120$ actually falls.  Therefore, the formula predicts about $8.48\ \text{MeV/nucleon}$, within $0.03\ \text{MeV/nucleon}$ of $8.51\ \text{MeV/nucleon}$; the small difference reflects shell effects and fitted-coefficient limitations.
+$$
+\begin{aligned}
+E_B &\approx 1860.0\ \text{MeV}-408.7\ \text{MeV}-357.7\ \text{MeV}\\
+&\quad -76.7\ \text{MeV}+0.94\ \text{MeV}\approx1018\ \text{MeV},\\
+E_B/A &\approx \frac{1018\ \text{MeV}}{120\ \text{nucleons}}=8.48\ \text{MeV/nucleon}.
+\end{aligned}
+$$
+
+This lands squarely on the near-peak plateau of {numref}`Figure %s <fig:ch13:binding-curve>`, close to where tin's $A=120$ actually falls.  Therefore, the formula predicts about $8.48\ \text{MeV/nucleon}$, within $0.03\ \text{MeV/nucleon}$ of $8.51\ \text{MeV/nucleon}$; the small difference reflects shell effects and fitted-coefficient limitations.
 :::
 
 :::{exercise}
@@ -825,9 +856,9 @@ Verify the claim in the deuterium-tritium fusion worked example that momentum co
 
 Momentum conservation gives equal momentum magnitudes $p$ for the alpha particle and neutron.  Since $K=p^2/(2m)$, $K_\alpha/K_n=m_n/m_\alpha$.  With $Q=K_\alpha+K_n$,
 
-$$K_\alpha=Q\frac{m_n}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{1.01}{4.00+1.01}=3.55\ \text{MeV},$$
+$$K_\alpha=Q\frac{m_n}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{1.01\ \text{u}}{4.00\ \text{u}+1.01\ \text{u}}=3.55\ \text{MeV},$$
 
-$$K_n=Q\frac{m_\alpha}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{4.00}{5.01}=14.1\ \text{MeV}.$$
+$$K_n=Q\frac{m_\alpha}{m_\alpha+m_n}=17.6\ \text{MeV}\frac{4.00\ \text{u}}{5.01\ \text{u}}=14.1\ \text{MeV}.$$
 
 ```{figure} ../images/ch13-sol-fusion-energy-sharing.svg
 :label: fig:ch13:sol-fusion-energy-sharing

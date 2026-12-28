@@ -440,7 +440,7 @@ Using the same carbon monoxide data as [Problem 5](#ex:molecular-structure:5) ($
 The moment of inertia is
 
 $$
-I = \mu r_0^2 = (6.86)(1.66\times10^{-27}\ \text{kg})(0.113\times10^{-9}\ \text{m})^2 = 1.45\times10^{-46}\ \text{kg}\cdot\text{m}^2,
+I = \mu r_0^2 = (6.86\ \text{u})(1.66\times10^{-27}\ \text{kg/u})(0.113\times10^{-9}\ \text{m})^2 = 1.45\times10^{-46}\ \text{kg}\cdot\text{m}^2,
 $$
 
 so
@@ -632,7 +632,7 @@ The HCl molecule has an effective vibrational frequency $f = \omega/2\pi = 8.66\
 
 The reduced mass is
 
-$$\mu=\frac{m_\mathrm{H}m_\mathrm{Cl}}{m_\mathrm{H}+m_\mathrm{Cl}}=\frac{(1.008)(35.45)}{1.008+35.45}\ \text{u}=0.980\ \text{u}=1.63\times10^{-27}\ \text{kg}.$$
+$$\mu=\frac{m_\mathrm{H}m_\mathrm{Cl}}{m_\mathrm{H}+m_\mathrm{Cl}}=\frac{(1.008\ \text{u})(35.45\ \text{u})}{1.008\ \text{u}+35.45\ \text{u}}=0.980\ \text{u}=1.63\times10^{-27}\ \text{kg}.$$
 
 With $\omega=2\pi f=2\pi(8.66\times10^{13}\ \text{s}^{-1})$,
 
@@ -655,7 +655,7 @@ The CO molecule has bond length $r_0 = 0.113\ \text{nm}$ and reduced mass $\mu =
 
 First convert $\mu=6.86\ \text{u}=1.139\times10^{-26}\ \text{kg}$ and $r_0=0.113\ \text{nm}=1.13\times10^{-10}\ \text{m}$.  Then
 
-$$I=\mu r_0^2=(1.139\times10^{-26})(1.13\times10^{-10})^2=1.45\times10^{-46}\ \text{kg m}^2.$$
+$$I=\mu r_0^2=(1.139\times10^{-26}\ \text{kg})(1.13\times10^{-10}\ \text{m})^2=1.45\times10^{-46}\ \text{kg m}^2.$$
 
 For $J=0\to1$, $\Delta E=\hbar^2/I$:
 

@@ -449,7 +449,7 @@ so $p = 2.458\ \text{MeV}/c$.
 
 **Speed:** from $E = \gamma mc^2$, $\gamma = E/mc^2 = (2.511\ \text{MeV})/(0.511\ \text{MeV}) = 4.914$, and $u = c\sqrt{1 - 1/\gamma^2} = 0.979c$.
 
-There is a second way to find the speed. Since $p=\gamma mu$ and $E=\gamma mc^2$, the ratio of the base to the hypotenuse in {numref}`Figure %s <fig:ch03:worked-triangle>` is $pc/E=u/c=2.458/2.511=0.979$.
+There is a second way to find the speed. Since $p=\gamma mu$ and $E=\gamma mc^2$, the ratio of the base to the hypotenuse in {numref}`Figure %s <fig:ch03:worked-triangle>` is $pc/E=u/c=\frac{2.458\ \text{MeV}}{2.511\ \text{MeV}}=0.979$.
 
 ```{figure} ../images/ch03-worked-triangle.svg
 :label: fig:ch03:worked-triangle

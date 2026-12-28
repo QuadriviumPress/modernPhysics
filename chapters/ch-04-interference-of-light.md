@@ -1118,7 +1118,7 @@ $$\ell_c=\frac{(600\ \text{nm})^2}{0.02\ \text{nm}}=1.8\times10^7\ \text{nm}=1.8
 
 and the number of wavelengths, hence the approximate number of visible fringes, is $\ell_c/\lambda=\lambda/\Delta\lambda=3.0\times10^4$.  For white light,
 
-$$\ell_c=\frac{(550\ \text{nm})^2}{300\ \text{nm}}=1.0\times10^3\ \text{nm}=1.0\ \mu\text{m},\qquad N\approx\frac{550}{300}=1.8.$$
+$$\ell_c=\frac{(550\ \text{nm})^2}{300\ \text{nm}}=1.0\times10^3\ \text{nm}=1.0\ \mu\text{m},\qquad N\approx\frac{550\ \text{nm}}{300\ \text{nm}}=1.8.$$
 
 Therefore, the laser can show about $30{,}000$ fringes over a $1.8\ \text{cm}$ path mismatch, whereas white light shows only a few fringes because its wavelengths lose phase agreement almost immediately.
 :::
@@ -1258,7 +1258,7 @@ Both air--coating and coating--glass reflections reverse phase, so destructive r
 
 $$t=\frac{\lambda}{4n}=\frac{600\ \text{nm}}{4(1.38)}=109\ \text{nm}.$$
 
-For this thickness, $2nt/\lambda_\mathrm{test}=(300\ \text{nm})/\lambda_\mathrm{test}$.  Thus it is $300/450=0.667$ at $450\ \text{nm}$ and $300/700=0.429$ at $700\ \text{nm}$, rather than the design value $0.500$.  Therefore, a $109\ \text{nm}$ coating minimizes $600\ \text{nm}$ reflection, but it is imperfect at blue and red wavelengths; the unequal residual reflection can look purple.
+For this thickness, $2nt/\lambda_\mathrm{test}=(300\ \text{nm})/\lambda_\mathrm{test}$.  Thus it is $\frac{300\ \text{nm}}{450\ \text{nm}}=0.667$ at $450\ \text{nm}$ and $\frac{300\ \text{nm}}{700\ \text{nm}}=0.429$ at $700\ \text{nm}$, rather than the design value $0.500$.  Therefore, a $109\ \text{nm}$ coating minimizes $600\ \text{nm}$ reflection, but it is imperfect at blue and red wavelengths; the unequal residual reflection can look purple.
 :::
 
 :::{exercise}
@@ -1307,7 +1307,7 @@ $$\alpha=\frac{546\times10^{-9}\ \text{m}}{2(0.750\times10^{-3}\ \text{m})}=3.64
 
 The foil thickness at $L=0.150\ \text{m}$ is
 
-$$t=\alpha L=(3.64\times10^{-4})(0.150\ \text{m})=5.46\times10^{-5}\ \text{m}=54.6\ \mu\text{m}.$$
+$$t=\alpha L=(3.64\times10^{-4}\ \text{rad})(0.150\ \text{m})=5.46\times10^{-5}\ \text{m}=54.6\ \mu\text{m}.$$
 
 Therefore, the foil is $54.6\ \mu\text{m}$ thick.
 :::
@@ -1364,7 +1364,7 @@ Explain, using the concept of optical path length, why the thin-film conditions 
 :label: sol:interference-of-light:17
 :class: dropdown
 
-Inside a film the wavelength is $\lambda/n$, so a round-trip geometric distance $2t$ contains $2t/(\lambda/n)=2nt/\lambda$ wavelengths; this is why the optical path is $2nt$.  Omitting $n=1.33$ for a $100\ \text{nm}$ soap film would predict a phase corresponding to $2t=200\ \text{nm}$ rather than $2nt=266\ \text{nm}$, an error of $66\ \text{nm}$ in optical path, or $66/500\approx0.13$ of a visible-light wavelength near $500\ \text{nm}$.  More concretely, the correct lowest-order bright wavelength is $2nt/(1/2)=532\ \text{nm}$, whereas dropping $n$ would predict $2t/(1/2)=400\ \text{nm}$, shifting the prediction from green to violet.  Therefore, dropping $n$ produces a substantial phase and color error, not a small correction.
+Inside a film the wavelength is $\lambda/n$, so a round-trip geometric distance $2t$ contains $2t/(\lambda/n)=2nt/\lambda$ wavelengths; this is why the optical path is $2nt$.  Omitting $n=1.33$ for a $100\ \text{nm}$ soap film would predict a phase corresponding to $2t=200\ \text{nm}$ rather than $2nt=266\ \text{nm}$, an error of $66\ \text{nm}$ in optical path, or $\frac{66\ \text{nm}}{500\ \text{nm}}\approx0.13$ of a visible-light wavelength near $500\ \text{nm}$.  More concretely, the correct lowest-order bright wavelength is $2nt/(1/2)=532\ \text{nm}$, whereas dropping $n$ would predict $2t/(1/2)=400\ \text{nm}$, shifting the prediction from green to violet.  Therefore, dropping $n$ produces a substantial phase and color error, not a small correction.
 :::
 
 :::{exercise}
@@ -1419,7 +1419,7 @@ A double slit is illuminated with light containing two wavelengths, $480\ \text{
 
 Coincident bright fringes require $m_1\lambda_1=m_2\lambda_2$.  For $\lambda_1=480\ \text{nm}$ and $\lambda_2=600\ \text{nm}$,
 
-$$m_1(480)=m_2(600)\quad\Rightarrow\quad4m_1=5m_2.$$
+$$m_1(480\ \text{nm})=m_2(600\ \text{nm})\quad\Rightarrow\quad4m_1=5m_2.$$
 
 The smallest positive integers are $m_1=5$ and $m_2=4$.  The common position is
 

@@ -441,7 +441,7 @@ $$
 
 a few percent of the bond's equilibrium length ($\approx 113\ \text{pm}$) — small, but not at all negligible, and precisely why zero-point vibrational motion has measurable consequences (a nonzero zero-point vibrational energy that must be included in molecular bond-energy calculations) for real molecules even though the analogous effect is entirely unobservable for a spring on a lab bench.
 
-Compare the spreads directly. The factor $\hbar/2$ cancels when we divide the two variances, so the ratio of widths is $\sqrt{(1.0)(10)/[(1.14\times10^{-26})(4.0\times10^{14})]}\approx1.5\times10^6$. The much smaller molecular mass more than compensates for the higher frequency.
+Compare the spreads directly. The factor $\hbar/2$ cancels when we divide the two variances, so the ratio of widths is $\sqrt{(1.0\ \text{kg})(10\ \text{s}^{-1})/[(1.14\times10^{-26}\ \text{kg})(4.0\times10^{14}\ \text{s}^{-1})]}\approx1.5\times10^6$. The much smaller molecular mass more than compensates for the higher frequency.
 
 ```{figure} ../images/ch08-worked-spread.svg
 :label: fig:ch08:worked-spread
@@ -525,7 +525,7 @@ An electron is confined to an infinite square well of width $L = 0.20\ \text{nm}
 :label: sol:the-schrodinger-equation:1
 :class: dropdown
 
-For an electron in a well, $E_n=0.376\,n^2/L^2\ \text{eV}$ when $L$ is in nanometers.  Thus
+For an electron in a well, $E_n=(0.376\ \text{eV nm}^2)n^2/L^2$.  Thus
 
 $$E_1=\frac{0.376\ \text{eV}\cdot\text{nm}^2}{(0.20\ \text{nm})^2}=9.40\ \text{eV}.$$
 
@@ -597,11 +597,11 @@ An electron with kinetic energy $E=3.00\ \text{eV}$ encounters a potential step 
 
 For $V_0=2.00\ \text{eV}$,
 
-$$\frac{k_2}{k_1}=\sqrt{\frac{E-V_0}{E}}=\sqrt{\frac{1.00}{3.00}}=0.577,$$
+$$\frac{k_2}{k_1}=\sqrt{\frac{E-V_0}{E}}=\sqrt{\frac{1.00\ \text{eV}}{3.00\ \text{eV}}}=0.577,$$
 
 $$R=\left(\frac{1-0.577}{1+0.577}\right)^2=0.0718,\qquad T=1-R=0.928.$$
 
-For $V_0=0.500\ \text{eV}$, $k_2/k_1=\sqrt{2.50/3.00}=0.913$, so $R=0.00207$ and $T=0.998$.
+For $V_0=0.500\ \text{eV}$, $k_2/k_1=\sqrt{\frac{2.50\ \text{eV}}{3.00\ \text{eV}}}=0.913$, so $R=0.00207$ and $T=0.998$.
 
 ```{figure} ../images/ch08-sol-step-reflection.svg
 :label: fig:ch08:sol-step-reflection
@@ -652,7 +652,7 @@ Here $V_0-E=5.0\ \text{MeV}$.  Using $\hbar c=197.3\ \text{MeV fm}$ and $m_pc^2=
 
 $$\kappa_p=\frac{\sqrt{2(938\ \text{MeV})(5.0\ \text{MeV})}}{197.3\ \text{MeV fm}}=0.491\ \text{fm}^{-1}.$$
 
-Thus $T_p\simeq e^{-2\kappa_pL}=e^{-2(0.491)(2.0)}=0.140$.  For an alpha particle, the mass is four times larger, so $\kappa_\alpha=2\kappa_p=0.982\ \text{fm}^{-1}$ and $T_\alpha=e^{-3.93}=0.0197$.
+Thus $T_p\simeq e^{-2\kappa_pL}=e^{-2(0.491\ \text{fm}^{-1})(2.0\ \text{fm})}=0.140$.  For an alpha particle, the mass is four times larger, so $\kappa_\alpha=2\kappa_p=0.982\ \text{fm}^{-1}$ and $T_\alpha=e^{-2(0.982\ \text{fm}^{-1})(2.0\ \text{fm})}=e^{-3.93}=0.0197$.
 
 ```{figure} ../images/ch08-sol-tunneling-barrier.svg
 :label: fig:ch08:sol-tunneling-barrier
@@ -722,7 +722,7 @@ The spacing is
 
 $$hf=(6.626\times10^{-34}\ \text{J s})(8.7\times10^{13}\ \text{s}^{-1})=5.77\times10^{-20}\ \text{J}=0.360\ \text{eV}.$$
 
-Thus $E_0=\tfrac12hf=0.180\ \text{eV}$.  An adjacent-level photon has $0.360\ \text{eV}$ and wavelength $\lambda=1240/0.360=3440\ \text{nm}$.
+Thus $E_0=\tfrac12hf=0.180\ \text{eV}$.  An adjacent-level photon has $0.360\ \text{eV}$ and wavelength $\lambda=\frac{1240\ \text{eV nm}}{0.360\ \text{eV}}=3440\ \text{nm}$.
 
 ```{figure} ../images/ch08-sol-oscillator-ladder-spread.svg
 :label: fig:ch08:sol-oscillator-ladder-spread
@@ -750,7 +750,7 @@ For the $1.0\ \text{kg}$ oscillator, $\omega=\sqrt{k/m}=10\ \text{s}^{-1}$, so
 
 $$\Delta x=\sqrt{\frac{\hbar}{2m\omega}}=\sqrt{\frac{1.055\times10^{-34}\ \text{J s}}{2(1.0\ \text{kg})(10\ \text{s}^{-1})}}=2.30\times10^{-18}\ \text{m}.$$
 
-For $\text{H}_2$, $\omega=\sqrt{570/(8.4\times10^{-28})}=8.24\times10^{14}\ \text{s}^{-1}$ and $\Delta x=8.7\ \text{pm}$, shown to scale against the bond length in {numref}`Figure %s <fig:ch08:sol-oscillator-ladder-spread>`.  Therefore, the molecular zero-point spread is about $12\%$ of the $74\ \text{pm}$ bond length, whereas the macroscopic spread is negligible.
+For $\text{H}_2$, $\omega=\sqrt{570\ \text{N/m}/(8.4\times10^{-28}\ \text{kg})}=8.24\times10^{14}\ \text{s}^{-1}$ and $\Delta x=8.7\ \text{pm}$, shown to scale against the bond length in {numref}`Figure %s <fig:ch08:sol-oscillator-ladder-spread>`.  Therefore, the molecular zero-point spread is about $12\%$ of the $74\ \text{pm}$ bond length, whereas the macroscopic spread is negligible.
 :::
 
 :::{exercise}
@@ -907,9 +907,9 @@ Repeat the alpha-decay order-of-magnitude estimate in the worked example, but fo
 
 The worked example gives $\kappa=1.96\times10^{15}\ \text{m}^{-1}$.  For $L=10\ \text{fm}=10\times10^{-15}\ \text{m}$,
 
-$$T=e^{-2\kappa L}=e^{-2(1.96\times10^{15})(10\times10^{-15})}=e^{-39.2}=9.4\times10^{-18}.$$
+$$T=e^{-2\kappa L}=e^{-2(1.96\times10^{15}\ \text{m}^{-1})(10\times10^{-15}\ \text{m})}=e^{-39.2}=9.4\times10^{-18}.$$
 
-With an assault frequency of $10^{21}\ \text{s}^{-1}$, the decay rate is about $9.4\times10^3\ \text{s}^{-1}$ and $t_{1/2}\sim0.693/(9.4\times10^3)=7.4\times10^{-5}\ \text{s}$.  Therefore, increasing the width by only $3\ \text{fm}$ changes the model half-life from about $10^{-9}\ \text{s}$ to about $10^{-4}\ \text{s}$, illustrating the exponential sensitivity.
+With an assault frequency of $10^{21}\ \text{s}^{-1}$, the decay rate is about $9.4\times10^3\ \text{s}^{-1}$ and $t_{1/2}\sim0.693/(9.4\times10^3\ \text{s}^{-1})=7.4\times10^{-5}\ \text{s}$.  Therefore, increasing the width by only $3\ \text{fm}$ changes the model half-life from about $10^{-9}\ \text{s}$ to about $10^{-4}\ \text{s}$, illustrating the exponential sensitivity.
 :::
 
 :::{exercise}

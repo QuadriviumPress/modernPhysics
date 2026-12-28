@@ -86,7 +86,7 @@ $$
 independent of $r$, since both forces obey the same inverse-square law and the separation cancels out of the ratio. Substituting $G = 6.674\times10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$, $m_p = 1.673\times10^{-27}\ \text{kg}$, $k = 8.988\times10^{9}\ \text{N}\cdot\text{m}^2/\text{C}^2$, and $e = 1.602\times10^{-19}\ \text{C}$,
 
 $$
-\frac{F_{\text{grav}}}{F_{\text{EM}}} = \frac{(6.674\times10^{-11})(1.673\times10^{-27})^2}{(8.988\times10^{9})(1.602\times10^{-19})^2} \approx 8\times10^{-37},
+\frac{F_{\text{grav}}}{F_{\text{EM}}} = \frac{(6.674\times10^{-11}\ \text{N m}^2/\text{kg}^2)(1.673\times10^{-27}\ \text{kg})^2}{(8.988\times10^{9}\ \text{N m}^2/\text{C}^2)(1.602\times10^{-19}\ \text{C})^2} \approx 8\times10^{-37},
 $$
 
 consistent, to within the precision to which either figure is normally quoted, with the ratio of the two relative-strength entries in {numref}`Table %s <tab:ch14-fundamental-interactions>` ($10^{-38}/10^{-2} = 10^{-36}$). Gravity between two individual protons is roughly $36$ orders of magnitude weaker than their mutual electric repulsion — so extreme that no experiment has ever measured the gravitational force between two elementary particles directly; it is simply swamped by every other force present. Gravity dominates only on macroscopic and astronomical scales because mass is exclusively attractive and accumulates without limit (every proton in a star adds to the same gravitational pull), whereas electric charge comes in both signs and ordinary bulk matter is almost perfectly charge-neutral, so the electromagnetic forces of its enormous number of individual charges cancel to a degree gravity's never does. This is also, precisely, why the graviton remains hypothetical in {numref}`Table %s <tab:ch14-fundamental-interactions>`: a force this feeble, acting between single particles, is far beyond the reach of any conceivable particle-physics detector, and quantum gravity remains an unsolved theoretical problem rather than an experimentally accessible one, as the Open Questions section at the end of this chapter discusses further.
@@ -214,9 +214,9 @@ $$
 p_x^{\text{miss}} = -12.4\ \text{GeV}/c, \qquad p_y^{\text{miss}} = +5.1\ \text{GeV}/c,
 $$
 
-with magnitude $|\vec p^{\,\text{miss}}| = \sqrt{(12.4)^2+(5.1)^2}\ \text{GeV}/c \approx 13.4\ \text{GeV}/c$. A sizable "missing transverse momentum" of exactly this kind, event after event, was part of the experimental signature used to identify $W$-boson production and decay ($W \to e^-+\bar\nu_e$ or $\mu^-+\bar\nu_\mu$) in the collider experiments of the 1980s, and remains a routine tool today for tagging any collision producing a neutrino (or, in searches for physics beyond the Standard Model, any other weakly-interacting particle that would likewise escape undetected — including, potentially, a dark-matter particle of the kind discussed in Open Questions below).
+with magnitude $|\vec p^{\,\text{miss}}| = \sqrt{(12.4\ \text{GeV}/c)^2+(5.1\ \text{GeV}/c)^2} \approx 13.4\ \text{GeV}/c$. A sizable "missing transverse momentum" of exactly this kind, event after event, was part of the experimental signature used to identify $W$-boson production and decay ($W \to e^-+\bar\nu_e$ or $\mu^-+\bar\nu_\mu$) in the collider experiments of the 1980s, and remains a routine tool today for tagging any collision producing a neutrino (or, in searches for physics beyond the Standard Model, any other weakly-interacting particle that would likewise escape undetected — including, potentially, a dark-matter particle of the kind discussed in Open Questions below).
 
-Check each component by addition. The horizontal sum is $12.4-12.4=0$ and the vertical sum is $-5.1+5.1=0$. Only the transverse components are fixed this way. The result alone cannot tell us the longitudinal momentum or how many particles escaped detection.
+Check each component by addition. The horizontal sum is $12.4\ \text{GeV}/c-12.4\ \text{GeV}/c=0\ \text{GeV}/c$ and the vertical sum is $-5.1\ \text{GeV}/c+5.1\ \text{GeV}/c=0\ \text{GeV}/c$. Only the transverse components are fixed this way. The result alone cannot tell us the longitudinal momentum or how many particles escaped detection.
 
 ```{figure} ../images/ch14-worked-transverse.svg
 :label: fig:ch14:worked-transverse
@@ -258,7 +258,7 @@ K_1 &= E_1 - m_pc^2 = 2m_{\pi^0}c^2 + \frac{(m_{\pi^0}c^2)^2}{2m_pc^2} \\
 \end{aligned}
 $$
 
-Where does the energy above $135.0\ \text{MeV}$ go? As {numref}`Figure %s <fig:ch14:worked-pion>` shows, the products share $279.7-135.0=144.7\ \text{MeV}$ of kinetic energy in the laboratory. At threshold they have a common velocity because they are all at rest in the center-of-momentum frame.
+Where does the energy above $135.0\ \text{MeV}$ go? As {numref}`Figure %s <fig:ch14:worked-pion>` shows, the products share $279.7\ \text{MeV}-135.0\ \text{MeV}=144.7\ \text{MeV}$ of kinetic energy in the laboratory. At threshold they have a common velocity because they are all at rest in the center-of-momentum frame.
 
 ```{figure} ../images/ch14-worked-pion.svg
 :label: fig:ch14:worked-pion

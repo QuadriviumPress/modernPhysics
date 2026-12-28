@@ -80,9 +80,9 @@ $$
 \lambda = \frac{h}{p} = \frac{6.626\times10^{-34}\ \text{J}\cdot\text{s}}{5.40\times10^{-24}\ \text{kg}\cdot\text{m/s}} = 1.23\times10^{-10}\ \text{m} = 0.123\ \text{nm}.
 $$
 
-The energy gain is $eV=100\ \text{eV}$, only $100/511000\simeq2.0\times10^{-4}$ of the electron's rest energy. This justifies using $K=p^2/(2m_e)$. Solving for the magnitude gives the positive square root in the momentum calculation, with the energy in joules because the mass is in kilograms.
+The energy gain is $eV=100\ \text{eV}$, only $\frac{100\ \text{eV}}{511000\ \text{eV}}\simeq2.0\times10^{-4}$ of the electron's rest energy. This justifies using $K=p^2/(2m_e)$. Solving for the magnitude gives the positive square root in the momentum calculation, with the energy in joules because the mass is in kilograms.
 
-This convenient combination is often written $\lambda[\text{nm}] \approx 1.226/\sqrt{V[\text{volts}]}$ for nonrelativistic electrons. The result, $0.123\ \text{nm}$, is comparable to the spacing between atomic planes in a crystal ($\sim 0.1$–$0.3\ \text{nm}$) — exactly the condition needed for the crystal to act as a diffraction grating for the electrons, as the next section describes.
+This convenient combination is often written $\lambda \approx (1.226\ \text{nm})\sqrt{(1\ \text{V})/V}$ for nonrelativistic electrons. The result, $0.123\ \text{nm}$, is comparable to the spacing between atomic planes in a crystal ($\sim 0.1$–$0.3\ \text{nm}$) — exactly the condition needed for the crystal to act as a diffraction grating for the electrons, as the next section describes.
 
 ```{figure} ../images/ch07-worked-voltage.svg
 :label: fig:ch07:worked-voltage
@@ -430,7 +430,7 @@ $$
 \Delta p \gtrsim \frac{\hbar}{2\,\Delta x} \approx \frac{1.055\times10^{-34}\ \text{J}\cdot\text{s}}{2(5.3\times10^{-11}\ \text{m})} \approx 1.0\times10^{-24}\ \text{kg}\cdot\text{m/s}.
 $$
 
-The momentum scale corresponds to a speed of about $(1.0\times10^{-24})/(9.11\times10^{-31})=1.1\times10^6\ \text{m/s}$, less than $0.004c$. Increasing the confinement length from nuclear to atomic dimensions has reduced the momentum scale by roughly four orders of magnitude.
+The momentum scale corresponds to a speed of about $(1.0\times10^{-24}\ \text{kg m/s})/(9.11\times10^{-31}\ \text{kg})=1.1\times10^6\ \text{m/s}$, less than $0.004c$. Increasing the confinement length from nuclear to atomic dimensions has reduced the momentum scale by roughly four orders of magnitude.
 
 Since this is small enough that the electron remains nonrelativistic, its kinetic energy is $K \sim (\Delta p)^2/2m_e \approx (1.0\times10^{-24}\ \text{kg}\cdot\text{m/s})^2/[2(9.11\times10^{-31}\ \text{kg})] \approx 5.5\times10^{-19}\ \text{J} \approx 3.4\ \text{eV}$ — the right order of magnitude for atomic binding and ionization energies (a few to a few tens of eV), even though the precise numerical value requires the full machinery of Chapters [9](#ch-quantum-mechanics-in-three-dimensions)–[10](#ch-the-hydrogen-atom). This is a recurring pattern in quantum mechanics: the uncertainty principle alone, applied as an order-of-magnitude estimate, correctly anticipates the characteristic energy scale of a confined system, well before an exact calculation is carried out.
 
@@ -499,7 +499,7 @@ Find the de Broglie wavelength of (a) an electron with kinetic energy $54\ \text
 :label: sol:wave-properties-of-particles:1
 :class: dropdown
 
-For nonrelativistic particles, $\lambda=h/\sqrt{2mK}$.  For $54\ \text{eV}$ electrons, $\lambda=1.226/\sqrt{54}=0.167\ \text{nm}$.  For a $1.0\ \text{MeV}$ proton, $\lambda=2.86\times10^{-14}\ \text{m}=0.0286\ \text{pm}$.  For the baseball,
+For nonrelativistic particles, $\lambda=h/\sqrt{2mK}$.  For $54\ \text{eV}$ electrons, $\lambda=(1.226\ \text{nm})\sqrt{\frac{1\ \text{eV}}{54\ \text{eV}}}=0.167\ \text{nm}$.  For a $1.0\ \text{MeV}$ proton, $\lambda=2.86\times10^{-14}\ \text{m}=0.0286\ \text{pm}$.  For the baseball,
 
 $$\lambda=\frac{6.626\times10^{-34}\ \text{J s}}{(0.145\ \text{kg})(40\ \text{m/s})}=1.14\times10^{-34}\ \text{m}.$$
 
@@ -565,7 +565,7 @@ A beam of thermal neutrons (kinetic energy $\approx k_BT$ at room temperature, $
 
 The thermal energy is $K\sim k_BT=(1.381\times10^{-23}\ \text{J/K})(300\ \text{K})=4.14\times10^{-21}\ \text{J}=0.0259\ \text{eV}$.  Then
 
-$$\lambda=\frac{h}{\sqrt{2m_nK}}=\frac{6.626\times10^{-34}}{\sqrt{2(1.675\times10^{-27})(4.14\times10^{-21})}}=1.78\times10^{-10}\ \text{m}=0.178\ \text{nm}.$$
+$$\lambda=\frac{h}{\sqrt{2m_nK}}=\frac{6.626\times10^{-34}\ \text{J s}}{\sqrt{2(1.675\times10^{-27}\ \text{kg})(4.14\times10^{-21}\ \text{J})}}=1.78\times10^{-10}\ \text{m}=0.178\ \text{nm}.$$
 
 Therefore, room-temperature neutrons have about $0.026\ \text{eV}$ energy and $0.18\ \text{nm}$ wavelength, comparable to interatomic spacings and ideal for crystal diffraction.
 :::
@@ -584,7 +584,7 @@ Verify the claim in the text that a $C_{60}$ molecule (mass $\approx 1.2\times10
 
 The molecular momentum is $p=mv=(1.2\times10^{-24}\ \text{kg})(200\ \text{m/s})=2.4\times10^{-22}\ \text{kg m/s}$.  Thus
 
-$$\lambda=\frac hp=\frac{6.626\times10^{-34}}{2.4\times10^{-22}}=2.76\times10^{-12}\ \text{m}=2.76\ \text{pm}.$$
+$$\lambda=\frac hp=\frac{6.626\times10^{-34}\ \text{J s}}{2.4\times10^{-22}\ \text{kg m/s}}=2.76\times10^{-12}\ \text{m}=2.76\ \text{pm}.$$
 
 The grating period is much larger than this wavelength, but diffraction angles can still be measured and the molecule's center-of-mass wave can interfere.  Therefore, $C_{60}$ has a few-picometer de Broglie wavelength and can diffract from a nanostructured grating despite being physically larger than its wavelength.
 :::
@@ -634,7 +634,7 @@ $$
 Here $\Delta p\,c\approx9.9\ \text{MeV}$ is much smaller than the proton rest energy $m_pc^2\approx938\ \text{MeV}$, so the nonrelativistic estimate is adequate. The corresponding minimum kinetic-energy scale is
 
 $$
-K\sim\frac{(\Delta p)^2}{2m_p}=\frac{(5.3\times10^{-21})^2}{2(1.673\times10^{-27})}=8.3\times10^{-15}\ \text{J}=0.052\ \text{MeV}.
+K\sim\frac{(\Delta p)^2}{2m_p}=\frac{(5.3\times10^{-21}\ \text{kg m/s})^2}{2(1.673\times10^{-27}\ \text{kg})}=8.3\times10^{-15}\ \text{J}=0.052\ \text{MeV}.
 $$
 
 The strict uncertainty-principle estimate is therefore a lower bound of roughly $0.05\ \text{MeV}$, below the several-MeV nuclear binding-energy scale. A particle-in-a-box estimate uses the stronger boundary-condition scale $p\sim\pi\hbar/L$ and gives a characteristic ground-state energy of order $2\ \text{MeV}$ for $L=10^{-14}\ \text{m}$, illustrating why the numerical result depends on the confinement geometry; the uncertainty estimate by itself should not be presented as a several-MeV requirement.
@@ -754,7 +754,7 @@ Estimate, using the uncertainty principle in the same manner as the atomic-scale
 
 For confinement to $L=10\ \text{nm}=10^{-8}\ \text{m}$, use the same uncertainty estimate as in the worked example, $\Delta p\sim\hbar/(2L)$. Then
 
-$$K\sim\frac{(\Delta p)^2}{2m_e}=\frac{\hbar^2}{8m_eL^2}=\frac{(1.055\times10^{-34})^2}{8(9.109\times10^{-31})(10^{-8})^2}=1.52\times10^{-23}\ \text{J}=9.5\times10^{-5}\ \text{eV}.$$
+$$K\sim\frac{(\Delta p)^2}{2m_e}=\frac{\hbar^2}{8m_eL^2}=\frac{(1.055\times10^{-34}\ \text{J s})^2}{8(9.109\times10^{-31}\ \text{kg})(10^{-8}\ \text{m})^2}=1.52\times10^{-23}\ \text{J}=9.5\times10^{-5}\ \text{eV}.$$
 
 The atomic-scale worked example used the actual Bohr radius, $a_0 = 5.3\times10^{-11}\ \text{m} = 0.053\ \text{nm}$, as its confinement length, giving $K \approx 3.4\ \text{eV}$. The quantum dot's confinement length is therefore about $10\ \text{nm}/0.053\ \text{nm} \approx 190$ times larger, so its confinement energy should be smaller by roughly $190^2 \approx 3.6\times10^4$ — consistent with $3.4\ \text{eV}/(9.5\times10^{-5}\ \text{eV}) \approx 3.6\times10^4$.
 

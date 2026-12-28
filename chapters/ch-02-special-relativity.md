@@ -429,7 +429,7 @@ The relativistic Doppler effect is not a laboratory curiosity. The cosmological 
 
 A distant galaxy's hydrogen emission line, with rest-frame (proper) wavelength $\lambda_0 = 656.3\ \text{nm}$, is observed at $\lambda_{\text{obs}} = 682.0\ \text{nm}$. Find the galaxy's recession speed.
 
-The observed wavelength is longer, so the observed frequency is lower. As a check on the size of the answer, the fractional increase in wavelength is $(682.0-656.3)/656.3=0.0392$. For slow recession the Doppler formula gives approximately this value for $v/c$. We can now see how much the exact Doppler result differs.
+The observed wavelength is longer, so the observed frequency is lower. As a check on the size of the answer, the fractional increase in wavelength is $\frac{682.0\ \text{nm}-656.3\ \text{nm}}{656.3\ \text{nm}}=0.0392$. For slow recession the Doppler formula gives approximately this value for $v/c$. We can now see how much the exact Doppler result differs.
 
 Since $f = c/\lambda$, the frequency ratio is $f_{\text{obs}}/f_0 = \lambda_0/\lambda_{\text{obs}} = (656.3\ \text{nm})/(682.0\ \text{nm}) = 0.9623$. Setting this equal to $\sqrt{(1-v/c)/(1+v/c)}$ and squaring gives $0.9260 = (1-v/c)/(1+v/c)$. Solving for $v/c$:
 
@@ -644,14 +644,14 @@ $$
 The time transformation is $t'=\gamma(t-vx/c^2)$.  For event 1,
 
 $$
-t_1'=1.1547\left[0-\frac{(0.50c)(0\ \text{m})}{c^2}\right]=0\ \text{s}.
+t_1'=1.1547\left[0\ \text{s}-\frac{(0.50c)(0\ \text{m})}{c^2}\right]=0\ \text{s}.
 $$
 
 For event 2,
 
 $$
 \begin{aligned}
-t_2'&=1.1547\left[0-\frac{(0.50)(3.00\times10^8\ \text{m/s})(300\ \text{m})}
+t_2'&=1.1547\left[0\ \text{s}-\frac{(0.50)(3.00\times10^8\ \text{m/s})(300\ \text{m})}
  {(3.00\times10^8\ \text{m/s})^2}\right]\\
 &=-5.77\times10^{-7}\ \text{s}.
 \end{aligned}
@@ -791,7 +791,7 @@ Twin Bob leaves Earth at $v = 0.80c$, travels to a star $8.0$ light-years away (
 In Alice's frame, each leg lasts
 
 $$
-t_\mathrm{leg}=\frac{8.0\ \text{light-years}}{0.80c}=10.0\ \text{years},
+t_\mathrm{leg}=\frac{8.0\ \text{light-years}}{0.80c}=\frac{8.0\ \text{light-years}}{0.80\ \text{light-years/year}}=10.0\ \text{years},
 $$
 
 so Alice's elapsed time is $20.0\ \text{years}$.  At $0.80c$, $\gamma=1.67$, and Bob's proper time is

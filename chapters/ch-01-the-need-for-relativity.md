@@ -619,7 +619,7 @@ $$
 =7.5\times10^1\ \text{fringes}.
 $$
 
-Therefore, a stationary ether would predict about $75$ fringes for this apparatus, about $75/0.37\simeq2.0\times10^2$ times the original 1887 predicted shift, before considering the much better readout precision of modern instruments.
+Therefore, a stationary ether would predict about $75$ fringes for this apparatus, about $\frac{75\ \text{fringes}}{0.37\ \text{fringes}}\simeq2.0\times10^2$ times the original 1887 predicted shift, before considering the much better readout precision of modern instruments.
 :::
 
 :::{exercise}

@@ -217,7 +217,7 @@ At what slit width does the first minimum disappear entirely, for $\lambda = 580
 
 The first minimum requires $\sin\theta_1 = \lambda/a \le 1$, so it exists only if $a \ge \lambda = 580\ \text{nm}$. A slit narrower than one wavelength produces a smooth, minimum-free spread of light across the whole forward direction. Slits this narrow are difficult to make and transmit very little light, which is why the textbook idealization of a "point source slit" is easier to draw than to build — and why real double-slit experiments always show the envelope discussed below.
 
-At the boundary $a=580\ \text{nm}$ the predicted angle is $90^\circ$, so the minimum lies along the slit plane and misses a screen in front of the slit. For example, reducing the width to $500\ \text{nm}$ would require $\sin\theta_1=580/500=1.16$, impossible in any direction.
+At the boundary $a=580\ \text{nm}$ the predicted angle is $90^\circ$, so the minimum lies along the slit plane and misses a screen in front of the slit. For example, reducing the width to $500\ \text{nm}$ would require $\sin\theta_1=\frac{580\ \text{nm}}{500\ \text{nm}}=1.16$, impossible in any direction.
 
 ```{figure} ../images/ch05-worked-limit.svg
 :label: fig:ch05:worked-limit
@@ -417,7 +417,7 @@ Resolving the sodium doublet ($589.0$ and $589.6$ nm) in first order. With too f
 
 The **sodium doublet** — the pair of yellow lines responsible for the color of a sodium street lamp — consists of lines at $\lambda_1 = 589.0\ \text{nm}$ and $\lambda_2 = 589.6\ \text{nm}$. How many grating lines must be illuminated to resolve them in first order?
 
-The separation to resolve is $\Delta\lambda=589.6-589.0=0.6\ \text{nm}$. Use the shorter wavelength as the reference, as in the diagram above. Its first minimum must fall at or before the other line's peak. Since the number of illuminated lines must be an integer, round the required line count up.
+The separation to resolve is $\Delta\lambda=589.6\ \text{nm}-589.0\ \text{nm}=0.6\ \text{nm}$. Use the shorter wavelength as the reference, as in the diagram above. Its first minimum must fall at or before the other line's peak. Since the number of illuminated lines must be an integer, round the required line count up.
 
 The required resolving power is
 
@@ -431,7 +431,7 @@ $$
 N_{\min} = \left\lceil\frac{R}{m}\right\rceil = 982\ \text{lines}.
 $$
 
-Using the midpoint wavelength instead gives $589.3/0.6=982.17$, or $983$ lines for a conservative design. At $600$ lines per millimeter either estimate requires a beam about $982/600=1.64\ \text{mm}$ wide. In second order, using the shorter wavelength, the required count falls to $\lceil981.67/2\rceil=491$ lines.
+Using the midpoint wavelength instead gives $\frac{589.3\ \text{nm}}{0.6\ \text{nm}}=982.17$, or $983$ lines for a conservative design. At $600$ lines per millimeter either estimate requires a beam about $\frac{982\ \text{lines}}{600\ \text{lines/mm}}=1.64\ \text{mm}$ wide. In second order, using the shorter wavelength, the required count falls to $\lceil981.67/2\rceil=491$ lines.
 
 ```{figure} ../images/ch05-worked-sodium.svg
 :label: fig:ch05:worked-sodium
@@ -532,7 +532,7 @@ Both levers are pulled hard in practice. Telescopes get larger, and radio astron
 
 The Hubble Space Telescope has a primary mirror of diameter $D = 2.4\ \text{m}$. (a) Estimate its diffraction-limited resolution at $\lambda = 550\ \text{nm}$. (b) What is the smallest feature it could resolve on the Moon, $3.84\times10^8\ \text{m}$ away?
 
-The circular mirror produces an Airy pattern. Use the angle from its center to its first dark ring as the Rayleigh separation. To convert the answer to arcseconds, multiply the angle in radians by $(180/\pi)\times3600\simeq206265$. Keep the radian value for the distance calculation.
+The circular mirror produces an Airy pattern. Use the angle from its center to its first dark ring as the Rayleigh separation. To convert the answer to arcseconds, multiply the angle in radians by $\frac{180^\circ}{\pi\ \text{rad}}\frac{3600\ \text{arcsec}}{1^\circ}\simeq206265\ \text{arcsec/rad}$. Keep the radian value for the distance calculation.
 
 **(a)**
 
@@ -563,7 +563,7 @@ $$
 \theta_{\min} = 1.22\,\frac{550\times10^{-9}\ \text{m}}{4.0\times10^{-3}\ \text{m}} = 1.68\times10^{-4}\ \text{rad} \approx 0.6\ \text{arcmin} .
 $$
 
-To convert radians to minutes of arc, multiply by $180/\pi$ degrees per radian and $60$ minutes per degree. This gives $(1.68\times10^{-4})(3438)=0.58$ arcmin. For an object close to the eye we can also express this limit as a physical separation.
+To convert radians to minutes of arc, multiply by $180/\pi$ degrees per radian and $60$ minutes per degree. This gives $(1.68\times10^{-4}\ \text{rad})(3438\ \text{arcmin/rad})=0.58\ \text{arcmin}$. For an object close to the eye we can also express this limit as a physical separation.
 
 At a reading distance of $25\ \text{cm}$ this corresponds to $s = (1.68\times10^{-4}\ \text{rad})(0.25\ \text{m}) = 42\ \mu\text{m}$ — about half the width of a human hair, and in reasonable agreement with measured visual acuity of about $1$ arcmin. The eye is, remarkably, working close to its diffraction limit.
 
@@ -947,7 +947,7 @@ Resolving power is $R=mN=\lambda/\Delta\lambda$.  In second order,
 
 $$\Delta\lambda=\frac{600\ \text{nm}}{(2)(4000)}=0.0750\ \text{nm}.$$
 
-In first order it is $600/4000=0.150\ \text{nm}$, twice as large, so the resolution is two times poorer.  If only $1000$ lines are illuminated in second order, $R=2000$ and $\Delta\lambda=0.300\ \text{nm}$; only illuminated lines contribute coherently, exactly as {numref}`Figure %s <fig:ch05:resolving-power>` shows for the sodium doublet: raising $N$ narrows each order's peak until two close wavelengths separate.  Therefore, second order resolves $0.0750\ \text{nm}$ versus $0.150\ \text{nm}$ in first order, and narrowing the beam reduces the resolving power in direct proportion to the illuminated line count.
+In first order it is $(600\ \text{nm})/4000=0.150\ \text{nm}$, twice as large, so the resolution is two times poorer.  If only $1000$ lines are illuminated in second order, $R=2000$ and $\Delta\lambda=0.300\ \text{nm}$; only illuminated lines contribute coherently, exactly as {numref}`Figure %s <fig:ch05:resolving-power>` shows for the sodium doublet: raising $N$ narrows each order's peak until two close wavelengths separate.  Therefore, second order resolves $0.0750\ \text{nm}$ versus $0.150\ \text{nm}$ in first order, and narrowing the beam reduces the resolving power in direct proportion to the illuminated line count.
 :::
 
 :::{exercise}
@@ -962,7 +962,7 @@ A grating with $600$ lines per millimeter is illuminated with white light ($400$
 :label: sol:diffraction-of-light:9
 :class: dropdown
 
-The spacing is $d=(600\ \text{mm}^{-1})^{-1}=1.667\ \mu\text{m}$.  In first order the endpoint angles are $\sin^{-1}(400/1667)=13.9^\circ$ and $\sin^{-1}(700/1667)=24.8^\circ$, so the width is $10.9^\circ$.  In second order they are $\sin^{-1}(0.480)=28.7^\circ$ and $\sin^{-1}(0.840)=57.1^\circ$, so the width is $28.4^\circ$.
+The spacing is $d=(600\ \text{mm}^{-1})^{-1}=1.667\ \mu\text{m}$.  In first order the endpoint angles are $\sin^{-1}(\frac{400\ \text{nm}}{1667\ \text{nm}})=13.9^\circ$ and $\sin^{-1}(\frac{700\ \text{nm}}{1667\ \text{nm}})=24.8^\circ$, so the width is $10.9^\circ$.  In second order they are $\sin^{-1}(0.480)=28.7^\circ$ and $\sin^{-1}(0.840)=57.1^\circ$, so the width is $28.4^\circ$.
 
 Overlap begins where $2\lambda_2=3\lambda_3$. The first common direction occurs for $\lambda_2=600\ \text{nm}$ and $\lambda_3=400\ \text{nm}$, at $\sin\theta=0.720$ or $\theta=46.1^\circ$. The overlap ends where the second-order red limit is reached, at $\lambda_2=700\ \text{nm}$ and $\theta=57.1^\circ$ (which corresponds to $\lambda_3=466.7\ \text{nm}$ in third order).
 
@@ -992,7 +992,7 @@ The Rayleigh limit is
 
 $$\theta_{\min}=\frac{1.22\lambda}{D}=\frac{1.22(550\times10^{-9}\ \text{m})}{4.0\times10^{-3}\ \text{m}}=1.68\times10^{-4}\ \text{rad}=34.6\ \text{arcsec}.$$
 
-At $L=0.250\ \text{m}$, $s\simeq L\theta=(0.250)(1.68\times10^{-4})=4.19\times10^{-5}\ \text{m}=42\ \mu\text{m}$.  This is the "just resolved" case of {numref}`Figure %s <fig:ch05:rayleigh>`, where the two Airy patterns are separated by exactly $\theta_{\min}$.  Therefore, the ideal eye resolves about $34.6\ \text{arcsec}$, corresponding to $42\ \mu\text{m}$ at reading distance.
+At $L=0.250\ \text{m}$, $s\simeq L\theta=(0.250\ \text{m})(1.68\times10^{-4}\ \text{rad})=4.20\times10^{-5}\ \text{m}=42\ \mu\text{m}$.  This is the "just resolved" case of {numref}`Figure %s <fig:ch05:rayleigh>`, where the two Airy patterns are separated by exactly $\theta_{\min}$.  Therefore, the ideal eye resolves about $34.6\ \text{arcsec}$, corresponding to $42\ \mu\text{m}$ at reading distance.
 :::
 
 :::{exercise}
@@ -1041,7 +1041,7 @@ A microscope objective of diameter $5.0\ \text{mm}$ has a working distance of $8
 :label: sol:diffraction-of-light:13
 :class: dropdown
 
-The half-angle subtended by the objective is $\alpha=\arctan[(D/2)/L]=\arctan(2.5/8.0)=17.4^\circ$, so in air its numerical aperture is $\mathrm{NA}=\sin\alpha=0.298$ (the small-angle estimate $D/(2L)=0.313$ is close). Thus
+The half-angle subtended by the objective is $\alpha=\arctan[(D/2)/L]=\arctan(\frac{2.5\ \text{mm}}{8.0\ \text{mm}})=17.4^\circ$, so in air its numerical aperture is $\mathrm{NA}=\sin\alpha=0.298$ (the small-angle estimate $D/(2L)=0.313$ is close). Thus
 
 $$d_{\min}\simeq\frac{0.61\lambda}{\mathrm{NA}}=\frac{0.61(550\ \text{nm})}{0.298}=1.13\ \mu\text{m}.$$
 
@@ -1184,7 +1184,7 @@ A compact disc has data tracks spaced $1.6\ \mu\text{m}$ apart and acts as a ref
 :label: sol:diffraction-of-light:20
 :class: dropdown
 
-For a CD, $d=1.6\ \mu\text{m}$ and $\sin\theta_1=650/1600=0.406$, so $\theta_1=24.0^\circ$.  The maximum order is $\lfloor1600/650\rfloor=2$.  For a DVD, $d=0.74\ \mu\text{m}$, so $\sin\theta_1=650/740=0.878$ and $\theta_1=61.4^\circ$.
+For a CD, $d=1.6\ \mu\text{m}$ and $\sin\theta_1=\frac{650\ \text{nm}}{1600\ \text{nm}}=0.406$, so $\theta_1=24.0^\circ$.  The maximum order is $\lfloor\frac{1600\ \text{nm}}{650\ \text{nm}}\rfloor=2$.  For a DVD, $d=0.74\ \mu\text{m}$, so $\sin\theta_1=\frac{650\ \text{nm}}{740\ \text{nm}}=0.878$ and $\theta_1=61.4^\circ$.
 
 ```{figure} ../images/ch05-sol-cd-dvd-orders.svg
 :label: fig:ch05:sol-cd-dvd-orders

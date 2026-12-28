@@ -18,7 +18,7 @@ def check_pdf(path, solutions=None):
             raise ValueError(f"{path} page {number} blank or unresolved")
     if solutions is not None and bool(re.search(r"^Solution\b", text, re.M)) != solutions:
         raise ValueError(f"{path} has incorrect solution visibility")
-    for log in OUT.glob(f"{path.stem.removesuffix('-student')}_logs/*.log"):
+    for log in path.parent.glob(f"{path.stem.removesuffix('-student')}_logs/*.log"):
         for line in log.read_text(errors="replace").splitlines():
             if re.search(r"Missing character:|undefined references|LaTeX Error:|^! ", line):
                 raise ValueError(f"{log} {line}")
@@ -38,8 +38,15 @@ def check_word():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("target", choices=["full", "student", "chapters", "docx", "all"])
-    target = parser.parse_args().target
+    parser.add_argument("target", choices=["full", "student", "chapters", "docx", "all", "offprints"])
+    parser.add_argument("files", nargs="*", type=Path)
+    args = parser.parse_args()
+    target = args.target
+    if target == "offprints":
+        if not args.files:
+            parser.error("Specify the chapter sources")
+        for source in args.files:
+            check_pdf(OUT / source.with_suffix(".pdf").name)
     if target in ("full", "all"):
         check_pdf(OUT / "modern-physics.pdf", True)
     if target in ("student", "all"):

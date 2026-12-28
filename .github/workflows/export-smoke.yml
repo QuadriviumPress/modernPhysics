@@ -7,6 +7,7 @@ on:
       - 'plugins/**'
       - 'templates/**'
       - 'scripts/build-exports.sh'
+      - 'scripts/check-exports.py'
       - 'scripts/tex-to-docx.py'
       - 'myst.yml'
       - 'package*.json'
@@ -43,7 +44,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             inkscape latexmk texlive-xetex texlive-latex-base \
             texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-plain-generic pandoc poppler-utils
+            texlive-fonts-recommended texlive-plain-generic pandoc poppler-utils qpdf
       - run: npm ci
       - run: npm test
       - name: Verify full and student PDFs and Word content
@@ -64,3 +65,4 @@ jobs:
             done < <(git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" HEAD -- 'chapters/*.md')
           fi
           npx myst build --pdf "${chapters[@]}"
+          python3 scripts/check-exports.py offprints "${chapters[@]}"

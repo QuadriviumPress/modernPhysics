@@ -544,12 +544,12 @@ z
    <g id="patch_5">
     <path d="M 63.112709 90.489897 
 Q 74.702506 118.481416 85.693515 145.026751 
-" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
     <path d="M 86.042942 140.119827 
 L 85.693515 145.026751 
 L 81.977632 141.803055 
 z
-" style="fill: #2e7d5b; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: #2e7d5b; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 112.873137 86.981255 
@@ -1213,12 +1213,12 @@ z
    <g id="patch_10">
     <path d="M 355.534517 90.489897 
 Q 367.124314 118.481416 378.115323 145.026751 
-" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
     <path d="M 378.46475 140.119827 
 L 378.115323 145.026751 
 L 374.39944 141.803055 
 z
-" style="fill: #2e7d5b; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: #2e7d5b; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="patch_11">
     <path d="M 405.294945 86.981255 

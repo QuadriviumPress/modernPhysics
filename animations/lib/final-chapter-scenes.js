@@ -1,3 +1,4 @@
+import { TYPE } from './style.js';
 import { COLORS } from './animlib.js';
 import { line, arrow, dot, label, curve } from './visual-drawing.js';
 import {
@@ -15,7 +16,7 @@ import {
 } from './final-chapter-models.js';
 
 const { blue, red, green, gray, purple, light } = COLORS;
-const title = (s) => label(s, 200, 15, '#183d58', 16, 650);
+const title = (s) => label(s, 200, 15, COLORS.ink, TYPE.title, 650);
 const option = () => Number(document.querySelector('select').value);
 const f = (x) => x.toFixed(2);
 const pct = (x) => (100 * x).toFixed(1) + '%';
@@ -59,7 +60,7 @@ function bondOrder(progress) {
         6,
       );
     }
-    label('Bond order ' + order, x, 197, green, 16, 650);
+    label('Bond order ' + order, x, 197, green, TYPE.title, 650);
   }
   return removed
     ? 'N₂⁺ loses bonding density  ·  O₂⁺ loses antibonding density'
@@ -215,7 +216,7 @@ function quarkSum(i) {
   title(name + ' · constituent quantum numbers');
   for (const [j, s] of ['Quark', 'Q/e', 'B', 'S'].entries()) label(s, 56 + j * 95, 49, gray);
   const row = (y, who, values, c) => {
-    label(who, 56, y, c, 16, 650);
+    label(who, 56, y, c, TYPE.title, 650);
     values.forEach((n, j) => label(n % 3 && j < 2 ? n + '/3' : j === 2 ? n : n / 3, 151 + j * 95, y, c, 16));
   };
   quarks.forEach((q, j) =>

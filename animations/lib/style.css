@@ -1,0 +1,15 @@
+/* Generated from visual-style/style.json by npm run style:generate */
+:root {
+  --mp-family: "DejaVu Sans", system-ui, sans-serif;
+  --mp-ink: #333333;
+  --mp-paper: #ffffff;
+  --mp-gray: #555555;
+  --mp-accent: #1769aa;
+  --mp-surface: #eff6fa;
+  --mp-border: #9eb7ca;
+  --mp-radius: 6px;
+  --mp-height: 32px;
+  --mp-control: 14px;
+  --mp-tick: 13px;
+  --mp-title: 16px;
+}

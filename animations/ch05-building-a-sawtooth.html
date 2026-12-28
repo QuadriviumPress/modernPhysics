@@ -13,6 +13,7 @@
   </div>
 </div>
 <script type="module">
+import { DASH, FAMILY, TYPE } from './lib/style.js';
 import { startLoop, makeMapper, plotCurve, drawZeroLine, plotPoint, COLORS, linspace } from './lib/animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
@@ -42,7 +43,7 @@ function draw( ctx, t, width, height ) {
   const mapper = makeMapper( { width, height, xMin: -Math.PI, xMax: Math.PI, yMin: -1.35, yMax: 1.35, margin: 22 } );
   drawZeroLine( ctx, mapper, -Math.PI, Math.PI );
 
-  plotCurve( ctx, mapper, xs, xs.map( target ), { color: COLORS.light, lineWidth: 1.6, dash: [ 5, 4 ] } );
+  plotCurve( ctx, mapper, xs, xs.map( target ), { color: COLORS.light, lineWidth: 1.6, dash: DASH.dashed } );
 
   const ys = xs.map( x => partialSum( x, n ) );
   plotCurve( ctx, mapper, xs, ys, { color: COLORS.blue, lineWidth: 2.2 } );
@@ -60,9 +61,9 @@ function draw( ctx, t, width, height ) {
 
   ctx.save();
   ctx.fillStyle = COLORS.gray;
-  ctx.font = 'bold 12px sans-serif';
+  ctx.font = 'bold ' + TYPE.compactTitle + 'px ' + FAMILY;
   ctx.fillText( `${ n } harmonic${ n === 1 ? '' : 's' }`, 8, 16 );
-  ctx.font = '11px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillStyle = COLORS.red;
   ctx.fillText( `peak near the jump: ${ peak.toFixed( 2 ) } (target = 1.00)`, 8, 32 );
   ctx.restore();

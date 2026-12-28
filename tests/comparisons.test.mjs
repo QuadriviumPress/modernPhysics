@@ -7,6 +7,7 @@ import {
   velocity,
   available,
   intensity,
+  normalizedIntensity,
   coating,
   envelope,
   wavelengthPM,
@@ -78,5 +79,14 @@ test('a massive recoil partner balances both energy and momentum', () => {
     close(p + q, E);
     close(Math.hypot(p, 1.022) + recoil, E);
     close(recoil * (2e5 + recoil), q * q);
+  }
+});
+
+test('the path difference graph tracks normalized intensity across three periods', () => {
+  for (let n = 0; n < 3; n++) {
+    close(normalizedIntensity(n), 1);
+    close(normalizedIntensity(n + 0.25), 0.5);
+    close(normalizedIntensity(n + 0.5), 0);
+    close(normalizedIntensity(n + 0.75), 0.5);
   }
 });

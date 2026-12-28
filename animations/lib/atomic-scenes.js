@@ -1,3 +1,4 @@
+import { TYPE } from './style.js';
 import { COLORS } from './animlib.js';
 import { line, dot, label, curve } from './visual-drawing.js';
 import {
@@ -12,7 +13,7 @@ import {
 } from './atomic-models.js';
 
 const { blue, red, green, purple, gray, light } = COLORS;
-const title = (s) => label(s, 200, 15, '#183d58', 16, 650);
+const title = (s) => label(s, 200, 15, COLORS.ink, TYPE.title, 650);
 const option = (id) => Number(document.getElementById(id).value);
 const f = (x) => x.toFixed(2);
 

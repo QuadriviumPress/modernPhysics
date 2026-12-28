@@ -35,6 +35,10 @@ when adding adapted prose, data, photographs, or simulations.
 
 ## Figures
 
+See the [visual style guide](visual-style/STYLE-GUIDE.md) for figure and animation
+conventions. Run `npm run gallery` to compare live pages with print figures.
+Run `npm run check:visuals` for the chapter image comparisons. See the guide for Chromium setup and reference updates.
+
 Figure-generating programs live in `scripts/figures/`; their SVG or raster
 outputs live in `images/` and are committed. After changing a generator, run it
 and commit both source and output. To regenerate and compare the entire set:

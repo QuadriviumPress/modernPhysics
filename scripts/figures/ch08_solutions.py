@@ -4,9 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.special import eval_hermite, factorial
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def infinite_well_levels():
@@ -16,12 +15,12 @@ def infinite_well_levels():
     fig, ax = plt.subplots(figsize=(5.6, 5.0))
     for n in ns:
         E = n ** 2 * E1
-        ax.hlines(E, 0, 1, color=BLUE, lw=2.2)
-        ax.text(1.05, E, f"$n={n}$:  ${E:.1f}$ eV", va="center", fontsize=10, color=DARK)
+        ax.hlines(E, 0, 1, color=BLUE, lw=WIDTH["heavy"])
+        ax.text(1.05, E, f"$n={n}$:  ${E:.1f}$ eV", va="center", fontsize=TYPE["tick"], color=DARK)
 
     ax.annotate("", xy=(0.5, E1), xytext=(0.5, 4 * E1),
-                arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.2))
-    ax.text(0.35, 2.5 * E1, r"$28.2\ \mathrm{eV}$" "\nphoton", color=RED, ha="right", fontsize=10)
+                arrowprops=dict(arrowstyle="-|>", color=RED, lw=WIDTH["heavy"]))
+    ax.text(0.35, 2.5 * E1, r"$28.2\ \mathrm{eV}$" "\nphoton", color=RED, ha="right", fontsize=TYPE["tick"])
 
     ax.set_xlim(-0.1, 2.6)
     ax.set_ylim(0, 17 * E1)
@@ -39,7 +38,7 @@ def step_reflection():
     R = ((1 - k_ratio) / (1 + k_ratio)) ** 2
 
     fig, ax = plt.subplots(figsize=(6.8, 4.2))
-    ax.plot(V0 / E, R, color=BLUE, lw=1.8)
+    ax.plot(V0 / E, R, color=BLUE, lw=WIDTH["primary"])
     for v0, label in [(2.00, "(a)"), (0.500, "(c)")]:
         r = ((1 - np.sqrt((E - v0) / E)) / (1 + np.sqrt((E - v0) / E))) ** 2
         ax.plot([v0 / E], [r], marker="o", ms=7, color=RED, zorder=5)
@@ -62,7 +61,7 @@ def tunneling_barrier():
 
     fig, ax = plt.subplots(figsize=(7.6, 4.0))
     ax.axvspan(0, L, color="#eee0c9", alpha=0.7, lw=0)
-    ax.text(L / 2, 1.18, r"barrier, $V_0=10.0\ \mathrm{MeV}$", ha="center", fontsize=10, color=DARK)
+    ax.text(L / 2, 1.18, r"barrier, $V_0=10.0\ \mathrm{MeV}$", ha="center", fontsize=TYPE["tick"], color=DARK)
 
     for kappa, color, label in [(kappa_p, BLUE, "proton"), (kappa_a, RED, "alpha")]:
         env = np.ones_like(x)
@@ -71,7 +70,7 @@ def tunneling_barrier():
         env = np.where(inside, np.exp(-kappa * x), env)
         amp_at_L = np.exp(-kappa * L)
         env = np.where(beyond, amp_at_L, env)
-        ax.plot(x, env, color=color, lw=1.8, label=rf"{label}: $\kappa={kappa}\ \mathrm{{fm}}^{{-1}}$")
+        ax.plot(x, env, color=color, lw=WIDTH["primary"], label=rf"{label}: $\kappa={kappa}\ \mathrm{{fm}}^{{-1}}$")
 
     ax.set_xlim(-1.5, L + 1.5)
     ax.set_ylim(0, 1.3)
@@ -100,7 +99,7 @@ def oscillator_ladder_and_spread():
     ax0.set_ylim(-1.0 * hf, 4 * hf)
     ax0.set_xticks([])
     ax0.set_ylabel("energy (eV)")
-    ax0.set_title("Level ladder", fontsize=11)
+    ax0.set_title("Level ladder", fontsize=TYPE["label"])
 
     ax1 = axes[1]
     x = np.linspace(-40, 90, 600)
@@ -110,7 +109,7 @@ def oscillator_ladder_and_spread():
                  arrowprops=dict(arrowstyle="<->", color=GREEN, lw=1.2))
     ax1.text(37, 0.62, r"H$_2$ bond length, $74\ \mathrm{pm}$", ha="center", fontsize=9.5, color=GREEN)
     gauss = 0.62 * np.exp(-x ** 2 / (2 * 8.7 ** 2))
-    ax1.plot(x, gauss, color=BLUE, lw=1.8)
+    ax1.plot(x, gauss, color=BLUE, lw=WIDTH["primary"])
     ax1.annotate("", xy=(-8.7, 0.30), xytext=(8.7, 0.30),
                  arrowprops=dict(arrowstyle="<->", color=BLUE, lw=1.2))
     ax1.text(0, 0.36, r"$\Delta x_{\rm H_2}=8.7$ pm", ha="center", fontsize=9.5, color=BLUE)
@@ -118,7 +117,7 @@ def oscillator_ladder_and_spread():
     ax1.set_ylim(0, 0.75)
     ax1.set_yticks([])
     ax1.set_xlabel("position (pm)")
-    ax1.set_title(r"$\mathrm{H}_2$ zero-point spread is $\sim$12% of the bond length", fontsize=11)
+    ax1.set_title(r"$\mathrm{H}_2$ zero-point spread is $\sim$12% of the bond length", fontsize=TYPE["label"])
 
     fig.tight_layout()
     save(fig, "ch08-sol-oscillator-ladder-spread")
@@ -128,10 +127,10 @@ def selection_rule_ladder():
     """Delta n = +/-1 makes 2->1 allowed and 2->0 forbidden for single-photon emission (Problem 12)."""
     fig, ax = plt.subplots(figsize=(5.4, 4.4))
     for n in range(3):
-        ax.hlines(n, 0, 1.3, color=BLUE, lw=2.2)
-        ax.text(1.38, n, f"$n={n}$", va="center", fontsize=10, color=DARK)
+        ax.hlines(n, 0, 1.3, color=BLUE, lw=WIDTH["heavy"])
+        ax.text(1.38, n, f"$n={n}$", va="center", fontsize=TYPE["tick"], color=DARK)
     ax.annotate("", xy=(0.4, 1), xytext=(0.4, 2),
-                arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
+                arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=WIDTH["heavy"]))
     ax.text(0.25, 1.5, r"allowed" "\n" r"$\Delta n=-1$", color=GREEN, ha="right", fontsize=9.5)
     ax.annotate("", xy=(0.9, 0), xytext=(0.9, 2),
                 arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.6, ls="--"))
@@ -154,8 +153,8 @@ def correspondence_principle():
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.0), sharey=False)
 
     x0 = np.linspace(-4, 4, 1000)
-    axes[0].plot(x0, psi2(0, x0), color=BLUE, lw=1.8)
-    axes[0].set_title(r"$n=0$: peaked at $x=0$", fontsize=11)
+    axes[0].plot(x0, psi2(0, x0), color=BLUE, lw=WIDTH["primary"])
+    axes[0].set_title(r"$n=0$: peaked at $x=0$", fontsize=TYPE["label"])
     axes[0].set_xlim(-4, 4)
     axes[0].set_xlabel(r"$x$ (osc. units)")
     axes[0].set_yticks([])
@@ -167,10 +166,10 @@ def correspondence_principle():
     classical = np.where(np.abs(x1) < xmax * 0.999, 1.0 / (np.pi * np.sqrt(np.maximum(xmax ** 2 - x1 ** 2, 1e-6))), np.nan)
     classical *= np.nanmax(p_quantum) / np.nanmax(classical[np.abs(x1) < xmax * 0.9])
     axes[1].plot(x1, p_quantum, color=BLUE, lw=1.0, label=f"quantum $n={n}$")
-    axes[1].plot(x1, classical, color=RED, lw=1.8, ls="--", label="classical (time-averaged)")
-    axes[1].axvline(-xmax, color=GRAY, lw=0.8, ls=":")
-    axes[1].axvline(xmax, color=GRAY, lw=0.8, ls=":")
-    axes[1].set_title(rf"$n={n}$: peaked at the classical turning points", fontsize=11)
+    axes[1].plot(x1, classical, color=RED, lw=WIDTH["primary"], ls="--", label="classical (time-averaged)")
+    axes[1].axvline(-xmax, color=GRAY, lw=WIDTH["guide"], ls=":")
+    axes[1].axvline(xmax, color=GRAY, lw=WIDTH["guide"], ls=":")
+    axes[1].set_title(rf"$n={n}$: peaked at the classical turning points", fontsize=TYPE["label"])
     axes[1].set_xlim(-xmax * 1.05, xmax * 1.05)
     axes[1].set_xlabel(r"$x$ (osc. units)")
     axes[1].set_yticks([])
@@ -198,7 +197,7 @@ def finite_well_bound_states():
     for z0, color, label in [(2.2, GREEN, "shallow well"), (6.0, RED, "deep well")]:
         circle = np.sqrt(np.maximum(z0 ** 2 - z ** 2, 0))
         circle = np.where(z <= z0, circle, np.nan)
-        ax.plot(z, circle, color=color, lw=1.8, label=f"{label}, $z_0={z0}$")
+        ax.plot(z, circle, color=color, lw=WIDTH["primary"], label=f"{label}, $z_0={z0}$")
         # find intersections numerically
         diff = y_masked - circle
         sign = np.sign(diff)

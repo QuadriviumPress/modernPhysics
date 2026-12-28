@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modern Physics · Figure review</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1540px; padding:clamp(12px,3vw,44px); background:#f1f5f8; color:#183d58; font:15px/1.5 system-ui,sans-serif }
+header,nav,footer,#palette { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+h1 { margin:0 auto 0 0; font: bold clamp(24px,3vw,36px) Georgia,serif }
+a { color:#1769aa; overflow-wrap:anywhere }
+nav { margin:18px 0 }
+button,select { font:inherit; color:inherit; background:white; border:1px solid #9eb7ca; padding:7px; border-radius:6px; max-width:100% }
+button { cursor:pointer }
+#item { flex:1 1 290px; min-width:0 }
+main { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:16px; margin:16px 0 }
+section { min-width:0; background:white; border:1px solid #d7dfe5; border-radius:10px; padding:12px }
+section:only-child,section:last-child { width:100%; max-width:960px; margin:auto; align-self:start }
+section div { font-size:13px; margin-bottom:12px }
+iframe,img { display:block; width:100%; margin:auto; border:0 }
+.narrow :is(iframe,img) { max-width:375px }
+.gray :is(iframe,img) { filter:grayscale(1) }
+footer { font-size:13px; overflow-wrap:anywhere }
+#palette span { padding:4px 8px; background:white; border-top:6px solid }
+@media print {
+  header,nav,footer,details,#live { display:none }
+  body,section { background:white; padding:0; border:none }
+  main { display:block }
+  img { max-height:75vh; object-fit:contain }
+}
+</style>
+<header><h1>Modern Physics · Figure review</h1><a href="inventory.json">Inventory</a><a href="style.json">Specification</a></header>
+<nav>
+<select id="chapter" aria-label="Chapter"><option value="">All chapters</option></select>
+<select id="kind" aria-label="Media"><option value="">All figures</option><option value="live">Animation pairs</option><option value="still">Static only</option></select>
+<select id="item" aria-label="Figure"></select>
+<button id="prev">Previous</button><button id="next">Next</button>
+<label><input type="checkbox" id="phone"> 375 px max</label>
+<label><input type="checkbox" id="gray"> Grayscale</label>
+</nav>
+<footer id="info" aria-live="polite"></footer>
+<main>
+<section id="live"><div>Animation · <a target="_blank" id="page"></a></div><iframe title="Live animation"></iframe></section>
+<section><div>Print figure · <a target="_blank" id="image"></a></div><img alt=""></section>
+</main>
+<p id="description">Run npm run gallery from the book root and visit http://127.0.0.1:8765/.</p>
+<details><summary>Palette and figure colors</summary><p id="palette"></p><p id="colors"></p></details>
+<script type="module">
+const $ = id => document.getElementById(id);
+const [inventory, style] = await Promise.all(['inventory','style'].map(async name =>
+  (await fetch(name + '.json')).json()));
+const {entries, svg} = inventory;
+for (const [role,key] of Object.entries(style.roles)) {
+  const chip = document.createElement('span');
+  chip.style.borderColor = style.colors[key];
+  chip.textContent = role + ' ' + style.colors[key];
+  $('palette').append(chip);
+}
+for (const ch of new Set(entries.map(e => e.chapter))) {
+  $('chapter').add(new Option('Chapter ' + ch, ch));
+}
+const item = $('item');
+const frame = document.querySelector('iframe');
+const img = document.querySelector('img');
+function show() {
+  const e = entries[item.value];
+  $('info').textContent = [ (item.selectedIndex + 1) + ' of ' + item.length,
+    e.source, e.label, e.css, e.aspect ].filter(Boolean).join(' · ');
+  $('description').textContent = e.alt;
+  $('live').hidden = !e.page;
+  if (e.page) {
+    const [w,h] = e.aspect.split(':').map(Number);
+    frame.style.aspectRatio = w + '/' + h;
+    frame.style.minHeight = w === h ? '0' : '360px';
+    $('page').textContent = e.page;
+    frame.src = $('page').href = 'animations/' + e.page;
+  } else frame.src = 'about:blank';
+  $('image').textContent = e.image;
+  img.src = $('image').href = 'images/' + e.image;
+  img.alt = e.alt;
+  const colors = svg.assets['images/' + e.image]?.colors;
+  $('colors').textContent = colors ? colors.length + ' SVG colors · ' +
+    colors.slice(0,24).join(' ') + (colors.length > 24 ? ' …' : '') : 'Photograph';
+}
+function filter() {
+  const current = item.value;
+  item.replaceChildren();
+  entries.forEach((e,i) => {
+    if ($('chapter').value && $('chapter').value !== e.chapter) return;
+    if ($('kind').value && $('kind').value !== (e.page ? 'live' : 'still')) return;
+    item.add(new Option(e.chapter + ' · ' + e.image.replace(/^(ch\d+-|historical-)|\.\w+$/g,'').replaceAll('-',' '),
+      String(i), false, current === String(i)));
+  });
+  show();
+}
+$('chapter').onchange = $('kind').onchange = filter;
+item.onchange = show;
+for (const [id,step] of [['prev',-1],['next',1]]) {
+  $(id).onclick = () => {
+    item.selectedIndex = (item.selectedIndex + step + item.length) % item.length;
+    show();
+  };
+}
+$('phone').onchange = () => document.body.classList.toggle('narrow', $('phone').checked);
+$('gray').onchange = () => document.body.classList.toggle('gray', $('gray').checked);
+filter();
+</script>
+</html>

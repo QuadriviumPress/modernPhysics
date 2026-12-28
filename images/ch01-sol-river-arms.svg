@@ -50,7 +50,7 @@ L 273.404092 74.357815
    <g id="line2d_3">
     <path d="M 148.376604 221.448977 
 L 148.376604 74.357815 
-" clip-path="url(#pcb2a58b8e3)" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 2.2"/>
+" clip-path="url(#pcb2a58b8e3)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #2e7d5b; stroke-width: 2.2"/>
    </g>
    <g id="patch_3">
     <path d="M 43.736985 203.062582 
@@ -59,7 +59,8 @@ Q 148.376324 203.062582 251.785825 203.062582
     <path d="M 247.385825 200.862582 
 L 251.785825 203.062582 
 L 247.385825 205.262582 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
     <path d="M 43.736985 162.612512 
@@ -68,7 +69,8 @@ Q 148.376324 162.612512 251.785825 162.612512
     <path d="M 247.385825 160.412512 
 L 251.785825 162.612512 
 L 247.385825 164.812512 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
     <path d="M 43.736985 122.162442 
@@ -77,7 +79,8 @@ Q 148.376324 122.162442 251.785825 122.162442
     <path d="M 247.385825 119.962442 
 L 251.785825 122.162442 
 L 247.385825 124.362442 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 43.736985 81.712373 
@@ -86,7 +89,8 @@ Q 148.376324 81.712373 251.785825 81.712373
     <path d="M 247.385825 79.512373 
 L 251.785825 81.712373 
 L 247.385825 83.912373 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- far bank -->
@@ -1113,7 +1117,7 @@ z
    <g id="line2d_4">
     <path d="M 367.15007 147.903396 
 L 565.723139 147.903396 
-" clip-path="url(#p53803728fc)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.1"/>
+" clip-path="url(#p53803728fc)" style="fill: none; stroke-dasharray: 1,3; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.1"/>
    </g>
    <g id="line2d_5">
     <defs>
@@ -1141,7 +1145,8 @@ Q 466.436324 203.062582 569.845825 203.062582
     <path d="M 565.445825 200.862582 
 L 569.845825 203.062582 
 L 565.445825 205.262582 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
     <path d="M 361.796985 162.612512 
@@ -1150,7 +1155,8 @@ Q 466.436324 162.612512 569.845825 162.612512
     <path d="M 565.445825 160.412512 
 L 569.845825 162.612512 
 L 565.445825 164.812512 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_14">
     <path d="M 361.796985 122.162442 
@@ -1159,7 +1165,8 @@ Q 466.436324 122.162442 569.845825 122.162442
     <path d="M 565.445825 119.962442 
 L 569.845825 122.162442 
 L 565.445825 124.362442 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_15">
     <path d="M 361.796985 81.712373 
@@ -1168,7 +1175,8 @@ Q 466.436324 81.712373 569.845825 81.712373
     <path d="M 565.445825 79.512373 
 L 569.845825 81.712373 
 L 565.445825 83.912373 
-" style="fill: none; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
+z
+" style="fill: #1769aa; opacity: 0.65; stroke: #1769aa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_16">
     <path d="M 541.656375 136.871559 

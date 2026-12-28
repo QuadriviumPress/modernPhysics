@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 from scipy.special import j1
 
-from figstyle import (BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, LIGHT,
+from figstyle import (WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, LIGHT,
                       fringe_strip, mono_cmap, save, use_style)
 
 
@@ -41,7 +41,7 @@ def single_slit_intensity():
     ax.text(0, 1.18, r"central maximum: full width $2\lambda/a$",
             ha="center", fontsize=9.5, color=RED)
     ax.annotate("", xy=(2, 0.16), xytext=(1, 0.16),
-                arrowprops=dict(arrowstyle="<->", color=GRAY, lw=0.9))
+                arrowprops=dict(arrowstyle="<->", color=GRAY, lw=WIDTH["axis"]))
     ax.text(1.5, 0.20, r"$\lambda/a$", ha="center", fontsize=9, color=GRAY)
 
     for pk, lbl in [(1.4303, "4.7%"), (2.4590, "1.6%"), (3.4707, "0.8%")]:
@@ -77,7 +77,7 @@ def slit_width_scaling():
         ax.set_yticks([0, 1])
         ax.set_yticklabels(["0", "$I_0$"])
         ax.text(0.012, 0.62, rf"$a = {ratio}\lambda$", transform=ax.transAxes,
-                ha="left", fontsize=11, fontweight="bold", color=color)
+                ha="left", fontsize=TYPE["label"], fontweight="bold", color=color)
         if ratio == 1:
             ax.text(0.5, 0.80, "no minimum anywhere: the slit radiates\nalmost like a single point source",
                     transform=ax.transAxes, ha="center", fontsize=9, color=GRAY)
@@ -108,7 +108,7 @@ def double_slit_envelope():
 
     ax = fig.add_subplot(gs[1])
     ax.plot(x, intensity, color=BLUE, lw=1.3, label="real double slit")
-    ax.plot(x, envelope, color=RED, lw=1.4, ls="--",
+    ax.plot(x, envelope, color=RED, lw=WIDTH["secondary"], ls="--",
             label=r"single-slit envelope ($a = d/5$)")
     ax.set_ylim(0, 1.30)
 
@@ -116,7 +116,7 @@ def double_slit_envelope():
         ax.plot([m], [0], marker="v", ms=7, color=ORANGE, clip_on=False, zorder=6)
     ax.annotate("missing orders  $m = \\pm 5,\\ \\pm 10$", xy=(5, 0.0),
                 xytext=(6.2, 0.42), fontsize=9.5, color=ORANGE,
-                arrowprops=dict(arrowstyle="->", color=ORANGE, lw=0.9))
+                arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=WIDTH["axis"]))
 
     ax.set_xlim(x[0], x[-1])
     ax.set_xticks(np.arange(-12, 13, 2))
@@ -157,7 +157,7 @@ def grating_resolving_power():
         ax.set_yticks([])
         ax.set_xlim(u[0], u[-1])
         ax.text(0.012, 0.80, rf"$N = {n}$   ($R = mN = {n}$)" "\n" f"{verdicts[n]}",
-                transform=ax.transAxes, fontsize=10, color="#333333")
+                transform=ax.transAxes, fontsize=TYPE["tick"], color=DARK)
 
     axes[0].legend(loc="upper right", fontsize=9)
     axes[0].set_title(r"Sodium doublet in first order: $\lambda/\Delta\lambda = 982$ is needed")
@@ -190,13 +190,13 @@ def airy_and_rayleigh():
         ax.imshow(img ** 0.45, cmap=cmap, origin="lower",
                   extent=(grid[0], grid[-1], grid[0], grid[-1]))
         ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title(label, fontsize=10)
+        ax.set_title(label, fontsize=TYPE["tick"])
 
         axp = fig.add_subplot(gs[1, col])
         line = airy(np.abs(grid - sep / 2)) + airy(np.abs(grid + sep / 2))
-        axp.plot(grid, line, color=BLUE, lw=1.4)
-        axp.plot(grid, airy(np.abs(grid - sep / 2)), color=GRAY, lw=0.8, ls=":")
-        axp.plot(grid, airy(np.abs(grid + sep / 2)), color=GRAY, lw=0.8, ls=":")
+        axp.plot(grid, line, color=BLUE, lw=WIDTH["secondary"])
+        axp.plot(grid, airy(np.abs(grid - sep / 2)), color=GRAY, lw=WIDTH["guide"], ls=":")
+        axp.plot(grid, airy(np.abs(grid + sep / 2)), color=GRAY, lw=WIDTH["guide"], ls=":")
         axp.set_ylim(0, 2.15)
         axp.set_xlim(-3.2, 3.2)
         axp.set_yticks([])
@@ -205,7 +205,7 @@ def airy_and_rayleigh():
             axp.set_ylabel("intensity", fontsize=9)
 
     fig.suptitle(r"Rayleigh criterion: $\theta_{\min} = 1.22\,\lambda/D$ for a circular aperture",
-                 fontsize=12, fontweight="bold", y=0.98)
+                 fontsize=TYPE["title"], fontweight="bold", y=0.98)
     save(fig, "ch05-airy-rayleigh")
 
 

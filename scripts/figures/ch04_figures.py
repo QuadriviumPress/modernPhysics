@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, fringe_strip, save, use_style
+from figstyle import WIDTH, TYPE, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, fringe_strip, save, use_style
 
 
 def two_slit_intensity():
@@ -19,7 +19,7 @@ def two_slit_intensity():
 
     ax = fig.add_subplot(gs[1])
     ax.plot(x, intensity, color=BLUE)
-    ax.axhline(0.5, color=GRAY, lw=0.9, ls=":")
+    ax.axhline(0.5, color=GRAY, lw=WIDTH["axis"], ls=":")
     ax.text(3.15, 0.53, r"average, $I_0/2$", color=GRAY, ha="right", fontsize=9)
 
     for m in range(-3, 4):
@@ -48,29 +48,29 @@ def n_slit_intensity():
         num = np.sin(n * phi / 2) ** 2
         den = np.sin(phi / 2) ** 2
         intensity = np.where(den < 1e-12, n ** 2, num / np.maximum(den, 1e-12)) / n ** 2
-        ax.plot(x, intensity, color=color, lw=1.4)
+        ax.plot(x, intensity, color=color, lw=WIDTH["secondary"])
         ax.set_ylim(0, 1.42)
         ax.set_yticks([0, 1])
         ax.set_yticklabels(["0", r"$N^2 I_1$"])
         ax.text(0.012, 0.80, f"$N = {n}$", transform=ax.transAxes, ha="left",
-                fontsize=11, fontweight="bold", color=color)
+                fontsize=TYPE["label"], fontweight="bold", color=color)
         if n > 2:
             half = 1.0 / n          # full width of a principal maximum is 2 lambda/(N d)
             ax.annotate("", xy=(half, 0.5), xytext=(-half, 0.5),
-                        arrowprops=dict(arrowstyle="<->", color=GRAY, lw=0.9))
+                        arrowprops=dict(arrowstyle="<->", color=GRAY, lw=WIDTH["axis"]))
             if n < 10:
                 ax.text(0.0, 1.13, r"width $\propto 1/N$", ha="center", fontsize=9, color=GRAY)
             else:
                 ax.annotate(r"width $\propto 1/N$", xy=(half, 0.5), xytext=(0.22, 1.16),
                             fontsize=9, color=GRAY,
-                            arrowprops=dict(arrowstyle="-", color=GRAY, lw=0.8))
+                            arrowprops=dict(arrowstyle="-", color=GRAY, lw=WIDTH["guide"]))
 
     axes[-1].set_xlim(x[0], x[-1])
     axes[-1].set_xticks([-2, -1, 0, 1, 2])
     axes[-1].set_xlabel(r"$d\sin\theta/\lambda$")
     axes[0].set_title("Principal maxima stay put; they sharpen and brighten as $N$ grows")
     fig.text(0.005, 0.5, "intensity (each panel scaled to its own peak)",
-             rotation="vertical", va="center", fontsize=10)
+             rotation="vertical", va="center", fontsize=TYPE["tick"])
     save(fig, "ch04-n-slit-intensity")
 
 
@@ -92,9 +92,9 @@ def coherence():
         phase[t >= k * tau_c] = rng.uniform(0, 2 * np.pi)
     axes[1].plot(t, np.sin(2 * np.pi * 2.2 * t + phase), color=RED, lw=1.2)
     for k in range(1, int(t[-1] / tau_c) + 1):
-        axes[1].axvline(k * tau_c, color=GRAY, lw=0.8, ls="--")
+        axes[1].axvline(k * tau_c, color=GRAY, lw=WIDTH["guide"], ls="--")
     axes[1].annotate("", xy=(2 * tau_c, -1.5), xytext=(tau_c, -1.5),
-                     arrowprops=dict(arrowstyle="<->", color=GRAY, lw=0.9))
+                     arrowprops=dict(arrowstyle="<->", color=GRAY, lw=WIDTH["axis"]))
     axes[1].text(1.5 * tau_c, -2.15, r"coherence time $\tau_c$", ha="center",
                  fontsize=9, color=GRAY)
     axes[1].set_title("Real source: phase resets randomly every few nanoseconds")
@@ -113,7 +113,7 @@ def coherence():
                              (3, patterns.mean(axis=0), "Detector average · 64 exposures")]:
         ax = fig.add_subplot(grid[i])
         fringe_strip(ax, delta, values)
-        ax.set_title(title, fontsize=10)
+        ax.set_title(title, fontsize=TYPE["tick"])
     save(fig, "ch04-coherence")
 
 
@@ -124,8 +124,8 @@ def thin_film_color():
 
     fig, ax = plt.subplots(figsize=(7.6, 3.8))
     for lam, color, label in [(650, "#c0392b", "red, 650 nm"),
-                              (550, "#2e7d5b", "green, 550 nm"),
-                              (450, "#1769aa", "blue, 450 nm")]:
+                              (550, GREEN, "green, 550 nm"),
+                              (450, BLUE, "blue, 450 nm")]:
         # Net pi shift between the two reflections => reflected I proportional to sin^2.
         ax.plot(t_nm, np.sin(2 * np.pi * n * t_nm / lam) ** 2,
                 color=color, label=label, lw=1.6)

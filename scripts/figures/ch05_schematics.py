@@ -4,9 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Arc, Circle, Rectangle
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def single_slit_pairing():
@@ -18,15 +17,15 @@ def single_slit_pairing():
     for ax, (nstrip, order) in zip(axes, [(2, 1), (4, 2)]):
         theta = np.arcsin(order / 4)  # a = 4 wavelengths
         u = np.array([np.cos(theta), np.sin(theta)])
-        ax.add_patch(Rectangle((-0.16, a / 2), 0.32, 1.4, color="#5a5a5a", zorder=3))
-        ax.add_patch(Rectangle((-0.16, -a / 2 - 1.4), 0.32, 1.4, color="#5a5a5a", zorder=3))
+        ax.add_patch(Rectangle((-0.16, a / 2), 0.32, 1.4, color=GRAY, zorder=3))
+        ax.add_patch(Rectangle((-0.16, -a / 2 - 1.4), 0.32, 1.4, color=GRAY, zorder=3))
 
         for e in np.linspace(a / 2, -a / 2, nstrip + 1)[1:-1]:
             ax.plot([-0.42, 0.42], [e, e], color=GRAY, lw=1.0, ls="--", zorder=4)
 
         for y in np.linspace(a / 2 - 0.15, -a / 2 + 0.15, 9):
             ax.annotate("", xy=np.array([0, y]) + 2.3 * u, xytext=(0, y),
-                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0.8, alpha=0.45))
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=WIDTH["guide"], alpha=0.45))
 
         gap = a / nstrip
         A = np.array([0.0, a / 2 - 0.10])          # a point in the top strip
@@ -45,7 +44,7 @@ def single_slit_pairing():
         ax.annotate(rf"extra path $\dfrac{{a}}{{{nstrip}}}\sin\theta$",
                     xy=tuple((B + foot) / 2), xytext=(2.5, B[1] - 1.15),
                     fontsize=10.5, color=ORANGE, ha="center",
-                    arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.9))
+                    arrowprops=dict(arrowstyle="-", color=ORANGE, lw=WIDTH["axis"]))
 
         ax.annotate("", xy=(-0.62, A[1]), xytext=(-0.62, B[1]),
                     arrowprops=dict(arrowstyle="<->", color=PURPLE, lw=1.3))
@@ -53,17 +52,17 @@ def single_slit_pairing():
                 ha="right", va="center", fontsize=11.5, color=PURPLE)
 
         ax.annotate("", xy=(-1.85, a / 2), xytext=(-1.85, -a / 2),
-                    arrowprops=dict(arrowstyle="<->", color=RED, lw=1.4))
+                    arrowprops=dict(arrowstyle="<->", color=RED, lw=WIDTH["secondary"]))
         ax.text(-1.98, 0, "$a$", ha="right", va="center", fontsize=13, color=RED)
 
-        ax.plot([B[0], B[0] + 2.6], [B[1], B[1]], color=GRAY, lw=0.9, ls="--")
+        ax.plot([B[0], B[0] + 2.6], [B[1], B[1]], color=GRAY, lw=WIDTH["axis"], ls="--")
         ax.add_patch(Arc(B, 2.6, 2.6, theta1=0, theta2=np.degrees(theta),
                          edgecolor=DARK, lw=1.1))
         ax.text(B[0] + 1.45, B[1] + 0.16, r"$\theta$", fontsize=13, color=DARK)
 
         ax.set_title(
             f"({'ab'[order-1]}) " rf"split into {nstrip}:  $\dfrac{{a}}{{{nstrip}}}\sin\theta = \dfrac{{\lambda}}{{2}}$"
-            rf"   $\Longrightarrow$   $a\sin\theta = {order}\lambda$", fontsize=11)
+            rf"   $\Longrightarrow$   $a\sin\theta = {order}\lambda$", fontsize=TYPE["label"])
         ax.set_xlim(-2.8, 4.6)
         ax.set_ylim(-3.6, 3.1)
         ax.set_aspect("equal")
@@ -133,7 +132,7 @@ def bragg():
     u_out = np.array([np.cos(theta), np.sin(theta)])
 
     for k, y in enumerate([0.0, -d, -2 * d]):
-        ax.plot([-4.4, 4.4], [y, y], color=GRAY, lw=0.8, ls="--", zorder=1)
+        ax.plot([-4.4, 4.4], [y, y], color=GRAY, lw=WIDTH["guide"], ls="--", zorder=1)
         for x in np.arange(-4.2, 4.3, 0.75):
             ax.add_patch(Circle((x, y), 0.16, facecolor="#b9cedb",
                                 edgecolor="#6f93a8", lw=0.7, zorder=2))
@@ -148,7 +147,7 @@ def bragg():
         ax.annotate("", xy=tuple(P + L * u_out), xytext=tuple(P),
                     arrowprops=dict(arrowstyle="-|>", color=color, lw=2))
         ax.plot(*P, marker="o", ms=7, color=color, zorder=6)
-        ax.text(*(P + (L + 0.15) * u_out), tag, color=color, fontsize=10,
+        ax.text(*(P + (L + 0.15) * u_out), tag, color=color, fontsize=TYPE["tick"],
                 va="center", ha="left")
 
     # The wavefronts through A, and the two extra legs of ray 2, each d sin(theta).
@@ -161,8 +160,8 @@ def bragg():
         ax.plot([A[0], Q[0]], [A[1], Q[1]], color=GREEN, lw=1.2, zorder=4)
     ax.text(1.18, -0.42, "wavefronts\nthrough $A$", color=GREEN,
             fontsize=9, ha="left", va="center")
-    ax.text(-0.16, 0.26, "$A$", color=BLUE, fontsize=12, ha="right")
-    ax.text(-0.16, -d - 0.12, "$B$", color=RED, fontsize=12, ha="right", va="top")
+    ax.text(-0.16, 0.26, "$A$", color=BLUE, fontsize=TYPE["title"], ha="right")
+    ax.text(-0.16, -d - 0.12, "$B$", color=RED, fontsize=TYPE["title"], ha="right", va="top")
 
     ax.annotate("", xy=(-3.6, 0), xytext=(-3.6, -d),
                 arrowprops=dict(arrowstyle="<->", color=PURPLE, lw=1.3))
@@ -172,11 +171,11 @@ def bragg():
                      edgecolor=DARK, lw=1.1))
     ax.text(-1.72, -0.44, r"$\theta$", fontsize=13, color=DARK)
     ax.text(-3.5, 2.05, r"incoming X-rays, wavelength $\lambda$",
-            fontsize=10, color=DARK)
+            fontsize=TYPE["tick"], color=DARK)
 
     ax.annotate(r"each leg is $d\sin\theta$", xy=tuple((B + D) / 2),
                 xytext=(2.4, -2.05), fontsize=10.5, color=ORANGE, ha="center",
-                arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.9))
+                arrowprops=dict(arrowstyle="-", color=ORANGE, lw=WIDTH["axis"]))
 
     ax.text(0.0, -3.85,
             r"extra path traveled by ray 2:  $2d\sin\theta$"

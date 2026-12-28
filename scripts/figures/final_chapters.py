@@ -53,7 +53,7 @@ def isotope():
     ax.set_ylim(-1.1, 1.45)
     t = np.linspace(0, 3, 601)
     for m, name, c in [(1, "H₂", BLUE), (2, "HD", PURPLE), (3, "HT", GREEN)]:
-        ax.plot(t, np.cos(2*np.pi*t*np.sqrt((1+m)/(2*m))), label=name, color=c)
+        ax.plot(t, np.cos(2*np.pi*t*np.sqrt((1+m)/(2*m))), label=name, color=c, ls={1: "-", 2: "--", 3: ":"}[m])
     ax.legend(ncol=3, loc="upper center")
     save(fig, "ch12-isotope-stretch")
 

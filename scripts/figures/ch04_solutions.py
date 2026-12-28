@@ -5,9 +5,8 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Rectangle
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, mono_cmap, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, mono_cmap, save, use_style
 
-DARK = "#333333"
 
 
 def six_slit_pattern():
@@ -39,7 +38,7 @@ def six_slit_pattern():
     ax1.plot(x[mask], intensity[mask], color=BLUE, lw=1.6)
     for q in range(1, 6):
         s0 = q * (0.200 / 6)
-        ax1.axvline(s0, color=GRAY, lw=0.8, ls=":")
+        ax1.axvline(s0, color=GRAY, lw=WIDTH["guide"], ls=":")
     ax1.plot([0.0], [1.0], marker="o", ms=6, color=RED, zorder=5)
     ax1.text(0.0, 1.06, "$m=0$\nmax", ha="center", fontsize=9, color=RED)
     ax1.plot([0.200], [1.0], marker="o", ms=6, color=RED, zorder=5)
@@ -73,8 +72,8 @@ def newton_rings():
     ax.plot(r10 * 1e3 * np.cos(circle_theta), r10 * 1e3 * np.sin(circle_theta),
             color="white", lw=1.2, ls="--")
     ax.annotate(r"$r_{10}=3.43\ \mathrm{mm}$", xy=(r10 * 1e3 * np.cos(0.9), r10 * 1e3 * np.sin(0.9)),
-                xytext=(span * 1e3 * 0.55, span * 1e3 * 0.85), color="white", fontsize=10,
-                arrowprops=dict(arrowstyle="-", color="white", lw=0.9))
+                xytext=(span * 1e3 * 0.55, span * 1e3 * 0.85), color="white", fontsize=TYPE["tick"],
+                arrowprops=dict(arrowstyle="-", color="white", lw=WIDTH["axis"]))
     ax.set_xlabel("mm")
     ax.set_ylabel("mm")
     ax.set_title("Newton's rings in reflection: dark center, $r_m=\\sqrt{m\\lambda R}$")
@@ -102,11 +101,11 @@ def wavelength_coincidence():
     axes[0].set_ylabel(r"$I/I_0$")
     axes[0].set_yticks([0, 1])
 
-    axes[1].plot(y * 100, I1 * I2, color=PURPLE, lw=1.4)
+    axes[1].plot(y * 100, I1 * I2, color=PURPLE, lw=WIDTH["secondary"])
     axes[1].axvline(y_coincide * 100, color=GRAY, lw=1.0, ls="--")
     axes[1].annotate(f"coincidence\n$y=3.20$ cm\n($m_1=5,\\,m_2=4$)",
                       xy=(y_coincide * 100, 1.0), xytext=(y_coincide * 100 + 0.4, 1.15),
-                      fontsize=9, color=DARK, arrowprops=dict(arrowstyle="-", color=GRAY, lw=0.8))
+                      fontsize=9, color=DARK, arrowprops=dict(arrowstyle="-", color=GRAY, lw=WIDTH["guide"]))
     axes[1].set_ylabel("product\n(both bright)")
     axes[1].set_yticks([0, 1])
     axes[1].set_ylim(0, 1.4)
@@ -133,9 +132,9 @@ def thin_film_cases():
         ax.text(1.65, -0.35, f"$n_2={n2:.2f}$", fontsize=9.5, color=GRAY, ha="right")
 
         ax.annotate("", xy=(-0.9, 1.0), xytext=(-1.5, 1.9),
-                    arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
+                    arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=WIDTH["primary"]))
         ax.annotate("", xy=(-0.3, 1.9), xytext=(-0.9, 1.0),
-                    arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.8))
+                    arrowprops=dict(arrowstyle="-|>", color=RED, lw=WIDTH["primary"]))
         ax.text(-1.75, 1.08, shift_top, fontsize=9.5, color=RED, ha="left")
 
         # Snell's law and equal angles at the lower interface.
@@ -143,14 +142,14 @@ def thin_film_cases():
         bounce = -0.9 + step
         exit_x = bounce + step
         ax.annotate("", xy=(bounce, 0.0), xytext=(-0.9, 1.0),
-                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.4, ls="--"))
-        ax.plot([bounce, exit_x], [0, 1], color=GREEN, lw=1.8)
+                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=WIDTH["secondary"], ls="--"))
+        ax.plot([bounce, exit_x], [0, 1], color=GREEN, lw=WIDTH["primary"])
         ax.annotate("", xy=(exit_x + 0.6, 1.9), xytext=(exit_x, 1.0),
-                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.8))
+                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=WIDTH["primary"]))
         ax.text(bounce, -0.42, shift_bot, fontsize=9.5, color=GREEN, ha="center")
 
-        ax.text(0.0, -1.15, "Normal incidence\n" + formula, fontsize=11, color=DARK, ha="center")
-        ax.set_title(title, fontsize=11)
+        ax.text(0.0, -1.15, "Normal incidence\n" + formula, fontsize=TYPE["label"], color=DARK, ha="center")
+        ax.set_title(title, fontsize=TYPE["label"])
         ax.set_xlim(-1.8, 2.0)
         ax.set_ylim(-1.6, 2.1)
         ax.set_aspect("equal")

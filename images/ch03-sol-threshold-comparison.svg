@@ -369,12 +369,12 @@ z
    <g id="patch_3">
     <path d="M 186.315816 206.129033 
 Q 233.218348 206.129033 277.325794 206.129033 
-" style="fill: none; stroke-dasharray: 9.25,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 2.5; stroke-linecap: round"/>
+" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 2.5; stroke-linecap: round"/>
     <path d="M 272.925794 203.929033 
 L 277.325794 206.129033 
 L 272.925794 208.329033 
 z
-" style="fill: #555555; stroke-dasharray: 9.25,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 2.5; stroke-linecap: round"/>
+" style="fill: #555555; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
    <g id="text_3">
     <!-- final CM moves $\rightarrow$ -->

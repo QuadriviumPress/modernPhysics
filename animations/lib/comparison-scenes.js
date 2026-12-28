@@ -1,3 +1,4 @@
+import { TYPE, WIDTH, DASH } from './style.js';
 import { COLORS } from './animlib.js';
 import { line, arrow, dot, label, curve } from './visual-drawing.js';
 import { gamma } from './optics-relativity.js';
@@ -17,7 +18,7 @@ import {
 const { blue, red, green, purple, light, gray } = COLORS;
 const tau = 2 * Math.PI;
 const choice = (id) => Number(document.getElementById(id).value);
-const title = (text, x = 200) => label(text, x, 15, '#183d58', 16, 650);
+const title = (text, x = 200) => label(text, x, 15, COLORS.ink, TYPE.title, 650);
 const fmt = (n) => n.toFixed(2);
 
 function seasonal(t) {
@@ -28,7 +29,7 @@ function seasonal(t) {
     dot(75 + 48 * Math.sin((i * tau) / 60), 118 - 48 * Math.cos((i * tau) / 60), gray, 1);
   const x = 75 + 48 * Math.sin(a),
     y = 118 - 48 * Math.cos(a);
-  dot(75, 118, '#d97706', 10);
+  dot(75, 118, COLORS.orange, 10);
   arrow(x, y, x + 27 * Math.cos(a), y + 27 * Math.sin(a), blue);
   dot(x, y, blue, 6);
   label('Earth’s orbit', 75, 194, blue);
@@ -186,14 +187,22 @@ function balance(turns, ctx) {
   const y = (q) => 184 - 32 * q;
   for (const n of [0, 2, 4]) label(n, 23, y(n));
   const f = (q) => intensity(3 * q, tau * turns);
+  // A continuous fill avoids seams between adjacent columns at fractional zoom.
+  const fill = ctx.createLinearGradient(0, y(4), 0, y(0));
+  fill.addColorStop(0.5, COLORS.excess);
+  fill.addColorStop(0.5, COLORS.deficit);
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.moveTo(40, y(2));
   let sum = 0;
-  for (let i = 0; i < 342; i++) {
-    const I = f((i + 0.5) / 342);
-    sum += I;
-    ctx.fillStyle = I > 2 ? '#b6dcf4' : '#f5ccae';
-    ctx.fillRect(40 + i, y(2), 1, y(I) - y(2));
+  for (let i = 0; i <= 342; i++) {
+    const I = f(i / 342);
+    ctx.lineTo(40 + i, y(I));
+    if (i < 342) sum += I;
   }
-  line(40, y(2), 382, y(2), gray, 1, [4, 3]);
+  ctx.lineTo(382, y(2));
+  ctx.fill();
+  line(40, y(2), 382, y(2), gray, WIDTH.axis, DASH.dashed);
   line(40, y(0), 382, y(0));
   curve(40, 342, (q) => y(f(q)), blue);
   label('Excess', 95, 208, blue);

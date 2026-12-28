@@ -42,12 +42,12 @@ z
     <g id="ytick_1">
      <g id="line2d_1">
       <defs>
-       <path id="m3c3c14d850" d="M 0 0 
+       <path id="mb0a99cc2ad" d="M 0 0 
 L -3.5 0 
-" style="stroke: #333333; stroke-width: 0.8"/>
+" style="stroke: #333333; stroke-width: 0.9"/>
       </defs>
       <g>
-       <use xlink:href="#m3c3c14d850" x="37.003359" y="143.238504" style="fill: #333333; stroke: #333333; stroke-width: 0.8"/>
+       <use xlink:href="#mb0a99cc2ad" x="37.003359" y="143.238504" style="fill: #333333; stroke: #333333; stroke-width: 0.9"/>
       </g>
      </g>
      <g id="text_1">
@@ -83,7 +83,7 @@ z
     <g id="ytick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m3c3c14d850" x="37.003359" y="20.876228" style="fill: #333333; stroke: #333333; stroke-width: 0.8"/>
+       <use xlink:href="#mb0a99cc2ad" x="37.003359" y="20.876228" style="fill: #333333; stroke: #333333; stroke-width: 0.9"/>
       </g>
      </g>
      <g id="text_2">
@@ -523,7 +523,7 @@ L 438.956197 136.137133
 L 465.856515 143.055626 
 L 471.546967 143.238504 
 L 471.546967 143.238504 
-" clip-path="url(#p8a13258bcc)" style="fill: none; stroke: #b33a3a; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#p8a13258bcc)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8"/>
    </g>
    <g id="patch_3">
     <path d="M 37.003359 143.238504 
@@ -570,7 +570,7 @@ z
      <path d="M 448.378582 36.739219 
 L 458.378582 36.739219 
 L 468.378582 36.739219 
-" style="fill: none; stroke: #b33a3a; stroke-width: 1.8; stroke-linecap: square"/>
+" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8"/>
     </g>
     <g id="text_5">
      <!-- B -->
@@ -725,7 +725,7 @@ z
     <g id="ytick_3">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#m3c3c14d850" x="37.003359" y="290.038661" style="fill: #333333; stroke: #333333; stroke-width: 0.8"/>
+       <use xlink:href="#mb0a99cc2ad" x="37.003359" y="290.038661" style="fill: #333333; stroke: #333333; stroke-width: 0.9"/>
       </g>
      </g>
      <g id="text_7">
@@ -738,7 +738,7 @@ z
     <g id="ytick_4">
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m3c3c14d850" x="37.003359" y="167.676384" style="fill: #333333; stroke: #333333; stroke-width: 0.8"/>
+       <use xlink:href="#mb0a99cc2ad" x="37.003359" y="167.676384" style="fill: #333333; stroke: #333333; stroke-width: 0.9"/>
       </g>
      </g>
      <g id="text_8">

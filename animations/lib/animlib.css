@@ -1,3 +1,5 @@
+@import url("./style.css");
+
 /*
  * Shared chrome for the animation pages themselves (the document rendered
  * inside the {animation} iframe), not to be confused with ../../plugins/simulation.css,
@@ -12,9 +14,9 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  color: #333333;
-  background: #ffffff;
+  font-family: var(--mp-family);
+  color: var(--mp-ink);
+  background: var(--mp-paper);
 }
 
 .anim-page {
@@ -38,32 +40,34 @@ html, body {
   align-items: center;
   gap: 0.6rem;
   padding-top: 0.3rem;
-  font-size: 0.85rem;
+  font-size: clamp(var(--mp-tick), 2.4vw, var(--mp-control));
   flex-wrap: wrap;
 }
 
-.anim-toggle {
+.anim-controls :is(button, select, input) {
   font: inherit;
-  font-size: 0.85rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid #999999;
-  background: #f4f6f8;
-  color: #333333;
+  accent-color: var(--mp-accent);
+}
+
+.anim-controls :is(button, select) {
+  min-height: var(--mp-height);
+  padding: 3px 10px;
+  border-radius: var(--mp-radius);
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+  color: var(--mp-ink);
   cursor: pointer;
 }
 
-.anim-toggle:hover {
-  background: #e8ecef;
-}
+.anim-controls button:hover { background: #dbeaf4; }
 
-.anim-toggle:focus-visible {
-  outline: 2px solid #1769aa;
+.anim-controls :focus-visible {
+  outline: 2px solid var(--mp-accent);
   outline-offset: 2px;
 }
 
 .anim-note {
-  color: #555555;
+  color: var(--mp-gray);
   flex: 1 1 16rem;
 }
 
@@ -72,21 +76,7 @@ html, body {
   align-items: center;
   gap: 0.35rem;
   white-space: nowrap;
-  color: #444444;
-}
-
-.anim-control select,
-.anim-control input {
-  accent-color: #1769aa;
-  font: inherit;
-}
-
-.anim-control select {
-  border: 1px solid #999999;
-  border-radius: 0.35rem;
-  background: #ffffff;
-  color: #333333;
-  padding: 0.2rem 0.35rem;
+  color: var(--mp-ink);
 }
 
 .anim-control input[type="range"] {

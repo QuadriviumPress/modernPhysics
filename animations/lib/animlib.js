@@ -12,24 +12,8 @@
  * @module animations/lib/animlib
  */
 
-/**
- * Palette shared with `scripts/figures/figstyle.py`, so a live animation and
- * its static-figure fallback read as the same figure family.
- *
- * @type {Object<string, string>}
- */
-export const COLORS = {
-  blue: '#1769aa',
-  red: '#b33a3a',
-  green: '#2e7d5b',
-  purple: '#6a4c93',
-  orange: '#d97706',
-  gray: '#555555',
-  light: '#c9d6e0'
-};
-
-/** @type {Array<string>} Series color order, matching `figstyle.CYCLE`. */
-export const CYCLE = [ COLORS.blue, COLORS.red, COLORS.green, COLORS.purple, COLORS.orange ];
+import { ROLES, COLORS, WIDTH } from './style.js';
+export { COLORS, CYCLE } from './style.js';
 
 /**
  * True when the reader's OS/browser asks for reduced motion.
@@ -180,7 +164,7 @@ export function makeMapper( { width, height, xMin, xMax, yMin, yMax, margin = 28
  * @param {number} [style.alpha]
  */
 export function plotCurve( ctx, mapper, xs, ys, style = {} ) {
-  const { color = COLORS.blue, lineWidth = 1.8, dash = [], alpha = 1 } = style;
+  const { color = ROLES.primary, lineWidth = WIDTH.primary, dash = [], alpha = 1 } = style;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.strokeStyle = color;
@@ -254,7 +238,7 @@ export function drawZeroLine( ctx, mapper, xMin, xMax ) {
   ctx.save();
   ctx.strokeStyle = COLORS.gray;
   ctx.globalAlpha = 0.6;
-  ctx.lineWidth = 0.6;
+  ctx.lineWidth = WIDTH.guide;
   ctx.setLineDash( [] );
   ctx.beginPath();
   ctx.moveTo( mapper.x( xMin ), mapper.y( 0 ) );
@@ -299,4 +283,20 @@ export function linspace( min, max, n ) {
   }
   const step = ( max - min ) / ( n - 1 );
   return Array.from( { length: n }, ( _, i ) => min + i * step );
+}
+
+export function drawArrow( ctx, x0, y0, x1, y1, color = COLORS.blue, width = 2 ) {
+  const head = Math.min( 8, Math.hypot( x1 - x0, y1 - y0 ) * 0.6 );
+  if ( head < 0.5 ) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo( x0, y0 );
+  ctx.lineTo( x1, y1 );
+  ctx.stroke();
+  const a = Math.atan2( y1 - y0, x1 - x0 );
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo( x1, y1 );
+  ctx.lineTo( x1 - head * Math.cos( a - 0.42 ), y1 - head * Math.sin( a - 0.42 ) );
+  ctx.lineTo( x1 - head * Math.cos( a + 0.42 ), y1 - head * Math.sin( a + 0.42 ) ); ctx.closePath(); ctx.fill(); ctx.restore();
 }

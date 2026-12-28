@@ -40,7 +40,7 @@ z
    <g id="line2d_1">
     <path d="M 25.622578 87.45877 
 L 531.382578 87.45877 
-" clip-path="url(#pcab2450703)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #555555"/>
+" clip-path="url(#pcab2450703)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">

@@ -1584,7 +1584,7 @@ z
    <g id="line2d_1">
     <path d="M 199.05816 123.987 
 L 359.42136 123.987 
-" clip-path="url(#p29eb4db843)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
+" clip-path="url(#p29eb4db843)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
    </g>
    <g id="text_3">
     <!-- z -->
@@ -3105,12 +3105,12 @@ z
    <g id="line2d_2">
     <path d="M 396.171758 170.279868 
 L 527.107762 77.694132 
-" clip-path="url(#pdf7f5c046a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
+" clip-path="url(#pdf7f5c046a)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
    </g>
    <g id="line2d_3">
     <path d="M 396.171758 77.694132 
 L 527.107762 170.279868 
-" clip-path="url(#pdf7f5c046a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
+" clip-path="url(#pdf7f5c046a)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.5"/>
    </g>
    <g id="text_5">
     <!-- z -->

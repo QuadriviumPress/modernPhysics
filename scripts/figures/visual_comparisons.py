@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from scipy.special import j0
 
-from figstyle import BLUE, GREEN, RED, GRAY, PURPLE, LIGHT, save, use_style
+from figstyle import TYPE, WIDTH, DASH, BLUE, GREEN, RED, GRAY, PURPLE, LIGHT, save, use_style
 from relativity import arrow, drawing, label
 
 
@@ -12,10 +12,10 @@ def ether():
     fig, ax = drawing(12, 5)
     for x in [1, 4, 4.75]:
         ax.plot([x, x], [.65, 2.65], color=LIGHT, lw=1)
-    ax.plot([1, 2.5, 4], [.65, 2.65, .65], color=RED, lw=2)
+    ax.plot([1, 2.5, 4], [.65, 2.65, .65], color=RED, lw=WIDTH["primary"], dashes=DASH["dashed"])
     arrow(ax, (1, .45), (6, .45), BLUE)
     arrow(ax, (6, .2), (4.75, .2), BLUE)
-    label(ax, 3.5, 3.7, "Paths in the ether model", weight="bold")
+    label(ax, 3.5, 3.7, r"Ether model at $v=0.60c$", weight="bold")
     label(ax, 2.5, 2.98, "Mirror", RED)
     label(ax, 1, 1.55, "Start")
     label(ax, 5.55, 1.1, "Mirror", BLUE)
@@ -23,7 +23,7 @@ def ether():
         ax.plot([7, 7+t], [y,y], lw=6, color=color)
         label(ax, 8, y+.43, name, color)
         label(ax, 11, y, f"{t:.3f}", color)
-    label(ax, 9.25, 3.7, "Return time (L/c)", weight="bold")
+    label(ax, 9.25, 3.7, r"Return time ($L/c$)", weight="bold")
     save(fig, "ch01-ether-race")
 
 
@@ -93,7 +93,7 @@ def spatial():
         pattern = .5*(1 + np.sinc(w)*np.cos(2*np.pi*q))
         ax.imshow(pattern[None,:], aspect="auto", cmap="inferno", vmin=0, vmax=1)
         ax.axis("off")
-        ax.set_title(name + f" · contrast {np.sinc(w):.1%}", fontsize=11)
+        ax.set_title(name + f" · contrast {np.sinc(w):.1%}", fontsize=TYPE["label"])
     save(fig, "ch04-spatial-coherence")
 
 

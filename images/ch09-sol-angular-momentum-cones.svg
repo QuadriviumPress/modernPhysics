@@ -57,7 +57,7 @@ L 161.856571 291.076373
 L 147.821334 293.538473 
 L 135.370063 294.227159 
 L 135.370063 294.227159 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #555555"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 1,3; stroke-dashoffset: 0; stroke: #555555"/>
    </g>
    <g id="line2d_2">
     <path d="M 135.370063 181.324759 
@@ -67,7 +67,7 @@ L 200.554293 273.509182
    <g id="line2d_3">
     <path d="M 8.64 273.509182 
 L 322.02 273.509182 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
    </g>
    <g id="line2d_4">
     <path d="M 135.370063 181.324759 
@@ -77,7 +77,7 @@ L 238.435381 227.416971
    <g id="line2d_5">
     <path d="M 8.64 227.416971 
 L 322.02 227.416971 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
    </g>
    <g id="line2d_6">
     <path d="M 135.370063 181.324759 
@@ -87,7 +87,7 @@ L 248.272462 181.324759
    <g id="line2d_7">
     <path d="M 8.64 181.324759 
 L 322.02 181.324759 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
    </g>
    <g id="line2d_8">
     <path d="M 135.370063 181.324759 
@@ -97,7 +97,7 @@ L 238.435381 135.232548
    <g id="line2d_9">
     <path d="M 8.64 135.232548 
 L 322.02 135.232548 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
    </g>
    <g id="line2d_10">
     <path d="M 135.370063 181.324759 
@@ -107,7 +107,7 @@ L 200.554293 89.140337
    <g id="line2d_11">
     <path d="M 8.64 89.140337 
 L 322.02 89.140337 
-" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
+" clip-path="url(#p06e95d255e)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.6"/>
    </g>
    <g id="text_1">
     <!-- $m_\ell=-2$ -->

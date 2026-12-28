@@ -3,12 +3,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle
 import numpy as np
 
-from figstyle import BLUE, RED, GREEN, PURPLE, GRAY, LIGHT, save, use_style
+from figstyle import WIDTH, TYPE, BLUE, RED, GREEN, PURPLE, GRAY, LIGHT, save, use_style
 
 
 def arrow(ax, start, end, color=GRAY, bend=0):
     ax.annotate("", end, start, arrowprops=dict(
-        arrowstyle="-|>", color=color, lw=1.8, shrinkA=0, shrinkB=0,
+        arrowstyle="-|>", color=color, lw=WIDTH["primary"], shrinkA=0, shrinkB=0,
         connectionstyle=f"arc3,rad={bend}"))
 
 
@@ -22,7 +22,7 @@ def fizeau():
         ax.plot([1, 1, 9, 9], [0, y, y, 0], color=color)
         arrow(ax, (4, y), (6, y), color)
         arrow(ax, (5-sign, y+.27), (5+sign, y+.27), GREEN)
-        ax.text(3, y+.21, "Water", color=GREEN, ha="center", fontsize=10)
+        ax.text(3, y+.21, "Water", color=GREEN, ha="center", fontsize=TYPE["tick"])
         ax.text(5, y+sign*.68, name, color=color, ha="center", va="center")
     for x, name in [(1, "Split"), (9, "Recombine")]:
         ax.plot([x-.18, x+.18], [-.18, .18], color=GRAY, lw=4)
@@ -67,7 +67,7 @@ def ladders():
         ax.barh(levels, np.exp(-levels), height=.17, color=color)
         ax.text(-.21, step+.13, "n = 1", ha="center", fontsize=9)
         ax.text(np.exp(-step)+.05, step, f"{np.exp(-step):.2g}", color=color, va="center")
-        ax.axvline(0, color=LIGHT, lw=.8)
+        ax.axvline(0, color=LIGHT, lw=WIDTH["guide"])
     axes[0].set_ylabel(r"Energy in units of $k_BT$")
     save(fig, "ch06-mode-populations")
 
@@ -79,7 +79,7 @@ def stopping():
     for x, name in [(2, "Emitter (+)"), (8, "Collector (−)")]:
         ax.plot([x, x], [3.8, 8], lw=5, color=GRAY)
         ax.text(x, 8.5, name, ha="center")
-        ax.plot([x, x, 5], [3.8, 1.6, 1.6], color=GRAY, lw=1.4)
+        ax.plot([x, x, 5], [3.8, 1.6, 1.6], color=GRAY, lw=WIDTH["secondary"])
     ax.add_patch(Circle((3.4, 1.6), .53, ec=GRAY, fc="white", zorder=3))
     ax.text(3.4, 1.6, "A", va="center", ha="center", zorder=4)
     ax.add_patch(Rectangle((5.45, .98), 1.6, 1.24, ec=GRAY, fc="white", zorder=3))
@@ -100,7 +100,7 @@ def stopping():
         plot.text(.43, current(.43)+.16, name, color=color)
     plot.axvline(1.5, color=GRAY, ls=":", lw=1, zorder=0)
     plot.plot(2.82, 0, "ko", clip_on=False)
-    plot.annotate("Cutoff", (2.82, 0), (2.45, .74), ha="center", arrowprops=dict(arrowstyle="->"))
+    plot.annotate("Cutoff", (2.82, 0), (2.45, .74), ha="center", arrowprops=dict(arrowstyle="-|>"))
     plot.set(xlim=(0, 3.1), ylim=(0, 2.2), xticks=[0, 1.5, 2.82], yticks=[0, 1, 2],
              xlabel="Retarding voltage magnitude (V)", ylabel="Photocurrent (relative units)")
     save(fig, "ch06-stopping-potential")

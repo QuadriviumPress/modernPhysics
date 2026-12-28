@@ -3,9 +3,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 H = 6.626e-34
 C = 2.998e8
 KB = 1.381e-23
@@ -24,15 +23,15 @@ def tungsten_spectrum():
     B /= B.max()
 
     fig, ax = plt.subplots(figsize=(7.6, 4.2))
-    ax.plot(lam_nm, B, color=RED, lw=1.8)
+    ax.plot(lam_nm, B, color=RED, lw=WIDTH["primary"])
     ax.axvspan(380, 750, color=GREEN, alpha=0.18, lw=0)
-    ax.text(565, 1.05, "visible", ha="center", color=GREEN, fontsize=10)
+    ax.text(565, 1.05, "visible", ha="center", color=GREEN, fontsize=TYPE["tick"])
 
     lam_peak = 2.898e-3 / T * 1e9
     ax.axvline(lam_peak, color=GRAY, lw=1.0, ls="--")
     ax.annotate(rf"$\lambda_{{\max}}={lam_peak:.0f}\ \mathrm{{nm}}$ (Wien's law)",
                 xy=(lam_peak, 1.0), xytext=(lam_peak + 250, 1.08),
-                fontsize=9.5, color=DARK, arrowprops=dict(arrowstyle="->", color=GRAY, lw=0.9))
+                fontsize=9.5, color=DARK, arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=WIDTH["axis"]))
 
     ax.set_xlim(150, 4000)
     ax.set_ylim(0, 1.18)
@@ -54,17 +53,17 @@ def photoelectric_two_point():
     V = slope * f + intercept
 
     fig, ax = plt.subplots(figsize=(7.0, 4.4))
-    ax.plot(f / 1e14, V, color=BLUE, lw=1.8, zorder=3)
+    ax.plot(f / 1e14, V, color=BLUE, lw=WIDTH["primary"], zorder=3)
     ax.plot([f1 / 1e14, f2 / 1e14], [V1, V2], "o", ms=8, color=RED, zorder=5)
     ax.annotate(f"({f1/1e14:.2f}, {V1})", (f1 / 1e14, V1), textcoords="offset points",
                 xytext=(8, -14), fontsize=9, color=RED)
     ax.annotate(f"({f2/1e14:.2f}, {V2})", (f2 / 1e14, V2), textcoords="offset points",
                 xytext=(8, 6), fontsize=9, color=RED)
-    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.axhline(0, color=GRAY, lw=WIDTH["guide"])
     ax.plot([f0 / 1e14], [0], marker="o", ms=6, color=DARK, zorder=5)
     ax.annotate(r"$f_0$ (threshold)" "\n" r"$eV_0=0,\ hf_0=\phi$", xy=(f0 / 1e14, 0),
                 xytext=(f0 / 1e14 - 1.3, 0.35), fontsize=9, color=DARK,
-                arrowprops=dict(arrowstyle="->", color=GRAY, lw=0.9))
+                arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=WIDTH["axis"]))
     ax.text(0.97, 0.06, r"slope $=h/e$" "\n" r"$y$-intercept $=-\phi/e$",
             transform=ax.transAxes, ha="right", fontsize=9.5, color=DARK)
 
@@ -84,7 +83,7 @@ def compton_angle_and_regime():
 
     theta = np.linspace(0, 180, 400)
     dlam = lam_C * (1 - np.cos(np.radians(theta)))
-    axes[0].plot(theta, dlam, color=BLUE, lw=1.8)
+    axes[0].plot(theta, dlam, color=BLUE, lw=WIDTH["primary"])
     for th, label in [(90, "Problem 9"), (180, "Problem 10")]:
         d = lam_C * (1 - np.cos(np.radians(th)))
         axes[0].plot([th], [d], marker="o", ms=7, color=RED, zorder=5)
@@ -96,7 +95,7 @@ def compton_angle_and_regime():
     axes[0].set_xticks([0, 45, 90, 135, 180])
     axes[0].set_xlabel(r"scattering angle $\theta$ (deg)")
     axes[0].set_ylabel(r"$\Delta\lambda$ (pm)")
-    axes[0].set_title(r"$\Delta\lambda=\dfrac{h}{m_ec}(1-\cos\theta)$", fontsize=11)
+    axes[0].set_title(r"$\Delta\lambda=\dfrac{h}{m_ec}(1-\cos\theta)$", fontsize=TYPE["label"])
 
     cases = [("visible\n600 nm", 4.04e-6, GREEN), ("X-ray\n0.0711 nm", 2.426 / 71.1, ORANGE)]
     axes[1].bar([0, 1], [c[1] for c in cases], color=[c[2] for c in cases],
@@ -107,7 +106,7 @@ def compton_angle_and_regime():
     for i, c in enumerate(cases):
         axes[1].text(i, c[1] * 1.3, f"{c[1]:.1e}", ha="center", fontsize=9, color=DARK)
     axes[1].set_ylabel(r"$\Delta\lambda/\lambda$ at $90^\circ$")
-    axes[1].set_title("same $\\Delta\\lambda$, very\ndifferent fraction", fontsize=10)
+    axes[1].set_title("same $\\Delta\\lambda$, very\ndifferent fraction", fontsize=TYPE["tick"])
 
     fig.tight_layout()
     save(fig, "ch06-sol-compton-angle")
@@ -129,7 +128,7 @@ def pair_production_budget():
     ax.axvline(2.50, color=DARK, lw=1.0)
     ax.annotate("", xy=(0, -0.55), xytext=(2.50, -0.55),
                 arrowprops=dict(arrowstyle="<->", color=DARK, lw=1.0))
-    ax.text(1.25, -0.78, r"incident photon, $E_\gamma=2.50\ \mathrm{MeV}$", ha="center", fontsize=10, color=DARK)
+    ax.text(1.25, -0.78, r"incident photon, $E_\gamma=2.50\ \mathrm{MeV}$", ha="center", fontsize=TYPE["tick"], color=DARK)
     ax.set_xlim(-0.05, 2.55)
     ax.set_ylim(-1.0, 0.55)
     ax.axis("off")

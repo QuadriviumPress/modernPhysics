@@ -1,20 +1,21 @@
+import { TYPE, WIDTH, DASH } from './style.js';
 import { COLORS } from './animlib.js';
 import { line, arrow, dot, label, curve } from './visual-drawing.js';
 import { events, film, gamma, race, slitProfile, visibility } from './optics-relativity.js';
 
 const { blue, red, purple, green, gray, light } = COLORS;
-const ink = '#183d58';
+const ink = COLORS.ink;
 const tau = Math.PI * 2;
 const choice = (id) => document.getElementById(id).value;
-const title = (text) => label(text, 200, 14, ink, 16, 650);
+const title = (text) => label(text, 200, 14, ink, TYPE.title, 650);
 
 function ether(t) {
   const { along, across, x, y, origin: position } = race(t);
   title('Hypothetical ether frame · v = 0.60c');
   const origin = 32 + 60 * position;
   const turn = 32 + 60 * race(across / 2).origin;
-  line(32, 114, turn, 54, light, 2, [4, 3]);
-  line(turn, 54, 32 + 60 * race(across).origin, 114, light, 2, [4, 3]);
+  line(32, 114, turn, 54, red, WIDTH.primary, DASH.dashed);
+  line(turn, 54, 32 + 60 * race(across).origin, 114, red, WIDTH.primary, DASH.dashed);
   line(origin, 114, origin, 54, gray, 2);
   line(origin, 114, origin + 60, 114, gray, 2);
   line(origin - 10, 54, origin + 10, 54, gray, 4);
@@ -140,7 +141,7 @@ function order(beta) {
   label('1', 53, 143, blue);
   line(X(x), 125, X(x), Y(ct), purple, 1.5, [4, 3]);
   dot(X(x), Y(ct), red, 6);
-  label('2', X(x) - 16, Y(ct) - 9, red, 16, 650);
+  label('2', X(x) - 16, Y(ct) - 9, red, TYPE.title, 650);
   label('v/c = ' + beta.toFixed(2), 320, 36);
   label('x′ = ' + x.toFixed(1) + ' m', 320, 59);
   label('Δs² = ' + Math.round(interval).toLocaleString('en-US') + ' m²', 200, 225, green);

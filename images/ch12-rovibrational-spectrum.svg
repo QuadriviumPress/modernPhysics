@@ -741,7 +741,7 @@ z
    <g id="LineCollection_3">
     <path d="M 286.528696 250.371006 
 L 286.528696 57.824114 
-" clip-path="url(#pe643e2b91c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.2"/>
+" clip-path="url(#pe643e2b91c)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.2"/>
    </g>
    <g id="patch_3">
     <path d="M 8.64 285.918125 

@@ -1,3 +1,4 @@
+import { TYPE, DASH } from './style.js';
 import { finalChapters } from './final-chapter-scenes.js';
 import { atomic } from './atomic-scenes.js';
 import { quantum } from './quantum-scenes.js';
@@ -8,7 +9,7 @@ import { COLORS, startLoop } from './animlib.js';
 import { shift, endpoints, energy, speed, bounce, exposure, phases } from './visual-models.js';
 
 const { blue, red, green, purple, light, gray } = COLORS;
-const ink = '#183d58';
+const ink = COLORS.ink;
 const tau = 2 * Math.PI;
 const canvas = document.querySelector('canvas');
 const controls = document.querySelector('.anim-controls');
@@ -19,7 +20,7 @@ let ctx;
 
 function rotation(degrees) {
   const d = shift(degrees);
-  label('Stationary-ether prediction', 200, 14, ink, 16, 650);
+  label('Stationary-ether prediction', 200, 14, ink, TYPE.title, 650);
   arrow(17, 49, 135, 49, gray);
   label('Ether wind', 76, 36);
   for (const [offset, color, name] of [[0, blue, 'A'], [-90, red, 'B']]) {
@@ -37,12 +38,12 @@ function rotation(degrees) {
     label(q, x(q), 199);
   }
   label('Position (fringes)', 271, 225);
-  label('Initial', 208, 42, gray);
-  label('Predicted', 320, 42, purple);
-  line(161, 42, 181, 42, gray, 2, [4, 3]);
-  line(262, 42, 280, 42, purple, 2);
-  curve(161, 220, q => 132 - 49*Math.cos(tau*2*q), gray, true);
-  curve(161, 220, q => 132 - 49*Math.cos(tau*(2*q - d)), purple);
+  label('Initial', 208, 42, blue);
+  label('Predicted', 320, 42, red);
+  line(161, 42, 181, 42, blue, 2);
+  line(262, 42, 280, 42, red, 2, DASH.dashed);
+  curve(161, 220, q => 132 - 49*Math.cos(tau*2*q), blue);
+  curve(161, 220, q => 132 - 49*Math.cos(tau*(2*q - d)), red, true);
   line(x(1), 70, x(1+d), 70, green, 3);
   for (const q of [1, 1+d]) dot(x(q), 70, green, 3);
   return 'Peak at ' + (1+d).toFixed(3) + '  ·  Shift ' + d.toFixed(3) + ' fringe';
@@ -52,7 +53,7 @@ function rod(ct) {
   const [left, right] = endpoints(ct);
   const x = v => 42 + v*48;
   const y = v => 196 - v*38;
-  label('Simultaneous endpoints in S′', 209, 14, ink, 16, 650);
+  label('Simultaneous endpoints in S′', 209, 14, ink, TYPE.title, 650);
   for (let i = 0; i <= 7; i++) {
     line(x(i), 44, x(i), 196);
     label(i, x(i), 209);
@@ -79,7 +80,7 @@ function collision(t) {
   line(200, 8, 200, 229);
   for (const prime of [false, true]) {
     const cx = prime ? 300 : 100;
-    label(prime ? 'Frame S′' : 'Frame S', cx, 15, ink, 16, 650);
+    label(prime ? 'Frame S′' : 'Frame S', cx, 15, ink, TYPE.title, 650);
     label((prime ? 't′' : 't') + ' = ' + t.toFixed(2) + ' ns', cx, 37);
     for (const a of [true, false]) {
       const color = a ? blue : red;
@@ -110,7 +111,7 @@ function collision(t) {
 function work(n) {
   const x = p => 47 + 110*p;
   const y = u => 193 - 150*u;
-  label('Work from equal momentum steps', 210, 14, ink, 16, 650);
+  label('Work from equal momentum steps', 210, 14, ink, TYPE.title, 650);
   for (const u of [0, .5, 1]) {
     line(47, y(u), 377, y(u), gray, 1, [4, 4]);
     label(u, 29, y(u));
@@ -120,7 +121,7 @@ function work(n) {
     line(x(i/3), 43, x(i/3), 193);
     if (i%3 === 0 || i === 4) label(i === 4 ? '4/3' : i/3, x(i/3), 206);
     if (i >= n) continue;
-    ctx.fillStyle = i === n-1 ? '#f4c583' : '#c3e2f5';
+    ctx.fillStyle = i === n-1 ? '#f4c583' : COLORS.work;
     ctx.beginPath();
     ctx.moveTo(x(i/3), 193);
     for (let j = 0; j <= 36; j++) {
@@ -141,7 +142,7 @@ function work(n) {
 function coherence(n) {
   const fixed = mode.value === 'fixed';
   const data = exposure(n, fixed);
-  label('Wave trains · relative phase', 200, 14, ink, 16, 650);
+  label('Wave trains · relative phase', 200, 14, ink, TYPE.title, 650);
   for (let k = 0; k < 6; k++) {
     const x = 20 + k*60;
     const index = (n-1+k) % 64;
@@ -203,7 +204,7 @@ function pairing(progress) {
 
 function multiplier(stage) {
   const points = [[4, 108], [46, 108], [115, 57], [184, 157], [253, 57], [322, 157]];
-  label('Increasing electrode potential →', 200, 14, ink, 16, 650);
+  label('Increasing electrode potential →', 200, 14, ink, TYPE.title, 650);
   for (let i = 1; i < points.length; i++) {
     const [x, y] = points[i], [a, b] = points[i-1];
     const fraction = Math.min(1, Math.max(0, stage-i+1));

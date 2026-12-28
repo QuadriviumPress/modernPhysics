@@ -3,7 +3,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, LIGHT, save, use_style
+from figstyle import WIDTH, BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, LIGHT, save, use_style
 
 
 def path_to_phase():
@@ -14,7 +14,7 @@ def path_to_phase():
     ax.scatter(sources[:, 0], sources[:, 1], s=80, color=[BLUE, RED], zorder=3)
     ax.scatter(*detector, s=60, color=GREEN, zorder=3)
     for index, source in enumerate(sources, 1):
-        ax.plot([source[0], detector[0]], [source[1], detector[1]], color=GRAY)
+        ax.plot([source[0], detector[0]], [source[1], detector[1]], color=[BLUE, RED][index-1], ls="--")
         midpoint = (source + detector) / 2
         ax.text(*midpoint, rf"$r_{index}$", ha="center", va="bottom")
     ax.text(detector[0], detector[1] + 0.18, "detector", ha="center")
@@ -42,11 +42,11 @@ def standing_wave_formation():
         right = np.sin(2 * np.pi * x - phase)
         left = np.sin(2 * np.pi * x + phase)
         total = right + left
-        ax.plot(x, right, color=BLUE, ls="--", alpha=0.65)
-        ax.plot(x, left, color=RED, ls="--", alpha=0.65)
-        ax.plot(x, total, color=GREEN, lw=2.2)
+        ax.plot(x, right, color=BLUE, ls="--", lw=WIDTH["secondary"], alpha=0.75)
+        ax.plot(x, left, color=RED, ls="--", lw=WIDTH["secondary"], alpha=0.75)
+        ax.plot(x, total, color=GREEN, lw=WIDTH["resultant"])
         ax.scatter(np.arange(0, 2.01, 0.5), np.zeros(5), color=RED, s=18, zorder=4)
-        ax.axhline(0, color=LIGHT, lw=0.8)
+        ax.axhline(0, color=LIGHT, lw=WIDTH["guide"])
         ax.set_ylim(-2.2, 2.2)
         ax.set_yticks([])
     axes[-1].set_xlabel("position")
@@ -88,7 +88,7 @@ def two_frequency_envelope():
     axes[2].plot(x, -envelope, color=RED, ls="--")
     axes[2].set_title("sum and beat envelope")
     for ax in axes:
-        ax.axhline(0, color=LIGHT, lw=0.7)
+        ax.axhline(0, color=LIGHT, lw=WIDTH["guide"])
         ax.set_yticks([])
     axes[-1].set_xlabel("time")
     fig.tight_layout()
@@ -98,10 +98,10 @@ def two_frequency_envelope():
 def resonance_linewidth():
     ratio = np.linspace(0.05, 2.0, 1000)
     fig, ax = plt.subplots(figsize=(7.2, 4.1))
-    for q, color in [(15, BLUE), (5, GREEN), (1.5, RED)]:
+    for q, color, pattern in [(15, BLUE, "-"), (5, GREEN, "--"), (1.5, RED, ":")]:
         response = 1 / np.sqrt((1 - ratio**2) ** 2 + (ratio / q) ** 2)
-        ax.plot(ratio, response / response.max(), color=color, label=rf"$Q={q}$")
-    ax.axvline(1, color=GRAY, lw=0.8, ls=":")
+        ax.plot(ratio, response / response.max(), color=color, ls=pattern, label=rf"$Q={q}$")
+    ax.axvline(1, color=GRAY, lw=WIDTH["guide"], ls=":")
     ax.set(xlabel=r"driving frequency $f/f_0$", ylabel="normalized response", ylim=(0, 1.08))
     ax.legend()
     ax.set_title(r"short lifetime $\leftrightarrow$ broad linewidth")
@@ -118,7 +118,7 @@ def box_modes():
         ax.plot(x, -y, color=color, lw=1, alpha=0.3)
         nodes = np.arange(n + 1) / n
         ax.scatter(nodes, np.zeros_like(nodes), color=RED, s=16, zorder=4)
-        ax.axhline(0, color=LIGHT, lw=0.7)
+        ax.axhline(0, color=LIGHT, lw=WIDTH["guide"])
         ax.text(0.02, 0.78, rf"$n={n}$", transform=ax.transAxes)
         ax.set_ylim(-1.2, 1.2)
         ax.set_yticks([])

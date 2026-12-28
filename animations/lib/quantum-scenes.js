@@ -1,3 +1,4 @@
+import { TYPE, DASH } from './style.js';
 import { COLORS } from './animlib.js';
 import { line, arrow, dot, label, curve } from './visual-drawing.js';
 import {
@@ -19,7 +20,7 @@ import {
 const { blue, red, green, gray, purple, light } = COLORS;
 const tau = 2 * Math.PI;
 const choice = () => Number(document.querySelector('select').value);
-const title = (s) => label(s, 200, 15, '#183d58', 16, 650);
+const title = (s) => label(s, 200, 15, COLORS.ink, TYPE.title, 650);
 const f = (x) => x.toFixed(2);
 const percent = (x) => (100 * x).toFixed(1) + '%';
 
@@ -187,7 +188,10 @@ function quantumDot(z) {
     const x = 202 + 72 * i,
       Y = 184 - 2 * (energies[i] - 30);
     line(x, 57, x, 184);
-    line(x - 29, Y, x + 29, Y, [red, purple, green][i], 4);
+    // At equal lateral widths, 211 and 121 share one curve in print.
+    const colors = [blue, y === 5 ? blue : purple, red];
+    const patterns = [DASH.solid, y === 5 ? DASH.solid : DASH.dotted, DASH.dashed];
+    line(x - 29, Y, x + 29, Y, colors[i], 3, patterns[i]);
     label(name, x, 200);
     label(energies[i].toFixed(1), x, 222);
   }
@@ -286,7 +290,7 @@ function laser(upper) {
     arrow(x, 108, x, four ? 146 : 178, red);
     if (four) arrow(x + 40, 159, x + 40, 178, gray);
     const delta = inversion(upper, four);
-    label('ΔN = ' + delta, x, 219, delta > 0 ? green : gray, 16, 650);
+    label('ΔN = ' + delta, x, 219, delta > 0 ? green : gray, TYPE.title, 650);
   }
   return upper + ' excited  ·  Inversion: ' + (upper > 50 ? 'both' : upper ? 'four-level only' : 'neither');
 }

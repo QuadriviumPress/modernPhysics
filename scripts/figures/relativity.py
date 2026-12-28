@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Arc
 
-from figstyle import BLUE, RED, GREEN, GRAY, LIGHT, PURPLE, save, use_style
+from figstyle import COLORS, TYPE, BLUE, RED, GREEN, GRAY, LIGHT, PURPLE, save, use_style
 
 
 def drawing(width, height):
@@ -88,7 +88,7 @@ def radar():
                        (3, 4.5, r"Receive  $t_3$")]:
         ax.plot(x, y, "o", color=RED)
         label(ax, x + (1.35 if x == 7 else -1.35), y, text)
-    label(ax, 5, 2.83, "Same time", fontsize=10)
+    label(ax, 5, 2.83, "Same time", fontsize=TYPE["tick"])
     for y in [.5, 2.5]:
         arrow(ax, (2.55, y+.06), (2.55, y+1.94), GREEN, "<->")
         label(ax, 1.74, y+1, "$D/c$", GREEN)
@@ -168,7 +168,7 @@ def energy():
     for i, g in enumerate(gamma):
         label(ax, .5, i, "1", "white")
         if g > 1:
-            label(ax, (1+g)/2, i, f"{g-1:.2f}", "white", fontsize=10)
+            label(ax, (1+g)/2, i, f"{g-1:.2f}", "white", fontsize=TYPE["tick"])
     ax.set_yticks(y, [f"{b:.3g}" for b in np.sqrt(1-gamma**-2)])
     ax.set(xlabel="Energy in units of $mc^2$", ylabel="Speed  $u/c$")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2)
@@ -194,7 +194,7 @@ def work_area():
     fig, ax = graph("Momentum  $p/(mc)$", "Speed  $u/c$", 2, 1.05)
     q = np.linspace(0, 2, 601)
     speed = q / np.sqrt(1 + q**2)
-    ax.fill_between(q, speed, where=q <= 4/3, color="#c7e4da")
+    ax.fill_between(q, speed, where=q <= 4/3, color=COLORS["work"])
     ax.plot(q, speed, color=BLUE, lw=2.5)
     ax.hlines(.8, 0, 4/3, color=GRAY, ls=":", lw=1.2)
     ax.vlines(4/3, 0, .8, color=GREEN, lw=1.6)

@@ -27,9 +27,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
-from figstyle import BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
 
-DARK = "#333333"
 
 
 def _electron_pair(ax, x, y, half_width=0.16, n=2, color=DARK):
@@ -42,7 +41,7 @@ def _electron_pair(ax, x, y, half_width=0.16, n=2, color=DARK):
         dirs = [1]
     for xi, d in zip(xs, dirs):
         ax.annotate("", xy=(xi, y + d * 0.16), xytext=(xi, y - d * 0.16),
-                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4,
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=WIDTH["secondary"],
                                      mutation_scale=9))
 
 
@@ -68,9 +67,9 @@ def _mo_panel(ax, title, mo_order, ao2s_y, ao2p_y, n_valence, note):
     # the nearest molecular-orbital level(s).
     for x in (xL, xR):
         _level(ax, x, ao2s_y, 0.9, label=r"$2s$" if x == xL else None,
-               label_side="left", color=GRAY, lw=1.8)
+               label_side="left", color=GRAY, lw=WIDTH["primary"])
         _level(ax, x, ao2p_y, 0.9, label=r"$2p$" if x == xL else None,
-               label_side="left", color=GRAY, lw=1.8)
+               label_side="left", color=GRAY, lw=WIDTH["primary"])
         if x == xR:
             ax.text(x + 0.55, ao2s_y, r"$2s$", fontsize=9.5, va="center", ha="left", color=GRAY)
             ax.text(x + 0.55, ao2p_y, r"$2p$", fontsize=9.5, va="center", ha="left", color=GRAY)
@@ -80,9 +79,9 @@ def _mo_panel(ax, title, mo_order, ao2s_y, ao2p_y, n_valence, note):
         ao_y = ao2s_y if "2s" in label else ao2p_y
         for x in (xL, xR):
             ax.plot([x, xM - (0.55 if deg == 2 else 0.5)], [ao_y, y],
-                    color=LIGHT_GRAY, lw=0.8, ls=":", zorder=1)
+                    color=LIGHT_GRAY, lw=WIDTH["guide"], ls=":", zorder=1)
             ax.plot([x, xM + (0.55 if deg == 2 else 0.5)], [ao_y, y],
-                    color=LIGHT_GRAY, lw=0.8, ls=":", zorder=1)
+                    color=LIGHT_GRAY, lw=WIDTH["guide"], ls=":", zorder=1)
 
         color = BLUE if kind == "bonding" else RED
         if deg == 1:
@@ -117,7 +116,7 @@ def _mo_panel(ax, title, mo_order, ao2s_y, ao2p_y, n_valence, note):
     ax.set_xticks([])
     ax.set_yticks([])
     ax.axis("off")
-    ax.set_title(title, fontsize=12, fontweight="bold")
+    ax.set_title(title, fontsize=TYPE["title"], fontweight="bold")
     ax.text(0, -0.15, note, transform=ax.get_xaxis_transform(),
             ha="center", va="top", fontsize=9.5, color=DARK)
 

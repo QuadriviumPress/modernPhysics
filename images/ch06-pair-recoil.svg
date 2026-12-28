@@ -32,7 +32,7 @@ z
    <g id="line2d_1">
     <path d="M 264.329516 97.575 
 L 374.082 97.575 
-" clip-path="url(#pfbb628b4bf)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8"/>
+" clip-path="url(#pfbb628b4bf)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #b33a3a; stroke-width: 1.8"/>
    </g>
    <g id="text_1">
     <!-- Momentum (MeV/c) for a 1.25 MeV photon -->

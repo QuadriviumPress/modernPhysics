@@ -3,9 +3,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def angular_momentum_cones():
@@ -23,32 +22,32 @@ def angular_momentum_cones():
         ax0.plot([0, L * np.sin(theta)], [0, L * np.cos(theta)], color=color, lw=lw)
         ax0.axhline(m, color=GRAY, lw=0.6, ls="--")
         ax0.text(L + 0.15, m, f"$m_\\ell={m}$", va="center", fontsize=9, color=DARK)
-    ax0.annotate("", xy=(0, 0), xytext=(0, L + 0.3), arrowprops=dict(arrowstyle="-", color=DARK, lw=0.8))
-    ax0.text(0.05, L + 0.35, "$z$", fontsize=10)
-    ax0.text(0.5, 2.55, r"$35.3^\circ$", color=RED, fontsize=10)
+    ax0.annotate("", xy=(0, 0), xytext=(0, L + 0.3), arrowprops=dict(arrowstyle="-", color=DARK, lw=WIDTH["guide"]))
+    ax0.text(0.05, L + 0.35, "$z$", fontsize=TYPE["tick"])
+    ax0.text(0.5, 2.55, r"$35.3^\circ$", color=RED, fontsize=TYPE["tick"])
     ax0.set_xlim(-L - 0.3, L + 1.6)
     ax0.set_ylim(-L - 0.3, L + 0.7)
     ax0.set_aspect("equal")
     ax0.axis("off")
-    ax0.set_title(r"$\ell=2$: five allowed orientations of $\vec L$", fontsize=11)
+    ax0.set_title(r"$\ell=2$: five allowed orientations of $\vec L$", fontsize=TYPE["label"])
 
     ax1 = axes[1]
     for ell, color in [(2, BLUE), (3, RED)]:
         Lmag = np.sqrt(ell * (ell + 1))
         theta_min = np.arccos(ell / Lmag)
-        ax1.plot([0, Lmag * np.sin(theta_min)], [0, Lmag * np.cos(theta_min)], color=color, lw=2.2,
+        ax1.plot([0, Lmag * np.sin(theta_min)], [0, Lmag * np.cos(theta_min)], color=color, lw=WIDTH["heavy"],
                  label=rf"$\ell={ell}$: ${np.degrees(theta_min):.1f}^\circ$")
         arc = np.linspace(0, theta_min, 60)
         r_arc = 0.6 + 0.15 * ell
         ax1.plot(r_arc * np.sin(arc), r_arc * np.cos(arc), color=color, lw=1.0)
-    ax1.annotate("", xy=(0, 0), xytext=(0, 4.0), arrowprops=dict(arrowstyle="-", color=DARK, lw=0.8))
-    ax1.text(0.05, 4.05, "$z$", fontsize=10)
+    ax1.annotate("", xy=(0, 0), xytext=(0, 4.0), arrowprops=dict(arrowstyle="-", color=DARK, lw=WIDTH["guide"]))
+    ax1.text(0.05, 4.05, "$z$", fontsize=TYPE["tick"])
     ax1.set_xlim(-0.3, 4.0)
     ax1.set_ylim(-0.3, 4.2)
     ax1.set_aspect("equal")
     ax1.axis("off")
-    ax1.legend(loc="upper right", fontsize=10)
-    ax1.set_title(r"Minimum angle narrows as $\ell$ grows", fontsize=11)
+    ax1.legend(loc="upper right", fontsize=TYPE["tick"])
+    ax1.set_title(r"Minimum angle narrows as $\ell$ grows", fontsize=TYPE["label"])
 
     fig.tight_layout()
     save(fig, "ch09-sol-angular-momentum-cones")
@@ -58,8 +57,8 @@ def centrifugal_barrier():
     """The centrifugal term vanishes for ell=0 but diverges for ell=1 as r -> 0 (Problem 8)."""
     r = np.linspace(0.05, 3, 500)
     fig, ax = plt.subplots(figsize=(6.8, 4.2))
-    ax.plot(r, np.zeros_like(r), color=BLUE, lw=2.2, label=r"$\ell=0$: no barrier")
-    ax.plot(r, 2.0 / r ** 2, color=RED, lw=2.2, label=r"$\ell=1$: $\propto 1/r^2$")
+    ax.plot(r, np.zeros_like(r), color=BLUE, lw=WIDTH["heavy"], label=r"$\ell=0$: no barrier")
+    ax.plot(r, 2.0 / r ** 2, color=RED, lw=WIDTH["heavy"], label=r"$\ell=1$: $\propto 1/r^2$")
     ax.set_ylim(0, 10)
     ax.set_xlim(0, 3)
     ax.axvline(0, color=DARK, lw=1.0)
@@ -97,11 +96,11 @@ def p_orbital_shape():
     fig, axes = plt.subplots(1, 2, figsize=(8.0, 4.2), subplot_kw=dict(projection="polar"))
     axes[0].plot(theta, s_density, color=BLUE, lw=2.0)
     axes[0].fill(theta, s_density, color=BLUE, alpha=0.25)
-    axes[0].set_title(r"$s$-state: $|Y_0^0|^2$ isotropic", fontsize=11, pad=18)
+    axes[0].set_title(r"$s$-state: $|Y_0^0|^2$ isotropic", fontsize=TYPE["label"], pad=18)
 
     axes[1].plot(theta, pz_density, color=RED, lw=2.0)
     axes[1].fill(theta, pz_density, color=RED, alpha=0.25)
-    axes[1].set_title(r"$p_z$-state: $|Y_1^0|^2\propto\cos^2\theta$" "\nnode at the equator", fontsize=11, pad=18)
+    axes[1].set_title(r"$p_z$-state: $|Y_1^0|^2\propto\cos^2\theta$" "\nnode at the equator", fontsize=TYPE["label"], pad=18)
 
     for ax in axes:
         ax.set_theta_zero_location("N")
@@ -121,15 +120,15 @@ def zeeman_orbital_splitting():
     axes[0].hlines([-1, 0, 1], 1.6, 2.6, color=[RED, GREEN, PURPLE], lw=2.4)
     for m, color in zip([-1, 0, 1], [RED, GREEN, PURPLE]):
         axes[0].text(2.7, m, f"$m_\\ell={m}$", va="center", fontsize=9.5, color=color)
-    axes[0].annotate("", xy=(1.5, 0.9), xytext=(1.1, 0.15), arrowprops=dict(arrowstyle="->", color=GRAY, lw=1.0))
-    axes[0].text(0.4, -1.6, r"$\ell=1$" "\nfield off $\\to$ on", ha="center", fontsize=10, color=DARK)
+    axes[0].annotate("", xy=(1.5, 0.9), xytext=(1.1, 0.15), arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.0))
+    axes[0].text(0.4, -1.6, r"$\ell=1$" "\nfield off $\\to$ on", ha="center", fontsize=TYPE["tick"], color=DARK)
     axes[0].set_xlim(-0.3, 3.6)
 
     axes[1].hlines(0, 0, 1, color=BLUE, lw=2.4)
     axes[1].hlines(0, 1.6, 2.6, color=BLUE, lw=2.4)
     axes[1].text(2.7, 0, "$m_\\ell=0$", va="center", fontsize=9.5, color=BLUE)
-    axes[1].annotate("", xy=(1.5, 0.05), xytext=(1.1, 0.05), arrowprops=dict(arrowstyle="->", color=GRAY, lw=1.0))
-    axes[1].text(0.4, -1.6, r"$\ell=0$" "\nfield off $\\to$ on", ha="center", fontsize=10, color=DARK)
+    axes[1].annotate("", xy=(1.5, 0.05), xytext=(1.1, 0.05), arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.0))
+    axes[1].text(0.4, -1.6, r"$\ell=0$" "\nfield off $\\to$ on", ha="center", fontsize=TYPE["tick"], color=DARK)
     axes[1].set_xlim(-0.3, 3.6)
 
     for ax in axes:

@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.special import eval_hermite, factorial
 
-from figstyle import BLUE, RED, GREEN, PURPLE, GRAY, LIGHT, use_style, save
+from figstyle import WIDTH, DASH, BLUE, RED, GREEN, PURPLE, GRAY, LIGHT, use_style, save
 from relativity import drawing, arrow, label, graph
 
 
@@ -22,7 +22,7 @@ def eraser():
     x = np.linspace(-1, 1, 801)
     env = np.exp(-4*x*x)
     for sign, color, name in [(1, BLUE, "A"), (-1, RED, "B")]:
-        axes[0].plot(x, env*(1+sign*np.cos(6*np.pi*x))/2, color=color, label=name)
+        axes[0].plot(x, env*(1+sign*np.cos(6*np.pi*x))/2, color=color, label=name, ls="-" if sign == 1 else "--")
     axes[1].plot(x, env, color=GREEN, label="A + B")
     for ax in axes:
         ax.set(xticks=[], ylabel="Relative counts", yticks=[0, 1], ylim=(0, 1.1))
@@ -87,12 +87,19 @@ def correspondence():
 
 
 def splitting():
-    fig, ax = graph("Height (nm)", "Energy (meV)", 10, 110)
-    ax.set(xlim=(5, 10), ylim=(35, 110))
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), sharey=True, layout="constrained")
     z = np.linspace(5, 10, 301)
-    ax.plot(z, 376*(5/25+1/z**2), color=BLUE, label="211 and 121")
-    ax.plot(z, 376*(2/25+4/z**2), color=RED, label="112")
-    ax.legend(ncol=2, loc="upper center")
+    for ax, y, panel in zip(axes, (5, 7), ("a", "b")):
+        ax.set(xlim=(5, 10), ylim=(30, 100), xlabel=r"Height $L_z$ (nm)")
+        ax.set_title(rf"({panel})  $L_y = {y}$ nm", loc="left")
+        ax.plot(z, 376*(4/25+1/y**2+1/z**2), color=BLUE, label="211 and 121" if y == 5 else "211")
+        if y == 7:
+            ax.plot(z, 376*(1/25+4/y**2+1/z**2), color=PURPLE,
+                    dashes=DASH["dotted"], label="121")
+        ax.plot(z, 376*(1/25+1/y**2+4/z**2), color=RED,
+                lw=WIDTH["secondary"], dashes=DASH["dashed"], label="112")
+        ax.legend(loc="upper right", ncol=1 if y == 5 else 3, columnspacing=.7, handlelength=1.6)
+    axes[0].set_ylabel("Energy (meV)")
     save(fig, "ch09-box-splitting")
 
 

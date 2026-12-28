@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "colors": {
+    "blue": "#1769aa",
+    "red": "#b33a3a",
+    "green": "#2e7d5b",
+    "purple": "#6a4c93",
+    "orange": "#d97706",
+    "gray": "#555555",
+    "light": "#c9d6e0",
+    "ink": "#333333",
+    "paper": "#ffffff",
+    "work": "#c7e4da",
+    "excess": "#b6dcf4",
+    "deficit": "#f5ccae"
+  },
+  "cycle": ["blue", "red", "green", "purple", "orange"],
+  "roles": {
+    "primary": "blue",
+    "secondary": "red",
+    "resultant": "green",
+    "alternative": "purple",
+    "highlight": "orange",
+    "apparatus": "gray",
+    "guide": "light"
+  },
+  "type": {
+    "families": ["DejaVu Sans", "system-ui", "sans-serif"],
+    "printPt": { "title": 12, "label": 11, "tick": 10, "legend": 10 },
+    "screenPx": {
+      "title": 16, "label": 14, "tick": 13, "legend": 13, "control": 14,
+      "compactTick": 10, "compactLabel": 11, "compactTitle": 12
+    }
+  },
+  "strokes": {
+    "printPt": { "heavy": 2.2, "primary": 1.8, "secondary": 1.4, "resultant": 2.2, "axis": 0.9, "guide": 0.8 },
+    "screenPx": { "primary": 1.8, "secondary": 1.4, "resultant": 2.6, "axis": 1, "guide": 1 },
+    "dash": { "solid": [], "dashed": [6, 4], "dotted": [1, 3] }
+  },
+  "controls": {
+    "accent": "blue",
+    "text": "ink",
+    "surface": "#eff6fa",
+    "border": "#9eb7ca",
+    "radiusPx": 6,
+    "minHeightPx": 32
+  }
+}

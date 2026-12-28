@@ -10,7 +10,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
-from figstyle import BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
 
 
 # --- Hydrogen radial wave functions R_nl(rho), rho = r / a0, with a0 = 1 ---
@@ -62,18 +62,18 @@ def radial_probability():
         ax = fig.add_subplot(gs[i // 2, i % 2])
         rho = np.linspace(1e-4, rmax, 800)
         P = rho ** 2 * R(rho) ** 2
-        ax.plot(rho, P, color=color, lw=1.8)
+        ax.plot(rho, P, color=color, lw=WIDTH["primary"])
 
         # Mark interior nodes (zeros of R other than rho=0), by sign changes.
         Rvals = R(rho)
         sign_changes = np.where(np.diff(np.sign(Rvals)) != 0)[0]
         nodes = n_minus_l_minus_1[label]
         for idx in sign_changes[:nodes]:
-            ax.axvline(rho[idx], color=GRAY, lw=0.8, ls=":")
+            ax.axvline(rho[idx], color=GRAY, lw=WIDTH["guide"], ls=":")
 
         ax.set_yticks([])
         ax.set_xlim(0, rmax)
-        ax.set_title(label, fontsize=11, fontweight="bold", color=color)
+        ax.set_title(label, fontsize=TYPE["label"], fontweight="bold", color=color)
         ax.set_xlabel(r"$r / a_0$", fontsize=9.5)
         ax.text(0.96, 0.86, f"nodes: {nodes}", transform=ax.transAxes,
                 ha="right", fontsize=8.5, color=GRAY)
@@ -81,7 +81,7 @@ def radial_probability():
             ax.set_ylabel(r"$P(r)=r^2|R_{n\ell}|^2$", fontsize=9.5)
 
     fig.suptitle(r"Radial probability distributions: $n-\ell-1$ nodes, one peak family per $n$",
-                 fontsize=12, fontweight="bold", y=0.995)
+                 fontsize=TYPE["title"], fontweight="bold", y=0.995)
     save(fig, "ch10-radial-probability")
 
 
@@ -97,7 +97,7 @@ def energy_level_diagram():
 
     xw = 1.05  # half-width of each level line
     for n in ns:
-        ax.plot([-xw, xw], [y(n), y(n)], color="#333333", lw=2.0, zorder=3)
+        ax.plot([-xw, xw], [y(n), y(n)], color=DARK, lw=2.0, zorder=3)
         ax.text(xw + 0.08, y(n), rf"$n={n}$,  $E_{{{n}}}={E(n):.2f}$ eV",
                 va="center", fontsize=9.5, zorder=3)
     ax.axhline(0, color=GRAY, lw=1.0, ls="--", zorder=1)

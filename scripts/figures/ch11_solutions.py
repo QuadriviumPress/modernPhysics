@@ -4,9 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def _orbital_boxes(ax, x0, occupations, title, color=BLUE):
@@ -16,10 +15,10 @@ def _orbital_boxes(ax, x0, occupations, title, color=BLUE):
         ax.add_patch(Rectangle((x, 0), 0.8, 0.8, facecolor="white", edgecolor=DARK, lw=1.2))
         if occ >= 1:
             ax.annotate("", xy=(x + 0.3, 0.72), xytext=(x + 0.3, 0.08),
-                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.8))
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=WIDTH["primary"]))
         if occ >= 2:
             ax.annotate("", xy=(x + 0.5, 0.08), xytext=(x + 0.5, 0.72),
-                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.8))
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=WIDTH["primary"]))
     ax.text(x0 + 1.5, -0.35, title, ha="center", fontsize=10.5, color=DARK)
 
 
@@ -30,7 +29,7 @@ def hunds_rule_nitrogen():
     ax.set_xlim(-0.3, 3.3)
     ax.set_ylim(-0.9, 1.0)
     ax.axis("off")
-    ax.set_title("Hund's rule: one electron per orbital before any pairing", fontsize=11)
+    ax.set_title("Hund's rule: one electron per orbital before any pairing", fontsize=TYPE["label"])
     save(fig, "ch11-sol-hunds-rule-nitrogen")
 
 
@@ -47,7 +46,7 @@ def moseley_plot():
     zz = np.linspace(20, 48, 200)
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     ax.plot(zz, a1 * (zz - 1) / 1e9, color=GREEN, lw=1.6, ls="--", label=r"single-point fit, $b=1$ (Problem 4)")
-    ax.plot(zz, a2 * (zz - b2) / 1e9, color=BLUE, lw=1.8, label=rf"two-point fit, $b={b2:.2f}$ (Problem 9)")
+    ax.plot(zz, a2 * (zz - b2) / 1e9, color=BLUE, lw=WIDTH["primary"], label=rf"two-point fit, $b={b2:.2f}$ (Problem 9)")
 
     ax.plot(Z, sqrt_f / 1e9, "o", ms=8, color=DARK, zorder=5, label="Cu, Mo data")
     ax.plot([28], [a1 * 27 / 1e9], marker="s", ms=8, color=GREEN, zorder=5)
@@ -73,7 +72,7 @@ def zeff_comparison():
     fig, ax = plt.subplots(figsize=(6.0, 4.0))
     ax.bar(elements, zeff, color=colors, edgecolor=DARK, width=0.55, zorder=3)
     for i, z in enumerate(zeff):
-        ax.text(i, z + 0.12, f"{z}", ha="center", fontsize=10, color=DARK)
+        ax.text(i, z + 0.12, f"{z}", ha="center", fontsize=TYPE["tick"], color=DARK)
     ax.set_ylabel(r"$Z_{\rm eff}$ (Slater's rules)")
     ax.set_ylim(0, 7)
     ax.set_title(r"Magnesium's outer-electron $Z_{\rm eff}$ sits between sodium's and chlorine's")
@@ -103,7 +102,7 @@ def atomic_radius_anomaly():
         ax.text(i, r + 4, f"{r}", ha="center", fontsize=9, color=DARK)
     ax.annotate("new principal shell:\n$4s$ far outside the\nfilled argon core",
                 xy=(8, 227), xytext=(5.6, 195), fontsize=9.5, color=RED,
-                arrowprops=dict(arrowstyle="->", color=RED, lw=1.0))
+                arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.0))
     ax.set_ylabel("atomic radius (pm)")
     ax.set_ylim(0, 260)
     ax.set_title(r"Radius shrinks across period 3, then jumps at potassium's new $n=4$ shell", fontsize=11.5)

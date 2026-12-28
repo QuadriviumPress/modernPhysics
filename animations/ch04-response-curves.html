@@ -13,6 +13,7 @@
   </div>
 </div>
 <script type="module">
+import { DASH, FAMILY, TYPE, WIDTH } from './lib/style.js';
 import { startLoop, makeMapper, plotCurve, plotPoint, drawZeroLine, COLORS, linspace } from './lib/animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
@@ -28,9 +29,9 @@ function phaseDegrees( ratio, q ) {
 
 const ratios = linspace( 0.05, 2.4, 400 );
 const CURVES = [
-  { q: 15, color: COLORS.blue },
-  { q: 5, color: COLORS.green },
-  { q: 1.5, color: COLORS.red }
+  { q: 15, color: COLORS.blue, dash: DASH.solid },
+  { q: 5, color: COLORS.green, dash: DASH.dashed },
+  { q: 1.5, color: COLORS.red, dash: DASH.dotted }
 ];
 const TRACKED_Q = 5;
 const SWEEP_PERIOD = 140; // seconds for a full sweep and back
@@ -106,9 +107,9 @@ function drawOscillator( ctx, t, width, height, ratio ) {
 
   ctx.save();
   ctx.fillStyle = COLORS.gray;
-  ctx.font = 'bold 11px sans-serif';
+  ctx.font = 'bold ' + TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( width < 150 ? 'oscillator Q = 5' : 'driven oscillator (Q = 5)', 7, 14 );
-  ctx.font = '10.5px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `f/f₀ = ${ ratio.toFixed( 2 ) }`, 7, 31 );
   ctx.fillStyle = Math.abs( ratio - 1 ) < 0.08 ? COLORS.orange : COLORS.gray;
   ctx.fillText(
@@ -159,7 +160,7 @@ function drawOscillator( ctx, t, width, height, ratio ) {
     drawArrow( ctx, massX, forceY, massX + forceLength, forceY, COLORS.red );
   }
   ctx.fillStyle = COLORS.red;
-  ctx.font = '10px sans-serif';
+  ctx.font = TYPE.compactTick + 'px ' + FAMILY;
   ctx.fillText( width < 150 ? 'drive F(t)' : 'constant-strength drive F(t)', 7, centerY - 61 );
 
   // Show the full displacement envelope even while the mass crosses zero.
@@ -177,7 +178,7 @@ function drawOscillator( ctx, t, width, height, ratio ) {
   ctx.stroke();
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.green;
-  ctx.font = '10.5px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ width < 165 ? 'A' : 'response amplitude' } = ${ amplitude.toFixed( 2 ) }×`, equilibriumX, bracketY + 17 );
   ctx.fillStyle = COLORS.gray;
   ctx.fillText( `lag = ${ lag.toFixed( 0 ) }°`, equilibriumX, bracketY + 33 );
@@ -195,9 +196,9 @@ function drawCurves( ctx, width, height, ratio ) {
   drawZeroLine( ctx, { x: topMapper.x, y: v => topMapper.y( Math.log10( 1 ) ) }, 0, 2.4 );
   CURVES.forEach( ( curve, index ) => {
     const ys = ratios.map( r => Math.log10( response( r, curve.q ) ) );
-    plotCurve( ctx, topMapper, ratios, ys, { color: curve.color, lineWidth: curve.q === TRACKED_Q ? 2.4 : 1.6, alpha: curve.q === TRACKED_Q ? 1 : 0.55 } );
+    plotCurve( ctx, topMapper, ratios, ys, { color: curve.color, dash: curve.dash, lineWidth: curve.q === TRACKED_Q ? WIDTH.resultant : WIDTH.secondary, alpha: curve.q === TRACKED_Q ? 1 : 0.55 } );
     ctx.fillStyle = curve.color;
-    ctx.font = '10.5px sans-serif';
+    ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
     ctx.fillText( `Q = ${ curve.q }`, width - topMapper.margin - 48, 14 + index * 14 );
   } );
   ctx.save();
@@ -211,7 +212,7 @@ function drawCurves( ctx, width, height, ratio ) {
   const trackedAmplitude = response( ratio, TRACKED_Q );
   plotPoint( ctx, topMapper, ratio, Math.log10( trackedAmplitude ), { color: COLORS.green, radius: 5.5 } );
   ctx.fillStyle = COLORS.gray;
-  ctx.font = '11px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( width < 205 ? 'log scale' : 'amplitude (log scale)', 6, 14 );
   ctx.restore();
 
@@ -234,12 +235,12 @@ function drawCurves( ctx, width, height, ratio ) {
   ctx.restore();
   CURVES.forEach( curve => {
     const ys = ratios.map( r => phaseDegrees( r, curve.q ) );
-    plotCurve( ctx, bottomMapper, ratios, ys, { color: curve.color, lineWidth: curve.q === TRACKED_Q ? 2.4 : 1.6, alpha: curve.q === TRACKED_Q ? 1 : 0.55 } );
+    plotCurve( ctx, bottomMapper, ratios, ys, { color: curve.color, dash: curve.dash, lineWidth: curve.q === TRACKED_Q ? WIDTH.resultant : WIDTH.secondary, alpha: curve.q === TRACKED_Q ? 1 : 0.55 } );
   } );
   const trackedPhase = phaseDegrees( ratio, TRACKED_Q );
   plotPoint( ctx, bottomMapper, ratio, trackedPhase, { color: COLORS.green, radius: 5.5 } );
   ctx.fillStyle = COLORS.gray;
-  ctx.font = '11px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `phase lag (°)   f/f₀ = ${ ratio.toFixed( 2 ) }`, 6, 14 );
   ctx.restore();
 }

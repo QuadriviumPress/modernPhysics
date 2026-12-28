@@ -4,7 +4,7 @@ from matplotlib.patches import Rectangle, Wedge
 from matplotlib.colors import to_rgb
 import numpy as np
 
-from figstyle import BLUE, RED, PURPLE, GRAY, GREEN, LIGHT, ORANGE, save, use_style
+from figstyle import WIDTH, BLUE, RED, PURPLE, GRAY, GREEN, LIGHT, ORANGE, save, use_style
 from relativity import arrow, drawing, graph, label
 
 
@@ -54,7 +54,7 @@ def flux():
     speed = np.sqrt(1-x)
     density = 4/(1+speed)**2
     for y, c, name in [(density, BLUE, "Density"), (speed, PURPLE, "Speed"), (speed*density, GREEN, "Flux")]:
-        ax.plot(x, y, color=c, label=name)
+        ax.plot(x, y, color=c, label=name, ls={BLUE: "-", PURPLE: "--", GREEN: ":"}[c])
     ax.legend()
     save(fig, "ch08-step-flux")
 
@@ -71,7 +71,7 @@ def nodes():
             color = 1-abs(a)*(1-rgb)
             end = 360 if name == "s" else 2*i+3
             ax.add_patch(Wedge((0, 0), 1, 2*i if name == "s" else 2*i-1, end, fc=color, lw=0))
-        ax.add_patch(plt.Circle((0, 0), 1, fill=False, color=GRAY, lw=.8))
+        ax.add_patch(plt.Circle((0, 0), 1, fill=False, color=GRAY, lw=WIDTH["guide"]))
         for angle in angles:
             v = np.radians(angle)
             ax.plot([-np.sin(v), np.sin(v)], [-np.cos(v), np.cos(v)], "--", color=GRAY, lw=1.5)
@@ -104,7 +104,7 @@ def ions():
     fig, ax = graph("Radius (Bohr radii)", "Probability per Bohr radius", 4, 1.8)
     x = np.linspace(0, 4, 801)
     for Z, name, c in [(1, "H", GRAY), (2, "He⁺", BLUE), (3, "Li²⁺", PURPLE)]:
-        ax.plot(x, 4*Z**3*x*x*np.exp(-2*Z*x), color=c, label=f"{name}   ·   {13.6*Z*Z:.1f} eV")
+        ax.plot(x, 4*Z**3*x*x*np.exp(-2*Z*x), color=c, ls={1: "--", 2: "-", 3: ":"}[Z], label=f"{name}   ·   {13.6*Z*Z:.1f} eV")
         ax.plot(1/Z, 4*Z*np.exp(-2), "o", color=c)
     ax.legend(title="Ionization energy")
     save(fig, "ch10-ion-scaling")

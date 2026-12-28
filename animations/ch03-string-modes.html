@@ -13,6 +13,7 @@
   </div>
 </div>
 <script type="module">
+import { FAMILY, TYPE } from './lib/style.js';
 import { startLoop, makeMapper, plotCurve, fillBetween, drawZeroLine, plotPoint, COLORS, linspace } from './lib/animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
@@ -29,7 +30,7 @@ const MODES = [
 
 function drawEnd( ctx, mapper, x ) {
   ctx.save();
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = COLORS.ink;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo( mapper.x( x ), mapper.y( -1.35 ) );
@@ -64,7 +65,7 @@ function draw( ctx, t, width, height ) {
     drawEnd( ctx, mapper, 1 );
 
     ctx.fillStyle = mode.color;
-    ctx.font = 'bold 11px sans-serif';
+    ctx.font = 'bold ' + TYPE.compactLabel + 'px ' + FAMILY;
     ctx.fillText( mode.label, mapper.x( 0 ) + 4, mapper.y( 1.4 ) );
     ctx.restore();
   } );

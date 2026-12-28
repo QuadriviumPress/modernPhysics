@@ -13,6 +13,7 @@
   </div>
 </div>
 <script type="module">
+import { DASH, FAMILY, TYPE, WIDTH } from './lib/style.js';
 import { startLoop, makeMapper, plotCurve, drawZeroLine, COLORS, linspace } from './lib/animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
@@ -38,7 +39,7 @@ function draw( ctx, t, width, height ) {
   drawZeroLine( ctx, m1, 0, WINDOW );
   plotCurve( ctx, m1, relTimes, times.map( tt => Math.sin( 2 * Math.PI * F1 * tt ) ), { color: COLORS.blue, lineWidth: 1.1 } );
   ctx.fillStyle = COLORS.blue;
-  ctx.font = '11px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ F1 } Hz`, 6, 14 );
   ctx.restore();
 
@@ -49,7 +50,7 @@ function draw( ctx, t, width, height ) {
   drawZeroLine( ctx, m2, 0, WINDOW );
   plotCurve( ctx, m2, relTimes, times.map( tt => Math.sin( 2 * Math.PI * F2 * tt ) ), { color: COLORS.orange, lineWidth: 1.1 } );
   ctx.fillStyle = COLORS.orange;
-  ctx.font = '11px sans-serif';
+  ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ F2 } Hz`, 6, 14 );
   ctx.restore();
 
@@ -60,11 +61,11 @@ function draw( ctx, t, width, height ) {
   drawZeroLine( ctx, m3, 0, WINDOW );
   const sum = times.map( tt => Math.sin( 2 * Math.PI * F1 * tt ) + Math.sin( 2 * Math.PI * F2 * tt ) );
   const envelope = times.map( tt => 2 * Math.abs( Math.cos( Math.PI * BEAT_RATE * tt ) ) );
-  plotCurve( ctx, m3, relTimes, sum, { color: COLORS.gray, lineWidth: 0.9 } );
-  plotCurve( ctx, m3, relTimes, envelope, { color: COLORS.red, lineWidth: 2.2 } );
-  plotCurve( ctx, m3, relTimes, envelope.map( v => -v ), { color: COLORS.red, lineWidth: 2.2 } );
+  plotCurve( ctx, m3, relTimes, sum, { color: COLORS.purple, lineWidth: WIDTH.guide } );
+  plotCurve( ctx, m3, relTimes, envelope, { color: COLORS.red, lineWidth: WIDTH.primary, dash: DASH.dashed } );
+  plotCurve( ctx, m3, relTimes, envelope.map( v => -v ), { color: COLORS.red, lineWidth: WIDTH.primary, dash: DASH.dashed } );
   ctx.fillStyle = COLORS.red;
-  ctx.font = 'bold 11px sans-serif';
+  ctx.font = 'bold ' + TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ BEAT_RATE.toFixed( 2 ) } beats/second (slowed for clarity)`, 6, 14 );
   ctx.restore();
 }

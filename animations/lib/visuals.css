@@ -8,25 +8,13 @@
 .anim-controls {
   justify-content: center;
   gap: 6px;
-  font-size: clamp(13px, 2.4vw, 16px);
 }
-.anim-controls > * { font: inherit; }
-.anim-controls button, .anim-controls select {
-  min-height: 32px;
-  padding: 3px 10px;
-  color: #174463;
-  background: #eff6fa;
-  border: 1px solid #9eb7ca;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.anim-controls button:hover { background: #dbeaf4; }
-.anim-controls input { flex: 1; min-width: 72px; width: 22%; accent-color: #1769aa; }
+.anim-controls input { flex: 1; min-width: 72px; width: 22%; }
 output {
   text-align: center;
-  font-size: clamp(13px, 2.6vw, 17px);
+  font-size: clamp(var(--mp-tick), 2.6vw, var(--mp-title));
   font-variant-numeric: tabular-nums;
-  color: #183d58;
+  color: var(--mp-ink);
   padding: 5px 0;
   background: #f0f6fa;
 }

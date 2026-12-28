@@ -10,6 +10,7 @@ Python kernel at build time. Regenerate with::
 The palette matches the hand-authored SVG schematics in ``images/``.
 """
 
+import json
 from pathlib import Path
 
 import matplotlib
@@ -19,39 +20,46 @@ import matplotlib.pyplot as plt
 
 IMAGES = Path(__file__).resolve().parents[2] / "images"
 
-# Palette shared with the hand-drawn SVG schematics.
-BLUE = "#1769aa"
-RED = "#b33a3a"
-GREEN = "#2e7d5b"
-PURPLE = "#6a4c93"
-ORANGE = "#d97706"
-GRAY = "#555555"
-LIGHT = "#c9d6e0"
-
-CYCLE = [BLUE, RED, GREEN, PURPLE, ORANGE]
+STYLE = json.loads((IMAGES.parent / "visual-style" / "style.json").read_text())
+COLORS = STYLE["colors"]
+TYPE = STYLE["type"]["printPt"]
+WIDTH = STYLE["strokes"]["printPt"]
+DASH = STYLE["strokes"]["dash"]
+BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, LIGHT = (
+    COLORS[key] for key in ("blue", "red", "green", "purple", "orange", "gray", "light")
+)
+DARK = COLORS["ink"]
+CYCLE = [COLORS[key] for key in STYLE["cycle"]]
 
 RC = {
-    "figure.facecolor": "white",
-    "savefig.facecolor": "white",
-    "axes.facecolor": "white",
+    "figure.facecolor": COLORS["paper"],
+    "savefig.facecolor": COLORS["paper"],
+    "axes.facecolor": COLORS["paper"],
     "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans"],
-    "font.size": 11,
-    "axes.titlesize": 12,
+    "font.sans-serif": STYLE["type"]["families"][:1],
+    "font.size": TYPE["label"],
+    "axes.titlesize": TYPE["title"],
     "axes.titleweight": "bold",
-    "axes.labelsize": 11,
-    "axes.edgecolor": "#333333",
-    "axes.linewidth": 0.9,
+    "axes.labelsize": TYPE["label"],
+    "axes.edgecolor": COLORS["ink"],
+    "axes.linewidth": WIDTH["axis"],
     "axes.grid": False,
+    "grid.color": LIGHT,
+    "grid.linewidth": WIDTH["guide"],
+    "xtick.major.width": WIDTH["axis"],
+    "ytick.major.width": WIDTH["axis"],
+    "lines.scale_dashes": False,
+    "lines.dashed_pattern": DASH["dashed"],
+    "lines.dotted_pattern": DASH["dotted"],
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "xtick.labelsize": 10,
-    "ytick.labelsize": 10,
-    "xtick.color": "#333333",
-    "ytick.color": "#333333",
+    "xtick.labelsize": TYPE["tick"],
+    "ytick.labelsize": TYPE["tick"],
+    "xtick.color": COLORS["ink"],
+    "ytick.color": COLORS["ink"],
     "legend.frameon": False,
-    "legend.fontsize": 10,
-    "lines.linewidth": 1.8,
+    "legend.fontsize": TYPE["legend"],
+    "lines.linewidth": WIDTH["primary"],
     "mathtext.fontset": "dejavusans",
     "svg.fonttype": "path",
     # Stable element ids make regenerated SVGs byte-for-byte comparable in CI.
@@ -112,5 +120,5 @@ def fringe_strip(ax, x, intensity, cmap=None, gamma=1.0):
     ax.set_xticks([])
     for side in ("top", "bottom", "left", "right"):
         ax.spines[side].set_visible(True)
-        ax.spines[side].set_color("#333333")
+        ax.spines[side].set_color(COLORS["ink"])
         ax.spines[side].set_linewidth(0.8)

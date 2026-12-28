@@ -24,6 +24,8 @@ export function available(K, fixed) {
 }
 
 export const intensity = (x, phase) => 2 + 2 * Math.cos(2 * Math.PI * x + phase);
+// Equal coherent sources have a peak intensity of four single-source units.
+export const normalizedIntensity = pathInWavelengths => intensity(pathInWavelengths, 0) / 4;
 
 // Normal incidence, lossless film. Sum all internal reflections to obtain
 // the net field returning from below the air-film interface.

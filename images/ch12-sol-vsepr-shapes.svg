@@ -934,7 +934,7 @@ L 598.951286 221.435486
    <g id="line2d_9">
     <path d="M 598.951286 156.256714 
 L 553.326146 201.881854 
-" clip-path="url(#p469a4dde7c)" style="fill: none; stroke-dasharray: 1.2,1.2; stroke-dashoffset: 0; stroke: #333333; stroke-width: 1.2"/>
+" clip-path="url(#p469a4dde7c)" style="fill: none; stroke-dasharray: 1,1; stroke-dashoffset: 0; stroke: #333333; stroke-width: 1.2"/>
    </g>
    <g id="text_4">
     <!-- SF$_6$: $sp^3d^2$ -->

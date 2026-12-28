@@ -22,8 +22,13 @@
     "verify": "node scripts/verify-myst.mjs && npm run h5p:check && npm run h5p:prepare && npm run check:project && npm test",
     "check": "npm run verify && myst build --html --strict --check-links && node scripts/check-site.mjs",
     "check:figures": "scripts/check-figures.sh",
+    "style:generate": "node visual-style/generate.mjs",
+    "check:visuals": "npm run gallery:build && node visual-style/regression.mjs",
+    "visuals:update": "npm run gallery:build && node visual-style/regression.mjs --update",
+    "gallery:build": "node visual-style/build.mjs",
+    "gallery": "npm run gallery:build && python3 -m http.server 8765 --bind 127.0.0.1 --directory .generated/visual-style",
     "check:project": "node scripts/validate-project.mjs",
-    "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test": "node visual-style/generate.mjs --check && node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:exports": "python3 scripts/smoke-exports.py",
     "build:exports": "scripts/build-exports.sh all",
     "build:pdf": "scripts/build-exports.sh pdf",
@@ -31,10 +36,11 @@
     "build:docx": "scripts/build-exports.sh docx"
   },
   "devDependencies": {
-    "mystmd": "1.15.0",
-    "sharp": "0.35.6",
-    "yaml": "2.9.1",
     "@quadriviumpress/myst-tools": "file:vendor/myst-tools.tgz",
-    "fflate": "0.8.4"
+    "fflate": "0.8.4",
+    "mystmd": "1.15.0",
+    "playwright": "1.66.1",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
   }
 }

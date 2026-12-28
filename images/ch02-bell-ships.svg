@@ -69,7 +69,7 @@ L 299.7 102.426
    <g id="line2d_7">
     <path d="M 138 134.766 
 L 267.36 134.766 
-" clip-path="url(#p56a83027c7)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.8"/>
+" clip-path="url(#p56a83027c7)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 1.8"/>
    </g>
    <g id="text_1">
     <!-- Lab -->

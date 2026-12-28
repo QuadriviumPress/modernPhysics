@@ -4,9 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Ellipse, Polygon
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def _wedge(ax, x0, y0, x1, y1, color=DARK, width0=0.03, width1=0.14):
@@ -58,7 +57,7 @@ def vsepr_shapes():
         ax.set_ylim(-1.0, 1.0)
         ax.set_aspect("equal")
         ax.axis("off")
-    fig.suptitle("VSEPR geometry follows directly from the number of electron domains", fontsize=12, fontweight="bold")
+    fig.suptitle("VSEPR geometry follows directly from the number of electron domains", fontsize=TYPE["title"], fontweight="bold")
     fig.tight_layout()
     save(fig, "ch12-sol-vsepr-shapes")
 
@@ -67,7 +66,7 @@ def _mo_level_diagram(ax, levels, title):
     """levels: list of (label, y, n_electrons, is_antibonding)."""
     for label, y, n, anti in levels:
         color = RED if anti else BLUE
-        ax.hlines(y, -0.35, 0.35, color=color, lw=2.2)
+        ax.hlines(y, -0.35, 0.35, color=color, lw=WIDTH["heavy"])
         ax.text(0.45, y, label, va="center", fontsize=9.5, color=DARK)
         if n >= 1:
             ax.annotate("", xy=(-0.15, y + 0.28), xytext=(-0.15, y + 0.02),
@@ -125,7 +124,7 @@ def f2_mo_diagram():
                         ax.annotate("", xy=(cx + 0.08, y + 0.02), xytext=(cx + 0.08, y + 0.26),
                                     arrowprops=dict(arrowstyle="-|>", color=DARK, lw=1.1))
             else:
-                ax.hlines(y, -width, width, color=color, lw=2.2)
+                ax.hlines(y, -width, width, color=color, lw=WIDTH["heavy"])
                 if n >= 1:
                     ax.annotate("", xy=(-0.1, y + 0.26), xytext=(-0.1, y + 0.02),
                                 arrowprops=dict(arrowstyle="-|>", color=DARK, lw=1.1))

@@ -11,9 +11,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from figstyle import BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
+from figstyle import TYPE, DARK, BLUE, RED, GREEN, PURPLE, ORANGE, GRAY, save, use_style
 
-DARK = "#333333"
 
 
 def _fermion_line(ax, p0, p1, color=DARK, reversed_arrow=False, lw=2.0):
@@ -70,10 +69,10 @@ def feynman_diagrams():
     _fermion_line(ax, B, (1.05, 1.05), color=BLUE)
     _wavy_line(ax, A, B, color=ORANGE, n=4)
 
-    ax.text(-1.16, -0.10, r"$e^-$", color=BLUE, fontsize=12, ha="right", va="center")
-    ax.text(-1.16, 1.10, r"$e^-$", color=BLUE, fontsize=12, ha="right", va="center")
-    ax.text(1.16, -0.10, r"$e^-$", color=BLUE, fontsize=12, ha="left", va="center")
-    ax.text(1.16, 1.10, r"$e^-$", color=BLUE, fontsize=12, ha="left", va="center")
+    ax.text(-1.16, -0.10, r"$e^-$", color=BLUE, fontsize=TYPE["title"], ha="right", va="center")
+    ax.text(-1.16, 1.10, r"$e^-$", color=BLUE, fontsize=TYPE["title"], ha="right", va="center")
+    ax.text(1.16, -0.10, r"$e^-$", color=BLUE, fontsize=TYPE["title"], ha="left", va="center")
+    ax.text(1.16, 1.10, r"$e^-$", color=BLUE, fontsize=TYPE["title"], ha="left", va="center")
     ax.text(0.0, 0.52, r"$\gamma$", color=ORANGE, fontsize=13, ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
     ax.plot(*A, marker="o", ms=6, color=DARK, zorder=5)
@@ -90,12 +89,12 @@ def feynman_diagrams():
     _fermion_line(ax2, D, (1.05, 1.15), color=RED)                    # e- out
     _fermion_line(ax2, D, (1.25, 0.85), color=GRAY, reversed_arrow=True)  # anti-nu out
 
-    ax2.text(-0.10, -0.10, r"$n\ (udd)$", color=GREEN, fontsize=11, ha="left", va="center")
-    ax2.text(-0.10, 1.12, r"$p\ (uud)$", color=GREEN, fontsize=11, ha="left", va="center")
-    ax2.text(0.30, 0.68, r"$W^-$", color=PURPLE, fontsize=12, ha="center", va="center",
+    ax2.text(-0.10, -0.10, r"$n\ (udd)$", color=GREEN, fontsize=TYPE["label"], ha="left", va="center")
+    ax2.text(-0.10, 1.12, r"$p\ (uud)$", color=GREEN, fontsize=TYPE["label"], ha="left", va="center")
+    ax2.text(0.30, 0.68, r"$W^-$", color=PURPLE, fontsize=TYPE["title"], ha="center", va="center",
              bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none"))
-    ax2.text(1.16, 1.18, r"$e^-$", color=RED, fontsize=12, ha="left", va="center")
-    ax2.text(1.34, 0.83, r"$\bar\nu_e$", color=GRAY, fontsize=12, ha="left", va="center")
+    ax2.text(1.16, 1.18, r"$e^-$", color=RED, fontsize=TYPE["title"], ha="left", va="center")
+    ax2.text(1.34, 0.83, r"$\bar\nu_e$", color=GRAY, fontsize=TYPE["title"], ha="left", va="center")
     ax2.plot(*C, marker="o", ms=6, color=DARK, zorder=5)
     ax2.plot(*D, marker="o", ms=6, color=DARK, zorder=5)
     ax2.set_title(r"$n \to p + e^- + \bar\nu_e$ via $W^-$ exchange", fontsize=11.5)
@@ -107,11 +106,11 @@ def feynman_diagrams():
         a.axis("off")
         a.annotate("", xy=(-1.42, 1.28), xytext=(-1.42, -0.18),
                     arrowprops=dict(arrowstyle="-|>", color=DARK, lw=1.2))
-        a.text(-1.48, 0.55, "time", color=DARK, fontsize=10, rotation=90, ha="center", va="center")
+        a.text(-1.48, 0.55, "time", color=DARK, fontsize=TYPE["tick"], rotation=90, ha="center", va="center")
 
     fig.suptitle("Reading a Feynman diagram: time runs upward, a vertex is an interaction,\n"
                   "an internal wavy line is the exchanged (virtual) boson",
-                  fontsize=11, y=1.03)
+                  fontsize=TYPE["label"], y=1.03)
     fig.tight_layout()
     save(fig, "ch14-feynman-diagrams")
 
@@ -149,11 +148,11 @@ def standard_model_chart():
         box(x, y0, w, h, GREEN, *lep_neutral[col])
 
     ax.text(x0 + 1.5 * (w + gap) - gap / 2, y0 + 4 * (h + gap) + 0.05,
-            "three generations of matter fermions", ha="center", fontsize=11,
+            "three generations of matter fermions", ha="center", fontsize=TYPE["label"],
             fontweight="bold", color=DARK)
     for col, label in enumerate(["I", "II", "III"]):
         ax.text(x0 + col * (w + gap) + w / 2, y0 + 4 * (h + gap) - 0.10, label,
-                ha="center", fontsize=10, color=GRAY)
+                ha="center", fontsize=TYPE["tick"], color=GRAY)
     ax.text(x0 - 0.28, y0 + 3.5 * (h + gap), "quarks", rotation=90, ha="center",
             va="center", fontsize=10.5, color=BLUE, fontweight="bold")
     ax.text(x0 - 0.28, y0 + 1.5 * (h + gap), "leptons", rotation=90, ha="center",

@@ -3,7 +3,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, GREEN, GRAY, ORANGE, save, use_style
+from figstyle import WIDTH, DARK, BLUE, GREEN, GRAY, ORANGE, save, use_style
 
 
 def binding_energy_curve():
@@ -54,13 +54,13 @@ def binding_energy_curve():
     }
     for label, (a, e, offset) in call_outs.items():
         ax.annotate(label, (a, e), textcoords="offset points", xytext=offset,
-                    fontsize=8.7, color="#333333")
+                    fontsize=8.7, color=DARK)
 
     # Peak marker.
     ax.axvline(62, color=GRAY, lw=0.7, ls=":", zorder=1)
     ax.annotate("peak near A=56-62\n(iron/nickel, ~8.8 MeV/nucleon)",
                 xy=(62, 8.795), xytext=(98, 6.05), fontsize=9.3, color=GRAY,
-                arrowprops=dict(arrowstyle="->", color=GRAY, lw=0.9))
+                arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=WIDTH["axis"]))
 
     # Fusion: light nuclei climb the steep left flank toward the peak.
     ax.annotate("", xy=(46, 8.55), xytext=(7, 3.3),

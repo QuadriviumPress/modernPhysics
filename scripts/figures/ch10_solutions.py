@@ -3,9 +3,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def selection_rule_transitions():
@@ -16,7 +15,7 @@ def selection_rule_transitions():
     for label, (n, l) in levels.items():
         x = x_by_l[l]
         ax.hlines(n, x - 0.3, x + 0.3, color=BLUE, lw=2.4)
-        ax.text(x, n + 0.12, label, ha="center", fontsize=10, color=DARK)
+        ax.text(x, n + 0.12, label, ha="center", fontsize=TYPE["tick"], color=DARK)
 
     transitions = [
         ("3d", "2p", GREEN, "allowed", 0.14),
@@ -31,11 +30,11 @@ def selection_rule_transitions():
         style = "-|>" if verdict == "allowed" else "-|>"
         ls = "-" if verdict == "allowed" else "--"
         ax.annotate("", xy=(x2, n2), xytext=(x1, n1),
-                    arrowprops=dict(arrowstyle=style, color=color, lw=1.8, ls=ls,
+                    arrowprops=dict(arrowstyle=style, color=color, lw=WIDTH["primary"], ls=ls,
                                      shrinkA=8, shrinkB=8))
 
-    ax.plot([], [], color=GREEN, lw=1.8, label="allowed ($\\Delta\\ell=\\pm1$)")
-    ax.plot([], [], color=RED, lw=1.8, ls="--", label="forbidden")
+    ax.plot([], [], color=GREEN, lw=WIDTH["primary"], label="allowed ($\\Delta\\ell=\\pm1$)")
+    ax.plot([], [], color=RED, lw=WIDTH["primary"], ls="--", label="forbidden")
     ax.legend(loc="upper left", fontsize=9.5)
 
     ax.set_xticks([0, 1, 2])
@@ -59,7 +58,7 @@ def hydrogenic_z_scaling():
         ax.plot(rho, P, color=color, lw=2.0,
                 label=f"{label}: $E_I={EI}$ eV, peak at $r={1/Z:.3f}\\,a_0$")
     for Z, color in [(1, BLUE), (3, RED)]:
-        ax.axvline(1 / Z, color=color, lw=0.8, ls=":")
+        ax.axvline(1 / Z, color=color, lw=WIDTH["guide"], ls=":")
     ax.set_xlim(0, 3)
     ax.set_xlabel(r"$r/a_0$")
     ax.set_ylabel(r"$P(r)$ (each curve normalized to its own peak)")
@@ -88,7 +87,7 @@ def stern_gerlach_schematic():
     scale = 1200  # exaggerate the (tiny) real deflection so the geometry is visible
     for sign, color, label in [(+1, BLUE, "$m_s=-1/2$"), (-1, RED, "$m_s=+1/2$")]:
         zs = sign * z1 * scale * profile
-        ax.plot(xs, zs, color=color, lw=1.8)
+        ax.plot(xs, zs, color=color, lw=WIDTH["primary"])
         ax.plot([x_end], [zs[-1]], marker="o", ms=8, color=color, zorder=5)
         ax.text(x_end + 0.015, zs[-1], label, va="center", fontsize=9.5, color=color)
 
@@ -110,7 +109,7 @@ def zeeman_line_splitting():
     fig, axes = plt.subplots(2, 1, figsize=(7.0, 3.6), sharex=True, gridspec_kw=dict(height_ratios=[1, 1]))
 
     axes[0].axvline(lam0, color=BLUE, lw=2.4)
-    axes[0].text(lam0, 1.1, r"$B=0$: one line", ha="center", fontsize=10, color=BLUE)
+    axes[0].text(lam0, 1.1, r"$B=0$: one line", ha="center", fontsize=TYPE["tick"], color=BLUE)
     axes[0].set_ylim(0, 1.4)
     axes[0].set_yticks([])
 
@@ -119,7 +118,7 @@ def zeeman_line_splitting():
     axes[1].annotate("", xy=(lam0 - dlam, 0.7), xytext=(lam0, 0.7),
                       arrowprops=dict(arrowstyle="<->", color=DARK, lw=1.0))
     axes[1].text(lam0 - dlam / 2, 0.85, f"$\\Delta\\lambda={dlam}$ nm", ha="center", fontsize=9, color=DARK)
-    axes[1].text(lam0, 1.1, r"$B=0.50$ T: Zeeman triplet", ha="center", fontsize=10, color=DARK)
+    axes[1].text(lam0, 1.1, r"$B=0.50$ T: Zeeman triplet", ha="center", fontsize=TYPE["tick"], color=DARK)
     axes[1].set_ylim(0, 1.4)
     axes[1].set_yticks([])
     axes[1].set_xlim(lam0 - 4 * dlam, lam0 + 4 * dlam)

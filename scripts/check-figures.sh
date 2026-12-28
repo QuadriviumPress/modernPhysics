@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp -a scripts images "$work/"
+mkdir "$work/visual-style"
+cp visual-style/style.json "$work/visual-style/"
 original="$PWD/images"
 cd "$work"
 export MPLCONFIGDIR="$work/.matplotlib"

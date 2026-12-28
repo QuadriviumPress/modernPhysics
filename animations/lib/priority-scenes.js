@@ -1,5 +1,6 @@
+import { FAMILY, TYPE } from './style.js';
 /** Interactive scenes for the textbook's ten high-priority animated figures. */
-import { startLoop, makeMapper, plotCurve, plotPoint, drawZeroLine, COLORS, linspace } from './animlib.js';
+import { drawArrow as arrow, startLoop, makeMapper, plotCurve, plotPoint, drawZeroLine, COLORS, linspace } from './animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
 const controls = document.getElementById( 'controls' );
@@ -13,21 +14,18 @@ function rgba( hex, alpha ) {
   const n = Number.parseInt( hex.slice( 1 ), 16 );
   return `rgba(${ n >> 16 },${ ( n >> 8 ) & 255 },${ n & 255 },${ alpha })`;
 }
-function text( ctx, value, x, y, color = COLORS.gray, font = '11px sans-serif', align = 'left' ) {
+// Dense diagrams use a smaller scale to keep annotations within their panels.
+const tickFont = TYPE.compactTick + 'px ' + FAMILY;
+const labelFont = TYPE.compactLabel + 'px ' + FAMILY;
+const boldTick = 'bold ' + tickFont;
+const boldLabel = 'bold ' + labelFont;
+const boldTitle = 'bold ' + TYPE.compactTitle + 'px ' + FAMILY;
+function text( ctx, value, x, y, color = COLORS.gray, font = labelFont, align = 'left' ) {
   ctx.save(); ctx.fillStyle = color; ctx.font = font; ctx.textAlign = align; ctx.fillText( value, x, y ); ctx.restore();
 }
 function line( ctx, x0, y0, x1, y1, color = COLORS.gray, width = 1.5, dash = [] ) {
   ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash( dash );
   ctx.beginPath(); ctx.moveTo( x0, y0 ); ctx.lineTo( x1, y1 ); ctx.stroke(); ctx.restore();
-}
-function arrow( ctx, x0, y0, x1, y1, color = COLORS.blue, width = 2 ) {
-  const head = Math.min( 8, Math.hypot( x1 - x0, y1 - y0 ) * 0.6 );
-  if ( head < 0.5 ) return;
-  line( ctx, x0, y0, x1, y1, color, width );
-  const a = Math.atan2( y1 - y0, x1 - x0 );
-  ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo( x1, y1 );
-  ctx.lineTo( x1 - head * Math.cos( a - 0.42 ), y1 - head * Math.sin( a - 0.42 ) );
-  ctx.lineTo( x1 - head * Math.cos( a + 0.42 ), y1 - head * Math.sin( a + 0.42 ) ); ctx.closePath(); ctx.fill(); ctx.restore();
 }
 function polyline( ctx, points, color, width = 2, progress = 1, dash = [] ) {
   if ( points.length < 2 || progress <= 0 ) return;
@@ -58,8 +56,8 @@ function selectControl( labelText, choices, value, onChange ) {
 function drawAxes( ctx, mapper, xMin, xMax, yMin, yMax, xLabel = '', yLabel = '' ) {
   line( ctx, mapper.x( xMin ), mapper.y( yMin ), mapper.x( xMax ), mapper.y( yMin ), COLORS.gray, 1 );
   line( ctx, mapper.x( xMin ), mapper.y( yMin ), mapper.x( xMin ), mapper.y( yMax ), COLORS.gray, 1 );
-  if ( xLabel ) text( ctx, xLabel, mapper.x( ( xMin + xMax ) / 2 ), mapper.y( yMin ) + 18, COLORS.gray, '10px sans-serif', 'center' );
-  if ( yLabel ) text( ctx, yLabel, mapper.x( xMin ) + 4, mapper.y( yMax ) + 11, COLORS.gray, '10px sans-serif' );
+  if ( xLabel ) text( ctx, xLabel, mapper.x( ( xMin + xMax ) / 2 ), mapper.y( yMin ) + 18, COLORS.gray, tickFont, 'center' );
+  if ( yLabel ) text( ctx, yLabel, mapper.x( xMin ) + 4, mapper.y( yMax ) + 11, COLORS.gray, tickFont );
 }
 
 function simultaneityScene() {
@@ -79,17 +77,17 @@ function simultaneityScene() {
     for ( const s of [ -1, 1 ] ) { ctx.beginPath(); ctx.fillStyle = COLORS.gray; ctx.arc( px( carCenter + s * half * 0.62 ), railY - 4, 9, 0, TAU ); ctx.fill(); }
     if ( phase < 0.7 ) {
       const a = 1 - phase / 0.7; ctx.beginPath(); ctx.fillStyle = `rgba(217,119,6,${ a })`; ctx.arc( px( carCenter ), railY - 43, 7 + 20 * ( 1 - a ), 0, TAU ); ctx.fill();
-      text( ctx, 'source flashes', px( carCenter ), railY - 87, COLORS.orange, 'bold 11px sans-serif', 'center' );
+      text( ctx, 'source flashes', px( carCenter ), railY - 87, COLORS.orange, boldLabel, 'center' );
     } else {
       const radius = c * localT * scale;
       ctx.save(); ctx.strokeStyle = COLORS.orange; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc( px( 0 ), railY - 43, radius, 0, TAU ); ctx.stroke(); ctx.restore();
     }
-    const glow = ( hit, wallX, label ) => { const d = localT - hit; if ( d >= 0 && d < 0.3 ) { ctx.beginPath(); ctx.fillStyle = `rgba(179,58,58,${ 1 - d / 0.3 })`; ctx.arc( px( wallX ), railY - 43, 13, 0, TAU ); ctx.fill(); text( ctx, label, px( wallX ), railY - 91, COLORS.red, 'bold 10px sans-serif', 'center' ); } };
+    const glow = ( hit, wallX, label ) => { const d = localT - hit; if ( d >= 0 && d < 0.3 ) { ctx.beginPath(); ctx.fillStyle = `rgba(179,58,58,${ 1 - d / 0.3 })`; ctx.arc( px( wallX ), railY - 43, 13, 0, TAU ); ctx.fill(); text( ctx, label, px( wallX ), railY - 91, COLORS.red, boldTick, 'center' ); } };
     glow( hitBack, carCenter - half, 'BACK arrival' ); glow( hitFront, carCenter + half, 'FRONT arrival' );
     ctx.beginPath(); ctx.fillStyle = COLORS.green; ctx.arc( px( observer ), railY + 4, 6, 0, TAU ); ctx.fill();
-    text( ctx, frame === 'ground' ? 'ground observer' : 'ground moves left', px( observer ), railY + 48, COLORS.green, '10px sans-serif', 'center' );
+    text( ctx, frame === 'ground' ? 'ground observer' : 'ground moves left', px( observer ), railY + 48, COLORS.green, tickFont, 'center' );
     const status = localT < Math.min( hitBack, hitFront ) ? 'pulses are in flight' : frame === 'train' ? 'both walls reached together' : localT < hitFront ? 'back wall reached first' : 'front wall reached later';
-    text( ctx, `${ frame === 'train' ? 'TRAIN' : 'GROUND' } FRAME: ${ status }`, w / 2, 18, frame === 'train' ? COLORS.blue : COLORS.green, 'bold 12px sans-serif', 'center' );
+    text( ctx, `${ frame === 'train' ? 'TRAIN' : 'GROUND' } FRAME: ${ status }`, w / 2, 18, frame === 'train' ? COLORS.blue : COLORS.green, boldTitle, 'center' );
   } };
 }
 
@@ -111,10 +109,10 @@ function huygensScene() {
     ctx.save(); ctx.strokeStyle = COLORS.orange; ctx.lineWidth = 2.5; ctx.beginPath();
     for ( let i = 0; i <= 60; i++ ) { const q = i / 60; const angle = mix( -spread, spread, q ); const x = gateX + radius * Math.cos( angle ); const y = center + radius * Math.sin( angle ); if ( i === 0 ) ctx.moveTo( x, y ); else ctx.lineTo( x, y ); } ctx.stroke(); ctx.restore();
     line( ctx, gateX, center, w - 15, center, COLORS.gray, 1, [ 5, 5 ] );
-    text( ctx, 'incident wavefronts', 12, 18, COLORS.blue, '11px sans-serif' );
-    text( ctx, 'secondary wavelets', gateX + 12, 18, COLORS.red, '11px sans-serif' );
-    text( ctx, 'next wavefront = envelope', w - 12, 34, COLORS.orange, 'bold 11px sans-serif', 'right' );
-    text( ctx, aperture > 5 ? 'a ≫ λ: nearly ray-like' : aperture < 2.5 ? 'a ≈ λ: strong diffraction' : 'edge wavelets spread into the shadow', w / 2, h - 8, COLORS.gray, 'bold 11px sans-serif', 'center' );
+    text( ctx, 'incident wavefronts', 12, 18, COLORS.blue, labelFont );
+    text( ctx, 'secondary wavelets', gateX + 12, 18, COLORS.red, labelFont );
+    text( ctx, 'next wavefront = envelope', w - 12, 34, COLORS.orange, boldLabel, 'right' );
+    text( ctx, aperture > 5 ? 'a ≫ λ: nearly ray-like' : aperture < 2.5 ? 'a ≈ λ: strong diffraction' : 'edge wavelets spread into the shadow', w / 2, h - 8, COLORS.gray, boldLabel, 'center' );
   } };
 }
 
@@ -124,12 +122,12 @@ function phasorScene() {
   return { speed: 0.8, draw( ctx, t, w, h ) {
     const leftW = w * 0.54, unit = Math.min( leftW - 16, h - 72 ) / ( 2 * N ); const base = 0.35 * t; const rel = phi * Math.PI / 180;
     const shown = Math.min( N, Math.floor( ( t % 7 ) / 0.85 ) + 1 ); let x = leftW / 2, y = h / 2 - 10; const start = [ x, y ];
-    text( ctx, `adding phasor ${ shown } of ${ N }`, 10, 17, COLORS.blue, 'bold 11px sans-serif' );
+    text( ctx, `adding phasor ${ shown } of ${ N }`, 10, 17, COLORS.blue, boldLabel );
     for ( let i = 0; i < shown; i++ ) { const a = base + i * rel; const nx = x + unit * Math.cos( a ), ny = y - unit * Math.sin( a ); arrow( ctx, x, y, nx, ny, COLORS.blue, 2 ); x = nx; y = ny; }
     arrow( ctx, start[ 0 ], start[ 1 ], x, y, COLORS.red, 2.8 );
     const amp = Math.hypot( x - start[ 0 ], y - start[ 1 ] ) / unit; const intensity = amp * amp;
-    text( ctx, `resultant E = ${ amp.toFixed( 2 ) } E₀`, 10, h - 30, COLORS.red, 'bold 11px sans-serif' );
-    text( ctx, `intensity I = ${ intensity.toFixed( 1 ) } I₁`, 10, h - 14, COLORS.red, '11px sans-serif' );
+    text( ctx, `resultant E = ${ amp.toFixed( 2 ) } E₀`, 10, h - 30, COLORS.red, boldLabel );
+    text( ctx, `intensity I = ${ intensity.toFixed( 1 ) } I₁`, 10, h - 14, COLORS.red, labelFont );
     ctx.save(); ctx.translate( leftW, 0 ); const xs = linspace( 0, TAU, 360 );
     // The curve and marker describe the same partial sum as the arrows.
     const normalized = phase => {
@@ -159,11 +157,11 @@ function phasorArcScene() {
     polyline( ctx, points, COLORS.blue, 2 ); for ( let i = 1; i < points.length; i += 3 ) arrow( ctx, ...points[ i - 1 ], ...points[ i ], COLORS.blue, 1 );
     arrow( ctx, ...origin, x, y, COLORS.red, 2.8 );
     const sinc = beta < 1e-6 ? 1 : Math.sin( beta / 2 ) / ( beta / 2 );
-    text( ctx, `β = ${ ( beta / Math.PI ).toFixed( 2 ) }π`, 10, 18, COLORS.blue, 'bold 12px sans-serif' );
-    text( ctx, `E/E₀ = |sinc(β/2)| = ${ Math.abs( sinc ).toFixed( 2 ) }`, 10, 36, COLORS.red, 'bold 11px sans-serif' );
-    const barX = w * 0.68, barY = h * 0.42, barW = w * 0.25; text( ctx, 'amplitude', barX, barY - 13, COLORS.gray, '11px sans-serif' );
+    text( ctx, `β = ${ ( beta / Math.PI ).toFixed( 2 ) }π`, 10, 18, COLORS.blue, boldTitle );
+    text( ctx, `E/E₀ = |sinc(β/2)| = ${ Math.abs( sinc ).toFixed( 2 ) }`, 10, 36, COLORS.red, boldLabel );
+    const barX = w * 0.68, barY = h * 0.42, barW = w * 0.25; text( ctx, 'amplitude', barX, barY - 13, COLORS.gray, labelFont );
     ctx.fillStyle = '#e8ecef'; ctx.fillRect( barX, barY, barW, 18 ); ctx.fillStyle = COLORS.red; ctx.fillRect( barX, barY, barW * Math.abs( sinc ), 18 );
-    text( ctx, beta === 0 ? 'straight chain: central maximum' : beta === TAU ? 'closed circle: first minimum' : 'chain curls; its chord shrinks', w / 2, h - 10, COLORS.gray, 'bold 11px sans-serif', 'center' );
+    text( ctx, beta === 0 ? 'straight chain: central maximum' : beta === TAU ? 'closed circle: first minimum' : 'chain curls; its chord shrinks', w / 2, h - 10, COLORS.gray, boldLabel, 'center' );
   } };
 }
 
@@ -184,14 +182,14 @@ function thinFilmScene() {
     const p0 = [ hit - run, 30 ], p1 = [ hit, top ], p2 = [ hit + step, top + filmPx ], p3 = [ hit + 2 * step, top ], p4 = [ hit + 2 * step + run, 30 ];
     const r1 = [ p0, p1, [ hit + run, 30 ] ]; const r2 = [ p0, p1, p2, p3, p4 ]; const trace = clamp( ( time % 3.4 ) / 3.0 );
     polyline( ctx, r1, COLORS.red, 2.4, trace ); polyline( ctx, r2, COLORS.orange, 2.4, trace );
-    text( ctx, 'ray 1: reflection adds π', leftW * 0.32, 17, COLORS.red, '10px sans-serif' ); text( ctx, 'extra optical path 2nt', 18, top + filmPx + 17, COLORS.orange, '10px sans-serif' );
-    text( ctx, `film drains: t = ${ thickness.toFixed( 0 ) } nm`, 10, h - 12, COLORS.blue, 'bold 11px sans-serif' );
+    text( ctx, 'ray 1: reflection adds π', leftW * 0.32, 17, COLORS.red, tickFont ); text( ctx, 'extra optical path 2nt', 18, top + filmPx + 17, COLORS.orange, tickFont );
+    text( ctx, `film drains: t = ${ thickness.toFixed( 0 ) } nm`, 10, h - 12, COLORS.blue, boldLabel );
     ctx.save(); ctx.translate( leftW, 0 ); const panelW = w - leftW; const mapper = makeMapper( { width: panelW, height: h * 0.72, xMin: 0, xMax: 320, yMin: 0, yMax: 1.12, margin: 25 } );
     drawAxes( ctx, mapper, 0, 320, 0, 1.05, 'film thickness (nm)', 'reflectance' ); const xs = linspace( 0, 320, 240 );
     wavelengths.forEach( ( lambda, i ) => plotCurve( ctx, mapper, xs, xs.map( value => Math.sin( TAU * n * value / lambda ) ** 2 ), { color: colors[ i ], lineWidth: 1.8 } ) );
     intensities.forEach( ( value, i ) => plotPoint( ctx, mapper, thickness, value, { color: colors[ i ], radius: 4 } ) );
     const swatchX = 25, swatchY = h * 0.77; ctx.fillStyle = `rgb(${ rgb.join( ',' ) })`; ctx.fillRect( swatchX, swatchY, panelW - 50, 27 ); ctx.strokeStyle = COLORS.gray; ctx.strokeRect( swatchX, swatchY, panelW - 50, 27 );
-    text( ctx, thickness < 20 ? 'nearly black film' : 'reflected color', panelW / 2, swatchY + 44, COLORS.gray, 'bold 10px sans-serif', 'center' ); ctx.restore();
+    text( ctx, thickness < 20 ? 'nearly black film' : 'reflected color', panelW / 2, swatchY + 44, COLORS.gray, boldTick, 'center' ); ctx.restore();
   } };
 }
 
@@ -204,11 +202,11 @@ function michelsonScene() {
     const armA = [ source, center, mirrorX, center, detector ]; const armB = [ source, center, [ center[ 0 ], mirrorY ], center, detector ]; const pulse = ( t % 3.5 ) / 3.1;
     polyline( ctx, armA, rgba( COLORS.red, 0.18 ), 1.2, 1, [ 4, 4 ] ); polyline( ctx, armB, rgba( COLORS.blue, 0.18 ), 1.2, 1, [ 4, 4 ] );
     polyline( ctx, armA, COLORS.red, 2.2, pulse ); polyline( ctx, armB, COLORS.blue, 2.2, pulse );
-    text( ctx, 'source', source[ 0 ], source[ 1 ] - 12, COLORS.orange, '10px sans-serif', 'center' ); text( ctx, 'beam splitter', center[ 0 ] + 22, center[ 1 ] + 20, COLORS.gray, '10px sans-serif' );
-    text( ctx, 'movable mirror', center[ 0 ], mirrorY - 10, COLORS.blue, '10px sans-serif', 'center' ); text( ctx, 'fixed mirror', mirrorX[ 0 ], mirrorX[ 1 ] - 34, COLORS.red, '10px sans-serif', 'center' );
+    text( ctx, 'source', source[ 0 ], source[ 1 ] - 12, COLORS.orange, tickFont, 'center' ); text( ctx, 'beam splitter', center[ 0 ] + 22, center[ 1 ] + 20, COLORS.gray, tickFont );
+    text( ctx, 'movable mirror', center[ 0 ], mirrorY - 10, COLORS.blue, tickFont, 'center' ); text( ctx, 'fixed mirror', mirrorX[ 0 ], mirrorX[ 1 ] - 34, COLORS.red, tickFont, 'center' );
     const radius = Math.min( 55, w * 0.12 ); ctx.save(); ctx.translate( w * 0.86, h * 0.2 ); for ( let i = 0; i < 5; i++ ) { ctx.beginPath(); ctx.strokeStyle = i % 2 ? COLORS.gray : COLORS.blue; ctx.globalAlpha = 0.55; ctx.arc( 0, 0, ( ( i + fringes ) % 5 ) * radius / 5, 0, TAU ); ctx.stroke(); } ctx.restore();
-    text( ctx, 'detector fringes', w * 0.86, h * 0.2 + radius + 12, COLORS.gray, '10px sans-serif', 'center' );
-    text( ctx, `mirror shift δ = ${ ( fringes / 2 ).toFixed( 2 ) } λ`, 10, 18, COLORS.blue, 'bold 11px sans-serif' ); text( ctx, `${ Math.floor( fringes ) } fringe${ Math.floor( fringes ) === 1 ? '' : 's' } swept past`, 10, 35, COLORS.red, 'bold 11px sans-serif' );
+    text( ctx, 'detector fringes', w * 0.86, h * 0.2 + radius + 12, COLORS.gray, tickFont, 'center' );
+    text( ctx, `mirror shift δ = ${ ( fringes / 2 ).toFixed( 2 ) } λ`, 10, 18, COLORS.blue, boldLabel ); text( ctx, `${ Math.floor( fringes ) } fringe${ Math.floor( fringes ) === 1 ? '' : 's' } swept past`, 10, 35, COLORS.red, boldLabel );
   } };
 }
 
@@ -225,17 +223,17 @@ function gratingScene() {
     const mapper = makeMapper( { width: w, height: h, xMin: 587.8, xMax: 590.8, yMin: 0, yMax: 2.15, margin: 34 } ); drawAxes( ctx, mapper, 587.8, 590.8, 0, 2.05, '', 'intensity' );
     plotCurve( ctx, mapper, xs, y1, { color: rgba( COLORS.orange, 0.42 ), lineWidth: 1.2 } ); plotCurve( ctx, mapper, xs, y2, { color: rgba( COLORS.red, 0.42 ), lineWidth: 1.2 } ); plotCurve( ctx, mapper, xs, sum, { color: COLORS.orange, lineWidth: 2.5 } );
     const state = N < threshold ? 'below the Rayleigh limit' : N === threshold ? 'Rayleigh threshold: just resolved' : 'resolved: two distinct peaks';
-    text( ctx, `illuminated lines N = ${ N }`, w / 2, 18, COLORS.blue, 'bold 12px sans-serif', 'center' ); text( ctx, `R = N; ${ state }`, w / 2, 35, N < threshold ? COLORS.red : COLORS.green, 'bold 11px sans-serif', 'center' );
-    text( ctx, 'wavelength (nm)', w / 2, h - 5, COLORS.gray, '10px sans-serif', 'center' );
+    text( ctx, `illuminated lines N = ${ N }`, w / 2, 18, COLORS.blue, boldTitle, 'center' ); text( ctx, `R = N; ${ state }`, w / 2, 35, N < threshold ? COLORS.red : COLORS.green, boldLabel, 'center' );
+    text( ctx, 'wavelength (nm)', w / 2, h - 5, COLORS.gray, tickFont, 'center' );
     for ( const wavelength of [ 589.0, 589.6 ] ) {
-      text( ctx, wavelength.toFixed( 1 ), mapper.x( wavelength ), mapper.y( 0 ) + 12, COLORS.gray, '10px sans-serif', 'center' );
+      text( ctx, wavelength.toFixed( 1 ), mapper.x( wavelength ), mapper.y( 0 ) + 12, COLORS.gray, tickFont, 'center' );
     }
     line( ctx, mapper.x( 589.0 ), mapper.y( 0 ), mapper.x( 589.0 ), mapper.y( 1 ), COLORS.light, 1, [ 3, 3 ] ); line( ctx, mapper.x( 589.6 ), mapper.y( 0 ), mapper.x( 589.6 ), mapper.y( 1 ), COLORS.light, 1, [ 3, 3 ] );
   } };
 }
 
 function hydrogenScene() {
-  const transitions = [ [ 2, 1, 'Lyman', '#6a4c93' ], [ 3, 1, 'Lyman', '#6a4c93' ], [ 3, 2, 'Balmer', '#2e7d5b' ], [ 4, 2, 'Balmer', '#2e7d5b' ], [ 4, 3, 'Paschen', '#b33a3a' ], [ 5, 3, 'Paschen', '#b33a3a' ] ];
+  const transitions = [ [ 2, 1, 'Lyman', COLORS.purple ], [ 3, 1, 'Lyman', COLORS.purple ], [ 3, 2, 'Balmer', COLORS.green ], [ 4, 2, 'Balmer', COLORS.green ], [ 4, 3, 'Paschen', COLORS.red ], [ 5, 3, 'Paschen', COLORS.red ] ];
   return { speed: 0.55, draw( ctx, t, w, h ) {
     const duration = 2.5, step = Math.floor( t / duration ) % transitions.length, p = ( t % duration ) / duration; const [ ni, nf, series, color ] = transitions[ step ];
     const leftW = w * 0.58, top = 42, bottom = h - 25;
@@ -245,17 +243,17 @@ function hydrogenScene() {
       const y = levelY( n );
       const active = n === ni || n === nf;
       line( ctx, 80, y, leftW - 14, y, active ? color : COLORS.light, active ? 2 : 1 );
-      text( ctx, `n=${ n }  ${ ( -13.6 / n ** 2 ).toFixed( 2 ) } eV`, 2, y + 4, COLORS.gray, '10px sans-serif' );
+      text( ctx, `n=${ n }  ${ ( -13.6 / n ** 2 ).toFixed( 2 ) } eV`, 2, y + 4, COLORS.gray, tickFont );
     }
     const x = leftW * 0.72, y0 = levelY( ni ), y1 = levelY( nf ); arrow( ctx, x, y0, x, mix( y0, y1, clamp( p * 1.5 ) ), color, 2.8 );
     const energy = 13.6 * ( 1 / nf ** 2 - 1 / ni ** 2 ), wavelength = 1240 / energy; const photonP = clamp( ( p - 0.55 ) / 0.4 );
     if ( photonP > 0 ) { const sx = x + 12, ex = mix( sx, leftW - 2, photonP ); ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); for ( let xx = sx; xx <= ex; xx += 3 ) { const yy = y1 + 5 * Math.sin( ( xx - sx ) * 0.35 ); if ( xx === sx ) ctx.moveTo( xx, yy ); else ctx.lineTo( xx, yy ); } ctx.stroke(); ctx.restore(); }
-    text( ctx, `${ series }: ${ ni } → ${ nf }`, leftW / 2, 17, color, 'bold 12px sans-serif', 'center' ); text( ctx, `λ = ${ wavelength.toFixed( 0 ) } nm (${ series === 'Lyman' ? 'UV' : series === 'Balmer' ? 'visible' : 'IR' })`, ( w + leftW ) / 2, 17, color, 'bold 11px sans-serif', 'center' );
-    const panelX = leftW + 16, panelW = w - panelX - 12; const bands = [ [ 'Lyman', 0.18, '#6a4c93' ], [ 'Balmer', 0.5, '#2e7d5b' ], [ 'Paschen', 0.82, '#b33a3a' ] ];
+    text( ctx, `${ series }: ${ ni } → ${ nf }`, leftW / 2, 17, color, boldTitle, 'center' ); text( ctx, `λ = ${ wavelength.toFixed( 0 ) } nm (${ series === 'Lyman' ? 'UV' : series === 'Balmer' ? 'visible' : 'IR' })`, ( w + leftW ) / 2, 17, color, boldLabel, 'center' );
+    const panelX = leftW + 16, panelW = w - panelX - 12; const bands = [ [ 'Lyman', 0.18, COLORS.purple ], [ 'Balmer', 0.5, COLORS.green ], [ 'Paschen', 0.82, COLORS.red ] ];
     for ( const [ index, [ name, frac, c ] ] of bands.entries() ) {
       const y = h * frac;
       const final = index + 1;
-      text( ctx, name, panelX, y - 12, c, 'bold 10px sans-serif' );
+      text( ctx, name, panelX, y - 12, c, boldTick );
       line( ctx, panelX, y, panelX + panelW, y, COLORS.light, 1 );
       // Each row spans its own series limit (left) to longest wavelength (right).
       const limit = 1240 * final ** 2 / 13.6;
@@ -266,7 +264,7 @@ function hydrogenScene() {
         const selected = initial === ni && final === nf;
         line( ctx, px, y - 8, px, y + 8, selected ? c : rgba( c, 0.5 ), selected ? 4 : 1.5 );
       }
-      text( ctx, 'λ →', panelX, y + 16, COLORS.gray, '10px sans-serif' );
+      text( ctx, 'λ →', panelX, y + 16, COLORS.gray, tickFont );
     }
   } };
 }
@@ -277,10 +275,10 @@ function rovibrationalScene() {
     const stepDuration = 1.15, shown = Math.floor( t / stepDuration ) % ( lines.length + 2 ); const p = ( t % stepDuration ) / stepDuration; const leftW = w * 0.28, levelsW = w * 0.29;
     const angle = t * 1.3, bond = 42 + 8 * Math.sin( t * 5.2 ), cx = leftW / 2, cy = h * 0.46; const dx = Math.cos( angle ) * bond / 2, dy = Math.sin( angle ) * bond / 2;
     line( ctx, cx - dx, cy - dy, cx + dx, cy + dy, COLORS.gray, 5 ); for ( const [ x, y, r, c ] of [ [ cx - dx, cy - dy, 13, COLORS.blue ], [ cx + dx, cy + dy, 17, COLORS.red ] ] ) { ctx.beginPath(); ctx.fillStyle = c; ctx.arc( x, y, r, 0, TAU ); ctx.fill(); }
-    text( ctx, w < 540 ? 'rotation' : 'molecule rotates and vibrates', cx, 18, COLORS.gray, 'bold 10px sans-serif', 'center' ); text( ctx, 'bond stretch', cx, h - 14, COLORS.blue, '10px sans-serif', 'center' );
-    ctx.save(); ctx.translate( leftW, 0 ); const x0 = 24, x1 = levelsW - 18; for ( let v = 0; v <= 1; v++ ) for ( let j = 0; j <= 5; j++ ) { const y = h - 30 - v * h * 0.43 - j * 8; line( ctx, x0, y, x1, y, v ? COLORS.red : COLORS.blue, 1 ); if ( j === 0 ) text( ctx, `v=${ v }`, x0, y - 5, v ? COLORS.red : COLORS.blue, 'bold 10px sans-serif' ); }
-    if ( shown > 0 && shown <= lines.length ) { const [ branch, j ] = lines[ shown - 1 ]; const jp = branch === 'R' ? j + 1 : j - 1; const y0 = h - 30 - j * 8, y1 = h - 30 - h * 0.43 - jp * 8; arrow( ctx, levelsW * 0.62, y0, levelsW * 0.62, mix( y0, y1, p ), branch === 'R' ? COLORS.red : COLORS.blue, 2.4 ); text( ctx, `${ branch }: J=${ j }→${ jp }`, levelsW / 2, 18, branch === 'R' ? COLORS.red : COLORS.blue, 'bold 11px sans-serif', 'center' ); } ctx.restore();
-    const plotX = leftW + levelsW, plotW = w - plotX; const origin = plotX + plotW / 2; line( ctx, plotX + 10, h - 28, w - 12, h - 28, COLORS.gray, 1.2 ); line( ctx, origin, 32, origin, h - 25, COLORS.gray, 1, [ 4, 3 ] ); text( ctx, 'P branch', origin - plotW / 4, 18, COLORS.blue, 'bold 11px sans-serif', 'center' ); text( ctx, 'R branch', origin + plotW / 4, 18, COLORS.red, 'bold 11px sans-serif', 'center' ); text( ctx, 'forbidden Q branch', origin, h - 8, COLORS.gray, '10px sans-serif', 'center' );
+    text( ctx, w < 540 ? 'rotation' : 'molecule rotates and vibrates', cx, 18, COLORS.gray, boldTick, 'center' ); text( ctx, 'bond stretch', cx, h - 14, COLORS.blue, tickFont, 'center' );
+    ctx.save(); ctx.translate( leftW, 0 ); const x0 = 24, x1 = levelsW - 18; for ( let v = 0; v <= 1; v++ ) for ( let j = 0; j <= 5; j++ ) { const y = h - 30 - v * h * 0.43 - j * 8; line( ctx, x0, y, x1, y, v ? COLORS.red : COLORS.blue, 1 ); if ( j === 0 ) text( ctx, `v=${ v }`, x0, y - 5, v ? COLORS.red : COLORS.blue, boldTick ); }
+    if ( shown > 0 && shown <= lines.length ) { const [ branch, j ] = lines[ shown - 1 ]; const jp = branch === 'R' ? j + 1 : j - 1; const y0 = h - 30 - j * 8, y1 = h - 30 - h * 0.43 - jp * 8; arrow( ctx, levelsW * 0.62, y0, levelsW * 0.62, mix( y0, y1, p ), branch === 'R' ? COLORS.red : COLORS.blue, 2.4 ); text( ctx, `${ branch }: J=${ j }→${ jp }`, levelsW / 2, 18, branch === 'R' ? COLORS.red : COLORS.blue, boldLabel, 'center' ); } ctx.restore();
+    const plotX = leftW + levelsW, plotW = w - plotX; const origin = plotX + plotW / 2; line( ctx, plotX + 10, h - 28, w - 12, h - 28, COLORS.gray, 1.2 ); line( ctx, origin, 32, origin, h - 25, COLORS.gray, 1, [ 4, 3 ] ); text( ctx, 'P branch', origin - plotW / 4, 18, COLORS.blue, boldLabel, 'center' ); text( ctx, 'R branch', origin + plotW / 4, 18, COLORS.red, boldLabel, 'center' ); text( ctx, 'forbidden Q branch', origin, h - 8, COLORS.gray, tickFont, 'center' );
     const count = Math.min( shown, lines.length ); for ( let i = 0; i < count; i++ ) { const [ branch, j, offset ] = lines[ i ]; const population = Math.exp( -0.18 * j * ( j + 1 ) ) * ( 2 * j + 1 ); const height = 30 + 35 * Math.min( 1, population / 2.5 ); const x = origin + offset * plotW / 25; line( ctx, x, h - 28, x, h - 28 - height, branch === 'R' ? COLORS.red : COLORS.blue, i === count - 1 ? 3.5 : 2 ); }
   } };
 }
@@ -306,8 +304,8 @@ function feynmanScene() {
     }
     const mid = w / 2;
     const right = fraction => mid + mid * fraction;
-    text( ctx, 'Read both diagrams upward in time', w / 2, 16, COLORS.red, 'bold 11px sans-serif', 'center' );
-    line( ctx, 22, h - 22, 22, 36, COLORS.gray, 1.5 ); arrow( ctx, 22, h - 22, 22, 34, COLORS.gray, 1.5 ); text( ctx, 'time', 28, 40, COLORS.gray, '10px sans-serif' ); line( ctx, mid, 26, mid, h - 12, COLORS.light, 1 );
+    text( ctx, 'Read both diagrams upward in time', w / 2, 16, COLORS.red, boldLabel, 'center' );
+    line( ctx, 22, h - 22, 22, 36, COLORS.gray, 1.5 ); arrow( ctx, 22, h - 22, 22, 34, COLORS.gray, 1.5 ); text( ctx, 'time', 28, 40, COLORS.gray, tickFont ); line( ctx, mid, 26, mid, h - 12, COLORS.light, 1 );
     const yBottom = h - 28, yV1 = h * 0.61, yV2 = h * 0.36, yTop = 38;
     const l = [ [ mid * 0.33, yBottom ], [ mid * 0.39, yV1 ], [ mid * 0.33, yTop ] ], r = [ [ mid * 0.86, yBottom ], [ mid * 0.67, yV2 ], [ mid * 0.86, yTop ] ];
     fermion( l[ 0 ], l[ 1 ], 0, COLORS.blue );
@@ -315,14 +313,14 @@ function feynmanScene() {
     wavy( ctx, ...l[ 1 ], ...r[ 1 ], COLORS.orange, progress( 1 ) );
     fermion( r[ 0 ], r[ 1 ], 1, COLORS.blue );
     fermion( r[ 1 ], r[ 2 ], 1, COLORS.blue );
-    text( ctx, 'e⁻', mid * 0.33 - 10, yBottom - 5, COLORS.blue, '11px sans-serif' ); text( ctx, 'e⁻', mid * 0.86 + 4, yBottom - 5, COLORS.blue, '11px sans-serif' ); text( ctx, 'virtual γ', mid * 0.52, h * 0.48, COLORS.orange, '10px sans-serif', 'center' ); text( ctx, 'electron scattering', mid / 2, h - 8, COLORS.gray, 'bold 10px sans-serif', 'center' );
+    text( ctx, 'e⁻', mid * 0.33 - 10, yBottom - 5, COLORS.blue, labelFont ); text( ctx, 'e⁻', mid * 0.86 + 4, yBottom - 5, COLORS.blue, labelFont ); text( ctx, 'virtual γ', mid * 0.52, h * 0.48, COLORS.orange, tickFont, 'center' ); text( ctx, 'electron scattering', mid / 2, h - 8, COLORS.gray, boldTick, 'center' );
     const bx = right( 0.14 ), vertex1 = [ right( 0.37 ), yV1 ], vertex2 = [ right( 0.68 ), yV2 ];
     fermion( [ bx, yBottom ], vertex1, 2, COLORS.green );
     fermion( vertex1, [ right( 0.24 ), yTop ], 2, COLORS.green );
     wavy( ctx, ...vertex1, ...vertex2, COLORS.orange, progress( 3 ) );
     fermion( vertex2, [ right( 0.9 ), yTop ], 3, COLORS.red );
     fermion( vertex2, [ right( 0.51 ), yTop ], 3, COLORS.purple, true );
-    text( ctx, 'n', bx - 7, yBottom - 5, COLORS.green, '11px sans-serif' ); text( ctx, 'p', right( 0.24 ) - 9, yTop + 10, COLORS.green, '11px sans-serif' ); text( ctx, 'W⁻', right( 0.53 ), h * 0.48, COLORS.orange, '10px sans-serif' ); text( ctx, 'e⁻', right( 0.9 ) + 2, yTop + 8, COLORS.red, '11px sans-serif' ); text( ctx, 'ν̄ₑ', right( 0.51 ) - 12, yTop + 8, COLORS.purple, '11px sans-serif' ); text( ctx, 'beta decay', mid + ( w - mid ) / 2, h - 8, COLORS.gray, 'bold 10px sans-serif', 'center' );
+    text( ctx, 'n', bx - 7, yBottom - 5, COLORS.green, labelFont ); text( ctx, 'p', right( 0.24 ) - 9, yTop + 10, COLORS.green, labelFont ); text( ctx, 'W⁻', right( 0.53 ), h * 0.48, COLORS.orange, tickFont ); text( ctx, 'e⁻', right( 0.9 ) + 2, yTop + 8, COLORS.red, labelFont ); text( ctx, 'ν̄ₑ', right( 0.51 ) - 12, yTop + 8, COLORS.purple, labelFont ); text( ctx, 'beta decay', mid + ( w - mid ) / 2, h - 8, COLORS.gray, boldTick, 'center' );
     const checks = [
       '1. e⁻ → e⁻ + γ     charge −1 = −1 + 0',
       '2. e⁻ + γ → e⁻     charge −1 + 0 = −1',
@@ -330,7 +328,7 @@ function feynmanScene() {
       '4. W⁻ → e⁻ + ν̄ₑ     charge −1 = −1 + 0',
       'Charge is conserved at all four vertices'
     ];
-    text( ctx, checks[ stage ], w / 2, 32, COLORS.green, 'bold 10px sans-serif', 'center' );
+    text( ctx, checks[ stage ], w / 2, 32, COLORS.green, boldTick, 'center' );
   } };
 }
 

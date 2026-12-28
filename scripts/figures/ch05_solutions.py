@@ -3,9 +3,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def grating_order_overlap():
@@ -19,13 +18,13 @@ def grating_order_overlap():
         arg = m * lam / d
         valid = arg <= 1.0
         theta = np.degrees(np.arcsin(np.where(valid, arg, np.nan)))
-        ax.plot(lam[valid], theta[valid], color=color, lw=2.2, label=f"order $m={m}$")
+        ax.plot(lam[valid], theta[valid], color=color, lw=WIDTH["heavy"], label=f"order $m={m}$")
 
     ax.axhspan(46.1, 57.1, color=GRAY, alpha=0.15, lw=0)
     ax.annotate("overlap: 2nd order at 600 nm\ncoincides with 3rd order at 400 nm",
                 xy=(600, 46.1), xytext=(630, 70), ha="center",
                 fontsize=9.5, color=DARK,
-                arrowprops=dict(arrowstyle="->", color=GRAY, lw=1.0))
+                arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.0))
     ax.plot([600], [46.1], marker="o", ms=6, color=GREEN, zorder=5)
     ax.plot([400], [46.1], marker="o", ms=6, color=RED, zorder=5)
 
@@ -69,7 +68,7 @@ def eht_resolution():
     theta_arcsec = np.degrees(1.22 * lam / D) * 3600
 
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
-    ax.loglog(D, theta_arcsec, color=BLUE, lw=1.8)
+    ax.loglog(D, theta_arcsec, color=BLUE, lw=WIDTH["primary"])
 
     ax.axhline(40e-6, color=RED, lw=1.2, ls="--")
     ax.text(1.3, 40e-6 * 1.6, r"M87 shadow, $40\ \mu\mathrm{arcsec}$", color=RED, fontsize=9)
@@ -80,7 +79,7 @@ def eht_resolution():
         ax.plot([Dval], [th], marker="o", ms=7, color=color, zorder=5)
         ax.annotate(label, xy=(Dval, th), xytext=(Dval * 0.12, th * 6),
                     fontsize=9, color=color, ha="left",
-                    arrowprops=dict(arrowstyle="->", color=color, lw=0.9))
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=WIDTH["axis"]))
 
     ax.set_xlabel("aperture diameter $D$ (m)")
     ax.set_ylabel(r"$\theta_{\min}=1.22\lambda/D$ (arcsec)")

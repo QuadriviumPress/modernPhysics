@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Arc
 
-from figstyle import BLUE, GREEN, RED, GRAY, PURPLE, LIGHT, save, use_style
+from figstyle import TYPE, COLORS, WIDTH, DASH, BLUE, GREEN, RED, GRAY, PURPLE, LIGHT, save, use_style
 from relativity import arrow, drawing, graph, label
 
 
@@ -20,7 +20,7 @@ def seasonal():
 def grids():
     fig, axes = plt.subplots(1, 2, figsize=(7, 3.7))
     for ax, lorentz in zip(axes, [False, True]):
-        def plot(x, t, color=LIGHT, lw=.8):
+        def plot(x, t, color=LIGHT, lw=WIDTH["guide"]):
             X, T = (1.25*(x-.6*t), 1.25*(t-.6*x)) if lorentz else (x-.6*t, t)
             ax.plot(X, T, color=color, lw=lw)
             if color == BLUE:
@@ -68,11 +68,11 @@ def balance():
     fig, ax = graph("Position (fringe periods)", "Intensity / I₀", 3, 4.2)
     x = np.linspace(0, 3, 601)
     y = 2 + 2*np.cos(2*np.pi*x)
-    ax.fill_between(x, 2, y, where=y>2, color="#b6dcf4", label="Excess")
-    ax.fill_between(x, 2, y, where=y<2, color="#f5ccae", label="Deficit")
+    ax.fill_between(x, 2, y, where=y>2, color=COLORS["excess"], label="Excess")
+    ax.fill_between(x, 2, y, where=y<2, color=COLORS["deficit"], label="Deficit")
     ax.plot(x, y, color=BLUE)
-    ax.axhline(2, color=GRAY, ls="--")
-    ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2)
+    ax.axhline(2, color=GRAY, lw=WIDTH["axis"], dashes=DASH["dashed"], label="Mean = 2")
+    ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=3)
     save(fig, "ch04-fringe-balance")
 
 
@@ -114,7 +114,7 @@ def hologram():
             arrow(ax, (x+1.65, y+1.48), (x+4.6, y), BLUE)
         ax.plot([x+4.65]*2, [1, 5.4], color=PURPLE, lw=5)
         for y in np.linspace(1.1, 5.3, 22):
-            ax.plot([x+4.57, x+4.73], [y, y], color="white", lw=.8)
+            ax.plot([x+4.57, x+4.73], [y, y], color="white", lw=WIDTH["guide"])
         label(ax, x+4.65, .5, "Hologram" if replay else "Film", PURPLE)
         origin = (x+.85, 2.05)
         ax.plot(*origin, "o", mec=RED, mfc="white" if replay else RED, ms=9)
@@ -130,7 +130,7 @@ def hologram():
             ax.add_patch(Arc(origin, 2*r, 2*r, theta1=-9, theta2=15,
                              color=GREEN if replay else RED, lw=1.2))
         label(ax, x+6.08, 4.9, "Restored\nwave" if replay else "Recorded\nfringes",
-              GREEN if replay else PURPLE, fontsize=10)
+              GREEN if replay else PURPLE, fontsize=TYPE["tick"])
     save(fig, "ch05-holography")
 
 

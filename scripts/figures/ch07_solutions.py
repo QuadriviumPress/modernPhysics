@@ -3,9 +3,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from figstyle import BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
+from figstyle import WIDTH, TYPE, DARK, BLUE, RED, GREEN, GRAY, ORANGE, PURPLE, save, use_style
 
-DARK = "#333333"
 
 
 def debroglie_scale():
@@ -28,7 +27,7 @@ def debroglie_scale():
     for yi, v in zip(y, values):
         ax.text(v * 2.2, yi, f"{v:.2e} m", va="center", fontsize=9, color=DARK)
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=10)
+    ax.set_yticklabels(labels, fontsize=TYPE["tick"])
     ax.set_xscale("log")
     ax.set_xlim(1e-36, 1e-8)
     ax.set_xlabel(r"de Broglie wavelength (m)")
@@ -45,25 +44,25 @@ def bohr_standing_wave():
     r = R + A * np.sin(theta)
     x, y = r * np.cos(theta), r * np.sin(theta)
     axes[0].plot(x, y, color=BLUE, lw=2.0)
-    axes[0].plot(R * np.cos(theta), R * np.sin(theta), color=GRAY, lw=0.8, ls=":")
+    axes[0].plot(R * np.cos(theta), R * np.sin(theta), color=GRAY, lw=WIDTH["guide"], ls=":")
     axes[0].plot([0], [0], marker="+", color=DARK, ms=10)
     axes[0].set_aspect("equal")
     axes[0].axis("off")
-    axes[0].set_title(r"$n=1$ orbit: one full wave" "\nwraps exactly once", fontsize=11)
+    axes[0].set_title(r"$n=1$ orbit: one full wave" "\nwraps exactly once", fontsize=TYPE["label"])
 
     s = theta * R  # arc length
     axes[1].plot(s, A * np.sin(theta), color=BLUE, lw=2.0)
-    axes[1].axhline(0, color=GRAY, lw=0.8)
+    axes[1].axhline(0, color=GRAY, lw=WIDTH["guide"])
     axes[1].annotate("", xy=(2 * np.pi * R, 0.22), xytext=(0, 0.22),
                       arrowprops=dict(arrowstyle="<->", color=DARK, lw=1.0))
-    axes[1].text(np.pi * R, 0.27, r"$\lambda = 2\pi r$  (one full cycle)", ha="center", fontsize=10, color=DARK)
+    axes[1].text(np.pi * R, 0.27, r"$\lambda = 2\pi r$  (one full cycle)", ha="center", fontsize=TYPE["tick"], color=DARK)
     axes[1].set_xlim(0, 2 * np.pi * R)
     axes[1].set_ylim(-0.4, 0.45)
     axes[1].set_xlabel("distance around the orbit")
     axes[1].set_yticks([])
-    axes[1].set_title("same wave, unrolled", fontsize=11)
+    axes[1].set_title("same wave, unrolled", fontsize=TYPE["label"])
 
-    fig.suptitle(r"Standing-wave condition $2\pi r = n\lambda$ at $n=1$", fontsize=12, fontweight="bold")
+    fig.suptitle(r"Standing-wave condition $2\pi r = n\lambda$ at $n=1$", fontsize=TYPE["title"], fontweight="bold")
     fig.tight_layout()
     save(fig, "ch07-sol-bohr-standing-wave")
 
@@ -75,12 +74,12 @@ def linewidth():
     lorentzian = (dE / 2) ** 2 / (E ** 2 + (dE / 2) ** 2)
 
     fig, ax = plt.subplots(figsize=(6.8, 4.0))
-    ax.plot(E, lorentzian, color=BLUE, lw=1.8)
-    ax.vlines(-dE / 2, 0, 0.5, color=GRAY, lw=0.9, ls="--")
-    ax.vlines(dE / 2, 0, 0.5, color=GRAY, lw=0.9, ls="--")
+    ax.plot(E, lorentzian, color=BLUE, lw=WIDTH["primary"])
+    ax.vlines(-dE / 2, 0, 0.5, color=GRAY, lw=WIDTH["axis"], ls="--")
+    ax.vlines(dE / 2, 0, 0.5, color=GRAY, lw=WIDTH["axis"], ls="--")
     ax.annotate("", xy=(-dE / 2, 0.5), xytext=(dE / 2, 0.5),
                 arrowprops=dict(arrowstyle="<->", color=RED, lw=1.2))
-    ax.text(0, 1.18, r"FWHM $=\hbar/\tau$", ha="center", fontsize=10, color=RED)
+    ax.text(0, 1.18, r"FWHM $=\hbar/\tau$", ha="center", fontsize=TYPE["tick"], color=RED)
     ax.set_xlim(-6, 6)
     ax.set_ylim(0, 1.3)
     ax.set_xticks([])
@@ -98,15 +97,15 @@ def phase_group_velocity():
     vp = 1.0 / u_over_c
 
     fig, ax = plt.subplots(figsize=(7.0, 4.2))
-    ax.plot(u_over_c, vg, color=BLUE, lw=1.8, label=r"group velocity $v_g=u$")
-    ax.plot(u_over_c, vp, color=RED, lw=1.8, label=r"phase velocity $v_p=c^2/u$")
+    ax.plot(u_over_c, vg, color=BLUE, lw=WIDTH["primary"], label=r"group velocity $v_g=u$")
+    ax.plot(u_over_c, vp, color=RED, lw=WIDTH["primary"], label=r"phase velocity $v_p=c^2/u$")
     ax.axhline(1.0, color=GRAY, lw=1.0, ls="--")
-    ax.text(0.03, 1.06, r"$c$", color=GRAY, fontsize=10)
+    ax.text(0.03, 1.06, r"$c$", color=GRAY, fontsize=TYPE["tick"])
     ax.set_ylim(0, 4)
     ax.set_xlim(0, 1)
     ax.set_xlabel(r"particle speed $u/c$")
     ax.set_ylabel(r"velocity $/\,c$")
-    ax.legend(loc="upper center", fontsize=10)
+    ax.legend(loc="upper center", fontsize=TYPE["tick"])
     ax.set_title(r"$v_g\,v_p=c^2$: the observable particle never exceeds $c$, even though $v_p$ does")
     save(fig, "ch07-sol-phase-group-velocity")
 
@@ -130,7 +129,7 @@ def spreading_time_scale():
     for yi, v in zip(y, values):
         ax.text(v * 2.5, yi, f"{v:.1e} s", va="center", fontsize=9, color=DARK)
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=10)
+    ax.set_yticklabels(labels, fontsize=TYPE["tick"])
     ax.set_xscale("log")
     ax.set_xlim(1e-18, 1e20)
     ax.set_xlabel(r"spreading time $\tau\sim m(\Delta x_0)^2/\hbar$ (s)")

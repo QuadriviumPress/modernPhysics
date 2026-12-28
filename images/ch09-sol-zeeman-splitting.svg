@@ -221,7 +221,8 @@ Q 113.574856 114.595568 125.310012 90.875956
     <path d="M 121.387002 93.84412 
 L 125.310012 90.875956 
 L 125.330737 95.795262 
-" style="fill: none; stroke: #555555; stroke-linecap: round"/>
+z
+" style="fill: #555555; stroke: #555555; stroke-linecap: round"/>
    </g>
    <g id="text_4">
     <!-- $\ell=1$ -->
@@ -444,7 +445,8 @@ Q 381.234826 148.177 391.231672 148.177
     <path d="M 386.831672 145.977 
 L 391.231672 148.177 
 L 386.831672 150.377 
-" style="fill: none; stroke: #555555; stroke-linecap: round"/>
+z
+" style="fill: #555555; stroke: #555555; stroke-linecap: round"/>
    </g>
    <g id="text_6">
     <!-- $\ell=0$ -->

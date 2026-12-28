@@ -110,16 +110,6 @@
     --qp-role: var(--qp-amber);
   }
 
-  /* Misconception boxes: a heavier double rule, and the closing question set off. */
-  article.content .myst-admonition.qp-misconception {
-    border-inline-start: 0.45rem double var(--qp-role);
-  }
-
-  article.content .qp-misconception .myst-admonition-body > p:last-child {
-    border-block-start: 1px solid var(--qp-rule);
-    padding-block-start: 0.75rem;
-  }
-
   article.content :is(.myst-admonition-danger, .myst-admonition-error) {
     --qp-role: var(--qp-red);
   }
@@ -176,6 +166,18 @@
   }
 }
 /* End QuadriviumPress reading styles. */
+
+@media screen {
+  /* Misconception boxes: a heavier double rule, and the closing question set off. */
+  article.content .myst-admonition.qp-misconception {
+    border-inline-start: 0.45rem double var(--qp-role);
+  }
+
+  article.content .qp-misconception .myst-admonition-body > p:last-child {
+    border-block-start: 1px solid var(--qp-rule);
+    padding-block-start: 0.75rem;
+  }
+}
 
 /*
  * Styles for interactive-media directives. The simulation, animation, and

@@ -99,6 +99,8 @@ $$
 S = 8(0.85) + 2(1.00) = 6.80 + 2.00 = 8.80, \qquad Z_{\text{eff}} = 11 - 8.80 = 2.20.
 $$
 
+Check the electron count before interpreting the answer. The shield consists of $8+2=10$ electrons, exactly the number left after setting aside the one being studied. Perfect shielding by all ten would give $Z_{\text{eff}}=1$. The eight electrons weighted at $0.85$ leave an additional $8(0.15)=1.20$ units of charge exposed.
+
 For a $3p$ electron of **chlorine** ($Z=17$, configuration $1s^22s^22p^63s^23p^5$), the same-group electrons are the remaining $6$ electrons of $3s^23p^5$ (excluding the one of interest), the $n=2$ shell again contributes $8$ electrons at $0.85$, and the $n=1$ shell contributes $2$ at $1.00$:
 
 $$
@@ -106,6 +108,13 @@ S = 6(0.35) + 8(0.85) + 2(1.00) = 2.10 + 6.80 + 2.00 = 10.90, \qquad Z_{\text{ef
 $$
 
 Moving across period 3 from sodium to chlorine, the true nuclear charge grows by $6$ protons, but the added electrons (all in the *same* shell) screen each other only weakly ($0.35$ each rather than $0.85$ or $1.00$), so $Z_{\text{eff}}$ very nearly *keeps pace* with $Z$, rising from $2.20$ to $6.10$ — nearly a threefold increase. This is the quantitative content behind the qualitative statement that effective nuclear charge rises sharply across a period, and it is the mechanism explored further below in connection with ionization energy and atomic size.
+
+```{figure} ../images/ch11-worked-screen.svg
+:label: fig:ch11:worked-screen
+:alt: Subtracting 8.8 from 11 gives 2.2 for sodium. Subtracting 10.9 from 17 gives 6.1 for chlorine.
+
+Six additional protons are offset by only $2.10$ additional units of shielding, leaving an increase of $3.90$ in effective charge.
+```
 
 ```{animation} ch11-slater-screening
 :label: fig:ch11:slater-screening
@@ -183,6 +192,17 @@ The naive Aufbau order gets the ground-state configuration right for the overwhe
 
 The Aufbau order predicts chromium ($Z=24$) should have configuration $[\text{Ar}]\,3d^44s^2$: fill $4s$ completely (it is lower in energy than $3d$, as established above), then place the remaining four electrons in $3d$. The measured ground state is instead $[\text{Ar}]\,3d^54s^1$ — one electron has been promoted from $4s$ down into $3d$, apparently *uphill* in single-particle energy.
 
+Count parallel-spin pairs within the $3d$ subshell. Four singly occupied orbitals give $4(3)/2=6$ such pairs. Five give $5(4)/2=10$. Each pair is counted twice before division by two. These four additional pairs help explain the energy gain, although pair counting alone cannot determine the ground state.
+
+Count the arrows in each row of {numref}`Figure %s <fig:ch11:worked-chromium>`. Both configurations have six electrons outside the argon core, but only the lower row has all six unpaired.
+
+```{figure} ../images/ch11-worked-chromium.svg
+:label: fig:ch11:worked-chromium
+:alt: The first row has four singly occupied d orbitals and a paired s orbital. The second has five singly occupied d orbitals and one s electron.
+
+Chromium valence orbitals. Each box holds at most two electrons with opposite spins.
+```
+
 The resolution is that single-particle subshell energies are not the whole story; the *total* energy of the atom also includes the electron-electron interaction energy, and that interaction is lower, for a fixed set of occupied orbitals, when as many electrons as possible have parallel spin (the exchange energy discussed in the Historical Context box above). The configuration $3d^54s^1$ places one electron in *each* of the five $3d$ orbitals ($m_\ell = -2,-1,0,1,2$) with parallel spin, and the $4s$ electron can align with them as well. In the naive $3d^44s^2$ configuration, only four $3d$ orbitals are singly occupied, while the $4s$ orbital is paired and the fifth $3d$ orbital is empty. The half-filled $3d$ subshell therefore gains substantial exchange stabilization, and for chromium specifically that extra lowering outweighs the modest single-particle energy cost of moving one electron from $4s$ up into $3d$. Copper ($Z=29$) is analogous: $[\text{Ar}]\,3d^{10}4s^1$ trades a doubly occupied $4s$ for a completely filled, maximally stable $3d^{10}$ shell (all orbitals doubly occupied — no further exchange gain from that shell alone, but a filled subshell carries its own extra stability, being spherically symmetric and having zero net orbital angular momentum) rather than the naive $3d^94s^2$. These familiar exceptions occur at *half-filled* ($d^5$) and *completely filled* ($d^{10}$) subshells, where exchange and subshell-closure effects can favor the promotion.
 
 :::{warning} Exchange Energy Is Not a Classical Force
@@ -218,11 +238,20 @@ Beryllium's configuration is $1s^22s^2$. Removing an electron from boron ($1s^22
 
 Nitrogen's configuration is $1s^22s^22p^3$: a *half-filled* $2p$ subshell, with all three $2p$ electrons in separate orbitals with parallel spin, by Hund's rule. Oxygen ($1s^22s^22p^4$) must place its fourth $2p$ electron into an orbital that already holds one — pairing two electrons in the same spatial orbital, with opposite spins, for the first time in the $2p$ subshell. That pairing adds direct Coulomb repulsion between the two electrons sharing an orbital and removes some of the exchange stabilization associated with the half-filled arrangement. Both effects make oxygen's *paired* electron easier to remove than any of nitrogen's three unpaired ones, despite oxygen's larger nuclear charge — exactly the same underlying mechanism (exchange-energy stabilization of half-filled subshells) that pins chromium at $3d^54s^1$ rather than $3d^44s^2$.
 
+Check the products of ionization. Boron loses its lone $2p$ electron and ends with a filled $2s$ subshell. Oxygen loses one member of a pair and ends with three singly occupied $2p$ orbitals. In contrast, ionizing nitrogen breaks up that half-filled arrangement.
+
 ```{figure} ../images/ch11-ionization-dips.svg
 :label: fig:ch11:ionization-dips
 :alt: Orbital boxes show boron adding a lone 2p electron and oxygen pairing one of the three 2p electrons. Red arrows mark the electron removed.
 
 Compare the neutral atoms just before ionization. In boron the electron removed comes from the higher $2p$ subshell. In oxygen removing a paired electron leaves three singly occupied $2p$ orbitals. The common $1s^2$ core is omitted. Box positions indicate occupancy only.
+```
+
+```{figure} ../images/ch11-worked-removal.svg
+:label: fig:ch11:worked-removal
+:alt: Orbital boxes for the four positive ions show a filled 2s subshell in boron and a half-filled 2p subshell in oxygen.
+
+Occupancy after the first ionization. Compare the singly occupied orbitals in each ion with those in the neutral atom above.
 ```
 
 ## Atomic Spectra, X-Rays, and Lasers
@@ -271,6 +300,15 @@ $$
 $$
 
 corresponding to a predicted photon energy $hf_{\text{Ni}} \approx 7.46\ \text{keV}$. The accepted experimental value for the Ni $K_\alpha$ doublet is $7.461$–$7.478\ \text{keV}$ — agreement to better than half a percent, from a calculation using only a single measured data point and one universal constant, exactly the kind of predictive power that let Moseley assign atomic numbers to elements from X-ray measurements alone.
+
+We can check the result without calculating $A$. Divide the two Moseley equations and square the ratio to obtain $f_{\text{Ni}}/f_{\text{Cu}}=(27/28)^2=0.930$. Nickel should emit at a frequency about $7\%$ lower than copper's.
+
+```{figure} ../images/ch11-worked-moseley.svg
+:label: fig:ch11:worked-moseley
+:alt: The nickel point falls below the copper point on a quadratic curve of frequency versus atomic number.
+
+Moving one place down in atomic number reduces the screened charge from 28 to 27. The frequency changes by the square of this ratio.
+```
 
 ```{openlyceum} PhotonInteractions
 :screens: 2
@@ -352,7 +390,16 @@ $$
 \frac{N_2}{N_1} = \exp\!\left(-\frac{1.79\ \text{eV}}{0.02585\ \text{eV}}\right) = \exp(-69.2) \approx 8\times10^{-31}.
 $$
 
-Out of every $10^{30}$ or so chromium ions in thermal equilibrium, essentially none sit in the upper laser level — an inversion ($N_2 > N_1$) is not just unlikely but is astronomically, hopelessly far from anything thermal equilibrium could ever produce at ordinary temperature. This is precisely why a laser requires an external pump (an intense flash lamp, an electrical discharge, or another laser) to force the population far out of thermal equilibrium, and why, once the pump is switched off, the inverted population decays and lasing stops — a laser is fundamentally a *driven*, non-equilibrium device, not a system that has simply been heated.
+To interpret the exponential, divide its exponent by $\ln 10$. This gives $\log_{10}(N_2/N_1)=-69.2/2.303\simeq-30.1$. Even a sample containing $10^{23}$ atoms in the lower state would have a mean upper-state population far below one at this temperature.
+
+An inversion requires $N_2/N_1>1$. Heating the sample makes the exponent less negative, but at any finite positive temperature the ratio in this two-level calculation stays below one. An external pump, such as a flash lamp or electrical discharge, drives the populations out of thermal equilibrium.
+
+```{figure} ../images/ch11-worked-thermal.svg
+:label: fig:ch11:worked-thermal
+:alt: The upper-to-lower population ratio grows with temperature but remains below one millionth through 1500 K.
+
+The logarithmic scale shows how many orders of magnitude separate the thermal ratio from the inversion threshold of one.
+```
 
 #### Applications: Lasers in Technology and Medicine
 

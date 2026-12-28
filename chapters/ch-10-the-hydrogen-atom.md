@@ -118,6 +118,8 @@ where $a_n(Z)$ is the characteristic Bohr length scale of the $n$-th shell. It i
 
 Find the ground-state ionization energy and the most probable electron–nucleus separation for $\text{He}^+$ ($Z=2$), a one-electron ion, and compare both to hydrogen's.
 
+Removing the electron puts it at rest at infinity, where the energy is zero. The energy we must supply is therefore $0-E_1$. Since the ion has only one electron, there is no second electron to screen the nuclear charge, and we can use $Z=2$ directly.
+
 $$
 E_1(\text{He}^+) = -Z^2(13.6\ \text{eV}) = -(2)^2(13.6\ \text{eV}) = -54.4\ \text{eV},
 $$
@@ -129,6 +131,13 @@ a_1(\text{He}^+) = \frac{a_0}{Z} = \frac{0.0529\ \text{nm}}{2} = 0.0265\ \text{n
 $$
 
 half of hydrogen’s Bohr radius. Doubling the nuclear charge quadruples the binding energy and halves the most probable electron–nucleus separation.
+
+```{figure} ../images/ch10-worked-helium.svg
+:label: fig:ch10:worked-helium
+:alt: From hydrogen to singly ionized helium the ionization energy quadruples while the peak radius halves.
+
+Doubling $Z$ scales the binding energy by $Z^2$ and the most probable radius by $1/Z$.
+```
 
 ```{animation} ch10-ion-scaling
 :label: fig:ch10:ion-scaling
@@ -252,6 +261,8 @@ $$
 
 Find (a) the wavelength of $\text{H}_\alpha$, the first (longest-wavelength) line of the Balmer series ($n_i=3\to n_f=2$), and (b) the Balmer series limit.
 
+For both parts the final level is fixed at $n_f=2$. The first line has the smallest possible energy drop, from the next level up. At the other extreme $1/n_i^2$ tends to zero, so the largest possible photon energy approaches $13.6/4=3.40\ \text{eV}$. The wavelength must decrease as we approach that limit.
+
 **(a)**
 
 $$
@@ -266,7 +277,16 @@ $$
 \frac{1}{\lambda_{\text{limit}}} = \frac{R}{4} = 2.743\times10^6\ \text{m}^{-1} \quad\Longrightarrow\quad \lambda_{\text{limit}} = 364.6\ \text{nm},
 $$
 
-just past the violet edge of the visible spectrum, in the near ultraviolet. Every Balmer line falls between these two wavelengths, $364.6\ \text{nm} < \lambda \le 656.3\ \text{nm}$ — which is why nearly the whole series, unlike the entirely ultraviolet Lyman series or the entirely infrared Paschen series, is visible to the human eye, and why Johann Balmer found the first four of these lines by curve-fitting alone in 1885, three decades before Bohr's model — or Schrödinger's equation — existed to explain them.
+just past the violet edge of the visible spectrum, in the near ultraviolet. The first few Balmer lines are visible. As $n_i$ grows, successive lines crowd together in the near ultraviolet because the difference between $1/n_i^2$ and $1/(n_i+1)^2$ shrinks.
+
+Compare the lengths of the two arrows in {numref}`Figure %s <fig:ch10:worked-balmer>`. The longer arrow represents a larger energy drop and therefore a shorter wavelength.
+
+```{figure} ../images/ch10-worked-balmer.svg
+:label: fig:ch10:worked-balmer
+:alt: Both arrows end at level 2. The 656.3 nm transition starts at level 3 and the 364.6 nm limit starts at the ionization threshold.
+
+The two ends of the Balmer series. The upper boundary represents the limit as $n_i$ increases without bound.
+```
 
 The same ladder can be driven interactively in {numref}`Figure %s <fig:ch10:light-and-atoms-sim>`: lift the electron and drop it to emit a photon into the Lyman, Balmer, or Paschen series, or fire photons from a lamp and watch only the resonant ones get absorbed. The wavelength that appears is exactly $hc/|E_{n_i}-E_{n_f}|$ — the Rydberg formula of the worked example, read off a live atom rather than computed by hand.
 
@@ -321,6 +341,8 @@ pushing atoms with $\mu_z>0$ one way and $\mu_z<0$ the other. Because $\mu_z$ ta
 
 A beam of silver atoms ($m=1.79\times10^{-25}\ \text{kg}$) effuses from an oven at $T=1000\ \text{K}$, giving a typical beam speed $v=\sqrt{3k_BT/m}\approx 480\ \text{m/s}$. The beam passes through a magnet of length $L=0.50\ \text{m}$ producing a field gradient $\partial B_z/\partial z = 10\ \text{T/m}$, then drifts a further $D=0.50\ \text{m}$ to a detector screen. Find the separation between the two spots.
 
+Split the flight into two equal time intervals because $L=D$ and the forward speed stays constant. Inside the magnet the transverse speed grows from zero to $|v_z|$, so its average is $|v_z|/2$. During the drift it stays at $|v_z|$. The second interval should therefore contribute twice the deflection of the first.
+
 The force on each atom is
 
 $$
@@ -334,6 +356,13 @@ $$
 $$
 
 apart on the screen — comfortably resolvable, and the same order of magnitude as the splitting Stern and Gerlach actually measured in 1922 with a weaker gradient over a shorter path, which is what made their two-spot pattern (rather than one smeared band) unambiguous.
+
+```{figure} ../images/ch10-worked-drift.svg
+:label: fig:ch10:worked-drift
+:alt: Two tracks curve apart inside the magnet and leave along straight tangents, reaching plus and minus 0.84 mm.
+
+The slope stops changing at the magnet exit. The displacement continues to grow throughout the drift.
+```
 
 ```{animation} ch10-silver-beam
 :label: fig:ch10:silver-beam
@@ -364,6 +393,8 @@ Zeeman splitting of a hydrogenic level in an external field, with normal and ano
 
 Estimate the frequency splitting between adjacent $m_\ell$ sublevels for a hydrogen atom in a $B=1.0\ \text{T}$ field (a typical laboratory electromagnet), and the resulting wavelength shift of the $\text{H}_\alpha$ line ($\lambda=656.3\ \text{nm}$, from the worked example above).
 
+In the orbital Zeeman model the shift of a single level is $m_\ell\mu_B B$. Subtract the shift for $m_\ell$ from the shift for $m_\ell+1$. Only one factor of $\mu_B B$ survives. Dividing by $h$ converts this spacing to cycles per second.
+
 $$
 \Delta E = \mu_BB = (9.274\times10^{-24}\ \text{J/T})(1.0\ \text{T}) = 9.27\times10^{-24}\ \text{J} = 5.79\times10^{-5}\ \text{eV},
 $$
@@ -380,6 +411,13 @@ $$
 
 about $30{,}000$ times smaller than the line's own wavelength — invisible by eye, but well within reach of a laboratory grating with resolving power $R=\lambda/\Delta\lambda\sim3\times10^4$ ([Chapter 5](#ch-diffraction-of-light)), which is how the Zeeman effect is actually resolved in the lab.
 
+```{figure} ../images/ch10-worked-zeeman.svg
+:label: fig:ch10:worked-zeeman
+:alt: One zero-field energy fans into three levels with shifts of minus 14, zero and plus 14 GHz.
+
+For $\ell=1$ the adjacent orbital levels are separated by $14\ \text{GHz}$ in frequency units. The outer levels are twice that far apart.
+```
+
 #### Fine Structure: Spin–Orbit Coupling
 
 Even with no external field at all, the energies $E_n=-13.6\ \text{eV}/n^2$ are not quite the whole story. A useful semiclassical picture is that, in the electron's rest frame, the orbiting (positively charged) nucleus constitutes a circulating current that produces a magnetic field at the electron's location. That internal field couples to the electron's spin magnetic moment, with the necessary relativistic treatment—including Thomas precession—giving the interaction called **spin–orbit coupling**. Its strength depends on the relative orientation of $\vec L$ and $\vec S$ (equivalently, on the total angular momentum $\vec J = \vec L+\vec S$). Spin–orbit coupling vanishes for $\ell=0$, but the full **fine structure** also includes relativistic kinetic-energy and Darwin corrections, so $s$-states can receive fine-structure shifts as well. A complete treatment requires relativistic quantum mechanics beyond the nonrelativistic Schrödinger equation used throughout this book. What matters here is the *size* of the resulting fine-structure correction:
@@ -394,6 +432,8 @@ where $\alpha$, the dimensionless **fine-structure constant**, measures the intr
 
 Estimate the fine-structure splitting of hydrogen's $n=2$ level, and compare it to the actual measured splitting of the $2p$ levels, $\Delta E_{\text{fine}}\approx4.5\times10^{-5}\ \text{eV}$ (equivalently, about $10.9\ \text{GHz}$).
 
+Start with a dimensionless estimate. Squaring $\alpha\simeq1/137$ gives about $1/19000$. We therefore expect a splitting of roughly one part in twenty thousand of the binding energy. Use its magnitude because the splitting is a positive separation between levels.
+
 $$
 \begin{aligned}
 E_2 &= -\frac{13.6\ \text{eV}}{4} = -3.40\ \text{eV} \\
@@ -402,6 +442,13 @@ E_2 &= -\frac{13.6\ \text{eV}}{4} = -3.40\ \text{eV} \\
 $$
 
 within about a factor of four of the measured value — entirely appropriate for an order-of-magnitude estimate that drops the numerical factors ($j$-dependence and other combinatorics supplied only by a full relativistic treatment) while correctly capturing the essential physical scale: fine structure is smaller than the gross level spacing $|E_n|$ by a factor of $\alpha^2\approx5\times10^{-5}$, the same small parameter that controls, order by order, essentially every relativistic correction in atomic physics.
+
+```{figure} ../images/ch10-worked-fine.svg
+:label: fig:ch10:worked-fine
+:alt: The estimate is 180 microelectronvolts and the measured splitting is 45 microelectronvolts.
+
+The ratio of the bar lengths shows the numerical factor missing from the scale estimate.
+```
 
 The same coupling, applied to the *proton's* magnetic moment rather than the electron's, is the basis of magnetic resonance imaging, and the OpenLyceum model in {numref}`Figure %s <fig:ch10:mri-sim>` demonstrates it. A static field along $z$ splits the two spin orientations by $\Delta E = g\mu_N B$, which for a proton in a $1\ \text{T}$ field falls in the radio band; a transverse radio-frequency field tuned to exactly that frequency drives transitions between them, and the resonance is sharp enough that a deliberate spatial *gradient* in $B$ makes the resonant frequency a map of position. Everything in the sequence — the splitting proportional to $B$, the resonance condition $hf = \Delta E$, the return to equilibrium afterwards — is this section's physics with $\mu_B$ replaced by the nuclear magneton.
 

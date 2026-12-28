@@ -186,6 +186,8 @@ Move the detector across the field and watch geometry turn continuously into pha
 
 Two identical, in-step sources emit light of wavelength $\lambda = 500\ \text{nm}$. At a particular point the waves have traveled distances differing by $\Delta r = 1.25\ \mu\text{m}$. Is that point bright or dark?
 
+A whole wavelength of extra travel brings a crest back into step with a crest. A further half wavelength brings it into step with a trough. Since the sources start in phase, only the fractional part of $\Delta r/\lambda$ matters.
+
 Count wavelengths in the path difference:
 
 $$
@@ -195,6 +197,13 @@ $$
 The path difference is two and a half wavelengths — a half-integer number — so $\phi = 2\pi(2.5) = 5\pi$, an odd multiple of $\pi$. The point is **dark**.
 
 Now suppose the whole region between the sources and that point is filled with water, $n = 1.33$, without moving anything. The geometric path difference is unchanged, but the wavelength in the water is $\lambda_n = (500\ \text{nm})/1.33 = 376\ \text{nm}$, so the path difference is now $(1250\ \text{nm})/(376\ \text{nm}) = 3.32$ wavelengths and the point is neither fully bright nor fully dark. Immersing an interference experiment in a medium genuinely changes the pattern; it does not merely rescale the brightness.
+
+```{figure} ../images/ch04-worked-cycles.svg
+:label: fig:ch04:worked-cycles
+:alt: Over 1250 nm the wave completes two and a half cycles in air and about three and a third in water.
+
+Follow the phase along the extra path. In air the endpoint is a trough opposite the starting crest. In water the endpoint falls between a crest and a trough.
+```
 
 ## Young's Double Slit and Coherence
 
@@ -284,6 +293,8 @@ so a double slit produces a finite number of orders — a point that becomes imp
 
 Slits separated by $d = 0.200\ \text{mm}$ are illuminated by a laser, and the resulting fringes on a screen $L = 2.00\ \text{m}$ away are found to be spaced $\Delta y = 6.50\ \text{mm}$ apart. Find the laser wavelength.
 
+Near the center the bright fringes lie at $y_m\simeq m\lambda L/d$. Subtracting $y_m$ from $y_{m+1}$ leaves a factor of $(m+1)-m=1$. This is why we can use the spacing of any two neighboring central fringes without knowing their order.
+
 Solving $\Delta y = \lambda L/d$ for $\lambda$:
 
 $$
@@ -292,9 +303,18 @@ $$
 
 consistent with a red helium–neon or diode laser. Note the sizes of the quantities involved: a $650\ \text{nm}$ wavelength has been measured with a millimeter ruler, because the apparatus magnifies the wavelength by the factor $L/d = 10^4$.
 
+```{figure} ../images/ch04-worked-slope.svg
+:label: fig:ch04:worked-slope
+:alt: A straight line through the origin rises 6.50 mm for every unit increase in order.
+
+The slope is the fringe spacing. Multiplying this slope by $d/L$ recovers the wavelength.
+```
+
 #### Worked Example: Fringe Angles, Positions, and Count
 
 A double slit with $d = 0.100\ \text{mm}$ is illuminated with the green line of a mercury lamp, $\lambda = 546\ \text{nm}$, and the screen is $L = 1.20\ \text{m}$ away. (a) Find the angle to the third-order bright fringe. (b) Find the fringe spacing on the screen. (c) How many bright fringes appear on a screen $5.0\ \text{cm}$ wide, centered on the axis? (d) How many orders exist in principle?
+
+Start at the central bright fringe, where the paths are equal. Moving out to the third bright fringe adds three wavelengths of path difference. The screen distance enters only when we convert the resulting direction into a position using $y=L\tan\theta$.
 
 **(a)** From $d\sin\theta = m\lambda$ with $m = 3$:
 
@@ -312,11 +332,20 @@ $$
 
 **(c)** The screen extends from $y = -2.5\ \text{cm}$ to $+2.5\ \text{cm}$, so the highest order that lands on it satisfies $|m|\Delta y \le 25\ \text{mm}$, giving $|m| \le (25\ \text{mm})/(6.55\ \text{mm}) = 3.8$. Orders $m = -3$ through $m = +3$ appear: **seven bright fringes**.
 
+```{figure} ../images/ch04-worked-orders.svg
+:label: fig:ch04:worked-orders
+:alt: Orders minus three through plus three fall inside the shaded screen. Both fourth orders lie outside.
+
+Count the central fringe once and add three pairs. The fourth order misses the edge by about $1.2\ \text{mm}$.
+```
+
 **(d)** In principle, $|m| \le d/\lambda = (1.00\times10^{-4}\ \text{m})/(546\times10^{-9}\ \text{m}) = 183$. The far orders are useless in practice — they lie at large angles where the small-angle formula fails, and (as [Chapter 5](#ch-diffraction-of-light) shows) the finite width of real slits has long since dimmed them to nothing — but the counting matters for gratings.
 
 #### Worked Example: The Same Experiment Under Water
 
 The apparatus of the previous example is submerged in water, $n = 1.33$, source and screen included. What happens to the fringe spacing?
+
+Compare the two patterns at the same order $m$. In water the wave speed is $c/n$, so in one period a crest travels only $1/n$ as far. The path difference needed for order $m$ shrinks by that same factor. Near the axis, where path difference is proportional to screen position, the fringes move inward.
 
 The frequency of the light does not change, but its wavelength does: $\lambda_n = \lambda/n = (546\ \text{nm})/1.33 = 411\ \text{nm}$. Nothing in the derivation of $\Delta y = \lambda L/d$ referred to vacuum, so the same formula holds with the *local* wavelength:
 
@@ -325,6 +354,13 @@ $$
 $$
 
 The pattern contracts by the factor $n$. This is a genuinely useful check on understanding: it is the wavelength *where the interference happens* that sets the scale, and that is also why the thin-film formulas below carry a factor of $n_{\text{film}}$.
+
+```{figure} ../images/ch04-worked-immersion.svg
+:label: fig:ch04:worked-immersion
+:alt: The central fringes coincide, while successive maxima are closer together in water.
+
+Compare the same order in the two rows. Its distance from the center shrinks by the factor $1/1.33$.
+```
 
 ### Coherence
 
@@ -398,9 +434,18 @@ Each point of a uniform line source illuminates both slits. The five sample patt
 
 A Michelson interferometer (below) has arms differing in length by $\Delta L = 5.0\ \text{cm}$, so the two recombining beams differ in path by $2\Delta L = 10\ \text{cm}$. Will fringes be visible with (a) a filtered sodium lamp, (b) a helium–neon laser?
 
+The waves reaching the detector together left the source at different times. Their emission times differ by $2\Delta L/c$. Compare this delay with the coherence time $\ell_c/c$, or equivalently compare $100\ \text{mm}$ of extra travel with each source's coherence length.
+
 **(a)** From {numref}`Table %s <tab:ch04-coherence-lengths>`, $\ell_c \approx 0.6\ \text{mm}$ for the sodium lamp. The path difference of $10\ \text{cm}$ exceeds this by a factor of about $170$, so the beams arriving together come from unrelated wave trains: **no fringes**.
 
 **(b)** For the laser, $\ell_c \approx 20\ \text{cm}$, comfortably larger than the $10\ \text{cm}$ path difference: **fringes are visible**, though with reduced contrast since the path difference is a sizable fraction of $\ell_c$.
+
+```{figure} ../images/ch04-worked-coherence.svg
+:label: fig:ch04:worked-coherence
+:alt: The 100 mm path difference exceeds the sodium coherence length of 0.6 mm but is less than the laser coherence length of 200 mm.
+
+The extra path fits within the laser's coherence length. The sodium bar is barely visible on this scale.
+```
 
 This is not a contrived exercise. Michelson had to keep his arms equal to within a fraction of a millimeter precisely because his sodium light had a coherence length of well under a millimeter — a serious experimental constraint in 1887, and one that vanished with the invention of the laser.
 
@@ -474,6 +519,8 @@ Change the relative phase of two equal waves. The bright bands move, but the exc
 
 For the mercury-lamp double slit above ($d = 0.100\ \text{mm}$, $\lambda = 546\ \text{nm}$, $L = 1.20\ \text{m}$), at what distance from the center of the pattern does the intensity fall to half its maximum?
 
+Start at the center and move outward to the **first** half-intensity point. The field amplitude there must be $1/\sqrt{2}$ of its peak value because intensity is proportional to amplitude squared. The first positive angle with that cosine is $\pi/4$.
+
 Set $I = I_0/2$:
 
 $$
@@ -491,6 +538,13 @@ y = \frac{6.55\ \text{mm}}{4} = 1.64\ \text{mm}.
 $$
 
 The full width at half maximum of each fringe is therefore $2y = 3.28\ \text{mm}$, exactly half the fringe spacing in this small-angle approximation. Two-slit fringes are broad and sinusoidal — which, as the next section shows, is precisely what more slits fix.
+
+```{figure} ../images/ch04-worked-half.svg
+:label: fig:ch04:worked-half
+:alt: The central peak crosses half intensity at minus and plus 1.64 mm.
+
+The first crossing gives the distance from the center. The separation of the two crossings gives the full width at half maximum.
+```
 
 ### Three Slits, and Then $N$
 
@@ -555,7 +609,9 @@ The two scalings work together. The peak height grows as $N^2$ while the width s
 
 Five slits with $d = 2.00\ \mu\text{m}$ are illuminated at $\lambda = 500\ \text{nm}$. Find the directions of the principal maxima, and of the zeros lying between the central maximum and the first-order maximum.
 
-Principal maxima: $\sin\theta = m\lambda/d = m(500\ \text{nm})/(2000\ \text{nm}) = 0.250\,m$, giving $m = 0,\pm1,\pm2,\pm3$ at $\sin\theta = 0, 0.250, 0.500, 0.750$, plus $m = \pm4$ exactly at $\sin\theta = 1$ (grazing, and not observable).
+Principal maxima: $\sin\theta = m\lambda/d = m(500\ \text{nm})/(2000\ \text{nm}) = 0.250\,m$, giving $m = 0,\pm1,\pm2,\pm3$ at $\sin\theta = 0, \pm0.250, \pm0.500, \pm0.750$, plus $m = \pm4$ exactly at $\sin\theta = \pm1$ (grazing, and not observable).
+
+For the observable positive orders, taking inverse sines gives $14.5^\circ$, $30.0^\circ$, and $48.6^\circ$. Their partners lie at the negative angles. To find the intervening zeros, imagine adding five equal arrows head to tail. A phase step of $2\pi/5$ closes a pentagon. Steps of two, three, or four fifths of a turn also give zero sum, but a full turn aligns all five arrows again.
 
 Zeros: $\phi = 2\pi p/5$ means $d\sin\theta = p\lambda/5$, so
 
@@ -563,7 +619,16 @@ $$
 \sin\theta = \frac{p\lambda}{Nd} = \frac{p(500\ \text{nm})}{5(2000\ \text{nm})} = 0.0500\,p ,
 $$
 
-for $p = 1,2,3,4$ (the value $p = 5$ is excluded — it is the first-order principal maximum). The four zeros lie at $\sin\theta = 0.050, 0.100, 0.150, 0.200$, and between them sit $N - 2 = 3$ secondary maxima. Note that the first zero is at $\sin\theta = 0.050$, one fifth of the way to the first principal maximum at $0.250$. For comparison, the first zero of the two-slit pattern is halfway to that maximum, so this five-slit central peak is $2.5$ times narrower than the corresponding two-slit peak.
+for $p = 1,2,3,4$ (the value $p = 5$ is excluded — it is the first-order principal maximum). The four zeros lie at $\sin\theta = 0.050, 0.100, 0.150, 0.200$, corresponding to angles of $2.87^\circ$, $5.74^\circ$, $8.63^\circ$, and $11.54^\circ$, respectively. Between the zeros sit $N - 2 = 3$ secondary maxima. Note that the first zero is at $\sin\theta = 0.050$, one fifth of the way to the first principal maximum at $0.250$. For comparison, the first zero of the two-slit pattern is halfway to that maximum, so this five-slit central peak is $2.5$ times narrower than the corresponding two-slit peak.
+
+Follow the arrows in {numref}`Figure %s <fig:ch04:worked-phasors>`. Reversing the direction of each turn gives the two remaining zeros, at phase steps of $288^\circ$ and $216^\circ$.
+
+```{figure} ../images/ch04-worked-phasors.svg
+:label: fig:ch04:worked-phasors
+:alt: Five successive arrows form a closed pentagon at 72 degrees, a closed star at 144 degrees, and a straight chain at 360 degrees.
+
+Five equal field contributions in each panel. The straight chain is drawn at a smaller scale. The net field runs from the tail of the first arrow to the tip of the last.
+```
 
 ```{openlyceum} DiffractionLab
 :screens: 1
@@ -656,6 +721,8 @@ Two features of the figure are worth dwelling on. First, the three curves peak a
 
 A soap film ($n = 1.33$) in air is $100\ \text{nm}$ thick. Which visible wavelength does it reflect most strongly, viewed at normal incidence?
 
+Trace the two reflected rays. The ray that enters the film travels an extra $2t=200\ \text{nm}$ inside it. That adds as much phase as $2nt=266\ \text{nm}$ of travel in vacuum. The other ray gains half a cycle on reflection, so the extra travel must supply half a cycle plus any whole number of cycles.
+
 This is Case A (air–film–air, so only the front reflection flips), and constructive reflection requires $2n_{\text{film}}t = (m + \frac12)\lambda$. Solving for $\lambda$:
 
 $$
@@ -663,6 +730,13 @@ $$
 $$
 
 For $m = 0$: $\lambda = 2(1.33)(100\ \text{nm})/0.5 = 532\ \text{nm}$ — green. For $m = 1$: $\lambda = (266\ \text{nm})/1.5 = 177\ \text{nm}$, deep in the ultraviolet and invisible. So this film looks green, and only the $m = 0$ order matters. That is characteristic of thin films: they are thin enough that only the lowest one or two orders land in the visible, which is why their colors are broad and pastel rather than a sequence of sharp spectral lines.
+
+```{figure} ../images/ch04-worked-soap.svg
+:label: fig:ch04:worked-soap
+:alt: The front ray flips phase. The second ray gains half a cycle in the film and no flip at the back.
+
+At $532\ \text{nm}$ the two reflected rays return in phase. The rays are drawn apart to show the two paths at near-normal incidence.
+```
 
 #### Worked Example: An Antireflection Coating
 
@@ -674,6 +748,8 @@ $$
 2n_{\text{MgF}_2}t = \left(m+\tfrac12\right)\lambda .
 $$
 
+Both reflected waves acquire the same phase change at their respective boundaries. To put them half a cycle apart, the round trip inside the coating must therefore span half a wavelength in the coating. The one-way thickness is half of that again, or one quarter of $\lambda/n_{\text{MgF}_2}$.
+
 The thinnest coating uses $m = 0$:
 
 $$
@@ -681,6 +757,13 @@ t = \frac{\lambda}{4n_{\text{MgF}_2}} = \frac{550\ \text{nm}}{4(1.38)} = 99.6\ \
 $$
 
 the standard "quarter-wave" coating. Two remarks. First, the cancellation is not perfect even at $550\ \text{nm}$, because the two reflected beams have slightly different amplitudes; complete cancellation would require $n_{\text{coating}} = \sqrt{n_{\text{air}}n_{\text{glass}}} = 1.23$, and $\text{MgF}_2$ at $1.38$ is simply the closest durable material available. Second, the condition is wavelength-specific: at $450\ \text{nm}$ and $700\ \text{nm}$ the same coating still suppresses reflection, but only partially. The residual reflection is therefore richer in blue and red than in green, which is exactly the faint purple sheen you see on a coated lens.
+
+```{figure} ../images/ch04-worked-coating.svg
+:label: fig:ch04:worked-coating
+:alt: Both reflections flip phase, and the deeper ray travels an extra half cycle.
+
+The two reflection shifts cancel in the phase difference. The quarter-wave coating supplies the remaining half-cycle round trip at $550\ \text{nm}$. Ray angles are exaggerated for clarity.
+```
 
 ```{animation} ch04-coating
 :label: fig:ch04:coating
@@ -726,6 +809,8 @@ The bright/dark conditions derived in this section describe light reflected back
 
 Two flat glass plates $10.0\ \text{cm}$ long are in contact at one end and separated at the other by a thin wire. Illuminated from above with sodium light ($\lambda = 589\ \text{nm}$), the plates show $170$ dark fringes between the contact line and the wire. Find the wire's diameter.
 
+Take the dark contact line as order zero and count $170$ further dark lines up to the wire. Between consecutive dark lines the round-trip path increases by one wavelength, so the air gap grows by $\lambda/2=294.5\ \text{nm}$ per interval.
+
 The wire's diameter is the wedge thickness $D$ at the far end. Dark fringes occur wherever $2t = m\lambda$, so the fringe count from $t = 0$ to $t = D$ is $m_{\max} = 2D/\lambda$:
 
 $$
@@ -733,6 +818,13 @@ D = \frac{m_{\max}\lambda}{2} = \frac{170\,(589\times10^{-9}\ \text{m})}{2} = 5.
 $$
 
 The plate length never entered — it only sets the fringe *spacing*, $\Delta x = \lambda L/2D = 0.588\ \text{mm}$, which is what makes the fringes countable by eye. A $50\ \mu\text{m}$ wire has been measured to within a fraction of a micrometer using nothing but two pieces of glass, a sodium lamp, and patience.
+
+```{figure} ../images/ch04-worked-wedge.svg
+:label: fig:ch04:worked-wedge
+:alt: The gap increases linearly from contact through order 85 at halfway to order 170 at the wire.
+
+The air gap increases by $\lambda/2$ per dark fringe. The vertical scale is enlarged to show the wedge.
+```
 
 ### The Michelson Interferometer
 
@@ -784,15 +876,26 @@ the source's coherence length and watch the visibility collapse.
 
 In a Michelson interferometer illuminated with sodium light, $\lambda = 589\ \text{nm}$, one mirror is slowly translated and $1200$ fringes are counted passing a reference mark. How far did the mirror move?
 
+When the mirror moves away by $\delta$, the outward path grows by $\delta$ and so does the return path. One complete fringe passes when this total increase reaches $\lambda$. Thus each count represents only $\lambda/2=294.5\ \text{nm}$ of mirror motion.
+
 $$
 \delta = \frac{\Delta N\,\lambda}{2} = \frac{1200\,(589\times10^{-9}\ \text{m})}{2} = 3.53\times10^{-4}\ \text{m} = 0.353\ \text{mm}.
 $$
 
 Note the leverage: a third of a millimeter of motion, resolved into $1200$ countable events.
 
+```{figure} ../images/ch04-worked-mirror.svg
+:label: fig:ch04:worked-mirror
+:alt: Moving the mirror adds 0.353 mm on each of two passes.
+
+Each pass contributes the same length change. The total path change is twice the mirror displacement.
+```
+
 #### Worked Example: The Refractive Index of Air
 
 A transparent cell of length $L = 5.00\ \text{cm}$ is placed in one arm and slowly evacuated. As the air is pumped out, $49.7$ fringes are counted. Find the refractive index of air at $\lambda = 589\ \text{nm}$.
+
+On one pass the optical path falls from $nL$ to $L$. The cell windows contribute the same optical path before and after evacuation, so they cancel in the subtraction. The measured count gives the magnitude of the decrease, which is why we use a positive value for $n-1$.
 
 The light crosses the cell twice, so removing air of index $n$ changes the optical path by $2L(n-1)$, and the fringe count is
 
@@ -801,6 +904,13 @@ $$
 $$
 
 so $n = 1.000293$ — the accepted value for dry air at standard conditions. The interferometer has measured a refractive index that differs from unity in the fourth decimal place, from a fringe count that a student can do by eye.
+
+```{figure} ../images/ch04-worked-cell.svg
+:label: fig:ch04:worked-cell
+:alt: Removing air shortens the optical path by 14.6 micrometers in each direction.
+
+The cell stays the same length. Each crossing loses $(n-1)L$ of optical path when the air is removed.
+```
 
 #### What Interferometers Are For
 

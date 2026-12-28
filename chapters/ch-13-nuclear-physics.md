@@ -223,11 +223,20 @@ $$
 \delta = 34(56)^{-3/4} \approx 1.7\ \text{MeV}.
 $$
 
+Before adding, classify the terms. The volume term binds the nucleus. Surface nucleons have fewer neighbors, proton pairs repel one another, and the excess of four neutrons costs energy. These three effects reduce the binding energy. The even numbers of both protons and neutrons give a small positive pairing correction.
+
 Summing with the signs shown in the formula above,
 
 $$
 E_B \approx 868.0 - 245.9 - 122.3 - 6.6 + 1.7 = 494.9\ \text{MeV}, \qquad E_B/A \approx 8.84\ \text{MeV/nucleon}.
 $$
+
+```{figure} ../images/ch13-worked-iron.svg
+:label: fig:ch13:worked-iron
+:alt: The volume and pairing terms point right while surface, Coulomb and asymmetry terms point left.
+
+Add the positive contributions and subtract the three penalties. The small pairing bonus is only $1.7\ \text{MeV}$ on this scale.
+```
 
 The measured value, computed from $^{56}_{26}\text{Fe}$'s tabulated atomic mass $M=55.934936\ \text{u}$ using $E_B = \left[Z\,m(^1\text{H}) + Nm_n - M\right]c^2$ (with $m(^1\text{H})=1.007825\ \text{u}$, the *atomic* hydrogen mass, so that the electron masses on both sides of the equation cancel exactly rather than merely approximately), is $E_B = 492.3\ \text{MeV}$, or $8.79\ \text{MeV/nucleon}$. The five-term fit reproduces the measured binding energy to about half a percent — remarkable accuracy from a formula built on the bulk liquid-drop picture of the nucleus plus one quantum correction, and a large part of why the semi-empirical mass formula remains a standard first tool for estimating the mass of a nuclide not yet directly measured.
 
@@ -351,6 +360,8 @@ $$
 \lambda = \frac{\ln2}{T_{1/2}} = \frac{0.6931}{(1600\ \text{yr})(3.156\times10^7\ \text{s/yr})} = 1.372\times10^{-11}\ \text{s}^{-1}.
 $$
 
+The units explain the order of operations. Dividing $1.00\ \text{g}$ by $226\ \text{g/mol}$ gives $4.42\times10^{-3}\ \text{mol}$. Multiplication by Avogadro's constant counts nuclei. To get decays per second from that count, the half-life must also be expressed in seconds.
+
 The activity is then
 
 $$
@@ -359,6 +370,13 @@ $$
 
 matching the defined curie, $3.7\times10^{10}\ \text{Bq}$, to within rounding — a reminder that the "old" activity unit is not an arbitrary round number but a direct consequence of $^{226}\text{Ra}$'s actual half-life and molar mass, fixed once those two measured quantities are fixed.
 
+```{figure} ../images/ch13-worked-radium.svg
+:label: fig:ch13:worked-radium
+:alt: Radium activity drops from 36.6 GBq to 18.3 GBq after 1600 years and to 9.15 GBq after 3200 years.
+
+Only decays of the original radium nuclei are counted. Each half-life halves the remaining activity.
+```
+
 #### Worked Example: Carbon-14 Dating
 
 Living organisms continuously exchange carbon with the atmosphere, maintaining a constant fraction of the radioactive isotope $^{14}_6\text{C}$ (half-life $T_{1/2}=5730\ \text{years}$, continuously replenished in the atmosphere by cosmic-ray-induced nuclear reactions) relative to stable $^{12}\text{C}$; once an organism dies, that exchange stops, and the $^{14}\text{C}$ fraction — and hence the sample's $^{14}\text{C}$ activity — decays exponentially with no further replenishment. A wooden artifact is found to have a $^{14}\text{C}$ activity only $68.0\%$ that of a freshly cut, otherwise identical sample of the same wood. Since activity is proportional to $N$ at every instant, $\mathcal{A}/\mathcal{A}_0 = N/N_0 = 0.680$, and the decay law gives the artifact's age directly:
@@ -366,6 +384,17 @@ Living organisms continuously exchange carbon with the atmosphere, maintaining a
 $$
 0.680 = e^{-\lambda t} \quad\Longrightarrow\quad t = -\frac{\ln(0.680)}{\lambda} = -\frac{\ln(0.680)}{\ln2/T_{1/2}} = -\frac{(-0.386)(5730\ \text{yr})}{0.693} \approx 3.19\times10^{3}\ \text{yr}.
 $$
+
+A second way to read the result is to count elapsed half-lives. If $n=t/T_{1/2}$, then $(1/2)^n=0.680$ and $n=\ln(0.680)/\ln(0.5)=0.556$. The age is just over half of $5730$ years, consistent with more than half the original activity remaining.
+
+To estimate the age graphically in {numref}`Figure %s <fig:ch13:worked-dating>`, start at $68\%$ on the vertical axis, move right to the curve, then read straight down to the time axis.
+
+```{figure} ../images/ch13-worked-dating.svg
+:label: fig:ch13:worked-dating
+:alt: The decay curve reaches 68 percent at about 3190 years and 50 percent at 5730 years.
+
+Relative carbon-14 activity after carbon exchange stops. The half-life provides a reference point for the age estimate.
+```
 
 The artifact is roughly $3190$ years old. This is exactly the calculation, worked from a real measurement rather than an assumed elapsed time, that {numref}`Figure %s <fig:ch13:decay-sim>` above runs interactively — and it is also a direct illustration of why radiocarbon dating has a practical ceiling: after about ten half-lives ($\sim57{,}000$ years), the remaining $^{14}\text{C}$ activity has fallen by a factor of $2^{10}\approx1000$, to a level low enough that statistical counting uncertainty in a realistic sample overwhelms the signal, and other methods (using much longer-lived parents, such as $^{238}\text{U}$ in the decay chain above) must take over.
 
@@ -409,6 +438,8 @@ $$
 Q = \left[M(^{238}\text{U}) - M(^{234}\text{Th}) - M(^4\text{He})\right]c^2.
 $$
 
+The tabulated masses include electrons. A neutral uranium atom has $92$ of them, while neutral thorium and helium together have $90+2=92$. The electron rest masses therefore cancel. Keep all the quoted decimal places until after subtraction because the mass difference is tiny compared with either total.
+
 Using $M(^{238}\text{U})=238.050788\ \text{u}$, $M(^{234}\text{Th})=234.043601\ \text{u}$, and $M(^4\text{He})=4.002602\ \text{u}$,
 
 $$
@@ -419,6 +450,13 @@ Q &= \left[238.050788 - 234.043601 - 4.002602\right]\text{u} \times 931.494\ \te
 $$
 
 in close agreement with the measured value. Because momentum must also be conserved and the thorium daughter recoils, the alpha particle itself carries slightly less than the full $Q$: momentum conservation splits $Q$ between the two products in inverse proportion to their masses, so the much lighter alpha particle ($m_\alpha \ll M_{\text{Th}}$) carries away the large majority of it, close to the experimentally observed $4.20\ \text{MeV}$ alpha kinetic energy for this decay, with the small remainder appearing as the recoiling thorium nucleus's kinetic energy.
+
+```{figure} ../images/ch13-worked-uranium.svg
+:label: fig:ch13:worked-uranium
+:alt: Equal and opposite recoil momenta accompany an energy split of 4.20 MeV for the alpha and 0.07 MeV for thorium.
+
+The arrows show momenta in the parent rest frame. The bar shows kinetic energy, which is much smaller for the heavy daughter.
+```
 
 ```{animation} ch13-alpha-recoil
 :label: fig:ch13:alpha-recoil
@@ -522,6 +560,15 @@ Q = \Delta m\, c^2 = (0.018884\ \text{u})(931.494\ \text{MeV/u}) \approx 17.6\ \
 $$
 
 in agreement with the accepted value. Conservation of momentum (the reacting nuclei have small initial momentum compared to the products' final momenta) splits this energy between the two products in inverse proportion to their masses, giving the alpha particle about $3.5\ \text{MeV}$ and the neutron about $14.1\ \text{MeV}$ of kinetic energy — a single D-T event releasing, in one step, roughly four times the energy of the U-238 alpha decay computed above, from a reaction between two of the lightest nuclei that exist rather than one of the heaviest.
+
+Work in the center-of-momentum frame and neglect the initial kinetic energy. The outgoing momenta have equal magnitudes, so $K=p^2/(2m)$ gives $K_n/K_\alpha=m_\alpha/m_n\approx4$. Of the five equal shares of energy, the neutron takes four and the alpha particle takes one. This gives $4Q/5$ and $Q/5$, respectively.
+
+```{figure} ../images/ch13-worked-fusion.svg
+:label: fig:ch13:worked-fusion
+:alt: The neutron and alpha have equal momentum magnitudes, while the neutron takes four fifths of the kinetic energy.
+
+In the center-of-momentum frame the lighter neutron receives the larger share because $K=p^2/(2m)$.
+```
 
 (review-13-summary)=
 ## Summary

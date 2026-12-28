@@ -233,6 +233,15 @@ $$
 
 without needing to evaluate the defining integral explicitly — the particle is, on average, found at the center of the well, exactly as classical intuition would suggest, even though (unlike a classical particle) it is never actually found moving through the center with a definite velocity. By the same symmetry, $\langle p \rangle = 0$: the stationary state carries no net probability current in either direction. However, $\langle p^2 \rangle \ne 0$: since the ground-state energy is purely kinetic ($V=0$ inside the well), $E_1 = \langle p^2\rangle/2m$, so $\langle p^2 \rangle = 2mE_1 = \pi^2\hbar^2/L^2 \ne 0$. The particle has a nonzero *typical* momentum magnitude, $\sqrt{\langle p^2\rangle} = \pi\hbar/L$, even though its *average* momentum is zero — a direct, quantitative illustration of the uncertainty principle at work: a particle confined to width $\Delta x \sim L$ cannot have $p=0$ exactly, only $\langle p \rangle = 0$ with a nonzero spread $\Delta p = \sqrt{\langle p^2\rangle - \langle p\rangle^2} = \pi\hbar/L$, consistent with $\Delta x\,\Delta p \sim \hbar$.
 
+We can make the symmetry argument explicit. Changing variables from $x$ to $L-x$ leaves the density unchanged, so the same integral gives $\langle x\rangle=\langle L-x\rangle=L-\langle x\rangle$. Adding $\langle x\rangle$ to both sides gives $2\langle x\rangle=L$. This argument works for every stationary state of this well.
+
+```{figure} ../images/ch08-worked-mean.svg
+:label: fig:ch08:worked-mean
+:alt: Two equal shaded areas under the probability density meet at the midpoint.
+
+Every small interval on the left has an equally probable partner on the right. The two positions average to $L/2$.
+```
+
 ```{animation} ch08-well-area
 :label: fig:ch08:well-area
 :aspect: 4:3
@@ -286,6 +295,15 @@ $$
 
 so about $3\%$ of an incident beam of such electrons is reflected by the step, and $T = 1-R \approx 0.97$ is transmitted — a small but entirely real and measurable effect, with no analog for a classical particle rolling over an upward step in a potential energy landscape.
 
+To recover the intermediate step, divide the numerator and denominator of the reflected amplitude $(k_1-k_2)/(k_1+k_2)$ by $k_1$. This gives $(1-0.707)/(1+0.707)=0.172$. The incident and reflected waves travel in the same region with equal speeds, so squaring this amplitude ratio gives the reflected fraction of the current.
+
+```{figure} ../images/ch08-worked-reflection.svg
+:label: fig:ch08:worked-reflection
+:alt: The reflected fraction rises from zero to unity as the step approaches the incident energy.
+
+At $V_0/E=1/2$ the reflected fraction is about $0.0294$ using the unrounded wave numbers.
+```
+
 ## Tunneling, the Oscillator, and Correspondence
 
 ### The Finite Square Well and Quantum Tunneling
@@ -329,6 +347,8 @@ $$
 \end{aligned}
 $$
 
+Compare the current at the two gaps with the bias held fixed. Dividing $I(L+\Delta L)$ by $I(L)$ cancels the common prefactor and the factor $e^{-2\kappa L}$. This is why the change in height can be inferred even when the initial gap is unknown.
+
 Since $T \propto e^{-2\kappa L}$, increasing the tip–surface gap by just $\Delta L = 0.10\ \text{nm}$ (one angstrom) changes the transmission probability, and hence the measured tunneling current, by a factor of
 
 $$
@@ -336,6 +356,13 @@ e^{-2\kappa\,\Delta L} = e^{-2(10.2\ \text{nm}^{-1})(0.10\ \text{nm})} = e^{-2.0
 $$
 
 roughly an order of magnitude per angstrom of vertical displacement — exactly the extreme sensitivity that allows an STM to resolve individual atoms on a surface by tracking tiny changes in tunneling current as the tip scans across atomic-scale height variations.
+
+```{figure} ../images/ch08-worked-current.svg
+:label: fig:ch08:worked-current
+:alt: The relative current falls from one to about 0.13 after the gap increases by 0.10 nm.
+
+The same increase in gap multiplies the remaining current by the same factor at each step.
+```
 
 ```{animation} ch08-stm-gap
 :label: fig:ch08:stm-gap
@@ -358,6 +385,17 @@ so the tunneling probability per attempt is
 $$
 T \approx e^{-2\kappa L} = e^{-2(1.96\times10^{15}\ \text{m}^{-1})(7\times10^{-15}\ \text{m})} = e^{-27.4} \approx 1\times10^{-12}.
 $$
+
+Read the two inputs to the exponent from {numref}`Figure %s <fig:ch08:worked-barrier>`. The energy gap sets $\kappa$, and the width tells us how far the amplitude must decay.
+
+```{figure} ../images/ch08-worked-barrier.svg
+:label: fig:ch08:worked-barrier
+:alt: A rectangular barrier extends 7 femtometers across and rises 20 MeV above the alpha particle energy.
+
+Rectangular approximation to the nuclear barrier. The vertical arrow measures $V_0-E$ from the particle's energy up to the top of the barrier.
+```
+
+To convert a probability per encounter into a half-life, consider survival through $ft$ independent encounters. The survival probability is $(1-T)^{ft}\simeq e^{-fTt}$ for $T\ll1$. Setting this equal to $1/2$ gives $t_{1/2}\simeq\ln 2/(fT)$.
 
 This tiny number is not the final answer for a decay rate; it must be combined with an **assault frequency**, the rate at which the alpha particle, rattling back and forth inside the nucleus at a speed of order $10^7\ \text{m/s}$ across a nuclear diameter of order $10^{-14}\ \text{m}$, "attempts" to escape — roughly $f \sim 10^{21}\ \text{s}^{-1}$. The decay rate is then of order $f\,T \sim (10^{21}\ \text{s}^{-1})(10^{-12}) = 10^{9}\ \text{s}^{-1}$, corresponding to a half-life of order $10^{-9}\ \text{s}$ for *this* choice of illustrative barrier parameters. Real alpha emitters span half-lives from microseconds to billions of years, entirely because $T$ depends *exponentially* on $\Delta E$ and $L$: changing the barrier parameters by a modest amount changes $T$, and hence the half-life, by many orders of magnitude — exactly the empirical pattern captured by the **Geiger–Nuttall relation** revisited quantitatively in [Chapter 13](#ch-nuclear-physics).
 
@@ -402,6 +440,15 @@ $$
 $$
 
 a few percent of the bond's equilibrium length ($\approx 113\ \text{pm}$) — small, but not at all negligible, and precisely why zero-point vibrational motion has measurable consequences (a nonzero zero-point vibrational energy that must be included in molecular bond-energy calculations) for real molecules even though the analogous effect is entirely unobservable for a spring on a lab bench.
+
+Compare the spreads directly. The factor $\hbar/2$ cancels when we divide the two variances, so the ratio of widths is $\sqrt{(1.0)(10)/[(1.14\times10^{-26})(4.0\times10^{14})]}\approx1.5\times10^6$. The much smaller molecular mass more than compensates for the higher frequency.
+
+```{figure} ../images/ch08-worked-spread.svg
+:label: fig:ch08:worked-spread
+:alt: The spring spread is 2.3 attometers and the molecular spread is 3.4 picometers.
+
+Every decade on this scale represents a factor of ten. The two spreads differ by just over six decades.
+```
 
 ### The Correspondence Principle Across Three Systems
 

@@ -322,6 +322,8 @@ $$
 \tan\theta = \frac{v}{c} = \frac{3.0\times10^4\ \text{m/s}}{3.0\times10^8\ \text{m/s}} = 1.0\times10^{-4}.
 $$
 
+Imagine following the light for a time $\Delta t$. The telescope moves sideways by $v\Delta t$ while the light descends by $c\Delta t$. These are the opposite and adjacent sides of the triangle measured from the vertical. Their ratio is independent of how long we follow the ray.
+
 Compare the vertical and horizontal velocity components in {numref}`Figure %s <fig:ch01:aberration>` from the common starting point of the light vectors.
 
 ```{animation} ch01-aberration
@@ -343,6 +345,15 @@ $$
 $$
 
 in close agreement with the historically measured value of $20.5''$. Because Earth's velocity vector sweeps around in a full circle over the course of a year (always perpendicular to the instantaneous direction to a star near the pole of the ecliptic), each such star traces out a small circle of this same angular radius on the sky annually — exactly the periodic wobble Bradley detected in 1727, long before anyone suspected the ether was in trouble.
+
+Compare positions six months apart in {numref}`Figure %s <fig:ch01:worked-orbit>`. The two displacements point in opposite directions.
+
+```{figure} ../images/ch01-worked-orbit.svg
+:label: fig:ch01:worked-orbit
+:alt: Four quarterly positions around a circle of radius 20.6 arcseconds and diameter 41.2 arcseconds.
+
+Annual aberration for a star at the ecliptic pole. The largest change between observations is twice the aberration angle.
+```
 
 Each patch could account for the existing data but only by adding a new, unmotivated assumption, and no single patch accounted for *both* puzzles — the Michelson–Morley null result and the Fizeau partial-drag coefficient — without contradicting itself. What was needed was not another patch but a new starting point.
 

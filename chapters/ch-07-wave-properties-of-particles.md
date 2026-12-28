@@ -80,7 +80,16 @@ $$
 \lambda = \frac{h}{p} = \frac{6.626\times10^{-34}\ \text{J}\cdot\text{s}}{5.40\times10^{-24}\ \text{kg}\cdot\text{m/s}} = 1.23\times10^{-10}\ \text{m} = 0.123\ \text{nm}.
 $$
 
+The energy gain is $eV=100\ \text{eV}$, only $100/511000\simeq2.0\times10^{-4}$ of the electron's rest energy. This justifies using $K=p^2/(2m_e)$. Solving for the magnitude gives the positive square root in the momentum calculation, with the energy in joules because the mass is in kilograms.
+
 This convenient combination is often written $\lambda[\text{nm}] \approx 1.226/\sqrt{V[\text{volts}]}$ for nonrelativistic electrons. The result, $0.123\ \text{nm}$, is comparable to the spacing between atomic planes in a crystal ($\sim 0.1$–$0.3\ \text{nm}$) — exactly the condition needed for the crystal to act as a diffraction grating for the electrons, as the next section describes.
+
+```{figure} ../images/ch07-worked-voltage.svg
+:label: fig:ch07:worked-voltage
+:alt: The electron wavelength decreases as the inverse square root of voltage, passing through 0.123 nm at 100 V.
+
+Quadrupling the voltage from $100$ to $400\ \text{V}$ halves the wavelength in the nonrelativistic regime.
+```
 
 ```{animation} ch07-electron-wave
 :label: fig:ch07:electron-wave
@@ -177,6 +186,15 @@ $$
 $$
 
 while the orbit's circumference is $2\pi a_0 = 2\pi(5.29\times10^{-11}\ \text{m}) = 3.32\times10^{-10}\ \text{m}$ — the two agree to three significant figures, exactly confirming the standing-wave condition $2\pi r = n\lambda$ for $n=1$: the ground-state orbit's circumference is precisely one de Broglie wavelength.
+
+Count the cycles around the orbit by forming $2\pi a_0/\lambda$. Substituting $\lambda=h/(m_ev)$ turns this into $m_eva_0/\hbar$. One complete cycle therefore gives $m_eva_0=\hbar$, the ground-state angular momentum condition in the Bohr model.
+
+```{figure} ../images/ch07-worked-orbit.svg
+:label: fig:ch07:worked-orbit
+:alt: One cosine cycle spans 332 pm with identical crests at both endpoints.
+
+Imagine cutting the Bohr orbit and laying it flat. Joining the ends brings the wave back to the same phase.
+```
 
 ## Wave–Particle Duality and Wave Packets
 
@@ -393,7 +411,16 @@ $$
 \Delta p \gtrsim \frac{\hbar}{2\,\Delta x} \approx \frac{1.055\times10^{-34}\ \text{J}\cdot\text{s}}{2(5\times10^{-15}\ \text{m})} \approx 1.1\times10^{-20}\ \text{kg}\cdot\text{m/s}.
 $$
 
+Test the nonrelativistic approximation before using it. A momentum of this size would give $p/m_e\approx1.2\times10^{10}\ \text{m/s}$, about $40c$. This impossible speed tells us to compare $pc$ with the electron's rest energy instead.
+
 Converting to an energy via the (relativistic, since this momentum turns out to be large) relation $E \approx pc$ for $pc \gg mc^2$: $pc \approx (1.1\times10^{-20}\ \text{kg}\cdot\text{m/s})(3.0\times10^8\ \text{m/s}) \approx 3.3\times10^{-12}\ \text{J} \approx 21\ \text{MeV}$. An electron confined to nuclear dimensions would need kinetic energy of tens of MeV — far larger than the few-MeV binding energies available in nuclei ([Chapter 13](#ch-nuclear-physics)) — so such an electron could not remain bound; this is one of the historical arguments (alongside others involving nuclear spin and magnetic moment) that electrons are not constituents of the nucleus, correctly anticipating that beta decay ([Chapter 13](#ch-nuclear-physics)) must *create* an electron at the moment of decay rather than releasing one that was previously confined inside.
+
+```{figure} ../images/ch07-worked-nucleus.svg
+:label: fig:ch07:worked-nucleus
+:alt: The confinement momentum times c is nearly 20 MeV, far above the rest energy of 0.511 MeV.
+
+Using $\hbar c/(2r)$ before rounding gives $19.7\ \text{MeV}$. The large ratio explains why relativistic kinematics is essential.
+```
 
 #### Worked Example: The Scale of Atomic Energies
 
@@ -403,7 +430,18 @@ $$
 \Delta p \gtrsim \frac{\hbar}{2\,\Delta x} \approx \frac{1.055\times10^{-34}\ \text{J}\cdot\text{s}}{2(5.3\times10^{-11}\ \text{m})} \approx 1.0\times10^{-24}\ \text{kg}\cdot\text{m/s}.
 $$
 
+The momentum scale corresponds to a speed of about $(1.0\times10^{-24})/(9.11\times10^{-31})=1.1\times10^6\ \text{m/s}$, less than $0.004c$. Increasing the confinement length from nuclear to atomic dimensions has reduced the momentum scale by roughly four orders of magnitude.
+
 Since this is small enough that the electron remains nonrelativistic, its kinetic energy is $K \sim (\Delta p)^2/2m_e \approx (1.0\times10^{-24}\ \text{kg}\cdot\text{m/s})^2/[2(9.11\times10^{-31}\ \text{kg})] \approx 5.5\times10^{-19}\ \text{J} \approx 3.4\ \text{eV}$ — the right order of magnitude for atomic binding and ionization energies (a few to a few tens of eV), even though the precise numerical value requires the full machinery of Chapters [9](#ch-quantum-mechanics-in-three-dimensions)–[10](#ch-the-hydrogen-atom). This is a recurring pattern in quantum mechanics: the uncertainty principle alone, applied as an order-of-magnitude estimate, correctly anticipates the characteristic energy scale of a confined system, well before an exact calculation is carried out.
+
+The two confinement estimates fall on opposite sides of the dashed line in {numref}`Figure %s <fig:ch07:worked-confinement>`. At nuclear dimensions even the lower bound on $\Delta p\,c$ exceeds $m_ec^2$.
+
+```{figure} ../images/ch07-worked-confinement.svg
+:label: fig:ch07:worked-confinement
+:alt: The momentum bound times c falls inversely with confinement length, crossing the electron rest energy between nuclear and atomic dimensions.
+
+The uncertainty bound $\hbar c/(2\Delta x)$ on logarithmic axes. Reducing the available distance by a factor of ten raises the bound by the same factor.
+```
 
 (review-07-summary)=
 ## Summary

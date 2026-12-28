@@ -17,6 +17,8 @@ python3 scripts/figures/visual_comparisons.py  # relativity, optics and solar ce
 python3 scripts/figures/comparisons.py  # interactive comparisons and holography
 python3 scripts/figures/quantum_comparisons.py  # chapters 7–11
 python3 scripts/figures/atomic_examples.py  # wave and atomic worked examples
+python3 scripts/figures/worked_examples.py  # in-text calculations across chapters 1–14
+python3 scripts/figures/worked_calculations.py  # additional worked-example diagrams
 python3 scripts/figures/final_chapters.py  # chapters 12–14
 python3 scripts/figures/early_chapters.py   # moving water, diffraction and photons
 python3 scripts/figures/relativity.py       # in-text figures for chapters 1–3

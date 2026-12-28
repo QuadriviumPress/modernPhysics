@@ -123,9 +123,20 @@ Explore the $sp$, $sp^2$ and $sp^3$ presets and inspect how amplitudes and relat
 
 Predict the hybridization and molecular geometry of $\text{XeF}_4$.
 
+Begin with $8+4(7)=36$ valence electrons. Draw four single bonds, using eight electrons, and place six more on each fluorine, using another $24$. The remaining $36-8-24=4$ electrons go on xenon as two pairs.
+
 Xenon forms four Xe–F $\sigma$ bonds to the four fluorine atoms. After those four bonding pairs and the three lone pairs required on each fluorine to complete its own octet are accounted for, the count of xenon's eight valence electrons leaves **two lone pairs on xenon itself** — xenon, unlike carbon or nitrogen, has enough valence electrons to bond fully *and* retain lone pairs of its own. The central atom therefore has $4$ bonding domains $+\ 2$ lone pairs $= 6$ electron domains, calling for **$sp^3d^2$ hybridization** and an octahedral arrangement of those six domains.
 
 The two lone pairs could sit at $90°$ (adjacent) or $180°$ (opposite) to each other on the octahedron. Because lone-pair–lone-pair repulsion is the strongest of the three repulsion types recognized by the electron-domain model (lone pair–lone pair $>$ lone pair–bonding pair $>$ bonding pair–bonding pair), the two lone pairs move as far apart as the octahedral geometry allows: directly opposite one another. That leaves the four Xe–F bonds occupying the remaining four positions, all in a single plane — a **square planar** molecular geometry, with $\text{F}$–$\text{Xe}$–$\text{F}$ bond angles of exactly $90°$ between adjacent fluorines and $180°$ across. This result is worth remembering precisely because the naive guess for "four bonded groups" — tetrahedral, as in $\text{CH}_4$ — is wrong here: the two lone pairs, invisible in a skeletal formula, are what flatten the molecule into a plane.
+
+Look along the line joining the two lone pairs in {numref}`Figure %s <fig:ch12:worked-xenon>`. Only the four fluorine positions are needed to name the shape of the molecule around xenon.
+
+```{figure} ../images/ch12-worked-xenon.svg
+:label: fig:ch12:worked-xenon
+:alt: A tilted view shows lone pairs above and below xenon. The axial view shows four fluorines at the corners of a square.
+
+Two views of $\text{XeF}_4$. The axial view omits the lone pairs to show the square formed by the nuclei.
+```
 
 ## Molecular Orbital Theory
 
@@ -240,6 +251,8 @@ consistent with the triple bond of the Lewis structure $:\text{N}\!\equiv\!\text
 
 Construct the molecular orbital diagram for $\text{O}_2$, determine its bond order, and explain its paramagnetism.
 
+Keep a running count as the orbitals fill. The two $2s$-derived orbitals take four electrons, and the three bonding $2p$ orbitals take six. This leaves two of the twelve electrons for the two equal-energy $\pi^*$ orbitals. Hund's rule puts one in each.
+
 $\text{O}_2$ has $6+6=12$ valence electrons. Using the *heavier-diatomic* ordering established above — $\sigma_{2s}$, $\sigma_{2s}^{*}$, $\sigma_{2p}$, $\pi_{2p}$ ($\times2$), $\pi_{2p}^{*}$ ($\times2$), $\sigma_{2p}^{*}$ — fill from the bottom, two electrons per orbital, respecting Hund's rule (spread electrons across a set of degenerate orbitals, one each, before pairing any of them), as in {numref}`Table %s <tab:ch12-o2-filling>`:
 
 ```{table} Filling the O2 molecular orbital diagram
@@ -261,6 +274,13 @@ $$
 $$
 
 consistent with the double bond of the Lewis structure $\text{O}\!=\!\text{O}$. But that Lewis structure, with every electron paired off into bonds and lone pairs, gives no hint of the two unpaired $\pi_{2p}^{*}$ electrons found here — and it is exactly those two unpaired electrons that make liquid oxygen **paramagnetic**, visibly drawn toward the poles of a strong magnet in the standard classroom demonstration, a fact valence bond theory cannot explain without modification but that falls directly out of the molecular orbital diagram.
+
+```{figure} ../images/ch12-worked-oxygen.svg
+:label: fig:ch12:worked-oxygen
+:alt: Twelve valence electrons fill the oxygen levels from the bottom up, leaving one electron in each of the two pi-star orbitals.
+
+Read upward in energy. The two parallel arrows in the degenerate antibonding orbitals account for the magnetic response.
+```
 
 #### Bond Order, Bond Length, and Bond Strength: A Worked Comparison
 
@@ -292,7 +312,16 @@ $$
 
 down from $3$ for neutral $\text{N}_2$. Removing an electron from a *bonding* orbital weakens the bond, predicting a longer, weaker bond in the ion than in the neutral molecule — and indeed $\text{N}_2^{+}$'s measured bond length, about $112\ \text{pm}$, is longer than $\text{N}_2$'s $110\ \text{pm}$, consistent with its lower bond order. The single unpaired electron left in $\sigma_{2p}$ also makes $\text{N}_2^{+}$ paramagnetic, in contrast to diamagnetic neutral $\text{N}_2$; the characteristic blue emission of the aurora's nitrogen-ion band is, in fact, this very ion relaxing from an excited electronic state.
 
+As a shortcut, track just the change in orbital occupancy. Bond order is half the excess of bonding over antibonding electrons. Losing one bonding electron changes that excess by $-1$, so the bond order must fall by $1/2$. Losing an antibonding electron would reverse the sign.
+
 Compare this with the $\text{O}_2$ family of [Problem 6](#ex:molecular-structure:6): there, removing an electron from the *antibonding* $\pi_{2p}^{*}$ orbital *strengthens* the bond rather than weakening it, because $\text{O}_2$'s highest-occupied orbital is antibonding while $\text{N}_2$'s is bonding. The same operation — ionization, removing one electron — can strengthen or weaken a bond depending entirely on the character of the specific orbital the electron is removed from, information only the molecular orbital diagram supplies and that a Lewis structure alone cannot.
+
+```{figure} ../images/ch12-worked-bonds.svg
+:label: fig:ch12:worked-bonds
+:alt: Ionization lowers nitrogen's bond order from 3 to 2.5 and raises oxygen's from 2 to 2.5.
+
+Subtract the antibonding count from the bonding count and halve the difference. The two ions reach the same bond order from opposite directions.
+```
 
 ```{animation} ch12-ionization
 :label: fig:ch12:ionization
@@ -318,7 +347,16 @@ Everything so far in this chapter describes **intramolecular** forces — the bo
 
 Butane ($\text{C}_4\text{H}_{10}$, nonpolar, molar mass $58.1\ \text{g/mol}$) and acetone ($\text{C}_3\text{H}_6\text{O}$, polar, molar mass $58.1\ \text{g/mol}$) have essentially identical molar mass — and therefore comparable numbers of electrons, comparable polarizability, and hence comparable London dispersion forces — yet butane boils at $-1°\text{C}$ while acetone boils at $56°\text{C}$, a difference of $57$ Celsius degrees. Since dispersion forces are approximately equal for the two molecules, most of the difference comes from an attraction dispersion forces alone cannot supply: acetone's carbonyl group ($\text{C=O}$) carries a substantial permanent dipole moment (about $2.9\ \text{D}$), giving it dipole–dipole attractions that butane, with no permanent dipole at all, simply lacks. Molecular shape also affects how efficiently molecules pack and interact, so matching molecular size isolates dipole–dipole attraction as the main additional factor rather than the sole possible source of the boiling-point difference.
 
+Check how closely the molecules match by counting electrons. Neutral butane has $4(6)+10=34$, and acetone has $3(6)+6+8=32$. Both can develop instantaneous dipoles. To decide which also has a permanent dipole, look for polar bonds whose contributions survive when added as vectors. In acetone the carbonyl dipole has no opposing carbonyl group to cancel it.
+
 The same logic, pushed one step further, isolates hydrogen bonding specifically. Water ($\text{H}_2\text{O}$, molar mass $18\ \text{g/mol}$) boils at $100°\text{C}$, while hydrogen sulfide ($\text{H}_2\text{S}$, molar mass $34\ \text{g/mol}$, the next member down the same column of the periodic table) boils at $-60°\text{C}$ — even though the *heavier*, more polarizable $\text{H}_2\text{S}$ should, by dispersion forces alone, boil *higher* than water, not lower. Water's anomalously high boiling point is the signature of hydrogen bonding: each water molecule can form up to four hydrogen bonds (two through its own hydrogens, two through its oxygen's lone pairs), building an extended three-dimensional network that an ordinary dipole–dipole liquid like $\text{H}_2\text{S}$ — whose S–H bond is too weakly polar for effective hydrogen bonding — never forms.
+
+```{figure} ../images/ch12-worked-boiling.svg
+:label: fig:ch12:worked-boiling
+:alt: The boiling points in degrees Celsius are minus 1 for butane, 56 for acetone, minus 60 for hydrogen sulfide and 100 for water.
+
+Compare the first pair to see the effect of a permanent dipole and the second pair to see the much larger boiling-point difference associated with hydrogen bonding.
+```
 
 ### Vibrational and Rotational Energy Levels
 
@@ -411,6 +449,8 @@ $$
 B = \frac{\hbar^2}{2I} = \frac{(1.055\times10^{-34}\ \text{J}\cdot\text{s})^2}{2(1.45\times10^{-46}\ \text{kg}\cdot\text{m}^2)} = 3.83\times10^{-23}\ \text{J} = 2.39\times10^{-4}\ \text{eV}.
 $$
 
+For the branch with $\Delta J=+1$, subtract the lower rotational energy from the upper one. With the same $B$ in both vibrational states the difference is $B[(J+1)(J+2)-J(J+1)]=2B(J+1)$. Increasing the starting $J$ by one therefore shifts the line by $2B$. For $\Delta J=-1$ the corresponding difference is $-2BJ$.
+
 Both branches are spaced by $2B = 4.78\times10^{-4}\ \text{eV}$ — the same energy as the $J=0\to J=1$ pure rotational transition of [Problem 5](#ex:molecular-structure:5), as it must be, since both quantities are just $2B$ measured two different ways. Converting to the wavenumber units ($\tilde\nu \equiv E/hc$) conventional in infrared spectroscopy,
 
 $$
@@ -418,6 +458,13 @@ $$
 $$
 
 so the predicted line spacing is $2\tilde{B} = 3.85\ \text{cm}^{-1}$ — in excellent agreement with the spacing of about $3.86\ \text{cm}^{-1}$ actually observed in the CO fundamental infrared band. A bond length and a reduced mass, fed into a formula derived from nothing more than the rigid-rotor approximation, correctly predict the fine structure of a real molecular spectrum.
+
+```{figure} ../images/ch12-worked-lines.svg
+:label: fig:ch12:worked-lines
+:alt: Three equally spaced lines appear on either side of the band center with no line at zero.
+
+The spacing within either branch is $3.85\ \text{cm}^{-1}$. The central gap is twice as wide because there is no $\Delta J=0$ line in this model.
+```
 
 ```{openlyceum} SpectroscopyLab
 :screens: 1

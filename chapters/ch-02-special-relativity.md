@@ -257,6 +257,8 @@ Multiplying a time by $c$ converts it to a length ($c\,\Delta t$), which is why 
 
 Two events occur in frame $S$: event 1 at $(x_1, t_1) = (0, 0)$, and event 2 at $(x_2, t_2) = (600\ \text{m}, 1.00\ \mu\text{s})$. Frame $S'$ moves at $v = 0.60c$ relative to $S$. Find the coordinates of both events in $S'$, and verify that the interval is the same in both frames.
 
+Before calculating, compare the two terms in $ct'_2=\gamma(ct_2-vx_2/c)$. Light travels $300\ \text{m}$ in the given microsecond, while $(v/c)x_2=360\ \text{m}$. The difference is negative, so we should expect event 2 to precede event 1 in $S'$.
+
 First, $\gamma = 1/\sqrt{1-0.36} = 1/\sqrt{0.64} = 1.25$. Event 1 is at the shared origin, so $(x_1', t_1') = (0,0)$ trivially. For event 2,
 
 $$
@@ -274,6 +276,13 @@ t_2' &= \gamma\left(t_2 - \frac{vx_2}{c^2}\right) = 1.25\left[1.00\times10^{-6}\
 $$
 
 In $S$, the interval is $(\Delta s)^2 = c^2(\Delta t)^2 - (\Delta x)^2 = (300\ \text{m})^2 - (600\ \text{m})^2 = -270{,}000\ \text{m}^2$ (using $c\,\Delta t = 300\ \text{m}$). In $S'$, $c\,\Delta t' = (3.00\times10^8\ \text{m/s})(-0.25\times10^{-6}\ \text{s}) = -75\ \text{m}$, so $(\Delta s')^2 = (-75\ \text{m})^2 - (525\ \text{m})^2 = 5625\ \text{m}^2 - 275{,}625\ \text{m}^2 = -270{,}000\ \text{m}^2$ — the same value, confirming invariance. Note also that $t_2' < 0$: event 2 occurs *before* event 1 in $S'$, even though event 2 occurs after event 1 in $S$. This is only possible because, as the next section shows, the interval between these two events is spacelike.
+
+```{figure} ../images/ch02-worked-order.svg
+:label: fig:ch02:worked-order
+:alt: The transformed time crosses zero at half the speed of light and reaches minus 0.25 microseconds at 0.60c.
+
+The crossing marks the frame in which both events are simultaneous. Faster frames in this direction reverse their order.
+```
 
 ```{animation} ch02-event-order
 :aspect: 4:3
@@ -353,6 +362,15 @@ $$
 
 dropping the term of order $v^2/c$, which is negligible for the modest flow speeds ($\sim$few m/s) used in the experiment. This is exactly Fizeau's measured result, with the drag coefficient $f = 1-1/n^2$ emerging directly from relativistic velocity addition applied to ordinary light propagation in a moving medium — no partial ether entrainment need be assumed at all.
 
+To see which product matters, multiply the correction $-v/(nc)$ by each term in the numerator. Multiplication by $c/n$ gives $-v/n^2$, of the same order as the flow speed itself. Multiplication by $v$ gives $-v^2/(nc)$, smaller than $v$ by the tiny factor $v/(nc)$. Keeping only the numerator's correction would predict full drag.
+
+```{figure} ../images/ch02-worked-drag.svg
+:label: fig:ch02:worked-drag
+:alt: The drag coefficient increases from zero at index one to 0.75 at index two.
+
+For water with $n=1.33$, each meter per second of flow adds about $0.435\ \text{m/s}$ to the downstream speed to first order.
+```
+
 :::{seealso}
 [](#ch-need-for-relativity) works through Fizeau's original 1851 measurement and the ad hoc Fresnel drag coefficient it required under the ether hypothesis, along with the Michelson–Morley and Kennedy–Thorndike null results that motivated Einstein's postulates in the first place.
 :::
@@ -411,6 +429,8 @@ The relativistic Doppler effect is not a laboratory curiosity. The cosmological 
 
 A distant galaxy's hydrogen emission line, with rest-frame (proper) wavelength $\lambda_0 = 656.3\ \text{nm}$, is observed at $\lambda_{\text{obs}} = 682.0\ \text{nm}$. Find the galaxy's recession speed.
 
+The observed wavelength is longer, so the observed frequency is lower. As a check on the size of the answer, the fractional increase in wavelength is $(682.0-656.3)/656.3=0.0392$. For slow recession the Doppler formula gives approximately this value for $v/c$. We can now see how much the exact Doppler result differs.
+
 Since $f = c/\lambda$, the frequency ratio is $f_{\text{obs}}/f_0 = \lambda_0/\lambda_{\text{obs}} = (656.3\ \text{nm})/(682.0\ \text{nm}) = 0.9623$. Setting this equal to $\sqrt{(1-v/c)/(1+v/c)}$ and squaring gives $0.9260 = (1-v/c)/(1+v/c)$. Solving for $v/c$:
 
 $$
@@ -418,6 +438,15 @@ $$
 $$
 
 so $v \approx 0.038c \approx 1.15\times 10^7\ \text{m/s}$, receding.
+
+The horizontal separation in {numref}`Figure %s <fig:ch02:worked-redshift>` measures the change in wavelength. Dividing it by the rest wavelength gives the fractional shift used in our estimate.
+
+```{figure} ../images/ch02-worked-redshift.svg
+:label: fig:ch02:worked-redshift
+:alt: The same line moves from 656.3 nm at rest to 682.0 nm in the observed spectrum, an increase of 25.7 nm.
+
+The line moves toward longer wavelengths. Its frequency therefore decreases.
+```
 
 ### Spacetime Diagrams
 

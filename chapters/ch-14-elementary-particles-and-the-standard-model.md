@@ -91,6 +91,15 @@ $$
 
 consistent, to within the precision to which either figure is normally quoted, with the ratio of the two relative-strength entries in {numref}`Table %s <tab:ch14-fundamental-interactions>` ($10^{-38}/10^{-2} = 10^{-36}$). Gravity between two individual protons is roughly $36$ orders of magnitude weaker than their mutual electric repulsion — so extreme that no experiment has ever measured the gravitational force between two elementary particles directly; it is simply swamped by every other force present. Gravity dominates only on macroscopic and astronomical scales because mass is exclusively attractive and accumulates without limit (every proton in a star adds to the same gravitational pull), whereas electric charge comes in both signs and ordinary bulk matter is almost perfectly charge-neutral, so the electromagnetic forces of its enormous number of individual charges cancel to a degree gravity's never does. This is also, precisely, why the graviton remains hypothetical in {numref}`Table %s <tab:ch14-fundamental-interactions>`: a force this feeble, acting between single particles, is far beyond the reach of any conceivable particle-physics detector, and quantum gravity remains an unsolved theoretical problem rather than an experimentally accessible one, as the Open Questions section at the end of this chapter discusses further.
 
+Check the powers of ten separately. The numerator $Gm_p^2$ is about $1.9\times10^{-64}\ \text{N}\,\text{m}^2$, and the denominator $ke^2$ is about $2.3\times10^{-28}\ \text{N}\,\text{m}^2$. Dividing cancels the units and gives a factor of $10^{-64-(-28)}=10^{-36}$ before the numerical coefficients are included.
+
+```{figure} ../images/ch14-worked-forces.svg
+:label: fig:ch14:worked-forces
+:alt: Gravitational forces point inward and electric forces outward for two positive protons.
+
+The arrows indicate directions only. Both magnitudes decrease as $1/r^2$, so changing the separation leaves their ratio unchanged.
+```
+
 Of the four, the weak interaction is the one with no everyday signature to point at — it is too short-ranged to hold anything together and too feeble to push anything around — and its importance is easy to underrate as a result. Its distinction is that it is the only interaction that changes one kind of quark into another, and {numref}`Figure %s <fig:ch14:beta-decay-sim>` is that transformation at work: a neutron ($udd$) becomes a proton ($uud$) by turning a down quark into an up quark, with an electron and an antineutrino carrying off the charge and lepton-number balance. None of the other interactions in {numref}`Table %s <tab:ch14-fundamental-interactions>` can do this. Without it, the proton-proton chain could never take its first step, no hydrogen would ever become helium, and stars would not shine.
 
 ```{phet} beta-decay
@@ -135,9 +144,18 @@ Verify, vertex by vertex, that the beta-decay diagram in {numref}`Figure %s <fig
 
 **First vertex** (shown schematically at the nucleon level as $n \to p + W^-$): charge before is $0$ (the neutron); charge after is $Q(p) + Q(W^-) = (+e) + (-e) = 0$. Balanced. Baryon number before is $+1$ ($n$); after, $B(p) = +1$ and $B(W^-)=0$ (the $W$ is a boson, carrying no baryon number), so $B_{\text{after}} = +1$. Balanced. At the underlying quark vertex this is $d\to u+W^-$, with the neutron's other two quarks acting as spectators.
 
+Complete the first vertex by checking lepton number. The neutron, proton, and $W^-$ each have $L=0$. At the quark level we can also check the fractional charges directly. The outgoing charge is $+2e/3-e=-e/3$, the charge of the incoming down quark.
+
 **Second vertex** ($W^- \to e^- + \bar\nu_e$): charge before is $-e$ (the $W^-$); charge after is $Q(e^-)+Q(\bar\nu_e) = (-e) + 0 = -e$. Balanced. Lepton number ($L_e$) before is $0$ (the $W$ carries none); after, $L_e(e^-) = +1$ and $L_e(\bar\nu_e) = -1$, summing to $0$. Balanced.
 
 Every conservation law holds separately at each vertex, which is both a check on the diagram and the deeper reason the *overall* reaction conserves these quantities in the first place: a multi-vertex process can only conserve a quantity globally if every individual vertex conserves it, since nothing is allowed to leak in or out of an internal line that connects two vertices back to back.
+
+```{figure} ../images/ch14-worked-vertices.svg
+:label: fig:ch14:worked-vertices
+:alt: The neutron produces a proton and a virtual W minus, which produces an electron and an electron antineutrino.
+
+Read this reaction sketch from left to right. The intermediate boson leaves vertex 1 and enters vertex 2, so its charge cancels in the overall balance.
+```
 
 ```{openlyceum} ParticleZoo
 :screens: 4
@@ -198,6 +216,15 @@ $$
 
 with magnitude $|\vec p^{\,\text{miss}}| = \sqrt{(12.4)^2+(5.1)^2}\ \text{GeV}/c \approx 13.4\ \text{GeV}/c$. A sizable "missing transverse momentum" of exactly this kind, event after event, was part of the experimental signature used to identify $W$-boson production and decay ($W \to e^-+\bar\nu_e$ or $\mu^-+\bar\nu_\mu$) in the collider experiments of the 1980s, and remains a routine tool today for tagging any collision producing a neutrino (or, in searches for physics beyond the Standard Model, any other weakly-interacting particle that would likewise escape undetected — including, potentially, a dark-matter particle of the kind discussed in Open Questions below).
 
+Check each component by addition. The horizontal sum is $12.4-12.4=0$ and the vertical sum is $-5.1+5.1=0$. Only the transverse components are fixed this way. The result alone cannot tell us the longitudinal momentum or how many particles escaped detection.
+
+```{figure} ../images/ch14-worked-transverse.svg
+:label: fig:ch14:worked-transverse
+:alt: The visible vector points right and down, while the missing vector points left and up by equal amounts.
+
+The gray legs give the visible components in $\text{GeV}/c$. The two resultant arrows are offset slightly so both directions can be seen.
+```
+
 ```{animation} ch14-missing-momentum
 :label: fig:ch14:missing-momentum
 :aspect: 4:3
@@ -214,6 +241,8 @@ $$
 (2m_p+m_{\pi^0})^2c^4 = (E_1+m_pc^2)^2 - (p_1c)^2 = 2m_p^2c^4 + 2E_1m_pc^2.
 $$
 
+The target adds $m_pc^2$ to the energy and zero to the momentum. On expanding the incoming expression, group $E_1^2-(p_1c)^2$ together. The beam proton's energy–momentum relation replaces this group by $m_p^2c^4$. A second identical term comes from squaring the target energy.
+
 Expanding the left side and solving for the beam proton's total energy $E_1$,
 
 $$
@@ -228,6 +257,15 @@ K_1 &= E_1 - m_pc^2 = 2m_{\pi^0}c^2 + \frac{(m_{\pi^0}c^2)^2}{2m_pc^2} \\
 &= 2(135.0\ \text{MeV}) + \frac{(135.0\ \text{MeV})^2}{2(938.3\ \text{MeV})} \approx 270.0\ \text{MeV} + 9.7\ \text{MeV} = 280\ \text{MeV}.
 \end{aligned}
 $$
+
+Where does the energy above $135.0\ \text{MeV}$ go? As {numref}`Figure %s <fig:ch14:worked-pion>` shows, the products share $279.7-135.0=144.7\ \text{MeV}$ of kinetic energy in the laboratory. At threshold they have a common velocity because they are all at rest in the center-of-momentum frame.
+
+```{figure} ../images/ch14-worked-pion.svg
+:label: fig:ch14:worked-pion
+:alt: The beam supplies 135.0 MeV of pion rest energy and 144.7 MeV of kinetic energy to the outgoing particles.
+
+Fixed-target pion production. The two proton rest energies appear on both sides of the reaction and cancel in this balance.
+```
 
 This is dramatically less demanding than the $6m_pc^2 \approx 5.6\ \text{GeV}$ threshold found for antiproton production in [Chapter 3](#ch-relativistic-dynamics), consistent with pion physics having been accessible to the very first generation of proton accelerators in the late 1940s and early 1950s, well before the antiproton search motivated the Bevatron. Reaching successively higher thresholds like these — hundreds of $\text{MeV}$ for pions, several $\text{GeV}$ for antiprotons and strange particles, hundreds of $\text{GeV}$ for the Higgs boson, and $\text{TeV}$-scale collision energies for direct searches beyond the Standard Model — is the entire history of why particle accelerators have grown, generation after generation, from tabletop devices to the 27-kilometer LHC.
 
@@ -255,7 +293,16 @@ $$
 L = v\tau = (0.965)(3.00\times10^8\ \text{m/s})(8.44\times10^{-6}\ \text{s}) \approx 2.4\times10^3\ \text{m} = 2.4\ \text{km}.
 $$
 
+As a check, imagine omitting time dilation. The distance would then be only $(0.965)(300\ \text{m}/\mu\text{s})(2.20\ \mu\text{s})\approx637\ \text{m}$. Multiplying by $\gamma=3.84$ recovers the laboratory mean distance. Individual muons can decay on either side of that distance.
+
 Even with time dilation stretching the muon's lifetime nearly fourfold, one mean decay length of $2.4\ \text{km}$ reduces the beam to $e^{-1}\approx 37\%$ of its initial intensity — a distance that accelerator and neutrino-beam facilities (which create intense neutrino beams by steering a pion beam down a long "decay pipe" and collecting neutrinos from the resulting pion decays) must design around explicitly. This is exactly the same time-dilation effect responsible for cosmic-ray muons reaching Earth's surface, applied here to a laboratory beam instead of the atmosphere.
+
+```{figure} ../images/ch14-worked-lifetime.svg
+:label: fig:ch14:worked-lifetime
+:alt: With time dilation the surviving fraction reaches one over e at 2.44 km, compared with 0.637 km without dilation.
+
+Each dot marks one mean decay length. The fraction remaining there is $e^{-1}$, about $37\%$.
+```
 
 ```{animation} ch14-muon-flight
 :label: fig:ch14:muon-flight
@@ -318,6 +365,15 @@ Q(K^+) = Q(u) + Q(\bar s) = +\frac23e + \frac13e = +e,
 $$
 
 matching the kaon's experimentally known charge of $+e$ exactly. Like the pion, the $K^+$ is a boson with baryon number zero — but unlike the pion, it carries a nonzero **strangeness**: the strange antiquark $\bar s$ carries strangeness $+1$ (opposite the strange quark's $S=-1$, by the sign convention introduced below), while the up quark carries $S=0$, giving $S(K^+) = +1$. This one extra bookkeeping number, absent from the pion, is exactly what made kaons behave so differently from pions when both were first encountered in cosmic-ray data — the subject of the next section.
+
+An independent check uses baryon number. The $u$ contributes $+1/3$ and the $\bar s$ contributes $-1/3$, giving zero. The two electric charges add even though the two baryon numbers cancel because the underlying quark flavors have different charges.
+
+```{figure} ../images/ch14-worked-kaon.svg
+:label: fig:ch14:worked-kaon
+:alt: The up quark and strange antiquark add to charge plus one, baryon number zero and strangeness plus one.
+
+Add across each row separately. The antiquark reverses the signs of all three quantum numbers of the strange quark.
+```
 
 ```{animation} ch14-quark-sums
 :label: fig:ch14:quark-sums
@@ -390,7 +446,16 @@ $$
 
 Neither the pion nor the proton on the left of the first reaction contains a strange quark ($\pi^- = \bar u d$, $p = uud$), so the total initial strangeness is $S_i = 0$. On the right, $K^0 = d\bar s$ carries $S=+1$ (from its $\bar s$) and $\Lambda^0=uds$ carries $S=-1$ (from its $s$), for a total final strangeness $S_f = (+1)+(-1) = 0$. Strangeness is conserved — consistent with this reaction proceeding via the strong interaction, exactly the associated-production mechanism described above, with the $K^0$ and $\Lambda^0$ created together, their strangeness values canceling. (Charge and baryon number are conserved as well: $Q$: $-e+e=0=0+0$; $B$: $1+0=0+1$.)
 
+A quick way to track the signs is to count strange antiquarks minus strange quarks. Production creates one of each, so the difference stays zero. For the decay, start a fresh count with the $\Lambda^0$ alone. The accompanying kaon from production is outside this decay vertex.
+
 The second reaction, the $\Lambda^0$'s actual decay, is different: $S_i = S(\Lambda^0) = -1$, while $S_f = S(p) + S(\pi^-) = 0+0=0$, a change of $\Delta S = +1$ — forbidden for the strong or electromagnetic interaction, but allowed, one unit at a time, for the weak interaction. This is consistent with the $\Lambda^0$'s measured mean lifetime of about $2.6\times10^{-10}\ \text{s}$, squarely in the weak-interaction range, roughly $10^{13}$ times longer than the strong-interaction timescale on which the very same particle was created in the first reaction.
+
+```{figure} ../images/ch14-worked-strange.svg
+:label: fig:ch14:worked-strange
+:alt: A strange quark and antiquark appear together in the production step. The lambda decays to particles containing only up and down flavors.
+
+Count the $s$ and $\bar s$ symbols in each row. In the second row the proton and pion together contain neither.
+```
 
 ```{figure} ../images/ch14-associated-production.svg
 :label: fig:ch14:associated-production

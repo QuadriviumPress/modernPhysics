@@ -141,6 +141,15 @@ $$
 
 in close agreement with the Sun's independently measured luminosity of $3.828\times10^{26}\ \text{W}$ — the same figure used in [Chapter 3, Problem 6](#ex:relativistic-dynamics:6) to estimate the Sun's rate of mass loss via $E=mc^2$. That two completely independent lines of physics (blackbody radiation here, and mass–energy equivalence there) connect so tightly to the same measured number is a testament to how well both theories describe the physical world.
 
+A check on the area factor is to divide this luminosity by $4\pi R_\odot^2$. Each square meter should again emit about $63$ million watts. Using the projected disk area $\pi R_\odot^2$ would count only a quarter of the emitting surface.
+
+```{figure} ../images/ch06-worked-sun.svg
+:label: fig:ch06:worked-sun
+:alt: The spectral radiance per unit wavelength peaks at 502 nm and has a long infrared tail.
+
+The peak locates the Wien wavelength. To obtain total emission we need contributions from the whole spectrum.
+```
+
 #### Historical Context: Lenard's Puzzle
 
 Planck's quantization hypothesis was aimed narrowly at the blackbody spectrum, and Planck himself did not initially believe that light itself came in discrete packets. Evidence pointing in that direction had, in fact, already been gathering independently. In 1902, three years before Einstein's photon paper, Philipp Lenard studied the photoelectric effect using an arc lamp and a retarding-voltage apparatus much like the one described below, and found — to general puzzlement at the time — that the stopping voltage (and hence the photoelectrons' maximum kinetic energy) did not increase with the lamp's intensity, contrary to every expectation from Maxwell's wave theory of light, in which a more intense wave carries proportionally more energy to whatever absorbs it. Lenard had no explanation; the result simply sat as an unresolved anomaly in the physics literature for three years, alongside blackbody radiation, until Einstein showed that both puzzles have the same root cause: light exchanges energy with matter in discrete quanta, not continuously.
@@ -212,6 +221,8 @@ $$
 E_{\text{photon}} = \frac{hc}{\lambda} = \frac{1240\ \text{eV}\cdot\text{nm}}{250\ \text{nm}} = 4.96\ \text{eV}.
 $$
 
+Compare the photon energy with the work function before subtracting. Since $4.96\ \text{eV}>2.14\ \text{eV}$, one photon can release an electron. The fastest electrons escape without losing additional energy in the metal. To stop them, the electric field must take away all their remaining kinetic energy, so $eV_0=K_{\max}$.
+
 The maximum kinetic energy of the photoelectrons is $K_{\max} = E_{\text{photon}} - \phi = 4.96\ \text{eV} - 2.14\ \text{eV} = 2.82\ \text{eV}$, so the stopping potential is $V_0 = 2.82\ \text{V}$. The threshold wavelength — the longest wavelength that can still eject an electron — follows from $\phi = hc/\lambda_0$:
 
 $$
@@ -219,6 +230,15 @@ $$
 $$
 
 which falls in the visible (yellow) part of the spectrum. Cesium is therefore photoelectrically sensitive to ordinary visible light, unlike most metals, whose work functions of $4$–$5\ \text{eV}$ push their threshold wavelengths into the ultraviolet.
+
+In {numref}`Figure %s <fig:ch06:worked-cesium>` the kinetic energy is the part of the photon energy that a retarding voltage must remove to stop even the fastest electrons.
+
+```{figure} ../images/ch06-worked-cesium.svg
+:label: fig:ch06:worked-cesium
+:alt: A 4.96 eV photon supplies 2.14 eV to free the electron and at most 2.82 eV of kinetic energy.
+
+Energy balance for the fastest photoelectrons from cesium. Electrons that lose energy inside the metal emerge more slowly.
+```
 
 #### Applications: Photomultipliers and Photovoltaic Cells
 
@@ -277,6 +297,15 @@ A medical diagnostic X-ray tube is operated at an accelerating voltage of $V = 8
 $$
 \lambda_{\min} = \frac{hc}{eV} = \frac{1240\ \text{eV}\cdot\text{nm}}{8.00\times10^{4}\ \text{eV}} = 1.55\times10^{-2}\ \text{nm} = 15.5\ \text{pm}.
 $$
+
+To see why this is a lower limit, follow one electron. It gains $80.0\ \text{keV}$ on the way to the target. If it loses some of that energy in earlier collisions, less is available for a single photon. Since $\lambda=hc/E_\gamma$, every such photon has a longer wavelength.
+
+```{figure} ../images/ch06-worked-cutoff.svg
+:label: fig:ch06:worked-cutoff
+:alt: The shortest wavelength falls as the accelerating voltage rises and reaches 15.5 pm at 80 kV.
+
+Doubling the voltage doubles the maximum photon energy and halves the cutoff wavelength.
+```
 
 This is comparable to, and somewhat shorter than, typical interatomic spacings in crystals ($\sim 0.1$–$0.3\ \text{nm}$), which is why X-rays of this energy scale are useful for crystallographic diffraction ([Chapter 5](#ch-diffraction-of-light)) as well as medical imaging, where their short wavelength (and correspondingly high photon energy) allows them to penetrate soft tissue while being partially absorbed by denser bone.
 
@@ -356,6 +385,15 @@ $$
 
 so the scattered wavelength is $\lambda' = 101.2\ \text{pm}$. In photon-energy terms, the incident photon carries $E = hc/\lambda = (1240\ \text{eV}\cdot\text{nm})/(0.100\ \text{nm}) = 12.40\ \text{keV}$, while the scattered photon carries $E' = hc/\lambda' = (1240\ \text{eV}\cdot\text{nm})/(0.1012\ \text{nm}) = 12.25\ \text{keV}$. The energy transferred to the recoiling electron is therefore $\Delta E = E - E' \approx 0.15\ \text{keV} = 150\ \text{eV}$ — a small but entirely measurable fraction of the incident photon's energy, exactly the kind of energy loss Compton measured to confirm the formula.
 
+Check the size of the energy loss without subtracting two nearly equal energies. From $E'/E=\lambda/\lambda'$ we get $(E-E')/E=\Delta\lambda/\lambda'$. The fraction is $1.21/101.21\simeq0.012$, so the electron receives about $1.2\%$ of $12.40\ \text{keV}$.
+
+```{figure} ../images/ch06-worked-compton.svg
+:label: fig:ch06:worked-compton
+:alt: The wavelength shift rises from zero in the forward direction to 4.85 pm for backscattering.
+
+At $60^\circ$ the shift is only one quarter of the backscattering value because $1-\cos60^\circ=0.5$.
+```
+
 #### The Compton Edge
 
 In a real gamma-ray or X-ray detector, photons scatter through the full range of angles $0 \le \theta \le 180°$ available inside the detector material, and the detector records the energy $\Delta E(\theta) = E - E'(\theta)$ actually deposited by the recoiling electron for each scattering event. Because $\Delta E(\theta)$ increases monotonically with $\theta$ (least energy transfer for forward scattering, most for backscattering), there is a sharply defined *maximum* possible energy deposit, occurring at $\theta = 180°$ — the **Compton edge** — beyond which no Compton-scattered electron can deposit more energy in a single scattering event, no matter how many photons are examined. A photon that instead deposits its *entire* energy in one interaction (via the photoelectric effect on a bound atomic electron, rather than Compton scattering a free one) produces a separate, sharp peak at the full incident photon energy, the **photopeak**. Gamma-ray spectroscopists routinely distinguish these two features — a sharp photopeak plus a broad continuum of Compton-scattered energies cut off abruptly at the Compton edge — when interpreting a detector's measured energy spectrum, since both are simultaneous, competing ways the same photon can interact with the detector material.
@@ -404,7 +442,16 @@ $$
 K_{e^-} + K_{e^+} \approx E_\gamma - 2m_ec^2 = 3.00\ \text{MeV} - 1.022\ \text{MeV} = 1.978\ \text{MeV}.
 $$
 
-If the pair shares this energy symmetrically (not required by any conservation law, but a useful simplifying assumption), each particle carries about $0.989\ \text{MeV}$ of kinetic energy — comparable to its own rest energy, so each is produced at a substantial fraction of the speed of light.
+If the pair shares the energy equally, each particle has **total** energy $3.00/2=1.50\ \text{MeV}$. Subtracting its own $0.511\ \text{MeV}$ rest energy gives $0.989\ \text{MeV}$ of kinetic energy. We get the same result by halving the available $1.978\ \text{MeV}$ because the two rest masses are equal.
+
+Only the sum of the kinetic energies is fixed in this approximation. For example, if the electron takes $1.200\ \text{MeV}$ of kinetic energy, the positron gets $1.978-1.200=0.778\ \text{MeV}$. The nucleus can carry recoil momentum even when its kinetic energy is negligible.
+
+```{figure} ../images/ch06-worked-pair.svg
+:label: fig:ch06:worked-pair
+:alt: The two rest energies take 1.022 MeV of a 3 MeV photon, leaving 1.978 MeV for motion.
+
+Neglecting nuclear recoil energy fixes the size of the kinetic-energy share. The electron and positron can divide it unequally.
+```
 
 ```{openlyceum} PhotonInteractions
 :screens: 3,4

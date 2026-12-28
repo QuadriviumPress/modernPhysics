@@ -83,6 +83,17 @@ $$
 
 a confinement energy of a few tens of millielectronvolts, comparable to $k_BT$ at room temperature ($\approx 26\ \text{meV}$) — which is why quantum-dot devices are often cooled to enhance the visibility of their discrete energy levels. Because $L_x=L_y \ne L_z$, the box retains a *partial* symmetry: states $(n_x,n_y,n_z)$ and $(n_y,n_x,n_z)$ are degenerate for any choice of $n_z$ (swapping the two equal dimensions changes nothing), but states that instead permute the unequal dimension, such as $(1,1,2)$ versus $(2,1,1)$, are generally *not* degenerate with $(1,1,1)$ or with each other. A box with $L_x=L_y=L_z$ would restore full degeneracy among all permutations of a given $(n_x,n_y,n_z)$ triple, while a fully generic box ($L_x \ne L_y \ne L_z$) would show no degeneracy at all — the amount of degeneracy is a direct fingerprint of how much geometric symmetry the confining potential actually has.
 
+Separate the three contributions. Each short direction contributes $0.376/25=0.01504\ \text{eV}$, while the long direction contributes $0.376/100=0.00376\ \text{eV}$. Doubling a side cuts its contribution to one quarter. The two equal terms and the smaller one sum to $33.84\ \text{meV}$.
+
+The shorter bar in {numref}`Figure %s <fig:ch09:worked-box>` also identifies the direction in which raising a quantum number from 1 to 2 costs the least energy. Each contribution increases by a factor of four, so the smallest initial contribution gives the smallest increase.
+
+```{figure} ../images/ch09-worked-box.svg
+:label: fig:ch09:worked-box
+:alt: The x and y terms each contribute 15.04 meV and the z term contributes 3.76 meV.
+
+Contributions to the ground-state energy of the rectangular dot. The length of each bar scales as the inverse square of the corresponding side.
+```
+
 ```{animation} ch09-box-splitting
 :label: fig:ch09:box-splitting
 :aspect: 4:3
@@ -252,6 +263,15 @@ $$
 $$
 
 confirming explicitly that $\vec L$ can never point exactly along $z$ (which would require $\theta=0°$) no matter how large $m_\ell$ is chosen for a given $\ell$; the discrepancy $\ell\hbar$ versus $\sqrt{\ell(\ell+1)}\hbar$ shrinks only in a relative sense as $\ell$ grows large, another instance of the correspondence principle encountered in [Chapter 8](#ch-the-schrodinger-equation).
+
+In the vector model the projection obeys $L_z=|\vec L|\cos\theta$. The five possible values of $m_\ell$ give cosines $-2/\sqrt6,-1/\sqrt6,0,1/\sqrt6,2/\sqrt6$. The largest cosine gives the smallest angle. Even this cosine falls short of unity.
+
+```{figure} ../images/ch09-worked-projections.svg
+:label: fig:ch09:worked-projections
+:alt: Five equal arrows have vertical components from minus two to plus two in units of h-bar.
+
+These are alternative projections for $\ell=2$. The longest vertical projection still leaves a nonzero transverse component in the vector model.
+```
 
 The cone that this worked example describes is usually drawn as a static picture, which makes the indeterminacy of $L_x$ and $L_y$ look like an admission of ignorance about a vector that is really sitting still somewhere on the cone. The classical system that gets the geometry right is a gyroscope, {numref}`Figure %s <fig:ch09:precession-sim>`: gravity applies a torque perpendicular to the spin angular momentum, and the response is not to tip the axis over but to walk it around a cone at fixed polar angle, with $|\vec L|$ and $L_z$ both constant while $L_x$ and $L_y$ oscillate. Put a magnetic moment in a field instead of a top in gravity and the equation of motion is the same one; the quantum content is only that the cone's opening angle may take just $2\ell+1$ values.
 

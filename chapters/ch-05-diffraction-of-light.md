@@ -180,6 +180,8 @@ An aperture and the far-field diffraction pattern it produces, with aperture siz
 
 A slit of width $a = 0.0400\ \text{mm}$ is illuminated with $\lambda = 580\ \text{nm}$ light, and the pattern is observed on a screen $L = 2.00\ \text{m}$ away. Find the width of the central maximum.
 
+The central bright region extends from the first dark band on one side to its partner on the other. If the upper band is at $y_1$, the lower one is at $-y_1$. We need the full distance $y_1-(-y_1)$.
+
 The first minima are at
 
 $$
@@ -200,11 +202,29 @@ $$
 
 Check the trend: halving the slit width to $0.0200\ \text{mm}$ would double this to $11.6\ \text{cm}$.
 
+Read the two screen coordinates in {numref}`Figure %s <fig:ch05:worked-width>` and subtract them to check the width.
+
+```{figure} ../images/ch05-worked-width.svg
+:label: fig:ch05:worked-width
+:alt: The central intensity peak lies between zeros at minus 2.90 and plus 2.90 centimeters.
+
+Single-slit diffraction in the small-angle approximation. The first two minima on opposite sides mark the edges of the central maximum.
+```
+
 #### Worked Example: A Slit Too Narrow to Have Minima
 
 At what slit width does the first minimum disappear entirely, for $\lambda = 580\ \text{nm}$?
 
 The first minimum requires $\sin\theta_1 = \lambda/a \le 1$, so it exists only if $a \ge \lambda = 580\ \text{nm}$. A slit narrower than one wavelength produces a smooth, minimum-free spread of light across the whole forward direction. Slits this narrow are difficult to make and transmit very little light, which is why the textbook idealization of a "point source slit" is easier to draw than to build — and why real double-slit experiments always show the envelope discussed below.
+
+At the boundary $a=580\ \text{nm}$ the predicted angle is $90^\circ$, so the minimum lies along the slit plane and misses a screen in front of the slit. For example, reducing the width to $500\ \text{nm}$ would require $\sin\theta_1=580/500=1.16$, impossible in any direction.
+
+```{figure} ../images/ch05-worked-limit.svg
+:label: fig:ch05:worked-limit
+:alt: The required sine rises above one for widths below 580 nm.
+
+The shaded region is inaccessible. Even at the boundary the minimum would lie at grazing incidence.
+```
 
 ## Intensity Patterns and the Double Slit
 
@@ -319,11 +339,20 @@ Vary the width $a$ and separation $d$ independently. The horizontal scale counts
 
 A double slit has slit width $a = 0.0200\ \text{mm}$ and separation $d = 0.100\ \text{mm}$, illuminated at $\lambda = 633\ \text{nm}$. (a) Which orders are missing? (b) How many bright fringes lie inside the central diffraction maximum? (c) Find the angular width of the central envelope.
 
+A missing order must satisfy two conditions at the same angle. The two slits would reinforce at $d\sin\theta=m\lambda$, but each slit separately sends zero amplitude at $a\sin\theta=j\lambda$ for a nonzero integer $j$. Dividing gives $m=j\,d/a$.
+
 **(a)** $d/a = (0.100\ \text{mm})/(0.0200\ \text{mm}) = 5$, an integer, so orders $m = \pm5, \pm10, \pm15,\ldots$ are missing.
 
 **(b)** The central envelope runs from $\sin\theta = -\lambda/a$ to $+\lambda/a$; the fringes at its edges are the missing $m = \pm5$. The visible orders inside are $m = -4,\ldots,+4$: **nine bright fringes**, of which the central one is brightest.
 
 **(c)** $\sin\theta_{\text{env}} = \lambda/a = (633\times10^{-9}\ \text{m})/(2.00\times10^{-5}\ \text{m}) = 0.0317$, so the envelope's first zeros are at $\theta = \pm1.81°$, giving a full angular width of $3.63°$. On a screen $2.00\ \text{m}$ away that is a central band $12.7\ \text{cm}$ wide, containing nine fringes spaced $\lambda L/d = 12.7\ \text{mm}$ apart — a comfortable laboratory pattern.
+
+```{figure} ../images/ch05-worked-missing.svg
+:label: fig:ch05:worked-missing
+:alt: Nine peaks lie between the first two envelope zeros, at orders minus five and plus five.
+
+At each marked zero the single-slit envelope suppresses a double-slit maximum. Count only the peaks inside those limits.
+```
 
 ## Diffraction Gratings
 
@@ -388,19 +417,28 @@ Resolving the sodium doublet ($589.0$ and $589.6$ nm) in first order. With too f
 
 The **sodium doublet** — the pair of yellow lines responsible for the color of a sodium street lamp — consists of lines at $\lambda_1 = 589.0\ \text{nm}$ and $\lambda_2 = 589.6\ \text{nm}$. How many grating lines must be illuminated to resolve them in first order?
 
+The separation to resolve is $\Delta\lambda=589.6-589.0=0.6\ \text{nm}$. Use the shorter wavelength as the reference, as in the diagram above. Its first minimum must fall at or before the other line's peak. Since the number of illuminated lines must be an integer, round the required line count up.
+
 The required resolving power is
 
 $$
-R = \frac{\lambda}{\Delta\lambda} = \frac{589.0\ \text{nm}}{0.6\ \text{nm}} = 982 .
+R = \frac{\lambda}{\Delta\lambda} = \frac{589.0\ \text{nm}}{0.6\ \text{nm}} \approx 981.67 .
 $$
 
 From $R = mN$ with $m = 1$,
 
 $$
-N = \frac{R}{m} = 982\ \text{lines}.
+N_{\min} = \left\lceil\frac{R}{m}\right\rceil = 982\ \text{lines}.
 $$
 
-On a grating with $600$ lines per millimeter this needs a beam only $1.64\ \text{mm}$ wide — trivially met by any laboratory setup, which is why the sodium doublet is a standard first-week demonstration. In second order only $491$ lines would be needed. By contrast, resolving the hyperfine structure *within* one of those lines requires a much larger resolving power than resolving the doublet — far beyond this simple demonstration and typically measured with specialized spectroscopic methods instead.
+Using the midpoint wavelength instead gives $589.3/0.6=982.17$, or $983$ lines for a conservative design. At $600$ lines per millimeter either estimate requires a beam about $982/600=1.64\ \text{mm}$ wide. In second order, using the shorter wavelength, the required count falls to $\lceil981.67/2\rceil=491$ lines.
+
+```{figure} ../images/ch05-worked-sodium.svg
+:label: fig:ch05:worked-sodium
+:alt: The smallest resolvable wavelength gap decreases as the number of illuminated lines increases.
+
+In first order the curve reaches the sodium separation of $0.6\ \text{nm}$ at about $982$ illuminated lines.
+```
 
 ```{openlyceum} DiffractionLab
 :screens: 2
@@ -422,7 +460,16 @@ A transmission grating has $5000$ lines per centimeter. (a) Find the line spacin
 
 **(c)** $m_{\max} = \lfloor d/\lambda\rfloor = \lfloor 4.00\rfloor = 4$, but $m = 4$ gives $\sin\theta = 1.00$ exactly — grazing emergence, unobservable in practice. The highest usable order is $m = 3$, at $\theta = 48.6°$.
 
-**(d)** $\theta(486\ \text{nm}) = \arcsin(0.243) = 14.06°$ and $\theta(656\ \text{nm}) = \arcsin(0.328) = 19.14°$, a separation of $5.08°$. A grating spreads the visible spectrum over several degrees in first order — enough to project a spectrum across a wall.
+```{figure} ../images/ch05-worked-grating.svg
+:label: fig:ch05:worked-grating
+:alt: Five directions fan out from the normal to grazing at the fourth order.
+
+The horizontal ray is the grating normal. Only orders zero through three on this side reach a screen in front of the grating.
+```
+
+**(d)** Each wavelength has its own first-order angle. Find the two angles separately and subtract them. Subtracting the sines first would give the difference of the angles only in the small-angle approximation.
+
+$\theta(486\ \text{nm}) = \arcsin(0.243) = 14.06°$ and $\theta(656\ \text{nm}) = \arcsin(0.328) = 19.14°$, a separation of $5.08°$. A grating spreads the visible spectrum over several degrees in first order — enough to project a spectrum across a wall.
 
 ## Resolution, Bragg Diffraction, and Holography
 
@@ -485,6 +532,8 @@ Both levers are pulled hard in practice. Telescopes get larger, and radio astron
 
 The Hubble Space Telescope has a primary mirror of diameter $D = 2.4\ \text{m}$. (a) Estimate its diffraction-limited resolution at $\lambda = 550\ \text{nm}$. (b) What is the smallest feature it could resolve on the Moon, $3.84\times10^8\ \text{m}$ away?
 
+The circular mirror produces an Airy pattern. Use the angle from its center to its first dark ring as the Rayleigh separation. To convert the answer to arcseconds, multiply the angle in radians by $(180/\pi)\times3600\simeq206265$. Keep the radian value for the distance calculation.
+
 **(a)**
 
 $$
@@ -499,6 +548,13 @@ $$
 
 Hubble could not photograph the Apollo landing sites; the largest hardware left there is a few meters across. The limitation is not the telescope's quality but its aperture, and no amount of image processing changes the fact that the information never entered the instrument.
 
+```{figure} ../images/ch05-worked-moon.svg
+:label: fig:ch05:worked-moon
+:alt: At fixed angular resolution the smallest resolvable separation grows linearly with distance.
+
+The slope is the Rayleigh angle in radians when both axes use the same length unit. At lunar distance the separation is roughly $110\ \text{m}$.
+```
+
 #### Worked Example: The Eye, and Why Ground Telescopes Are Different
 
 **(a)** The pupil of the eye is about $D = 4.0\ \text{mm}$ in ordinary lighting. Its diffraction limit at $\lambda = 550\ \text{nm}$ is
@@ -507,11 +563,20 @@ $$
 \theta_{\min} = 1.22\,\frac{550\times10^{-9}\ \text{m}}{4.0\times10^{-3}\ \text{m}} = 1.68\times10^{-4}\ \text{rad} \approx 0.6\ \text{arcmin} .
 $$
 
+To convert radians to minutes of arc, multiply by $180/\pi$ degrees per radian and $60$ minutes per degree. This gives $(1.68\times10^{-4})(3438)=0.58$ arcmin. For an object close to the eye we can also express this limit as a physical separation.
+
 At a reading distance of $25\ \text{cm}$ this corresponds to $s = (1.68\times10^{-4}\ \text{rad})(0.25\ \text{m}) = 42\ \mu\text{m}$ — about half the width of a human hair, and in reasonable agreement with measured visual acuity of about $1$ arcmin. The eye is, remarkably, working close to its diffraction limit.
 
 **(b)** Now apply the same formula to a $2.4\ \text{m}$ telescope on the ground: $\theta_{\min} = 0.058$ arcsec, the same as Hubble. Yet ground-based images at visible wavelengths are typically blurred to about $1$ arcsec, a factor of $17$ worse. The culprit is not diffraction but **atmospheric seeing**: turbulent cells of air, of order $10\ \text{cm}$ across, refract the incoming wavefront by slightly different amounts and scramble it. The effective aperture is set by the turbulence, not the mirror. Two responses are possible — put the telescope above the atmosphere, which is why Hubble exists, or measure the distortion hundreds of times a second and cancel it with a deformable mirror, which is *adaptive optics*, and which now lets large ground telescopes reach their diffraction limits in the infrared.
 
 This example is worth keeping in mind whenever a diffraction limit is quoted: it is a ceiling on performance, not a promise of it.
+
+```{figure} ../images/ch05-worked-seeing.svg
+:label: fig:ch05:worked-seeing
+:alt: Atmospheric blur of one arcsecond is much larger than the 0.058 arcsecond diffraction limit.
+
+Dividing the longer bar by the shorter one gives the factor of about 17 lost to atmospheric seeing in this example.
+```
 
 ```{openlyceum} DiffractionLab
 :screens: 3
@@ -575,6 +640,8 @@ spacing $d$ come from.
 
 X-rays of wavelength $\lambda = 0.154\ \text{nm}$ (the copper $K_\alpha$ line, the workhorse of laboratory diffractometers) produce a first-order Bragg reflection at $\theta = 22.5°$. Find the spacing of the reflecting planes, and find where the second-order reflection appears.
 
+The ray reflected from the next plane travels an extra $d\sin\theta$ on the way in and the same distance on the way out. The given angle is measured from the planes. In first order these two extra segments together must equal one wavelength.
+
 First order, $n = 1$:
 
 $$
@@ -588,6 +655,13 @@ $$
 $$
 
 Note that a third order would require $\sin\theta_3 = 1.149 > 1$: with this wavelength and this spacing, only two orders exist. Requiring $n\lambda \le 2d$ also shows why X-rays are essential — with visible light, $\lambda \gg 2d$ and *no* order exists at all, which is exactly why crystals look like ordinary transparent solids rather than gratings.
+
+```{figure} ../images/ch05-worked-bragg.svg
+:label: fig:ch05:worked-bragg
+:alt: The first and second incident directions make angles of about 22.5 and 50 degrees with the planes.
+
+Measure each Bragg angle from the horizontal crystal plane. Doubling the order doubles the sine of the angle.
+```
 
 #### Not Just X-Rays
 

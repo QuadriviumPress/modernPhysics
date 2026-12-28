@@ -103,6 +103,15 @@ Many older textbooks (and Einstein himself, in some early writing) call the comb
 
 The formula $\vec p = \gamma m \vec u$ is not merely a theoretical nicety; it has been tested directly by measuring the momentum and speed of fast electrons and protons independently — momentum from the radius of curvature in a known magnetic field ($p = qBr$), speed from time-of-flight over a measured distance. Measurements of this kind confirm $p/(mu) = \gamma(u)$ across a wide range of speeds and rule out the Newtonian prediction $p/(mu) = 1$ at appreciable fractions of $c$. For a proton with $u = 0.60c$, for instance, $\gamma = 1/\sqrt{1-0.36} = 1.25$, so the relativistic momentum is $25\%$ larger than the Newtonian formula predicts.
 
+```{figure} ../images/ch03-worked-track.svg
+:label: fig:ch03:worked-track
+:alt: A proton moving right curves downward in a magnetic field pointing out of the page. Its radius determines momentum.
+
+Measure the curvature and the transit time independently. This lets us test the momentum law without assuming it in the speed measurement.
+```
+
+To put the measurement on the graph, divide $p=|q|Br$ by $mc$ for a track perpendicular to the field. At the measured speed the two predictions for this dimensionless number are $u/c=0.60$ and $\gamma u/c=1.25(0.60)=0.75$. The fractional increase relative to the Newtonian value is $(0.75-0.60)/0.60=0.25$.
+
 The proton example gives the two marked points in {numref}`Figure %s <fig:ch03:momentum-speed>`. Dividing momentum by $mc$ lets us use the same graph for any massive particle.
 
 ```{figure} ../images/ch03-momentum-speed.svg
@@ -345,6 +354,8 @@ $$
 
 a proton beam striking a stationary proton (in a hydrogen target), producing an additional proton–antiproton pair. (Baryon number and charge are each automatically conserved by this reaction; nothing prevents it kinematically once enough energy is available.) What is the minimum, or *threshold*, kinetic energy the beam proton must have, in the lab frame, where the target proton is at rest?
 
+Why use the center-of-momentum frame? At threshold there is just enough energy in that frame to supply the four rest energies. Any relative motion would cost additional energy. In the laboratory the incoming beam carries momentum, so even at threshold the four particles must travel together to carry that momentum away.
+
 Let $m$ be the proton (and antiproton) rest mass, $m_1 = m_2 = m$ for beam and target, and let $M = 4m$ be the total rest mass of the four final-state particles, all momentarily at rest in the CM frame at threshold. The invariant $M^2c^4 = E_{\text{total}}^2 - (p_{\text{total}}c)^2$ can be computed in the lab frame, where the target is at rest ($E_2 = mc^2$, $p_2 = 0$) and the beam proton has energy $E_1$ and momentum $p_1$:
 
 $$
@@ -358,6 +369,13 @@ $$
 $$
 
 The threshold *kinetic* energy is $K_1 = E_1 - mc^2 = 6mc^2$. With $mc^2 = 938\ \text{MeV}$ for the proton, this is $K_1 = 6(938\ \text{MeV}) = 5.6\ \text{GeV}$ — dramatically larger than the naive $2mc^2 = 2(938\ \text{MeV}) = 1.9\ \text{GeV}$ one might have guessed from simply counting the rest-mass energy of the new particle pair. The extra factor of three arises because, in the lab frame, the newly created particles must all share the *same* velocity as the CM frame itself (since at threshold they are at rest *in* the CM frame, which is itself moving relative to the lab), so a substantial fraction of the beam's kinetic energy is unavoidably "wasted" maintaining the overall forward motion of the collision products rather than being converted into new rest mass. The Bevatron was deliberately designed to reach a beam energy of $6.2\ \text{GeV}$, comfortably above this threshold, and the antiproton was discovered there later that same year by Owen Chamberlain, Emilio Segrè, and collaborators.
+
+```{figure} ../images/ch03-worked-beam.svg
+:label: fig:ch03:worked-beam
+:alt: One third of the incident kinetic energy creates the pair and two thirds goes into motion.
+
+At the fixed-target threshold all four products move together in the laboratory. Their combined kinetic energy is twice the cost of the new pair.
+```
 
 This "wasted energy" problem is exactly why modern particle physics favors **colliders**, in which two beams travel toward each other and collide head-on. If the beam and target in the reaction above were replaced by two protons of equal and opposite momentum (so that the lab frame *is* the CM frame), the threshold condition becomes simply $2E_1 = 4mc^2$, i.e., $K_1 = mc^2$ per beam — six times less kinetic energy required per proton than the fixed-target case, precisely because no energy needs to be spent maintaining a net forward CM velocity.
 
@@ -415,7 +433,9 @@ It is sometimes asked whether a hypothetical particle might simply be *born* mov
 
 ### Worked Example: An Electron Accelerated Through a Potential Difference
 
-An electron (rest energy $m c^2 = 0.511\ \text{MeV}$) is accelerated from rest through a potential difference of $2.00\ \text{MV}$, gaining kinetic energy $K = qV = 2.00\ \text{MeV}$.
+An electron (rest energy $m c^2 = 0.511\ \text{MeV}$) is accelerated from rest through a potential difference of $2.00\ \text{MV}$, gaining kinetic energy $K = eV = 2.00\ \text{MeV}$.
+
+For an electron moving toward higher potential, the change in electric potential energy is $\Delta U=(-e)\Delta V$. Energy conservation gives $K=-\Delta U=e\Delta V$. The units follow directly from the definition of the electron volt. Each volt of potential rise adds one electron volt of kinetic energy.
 
 **Total energy:** $E = K + mc^2 = 2.00\ \text{MeV} + 0.511\ \text{MeV} = 2.511\ \text{MeV}$.
 
@@ -428,6 +448,15 @@ $$
 so $p = 2.458\ \text{MeV}/c$.
 
 **Speed:** from $E = \gamma mc^2$, $\gamma = E/mc^2 = (2.511\ \text{MeV})/(0.511\ \text{MeV}) = 4.914$, and $u = c\sqrt{1 - 1/\gamma^2} = 0.979c$.
+
+There is a second way to find the speed. Since $p=\gamma mu$ and $E=\gamma mc^2$, the ratio of the base to the hypotenuse in {numref}`Figure %s <fig:ch03:worked-triangle>` is $pc/E=u/c=2.458/2.511=0.979$.
+
+```{figure} ../images/ch03-worked-triangle.svg
+:label: fig:ch03:worked-triangle
+:alt: A right triangle has legs of 2.458 and 0.511 MeV and a hypotenuse of 2.511 MeV.
+
+The energy–momentum relation drawn as a right triangle. All three lengths have energy units.
+```
 
 Note that a Newtonian calculation of the speed from $K = \tfrac12 mu^2$ would give $u = c\sqrt{2K/mc^2} = c\sqrt{2(2.00\ \text{MeV})/(0.511\ \text{MeV})} \approx 2.8c$ — an unphysical result exceeding $c$, and a sharp reminder that the Newtonian kinetic-energy formula must not be used once $K$ is comparable to or larger than $mc^2$.
 

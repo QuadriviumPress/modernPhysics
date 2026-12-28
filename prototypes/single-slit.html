@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a slit to a sinc • Modern Physics</title>
+<style>
+/* A dark optical field keeps the luminous screen and fine construction lines visible. */
+*{box-sizing:border-box}
+body{margin:0;background:#091321;color:#edf5ff;font:16px/1.5 "DejaVu Sans",system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:4vh 4vw}
+header,nav,.row{display:flex;align-items:center;gap:14px}
+header,.row{justify-content:space-between}
+small,#step{font:bold 12px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#86cfff}
+h1,h2{font:normal clamp(25px,4vw,42px)/1.15 Georgia,serif;margin:10px 0 18px}
+h2{font-size:clamp(22px,3vw,30px)}
+section{display:grid;grid-template-columns:53% 47%;align-items:center;background:#101f32;border-radius:14px;margin:12px 0 20px;overflow:hidden}
+article{padding:24px 28px 24px 10px}
+svg{display:block;align-self:start;width:100%;font:16px system-ui;fill:#e8f2ff}
+.math{font:clamp(21px,2.7vw,30px)/1.5 Georgia,serif;display:flex;align-items:center;gap:.22em;justify-content:center;white-space:nowrap;min-height:2.7em}
+.frac{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.24;font-size:.88em}
+.frac>span:first-child{border-bottom:1px solid;padding:0 .15em}
+.math :is(b,i,em){display:inline-block}b{color:#6ad9ff;font-weight:normal}em{color:#ffc667;font-style:normal}i{color:#7ce3b2}
+p{color:#c7d7ea;margin:14px 0;min-height:5.8em}
+.swap{position:relative}.old{position:absolute;inset:0;margin:0}
+#result{position:relative;min-height:3.5em}
+.pose{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.19em}
+.pose .frac>span:first-child{position:relative;border-color:transparent}
+.glyph{display:inline-block}
+.bar{position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:currentColor}
+#result{background:#192f47;padding:6px;border-radius:8px}
+button{background:#192f47;color:inherit;font:inherit;border:1px solid #37516e;border-radius:7px;padding:9px 15px;cursor:pointer}
+button:hover{background:#294765}button:disabled{opacity:.4;cursor:default}
+#play{background:#8cddff;color:#071724;min-width:95px}
+input{accent-color:#76ceff;cursor:pointer;width:100%;margin:0;min-height:32px}
+nav input{flex:1;min-width:70px}
+#lab{margin:18px 0}output{font-variant-numeric:tabular-nums;color:#ffc667}
+#lab button{font-size:14px;padding:7px}
+footer{font-size:13px;color:#9bafc7;margin-top:18px}
+@media(max-width:680px){
+main{padding:16px}section{grid-template-columns:1fr}svg{max-width:400px;margin:auto}
+article{padding:0 16px 16px}p{min-height:0}nav{gap:6px;flex-wrap:wrap}nav input{order:-1;flex-basis:100%}nav button{flex:auto;padding:8px}
+}
+</style>
+<main>
+<header><small>Modern Physics &nbsp; / &nbsp; 05 &nbsp; · &nbsp; Diffraction</small><span id="step"></span></header>
+<h1>From a single slit to the sinc curve</h1>
+<section>
+<svg viewBox="0 0 480 400" role="img" aria-labelledby="desc"><title id="desc"></title><g id="scene"></g></svg>
+<article>
+<div id="copy" aria-live="polite"><div class="swap"><h2 id="heading"></h2></div><div class="swap"><div id="given" class="math"></div></div><div id="result" class="math" aria-live="off"></div><div class="swap"><p id="caption"></p></div></div>
+<div id="lab" hidden>
+<div class="row"><label for="angle">Angle θ</label><output id="degrees"></output></div>
+<input type="range" id="angle" min="-20" max="20" step="any" value="0">
+<div class="row"><label for="width">Slit width a</label><output id="size"></output></div>
+<input type="range" id="width" min="5" max="20" step=".5" value="10">
+<div class="row"><button id="center">Center</button><button id="zero">First dark fringe</button></div>
+</div>
+</article>
+</section>
+<nav aria-label="Derivation playback">
+<button id="play">Play</button><button id="prev">Back</button>
+<input id="time" type="range" aria-label="Derivation timeline" min="0" max="8" step=".001" value="0">
+<button id="next">Next</button><button id="explore">Explore</button>
+</nav>
+<footer>Uniform illumination · Far field · λ = 500 nm &nbsp; | &nbsp; Use Back and Next to work through each step at your own pace.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), pi=Math.PI, {sin,cos}=Math
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
+const x=frac('β','2'), sinc=frac('sin(β/2)','β/2')
+const steps=[
+ ['How far behind?', 'Δ = a sin θ','β = '+frac('2π','λ')+' <b>a sin θ</b>',
+ 'Light from the lower edge travels an extra distance Δ to reach the same wavefront. Each wavelength adds 2π radians of phase.'],
+ ['Add the strips','θ = 0 &nbsp; ⇒ &nbsp; β = 0','<b>E₀</b> = N × '+frac('<b>E₀</b>','N'),
+ 'Look straight ahead. Divide the slit into N equal strips. Their electric fields point in phase, so the arrows add tip to tail into one straight line.'],
+ ['Bend the chain','β = '+frac('2πa','λ')+' sin θ','Arc length = <b>E₀</b>',
+ 'Move off axis. Each successive strip adds the same phase increment. As N grows, the arrows trace a circular arc. Their lengths stay fixed.'],
+ ['Find the radius','<b>E₀</b> = <i>R</i> β','<i>R</i> = '+frac('<b>E₀</b>','β'),
+ 'The radii turn through the same angle as the tangent arrows. In radians, arc length equals radius times angle. Divide by β to find R.'],
+ ['Bisect the chord','sin '+x+' = '+frac('<em>E</em>/2','<i>R</i>'),'<em>E</em> = 2<i>R</i> sin '+x,
+ 'The gold chord joins the first tail to the last tip. Bisect the isosceles triangle. The side opposite β/2 is half the chord. Multiply by 2R.'],
+ ['Replace the radius','<em>E</em> = 2 '+frac('<b>E₀</b>','β')+' sin '+x,frac('<em>E</em>','<b>E₀</b>')+' = '+sinc,
+ 'Substitute the radius, divide by E₀, then move the factor of two into the denominator. This ratio is the signed field relative to the center.'],
+ ['Square the field','I ∝ E² &nbsp; &nbsp; I₀ ∝ E₀²',frac('I','I₀')+' = ('+frac('<em>E</em>','<b>E₀</b>')+')² = ('+sinc+')²',
+ 'The detector measures intensity. Squaring removes the sign of the field. At the center the arc straightens, so the limiting ratio is one.'],
+ ['Close the circle','β = 2π &nbsp; ⇒ &nbsp; sin π = 0','a sin θ = λ',
+ 'When the path difference reaches one wavelength, the last arrow lands on the first tail. The field vanishes. This is the first dark fringe.'],
+ ['Explore the pattern','β = '+frac('2πa','λ')+' sin θ',frac('I','I₀')+' = ('+sinc+')²',
+ 'Find the first dark fringe. Now double the slit width. Where does the new minimum fall?']
+]
+const blue='#6ad9ff',gold='#ffc667',green='#7ce3b2',gray='#839cb7'
+const line=(a,b,c=gray,w=1.5,attr='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${attr}/>`
+const label=(a,b,s,c='#e8f2ff',attr='')=>`<text x="${a}" y="${b}" text-anchor="middle" fill="${c}" ${attr}>${s}</text>`
+const path=(pts,c,w=2,fill='none')=>`<polyline points="${pts.join(' ')}" stroke="${c}" stroke-width="${w}" fill="${fill}"/>`
+function arrow(a,b,c){
+ const t=Math.atan2(b[1]-a[1],b[0]-a[0])
+ const tip=d=>[b[0]-7*cos(t+d),b[1]-7*sin(t+d)]
+ return line(a,b,c,2.5)+path([tip(.5),b,tip(-.5)],c,2.5)
+}
+const points=(n,f)=>Array.from({length:n+1},(_,j)=>f(j/n))
+const dash='stroke-dasharray="5 5"'
+const fade=(o,s)=>o<=0?'':o>=1?s:`<g opacity="${o.toFixed(4)}">${s}</g>`
+const mix=(a,b,p)=>a+(b-a)*p
+const mixPt=(a,b,p)=>a.map((v,i)=>mix(v,b[i],p))
+
+// Every diagram is a pure function of the timeline. Each step settles by
+// u = .78, and its settled frame is the next step's opening frame.
+
+// The aperture slides left as it opens into strips, clearing room for the chain.
+function aperture(open,strips,o=1){
+ const X=132-77*open, n=12, h=170/n
+ let s=line([X,65],[X,128],gray,9)+line([X,298],[X,365],gray,9)
+ let cells=''
+ for(let j=0;j<n;j++)cells+=line([X,128+h*j+1.5],[X,128+h*(j+1)-1.5],blue,5)
+ return fade(o,s+fade(strips,cells))
+}
+// tilt runs from 1 (off axis) to 0 (straight ahead); rays is their opacity.
+function slit(t,tilt=1,rays=1){
+ const A=[132,128],B=[132,298]
+ const ray=(p,d)=>[p[0]+d*cos(t),p[1]-d*sin(t)]
+ const C=ray(B,170*sin(t))
+ let s=label(240,36,'Parallel rays to a distant detector')
+ for(let i=3;i<7;i++)s+=line([16+16*i,125],[16+16*i,301],gray,1)
+ s+=line(A,C,gray,2,dash)+line(B,[425,298],gray,1,dash)
+ s+=arrow(A,ray(A,118),blue)+arrow(B,ray(B,318),blue)
+ s+=line(B,C,gold,5)+line([42,128],[42,298],gray)+line([35,128],[49,128])+line([35,298],[49,298])+label(24,218,'a','#ffffff')
+ s+=path(points(24,v=>[B[0]+111*cos(t*v),B[1]-111*sin(t*v)]),green)
+ s+=fade(tilt,label(187,291,'Δ',gold)+label(265,275,'θ',green)+label(149,190,'θ',green)+label(294,180,'Equal phase plane',gray)+line([255,186],[180,207],gray))
+ return fade(rays,s)
+}
+const stripTitle=label(240,36,'N = 12 equal strips')
+const stripNote=label(240,340,'All arrows point in the same direction',blue)
+// Fly each arrow from its strip to its place in the tip-to-tail sum.
+function assemble(appear,land){
+ let s=''
+ for(let j=0;j<12;j++){
+  const a=mixPt([64,128+170/12*(j+.5)],[63+354*j/12,212],land(j))
+  s+=arrow(a,[a[0]+354/12,a[1]],blue)
+ }
+ return fade(appear,s)
+}
+// Each part of the phasor construction has its own weight from 0 to 1.
+function chain(beta,{top=88,L=354,arc=1,few=0,many=0,name=1,chord=1,full=0,above=0,slide=0,
+ radii=0,radius=0,sweep=0,whole=0,bisect=0,half=0,triangle=0,build=1}={}){
+ const curved=beta>1e-5, R=curved?L/beta:0, cy=top+R
+ const pt=v=>curved?[240+R*sin(beta*(v-.5)),cy-R*cos(beta*(v-.5))]:[240+L*(v-.5),top]
+ const A=pt(0), B=pt(1), O=[240,cy], M=[240,A[1]]
+ let s=fade(triangle,path([M,B,O,M],'none',0,'#26465b')+path([[240,M[1]+10],[250,M[1]+10],[250,M[1]]],gray))
+ if(bisect>0)s+=line(O,mixPt(O,M,bisect),gray,1.5,dash)
+ if(radii>0)s+=line(A,mixPt(A,O,radii),green,2)+line(B,mixPt(B,O,radii),green,2)
+ s+=fade(radius,label(329,cy-12,'R',green))
+ if(sweep>0){
+  // The angle opens from the left radius, then closes onto the bisector.
+  const from=mix(-1.2,0,bisect), to=mix(-1.2,1.2,sweep)
+  s+=path(points(40,v=>[240+19*sin(mix(from,to,v)),cy-19*cos(mix(from,to,v))]),green)
+ }
+ s+=fade(whole,label(240,cy-31,'β',green))+fade(half,label(263,cy-29,'β/2',green))
+ s=fade(build,s)+fade(arc,path(points(160,pt),blue,3))
+ const heads=n=>points(n-1,v=>v*(n-1)/n).map(v=>arrow(pt(v),pt(v+1/n),blue)).join('')
+ if(few>0)s+=fade(few,heads(12))
+ if(many>0)s+=fade(many,heads(24))
+ let ends=line(A,B,gold,3)
+ for(const p of [A,B])ends+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${gold}"/>`
+ s+=fade(chord,ends)
+ if(bisect>0)s+=fade(half*build,line(M,B,gold,5))
+ s+=fade(full,label(240,M[1]+23,'E',gold))+fade(above,label(mix(240,309,slide),M[1]-10,'E',gold))+fade(half*build,label(mix(240,309,slide||1),M[1]-10,'E/2',gold))
+ return s+fade(name,label(240,top-17,'E₀',blue))
+}
+const field=z=>Math.abs(z)<1e-8?1:sin(z)/z
+// graph fades in the axes; reveal draws the curve outward from the center.
+function pattern(angle,width,graph=1,reveal=1){
+ const z=d=>pi*width/.5*sin(d*pi/180)
+ const I=d=>field(z(d))**2
+ const Y=d=>319-108*I(d)
+ const X=d=>240+10*d
+ const x=X(angle), y=Y(angle)
+ let axes=label(240,180,'β = '+(2*z(angle)/pi).toFixed(2)+'π     ·     I / I₀ = '+I(angle).toFixed(4),gold,'class="readout"')
+ axes+=line([40,211],[40,319])+line([40,319],[440,319])
+ axes+=label(23,217,'1')+label(23,325,'0')
+ for(let d=-20;d<=20;d+=10)axes+=label(X(d),341,d+'°')
+ axes+=label(240,395,'Screen brightness enhanced',gray)
+ let curve=''
+ for(let j=0;j<400;j++){
+  if(Math.abs(j-199.5)>200*reveal)continue
+  // Gamma lift only the simulated screen so weak side lobes remain visible.
+  curve+=`<rect x="${40+j}" y="354" width="1.1" height="22" fill="${blue}" opacity="${I((j+.5)/10-20)**.38}"/>`
+ }
+ if(reveal>0)curve+=path(points(800,v=>{const d=20*reveal*(2*v-1);return [X(d),Y(d)]}),blue,2.5)
+ const marker=line([x,199],[x,319],gold,1,dash)+line([x,350],[x,380],gold,2)+`<circle cx="${x}" cy="${y}" r="5" fill="${gold}"/>`
+ return fade(graph,axes+curve+marker)
+}
+const small={top:46,L:216}
+const angleFor=beta=>Math.asin(beta/(40*pi))*180/pi
+function diagram(k,u){
+ // Eased progress through part of a step. Reduced motion shows the end pose.
+ const seg=(a,b)=>reduced.matches?1:ease((u-a)/(b-a))
+ if(k===0)return aperture(0,0)+slit(.48+.1*sin(pi*seg(0,.76))**2)
+ if(k===1){
+  const turn=seg(0,.24), open=seg(.24,.44)
+  return slit(.48*(1-turn),1-seg(0,.14),1-seg(.2,.3))+aperture(open,seg(.24,.36))+
+   fade(seg(.3,.4),stripTitle)+fade(seg(.62,.76),stripNote)+
+   assemble(seg(.36,.44),j=>seg(.4+.012*j,.64+.012*j))
+ }
+ if(k===2){
+  const out=1-seg(0,.14), bend=seg(.12,.72), finer=seg(.3,.55)
+  return aperture(1,1,out)+fade(out,stripTitle+stripNote)+
+   chain(2.4*bend,{top:mix(212,88,bend),arc:seg(0,.12),few:1-finer,many:finer,
+    name:seg(.05,.2),chord:seg(.14,.34),full:seg(.3,.45)})
+ }
+ if(k===3)return chain(2.4,{many:1-seg(0,.2),full:1-seg(.05,.2),above:seg(.18,.34),radii:seg(.08,.42),radius:seg(.32,.46),
+  sweep:seg(.38,.68),whole:seg(.6,.76)})
+ if(k===4){
+  const split=seg(.4,.54)
+  return chain(2.4,{radii:1,radius:1,sweep:1,above:1-seg(.32,.42),slide:seg(.1,.48),whole:1-seg(.02,.16),
+   bisect:seg(.04,.42),half:split,triangle:seg(.46,.72)})
+ }
+ if(k===5)return chain(2.4,{radii:1,radius:1,sweep:1,bisect:1,half:1,triangle:1})
+ if(k===6){
+  const clear=1-seg(0,.16), shrink=seg(.12,.36), beta=2.4*(1-seg(.52,.77))
+  return chain(beta,{top:mix(88,46,shrink),L:mix(354,216,shrink),radii:1,radius:1,sweep:1,
+   bisect:1,half:1,triangle:1,build:clear})+
+   pattern(angleFor(beta),10,seg(.32,.42),seg(.36,.56))
+ }
+ if(k===7){
+  const beta=2*pi*seg(.03,.75)
+  return chain(beta,small)+pattern(angleFor(beta),10)
+ }
+ const angle=+$('angle').value, width=+$('width').value
+ return chain(2*pi*width/.5*Math.abs(sin(angle*pi/180)),small)+pattern(angle,width)
+}
+// Each row starts at the preceding result. Keep intermediate algebra on screen
+// between moves, so a paused frame can be revisited exactly by scrubbing.
+const E='<em>E</em>', E0='<b>E₀</b>', R='<i>R</i>'
+const ratio=frac(E,E0), intensity=frac('I','I₀')
+// Tag the coefficient separately from the 2 inside the sine argument.
+const factor='<span data-term="factor">2</span>'
+const divisor='<span data-term="divisor">β</span>'
+const algebra=[
+ [steps[0][2]],
+ [steps[1][2]],
+ [steps[2][2]],
+ [steps[3][1],frac(E0,'β')+' = '+R,steps[3][2]],
+ [steps[4][1],'2'+R+' sin '+x+' = '+E,steps[4][2]],
+ [E+' = '+factor+' '+frac(E0,divisor)+' sin '+x,
+  ratio+' = '+frac(factor,divisor)+' sin '+x,
+  ratio+' = '+frac(factor+' sin(β/2)',divisor),
+  ratio+' = '+frac('sin(β/2)',divisor+'/'+factor)],
+ ['('+ratio+')² = ('+sinc+')²',steps[6][2]],
+ [intensity+' = ('+frac('sin π','π')+')² = 0',
+  '2π = '+frac('2πa','λ')+' sin θ','1 = '+frac('a sin θ','λ'),steps[7][2]],
+ [steps[8][2]]
+]
+const clamp=value=>Math.max(0,Math.min(1,value))
+const ease=value=>.5-.5*cos(pi*clamp(value))
+
+// Preserve normal browser typesetting. Measure both poses once, then move
+// the glyphs in the destination layer from their source positions.
+function equationLayer(html){
+ const layer=document.createElement('div')
+ layer.className='pose'
+ layer.innerHTML=html
+ const walker=document.createTreeWalker(layer,NodeFilter.SHOW_TEXT)
+ const nodes=[]
+ while(walker.nextNode())nodes.push(walker.currentNode)
+ for(const node of nodes){
+  const parts=node.data.split(/(Arc length|sin|[EI]₀|[^\s])/gu)
+  node.replaceWith(...parts.map((part,index)=>{
+   if(index%2===0)return part
+   const glyph=document.createElement('span')
+   glyph.className='glyph'
+   glyph.textContent=part
+   return glyph
+  }))
+ }
+ for(const num of layer.querySelectorAll('.frac>span:first-child')){
+  const bar=document.createElement('span')
+  bar.className='bar'
+  num.append(bar)
+ }
+ return layer
+}
+function measure(layer){
+ return Array.from(layer.querySelectorAll('.glyph,.bar'),el=>{
+  const r=el.getBoundingClientRect()
+  return {el,key:el.closest('[data-term]')?.dataset.term||el.textContent||'bar',x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}
+ })
+}
+let poseKey='', moves=[]
+function prepareMove(key,from,to){
+ const start=equationLayer(from), end=equationLayer(to)
+ $('result').replaceChildren(start,end)
+ start.setAttribute('aria-hidden','true')
+ const pool=measure(start)
+ if(key==='5-0'){
+  pool.find(a=>a.key==='2').key='factor'
+ }
+ moves=[]
+ for(const dest of measure(end)){
+  // Match repeated symbols to the nearest available copy in the old formula.
+  const distance=a=>Math.hypot(a.x-dest.x,a.y-dest.y)
+  const source=pool.filter(a=>a.key===dest.key).sort((a,b)=>distance(a)-distance(b))[0]
+  if(!source){
+   moves.push(p=>{
+    const q=ease((p-.32)/.68)
+    dest.el.style.opacity=q
+    dest.el.style.transform='translateY('+((1-q)*8)+'px) scale('+(.8+.2*q)+')'
+   })
+   continue
+  }
+  pool.splice(pool.indexOf(source),1)
+  source.el.style.visibility='hidden'
+  const dx=source.x-dest.x, dy=source.y-dest.y
+  const lift=Math.sign(dx)*Math.min(dest.h*.49,Math.abs(dx)*.28)
+  const sweep=dest.key==='factor'&&key==='5-3'?dest.h*1.2:0
+  moves.push(p=>{
+   const q=1-ease(p)
+   const y=dy*q+lift*sin(pi*q)
+   dest.el.style.transform='translate('+(dx*q+sweep*sin(pi*q))+'px,'+y+'px) scale('+
+    (1+q*(source.w/dest.w-1))+','+(1+q*(source.h/dest.h-1))+')'
+  })
+ }
+ for(const {el} of pool)moves.push(p=>{
+  const q=ease(p/.58)
+  el.style.opacity=1-q
+  el.style.transform='translateY('+(-7*q)+'px) scale('+(1-.25*q)+')'
+ })
+ poseKey=key
+}
+function drawEquation(k,u){
+ const row=algebra[k]
+ const phase=(reduced.matches||k===8?1:clamp(u/.78))*row.length
+ const index=Math.min(row.length-1,Math.floor(phase))
+ const key=k+'-'+index
+ if(key!==poseKey){
+  const from=index?row[index-1]:k?steps[k-1][2]:row[0]
+  prepareMove(key,from,row[index])
+ }
+ const progress=clamp((phase-index)/.73)
+ for(const move of moves)move(progress)
+}
+window.addEventListener('resize',()=>{poseKey='';render(time)})
+let time=0, current=-1, playing=false, last=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function render(t){
+ time=Math.min(8,Math.max(0,t))
+ $('time').value=time
+ const k=Math.floor(time), u=time-k
+ const [title,given,,caption]=steps[k]
+ const changed=current!==k
+ if(changed){
+  for(const old of document.querySelectorAll('.old'))old.remove()
+  current=k
+  if(k===8){
+   // Open the lab where the derivation ended, at the first dark fringe.
+   $('width').value=10
+   $('angle').value=angleFor(2*pi)
+  }
+  $('heading').textContent=title
+  $('given').innerHTML=given
+  if(k>0&&k<8&&!reduced.matches){
+   ['heading','given',,'caption'].forEach((id,part)=>{
+    const old=$(id).cloneNode()
+    old.removeAttribute('id')
+    old.removeAttribute('style')
+    old.classList.add('old')
+    old.setAttribute('aria-hidden','true')
+    old.innerHTML=steps[k-1][part]
+    $(id).after(old)
+   })
+  }
+  $('caption').textContent=caption
+  $('step').textContent=(k+1)+' / 9'
+  $('time').setAttribute('aria-valuetext',title)
+  $('lab').hidden=k!==8
+  $('prev').disabled=k===0
+  $('next').disabled=$('explore').disabled=k===8
+ }
+ $('degrees').value=(+$('angle').value).toFixed(3)+'°'
+ $('size').value=(+$('width').value).toFixed(1)+' μm'
+ $('scene').innerHTML=diagram(k,u)
+ // Clear the previous wording before the new wording arrives.
+ const olds=document.querySelectorAll('.old')
+ const reveal=olds.length?ease((u-.05)/.09):1
+ for(const id of ['heading','given','caption'])$(id).style.opacity=reveal
+ for(const old of olds)old.style.opacity=1-ease(u/.06)
+ drawEquation(k,u)
+ $('desc').textContent=title+'. '+caption+(k>=6?' '+($('scene').querySelector('.readout')?.textContent||''):'')
+}
+let raf
+function stop(){
+ cancelAnimationFrame(raf)
+ playing=false
+ $('play').textContent=time===8?'Replay':'Play'
+}
+function seek(t){
+ render(t)
+ stop()
+}
+function frame(now){
+ if(!playing)return
+ render(time+Math.min(now-last,100)/8000)
+ last=now
+ if(time>=8)stop()
+ else raf=requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+ if(playing)return stop()
+ if(time===8)render(0)
+ playing=true
+ $('play').textContent='Pause'
+ last=performance.now()
+ raf=requestAnimationFrame(frame)
+}
+$('time').oninput=e=>seek(+e.target.value)
+function step(direction){
+ const target=current+direction
+ if(reduced.matches)return seek(target+.8)
+ stop()
+ const pace=k=>Math.max(5000,algebra[k].length*1500)
+ const finish=Math.min(8,target+.8)
+ const legs=[]
+ if(direction<0)legs.push([time,finish,(time-finish)*pace(current)*.5])
+ else{
+  // Finish an interrupted step quickly instead of cutting to the next one.
+  if(time>0&&time-current<.78)legs.push([time,target,600])
+  legs.push([target,finish,(finish-target)*pace(target)])
+ }
+ playing=true
+ $('play').textContent='Pause'
+ let begin=performance.now()
+ function tick(now){
+  const [from,to,duration]=legs[0]
+  const f=duration?clamp((now-begin)/duration):1
+  render(mix(from,to,f))
+  if(f===1){
+   legs.shift()
+   begin=now
+  }
+  if(legs.length)raf=requestAnimationFrame(tick)
+  else stop()
+ }
+ tick(begin)
+}
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+$('explore').onclick=()=>seek(8)
+$('width').oninput=$('angle').oninput=()=>render(8)
+$('center').onclick=()=>{$('angle').value=0;render(8)}
+$('zero').onclick=()=>{$('angle').value=Math.asin(.5/+$('width').value)*180/pi;render(8)}
+render(0)
+</script>
+</html>

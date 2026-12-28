@@ -245,14 +245,13 @@ Beyond Node, the print build needs:
 sudo apt-get install -y --no-install-recommends \
   inkscape latexmk texlive-xetex texlive-latex-base texlive-latex-recommended \
   texlive-latex-extra texlive-fonts-recommended texlive-plain-generic \
-  pandoc poppler-utils
+  pandoc poppler-utils qpdf
 ```
 
 **Inkscape is not optional.** MyST converts SVG to PDF with Inkscape and with
 nothing else, and most of the book's figures are SVG; without it they are
-missing from the PDF. The book build uses `pdfinfo` from `poppler-utils` to check
-both PDFs before publishing. The Word edition also uses `pdftoppm` from that
-package to rasterize figures and `pandoc` to convert the book.
+missing from the PDF. The export checks use qpdf and pdftotext for both books
+and every chapter. Word conversion uses pdftoppm and Pandoc.
 
 ### How it works
 

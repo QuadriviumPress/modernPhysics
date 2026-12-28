@@ -10,6 +10,10 @@ spec.loader.exec_module(converter)
 
 
 class ConverterTests(unittest.TestCase):
+    def test_roman_math_subscripts(self):
+        self.assertEqual(converter.sanitize_for_pandoc(r"E_{\rm CM}+N_{\rm upper}"),
+                         r"E_{\mathrm{CM}}+N_{\mathrm{upper}}")
+
     def test_missing_include_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             master = Path(directory) / "book.tex"

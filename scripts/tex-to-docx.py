@@ -139,6 +139,7 @@ _CENTERLINE_RULE = re.compile(r"\\centerline\{\\rule\{[^}]+\}\{[^}]+\}\}")
 # forms that still become OMML in Word, so ``--fail-if-warnings`` does not
 # abort a DOCX that is otherwise fine.
 _PANDOC_MATH_REPLACEMENTS = (
+    (re.compile(r"\{\\rm\s+([a-zA-Z]+)\}"), r"{\\mathrm{\1}}"),
     (re.compile(r"\\text\{\\textdegree\s*C\}"), r"^{\\circ}\\mathrm{C}"),
     (r"\textdegree", r"^{\circ}"),
     (r"\Bigl", r"\bigl"),

@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { transform, normalizedIntensity, pair } from '../animations/lib/models/frames-and-photons.js';
-import { levelEnergy, emissionNM, wellProbability, stepFlux } from '../animations/lib/models/atomic.js';
-import { survivors, recoilDisplacement } from '../animations/lib/models/molecules-nuclei-particles.js';
-import { resolvingLines, gratingPeak } from '../animations/lib/models/optics-relativity.js';
+import { levelEnergy, emissionNM, wellProbability, stepFlux, aboveGap, electronGain } from '../animations/lib/models/atomic.js';
+import { survivors, recoilDisplacement, branches, populationWeight, vertices, charge, chargeTerms } from '../animations/lib/models/molecules-nuclei-particles.js';
+import { resolvingLines, gratingPeak, trainArrivals } from '../animations/lib/models/optics-relativity.js';
+import { tone, beatEnvelope, modeShape, travelingWave, response, phaseDegrees, target, partialSum } from '../animations/lib/models/waves.js';
 
 function close(actual, expected) {
   assert.ok(Math.abs(actual - expected) < 1e-10, actual + ' versus ' + expected);
@@ -58,11 +59,6 @@ test('photon conversion conserves energy and longitudinal momentum with recoil',
   }
 });
 
-import { tone, beatEnvelope, modeShape, travelingWave, response, phaseDegrees, target, partialSum } from '../animations/lib/models/waves.js';
-import { aboveGap, electronGain } from '../animations/lib/models/atomic.js';
-import { trainArrivals } from '../animations/lib/models/optics-relativity.js';
-import { branches, populationWeight } from '../animations/lib/models/molecules-nuclei-particles.js';
-
 test('resonance, Fourier synthesis and standing waves agree with analytic limits', () => {
   for (const q of [1.5, 5, 15]) {
     close(response(1, q), q);
@@ -97,4 +93,9 @@ test('photon absorption threshold, dynode gain and rotational branches', () => {
     assert.ok(next >= 0);
     close(offset, next*(next+1) - j*(j+1));
   }
+});
+
+test('each displayed scattering and decay vertex conserves electric charge', () => {
+  for (const [incoming, outgoing] of vertices) assert.equal(charge(incoming), charge(outgoing));
+  assert.equal(chargeTerms(['p', 'W⁻']), '+1 − 1');
 });

@@ -70,3 +70,20 @@ export const branches = Array.from({ length: 5 }, (_, j) => [
   ['P', j + 1, -2 * (j + 1)], ['R', j, 2 * (j + 1)]
 ]).flat();
 export const populationWeight = j => (2 * j + 1) * Math.exp(-0.18 * j * (j + 1));
+
+// Incoming and outgoing particles at the two scattering and two decay vertices.
+const charges = { 'e⁻': -1, 'γ': 0, n: 0, p: 1, 'W⁻': -1, 'ν̄ₑ': 0 };
+export const vertices = [
+  [['e⁻'], ['e⁻', 'γ']],
+  [['e⁻', 'γ'], ['e⁻']],
+  [['n'], ['p', 'W⁻']],
+  [['W⁻'], ['e⁻', 'ν̄ₑ']]
+];
+export const charge = particles => particles.reduce((sum, particle) => sum + charges[particle], 0);
+export function chargeTerms(particles) {
+  return particles.map((particle, i) => {
+    const q = charges[particle];
+    if (i) return q < 0 ? ' − ' + Math.abs(q) : ' + ' + q;
+    return q < 0 ? '−' + Math.abs(q) : q > 0 ? '+' + q : '0';
+  }).join('');
+}

@@ -1,5 +1,12 @@
+import { vertices, charge, chargeTerms } from '../models/molecules-nuclei-particles.js';
 import { drawArrow as arrow, COLORS } from '../core/animlib.js';
 import { mount, clamp, mix, tickFont, labelFont, boldTick, boldLabel, text, line, polyline } from '../core/continuous.js';
+
+const checks = vertices.map(([before, after], i) =>
+  (i + 1) + '. ' + before.join(' + ') + ' → ' + after.join(' + ') +
+  '     charge ' + chargeTerms(before) + ' = ' + chargeTerms(after));
+checks.push(vertices.every(([a, b]) => charge(a) === charge(b))
+  ? 'Charge is conserved at all four vertices' : 'Charge imbalance');
 
 function wavy( ctx, x0, y0, x1, y1, color, progress ) {
   const p = clamp( progress ), dx = x1 - x0, dy = y1 - y0, length = Math.hypot( dx, dy ), nx = -dy / length, ny = dx / length; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
@@ -39,13 +46,6 @@ function feynmanScene() {
     fermion( vertex2, [ right( 0.9 ), yTop ], 3, COLORS.red );
     fermion( vertex2, [ right( 0.51 ), yTop ], 3, COLORS.purple, true );
     text( ctx, 'n', bx - 7, yBottom - 5, COLORS.green, labelFont ); text( ctx, 'p', right( 0.24 ) - 9, yTop + 10, COLORS.green, labelFont ); text( ctx, 'W⁻', right( 0.53 ), h * 0.48, COLORS.orange, tickFont ); text( ctx, 'e⁻', right( 0.9 ) + 2, yTop + 8, COLORS.red, labelFont ); text( ctx, 'ν̄ₑ', right( 0.51 ) - 12, yTop + 8, COLORS.purple, labelFont ); text( ctx, 'beta decay', mid + ( w - mid ) / 2, h - 8, COLORS.gray, boldTick, 'center' );
-    const checks = [
-      '1. e⁻ → e⁻ + γ     charge −1 = −1 + 0',
-      '2. e⁻ + γ → e⁻     charge −1 + 0 = −1',
-      '3. n → p + W⁻     charge 0 = +1 − 1',
-      '4. W⁻ → e⁻ + ν̄ₑ     charge −1 = −1 + 0',
-      'Charge is conserved at all four vertices'
-    ];
     text( ctx, checks[ stage ], w / 2, 32, COLORS.green, boldTick, 'center' );
   } };
 }

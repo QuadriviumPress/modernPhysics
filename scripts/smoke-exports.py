@@ -18,7 +18,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="modern-physics-export-") as directory:
         work = Path(directory)
         shutil.copytree(ROOT / "templates", work / "templates")
-        shutil.copytree(ROOT / "plugins", work / "plugins")
+        shutil.copytree(ROOT / "node_modules/@quadriviumpress/myst-media", work / "node_modules/@quadriviumpress/myst-media")
         shutil.copy(ROOT / "tests/fixtures/exports/chapter.md", work / "chapter.md")
         (work / "preface.md").write_text(r"""---
 title: Preface
@@ -49,8 +49,8 @@ project:
   authors:
     - name: Modern Physics
   plugins:
-    - plugins/simulation.mjs
-    - plugins/export.mjs
+    - node_modules/@quadriviumpress/myst-media/simulation.mjs
+    - node_modules/@quadriviumpress/myst-media/export.mjs
   exports:
     - id: book
       format: pdf+tex

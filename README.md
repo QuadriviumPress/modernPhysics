@@ -117,7 +117,7 @@ prose, headings, math, figures, or exercises.
 
 Chapters can embed a running browser simulation with the `{openlyceum}`,
 `{phet}`, `{phet-legacy}`, or `{simulation}` directives, supplied by
-[`plugins/simulation.mjs`](plugins/simulation.mjs):
+[`myst-media/simulation.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/simulation.mjs):
 
 ````markdown
 ```{openlyceum} InterferometryLab
@@ -264,7 +264,7 @@ and every chapter. Word conversion uses pdftoppm and Pandoc.
 
 ### How it works
 
-- [`plugins/export.mjs`](plugins/export.mjs) rewrites the handful of node types
+- [`myst-media/export.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/export.mjs) rewrites the handful of node types
   that no export renderer handles — exercises, solutions, margin notes,
   dropdowns — into ones that every renderer does. It is inert unless
   `MYST_PRINT` is set, so `myst start` and the website build are untouched.

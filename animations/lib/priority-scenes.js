@@ -1,3 +1,5 @@
+import { levelEnergy, emissionNM } from "./atomic-models.js";
+import { resolvingLines, gratingPeak } from "./optics-relativity.js";
 import { FAMILY, TYPE } from './style.js';
 /** Interactive scenes for the textbook's ten high-priority animated figures. */
 import { drawArrow as arrow, startLoop, makeMapper, plotCurve, plotPoint, drawZeroLine, COLORS, linspace } from './animlib.js';
@@ -213,12 +215,12 @@ function michelsonScene() {
 function gratingScene() {
   return { speed: 0.33, draw( ctx, t, w, h ) {
     // Hold at the first-order Rayleigh limit used in the chapter.
-    const threshold = Math.ceil( 589.3 / 0.6 );
+    const threshold = resolvingLines(589.3, 0.6);
     const sweep = pingPong( t, 12 );
     const N = Math.round( sweep < 0.3 ? mix( 250, threshold, sweep / 0.3 ) :
       mix( threshold, 3000, clamp( ( sweep - 0.45 ) / 0.55 ) ) );
     const xs = linspace( 587.8, 590.8, 600 );
-    const sinc2 = ( x, lambda ) => { const z = Math.PI * ( x - lambda ) / ( lambda / N ); return Math.abs( z ) < 1e-8 ? 1 : ( Math.sin( z ) / z ) ** 2; };
+    const sinc2 = (x, lambda) => gratingPeak(x, lambda, N);
     const y1 = xs.map( x => sinc2( x, 589.0 ) ); const y2 = xs.map( x => sinc2( x, 589.6 ) ); const sum = y1.map( ( y, i ) => y + y2[ i ] );
     const mapper = makeMapper( { width: w, height: h, xMin: 587.8, xMax: 590.8, yMin: 0, yMax: 2.15, margin: 34 } ); drawAxes( ctx, mapper, 587.8, 590.8, 0, 2.05, '', 'intensity' );
     plotCurve( ctx, mapper, xs, y1, { color: rgba( COLORS.orange, 0.42 ), lineWidth: 1.2 } ); plotCurve( ctx, mapper, xs, y2, { color: rgba( COLORS.red, 0.42 ), lineWidth: 1.2 } ); plotCurve( ctx, mapper, xs, sum, { color: COLORS.orange, lineWidth: 2.5 } );
@@ -243,10 +245,10 @@ function hydrogenScene() {
       const y = levelY( n );
       const active = n === ni || n === nf;
       line( ctx, 80, y, leftW - 14, y, active ? color : COLORS.light, active ? 2 : 1 );
-      text( ctx, `n=${ n }  ${ ( -13.6 / n ** 2 ).toFixed( 2 ) } eV`, 2, y + 4, COLORS.gray, tickFont );
+      text( ctx, `n=${ n }  ${ levelEnergy(n).toFixed( 2 ) } eV`, 2, y + 4, COLORS.gray, tickFont );
     }
     const x = leftW * 0.72, y0 = levelY( ni ), y1 = levelY( nf ); arrow( ctx, x, y0, x, mix( y0, y1, clamp( p * 1.5 ) ), color, 2.8 );
-    const energy = 13.6 * ( 1 / nf ** 2 - 1 / ni ** 2 ), wavelength = 1240 / energy; const photonP = clamp( ( p - 0.55 ) / 0.4 );
+    const wavelength = emissionNM(ni, nf); const photonP = clamp( ( p - 0.55 ) / 0.4 );
     if ( photonP > 0 ) { const sx = x + 12, ex = mix( sx, leftW - 2, photonP ); ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); for ( let xx = sx; xx <= ex; xx += 3 ) { const yy = y1 + 5 * Math.sin( ( xx - sx ) * 0.35 ); if ( xx === sx ) ctx.moveTo( xx, yy ); else ctx.lineTo( xx, yy ); } ctx.stroke(); ctx.restore(); }
     text( ctx, `${ series }: ${ ni } → ${ nf }`, leftW / 2, 17, color, boldTitle, 'center' ); text( ctx, `λ = ${ wavelength.toFixed( 0 ) } nm (${ series === 'Lyman' ? 'UV' : series === 'Balmer' ? 'visible' : 'IR' })`, ( w + leftW ) / 2, 17, color, boldLabel, 'center' );
     const panelX = leftW + 16, panelW = w - panelX - 12; const bands = [ [ 'Lyman', 0.18, COLORS.purple ], [ 'Balmer', 0.5, COLORS.green ], [ 'Paschen', 0.82, COLORS.red ] ];
@@ -256,10 +258,10 @@ function hydrogenScene() {
       text( ctx, name, panelX, y - 12, c, boldTick );
       line( ctx, panelX, y, panelX + panelW, y, COLORS.light, 1 );
       // Each row spans its own series limit (left) to longest wavelength (right).
-      const limit = 1240 * final ** 2 / 13.6;
-      const first = limit / ( 1 - ( final / ( final + 1 ) ) ** 2 );
+      const limit = emissionNM(Infinity, final);
+      const first = emissionNM(final + 1, final);
       for ( let initial = final + 1; initial <= 5; initial++ ) {
-        const lambda = limit / ( 1 - ( final / initial ) ** 2 );
+        const lambda = emissionNM(initial, final);
         const px = panelX + panelW * ( lambda - limit ) / ( first - limit );
         const selected = initial === ni && final === nf;
         line( ctx, px, y - 8, px, y + 8, selected ? c : rgba( c, 0.5 ), selected ? 4 : 1.5 );

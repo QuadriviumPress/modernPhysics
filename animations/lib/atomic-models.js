@@ -30,3 +30,7 @@ export function screening(Z) {
   const same = (Z - 11) * 0.35;
   return { same, effective: Z - 2 - 8 * 0.85 - same };
 }
+
+// Bound levels in eV and photon wavelength in nm (chapter 10 precision).
+export const levelEnergy = n => -ionEnergy(1) / n ** 2;
+export const emissionNM = (initial, final) => 1240 / (levelEnergy(initial) - levelEnergy(final));

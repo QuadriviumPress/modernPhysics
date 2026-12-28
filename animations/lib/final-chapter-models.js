@@ -60,3 +60,6 @@ export function numbers(q) {
 export function totals(quarks) {
   return quarks.reduce((sum, q) => numbers(q).map((n, i) => sum[i] + n), [0, 0, 0]);
 }
+
+export const survivors = (initial, halfLives) => initial * 2 ** -halfLives;
+export const recoilDisplacement = distance => -distance * 4 / 234;

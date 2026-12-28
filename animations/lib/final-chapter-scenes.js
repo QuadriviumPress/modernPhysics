@@ -7,6 +7,7 @@ import {
   stretch,
   radius,
   lifetimes,
+  survivors, recoilDisplacement,
   alphaEnergy,
   missing,
   muon,
@@ -122,7 +123,7 @@ function survival(t) {
     line(201, Y(n), 381, Y(n));
     label(n, 183, Y(n), gray, 12);
   }
-  curve(201, 180, (q) => Y(100 * 2 ** (-5 * q)), green, true);
+  curve(201, 180, (q) => Y(survivors(100, 5 * q)), green, true);
   let x = 0,
     n = 100;
   for (const a of [...times].sort((a, b) => a - b)) {
@@ -137,12 +138,12 @@ function survival(t) {
   label('Mean · dashed', 299, 39, green);
   for (let i = 0; i <= 5; i++) label(i, X(i), 205);
   label('Half-lives', 291, 227);
-  return f(t) + ' half-lives  ·  Observed ' + n + '  ·  Expected ' + (100 * 2 ** -t).toFixed(1);
+  return f(t) + ' half-lives  ·  Observed ' + n + '  ·  Expected ' + survivors(100, t).toFixed(1);
 }
 
 function daughter(t) {
   title('Uranium-238 decay at rest');
-  const x = 105 - (220 * t * 4) / 234,
+  const x = 105 + recoilDisplacement(220 * t),
     y = 105 + 220 * t;
   label('Thorium-234', 89, 47, blue);
   label('Alpha particle', 302, 47, red);

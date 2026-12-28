@@ -56,3 +56,10 @@ export function slitProfile(F, samples = 320) {
   // The imaginary component is also needed away from the far-field limit.
   return profile.map((re, i) => (re * re + imag[i] ** 2) / (n * n));
 }
+
+// First order resolving power and the local grating peak approximation.
+export const resolvingLines = (mean, separation) => Math.ceil(mean / separation);
+export function gratingPeak(x, wavelength, lines) {
+  const z = Math.PI * (x - wavelength) / (wavelength / lines);
+  return Math.abs(z) < 1e-8 ? 1 : (Math.sin(z) / z) ** 2;
+}

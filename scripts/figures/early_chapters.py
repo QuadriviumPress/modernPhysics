@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle
 import numpy as np
 
+from photoelectric import stopping_voltage
 from figstyle import WIDTH, TYPE, BLUE, RED, GREEN, PURPLE, GRAY, LIGHT, save, use_style
 
 
@@ -73,6 +74,7 @@ def ladders():
 
 
 def stopping():
+    cutoff = round(stopping_voltage(250, 2.14), 2)
     fig, (ax, plot) = plt.subplots(1, 2, figsize=(9, 3.9), gridspec_kw={"wspace": .35})
     ax.set(xlim=(0, 10), ylim=(0, 10))
     ax.axis("off")
@@ -91,17 +93,17 @@ def stopping():
     ax.text(4.9, 7, "Fast electron", ha="center", color=BLUE)
     arrow(ax, (2.1, 5.85), (2.1, 4), RED, -1.25)
     ax.text(4, 4.8, "Slow electron", color=RED)
-    v = np.linspace(0, 2.82, 200)
+    v = np.linspace(0, cutoff, 200)
     for gain, color, style, name in [(2, BLUE, "-", "Brighter"), (1, RED, "--", "Dimmer")]:
         def current(x):
-            return gain * (1-x/2.82)**1.5
+            return gain * (1-x/cutoff)**1.5
         plot.plot(v, current(v), style, color=color)
         plot.plot(1.5, current(1.5), "o", color=color)
         plot.text(.43, current(.43)+.16, name, color=color)
     plot.axvline(1.5, color=GRAY, ls=":", lw=1, zorder=0)
-    plot.plot(2.82, 0, "ko", clip_on=False)
-    plot.annotate("Cutoff", (2.82, 0), (2.45, .74), ha="center", arrowprops=dict(arrowstyle="-|>"))
-    plot.set(xlim=(0, 3.1), ylim=(0, 2.2), xticks=[0, 1.5, 2.82], yticks=[0, 1, 2],
+    plot.plot(cutoff, 0, "ko", clip_on=False)
+    plot.annotate("Cutoff", (cutoff, 0), (2.45, .74), ha="center", arrowprops=dict(arrowstyle="-|>"))
+    plot.set(xlim=(0, 3.1), ylim=(0, 2.2), xticks=[0, 1.5, cutoff], yticks=[0, 1, 2],
              xlabel="Retarding voltage magnitude (V)", ylabel="Photocurrent (relative units)")
     save(fig, "ch06-stopping-potential")
 

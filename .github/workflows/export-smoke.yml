@@ -64,5 +64,11 @@ jobs:
               fi
             done < <(git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" HEAD -- 'chapters/*.md')
           fi
-          npx myst build --pdf "${chapters[@]}"
+          # As in scripts/build-exports.sh: keep Inkscape off the session bus,
+          # and build one chapter at a time to limit concurrent conversions.
+          unset DISPLAY WAYLAND_DISPLAY
+          export DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null
+          for chapter in "${chapters[@]}"; do
+            npx myst build --pdf "$chapter"
+          done
           python3 scripts/check-exports.py offprints "${chapters[@]}"

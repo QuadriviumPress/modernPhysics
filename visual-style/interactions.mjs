@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { frameHeight } from './catalog.mjs';
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const root = '.generated/visual-style';
@@ -27,32 +28,37 @@ try {
       return draw.call(this, text, ...args);
     };
   });
-  for (const { page: file, aspect, controls: expected } of entries.filter(e => e.page)) {
+  for (const entry of entries.filter(e => e.page)) {
+    const { page: file, controls: expected } = entry;
     try {
       await page.goto('http://gallery.local/animations/' + file);
       const play = page.locator('.anim-toggle');
       assert.equal(await play.innerText(), 'Play');
       for (const width of [320, 512, 768, 1280]) {
-        const [w, h] = aspect.split(':').map(Number);
-        await page.setViewportSize({ width, height: Math.max(360, width * h / w) });
+        await page.setViewportSize({ width, height: Math.round(frameHeight(entry, width)) });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
-          document.documentElement.scrollHeight <= innerHeight && document.querySelector('canvas').clientHeight >= 120), 'overflow at ' + width);
+          document.documentElement.scrollHeight <= innerHeight && document.querySelector('.anim-canvas').clientHeight >= 120), 'overflow at ' + width);
       }
-      // At 200% zoom a 1280 × 720 reader has 640 × 360 CSS pixels.
-      await page.setViewportSize({ width: 640, height: 360 });
+      // At 200% zoom a 1280 × 720 reader has 640 × 360 CSS pixels. A
+      // derivation keeps its taller frame and scrolls with the chapter.
+      await page.setViewportSize({ width: 640, height: entry.layout ? frameHeight(entry, 640) : 360 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
         document.documentElement.scrollHeight <= innerHeight), 'zoom reflow');
       await page.addScriptTag({ path: axe });
-      const violations = await page.evaluate(async () => (await axe.run(document, { preload: false,
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
-      })).violations.map(v => v.id + ' ' + v.nodes.map(n => n.target)));
-      if (violations.length) errors.push(file + ' ' + violations.join(', '));
-      assert.ok(await page.locator('canvas').getAttribute('aria-label'));
+      const audit = async () => {
+        const violations = await page.evaluate(async () => (await axe.run(document, { preload: false,
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
+        })).violations.map(v => v.id + ' ' + v.nodes.map(n => n.target)));
+        if (violations.length) errors.push(file + ' ' + violations.join(', '));
+      };
+      await audit();
+      assert.ok(await page.locator('.anim-canvas').getAttribute('aria-label'));
       const controls = page.locator('input:visible,select:visible,button:visible');
       assert.equal(await page.locator('input,select,button').count(), expected.length, 'inventory controls');
       const names = [];
       const conditional = await page.locator('select:not(:visible)').elementHandles();
-      for (const control of await controls.all()) {
+      // Hold the elements. A final step may reveal controls and shift positions.
+      for (const control of await controls.elementHandles()) {
         await page.keyboard.press('Tab');
         assert.ok(await control.evaluate(el => el === document.activeElement), 'tab order');
         const { type, name, options, value } = await control.evaluate(el => ({
@@ -110,6 +116,18 @@ try {
             assert.equal(await play.innerText(), 'Play');
           } else if (type === 'checkbox') await control.press('Space');
         }
+      }
+      if (entry.layout === 'derivation') {
+        // The last step reveals its own sliders and buttons.
+        await page.locator('input[data-duration]').press('End');
+        await audit();
+        for (const slider of await page.locator('input[type=range]:visible:not([data-duration])').all()) {
+          for (const key of ['Home', 'End', 'ArrowLeft']) {
+            await slider.press(key);
+            assert.doesNotMatch(await page.locator('body').innerText(), /NaN|Infinity|undefined/);
+          }
+        }
+        for (const button of await page.locator('.derivation-text button').all()) await button.press('Space');
       }
       coverage[file] = names;
     } catch (error) {

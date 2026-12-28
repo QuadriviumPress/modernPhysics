@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { frameHeight } from './catalog.mjs';
 
 const root = '.generated/visual-style';
 const baseline = 'visual-style/baseline';
@@ -15,7 +16,7 @@ mkdirSync(actual, { recursive: true });
 if (update) mkdirSync(baseline, { recursive: true });
 
 async function render(page, entry, size) {
-  const h = Math.max(360, size * (entry.aspect === '4:3' ? .75 : .5));
+  const h = Math.round(frameHeight(entry, size));
   await page.setViewportSize({ width: size, height: h });
   await page.goto('http://gallery.local/animations/' + entry.page);
   await page.waitForSelector('.anim-toggle', { timeout: 4000 });
@@ -32,9 +33,10 @@ async function render(page, entry, size) {
     for (let i = 0; i < 5; i++) await new Promise(resolve => requestAnimationFrame(resolve));
     if (document.documentElement.scrollWidth > innerWidth ||
         document.documentElement.scrollHeight > innerHeight) issues.push('overflow');
-    const canvas = document.querySelector('canvas');
-    if (canvas.clientHeight < 120 || !canvas.getContext('2d')
-      .getImageData(0, 0, canvas.width, canvas.height).data.some(v => v)) issues.push('empty or collapsed canvas');
+    const canvas = document.querySelector('.anim-canvas');
+    const drawn = canvas instanceof SVGElement ? canvas.childElementCount : canvas.getContext('2d')
+      .getImageData(0, 0, canvas.width, canvas.height).data.some(v => v);
+    if (canvas.clientHeight < 120 || !drawn) issues.push('empty or collapsed canvas');
     if (document.querySelector('.anim-toggle').textContent !== 'Play') issues.push('motion on');
     return issues;
   });

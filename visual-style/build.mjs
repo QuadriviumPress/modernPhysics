@@ -27,7 +27,8 @@ for (const chapter of files('chapters', /^ch-.*\.md$/)) {
       throw Error('Check animation layout for ' + page);
     }
     entries.push({ chapter: chapter.slice(3, 5), source: chapter + ':' + (i + 1),
-      label: options.label, ...describe({ image, page, label: options.label, alt: options.alt }), page, image, aspect, css });
+      label: options.label, ...describe({ image, page, label: options.label, alt: options.alt }), page, image, aspect, css,
+      layout: options.class === 'animation-derivation' ? 'derivation' : undefined });
   }
 }
 

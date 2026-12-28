@@ -251,7 +251,7 @@ The chain of tiny phasors therefore turns through a total angle $\beta$ from beg
 The single-slit phasor construction. The wavelets from across the slit form a chain of equal phasors turning through a total angle $\beta$. At $\theta = 0$ the chain is straight and the resultant equals the full arc length. As $\theta$ grows the chain curls and the chord falls behind the arc. At $\beta = 2\pi$ the chain closes into a circle and the resultant vanishes — the first minimum, $a\sin\theta = \lambda$. Original schematic generated with matplotlib; see `scripts/figures/`.
 ```
 
-Everything follows from the geometry of a circular arc. Let the arc length be $E_0$ (this is the resultant at $\theta = 0$, when the chain is straight). An arc of length $E_0$ subtending angle $\beta$ has radius $R = E_0/\beta$, and the chord across it is $2R\sin(\beta/2)$. So
+Everything follows from the geometry of a circular arc. Let the arc length be $E_0$ (this is the resultant at $\theta = 0$, when the chain is straight). An arc of length $E_0$ subtending angle $\beta$ has radius $R = E_0/\beta$, and the chord across it is $2R\sin(\beta/2)$. {numref}`Figure %s <fig:ch05:single-slit-derivation>` draws both steps and works through the algebra that follows. So
 
 $$
 E = 2\frac{E_0}{\beta}\sin\frac{\beta}{2} = E_0\,\frac{\sin(\beta/2)}{\beta/2},
@@ -268,6 +268,14 @@ The quantity in brackets is $\mathrm{sinc}(\beta/2)$, where $\mathrm{sinc}(x) \e
 :::{margin}
 Two conventions for $\mathrm{sinc}$ circulate. The one used here, $\mathrm{sinc}(x) \equiv \sin x/x$, has its first zero at $x = \pi$. An engineering convention, common in signal-processing texts, instead defines $\mathrm{sinc}(x) \equiv \sin(\pi x)/(\pi x)$, with its first zero at $x = 1$. Check which one a source is using before comparing formulas across it.
 :::
+
+```{animation} ch05-single-slit-derivation
+:label: fig:ch05:single-slit-derivation
+:class: animation-derivation
+:alt: Two copies of a circular phasor arc. In the first, two radii enclose the angle beta and the chord is labeled E. In the second, the bisected chord forms a right triangle with hypotenuse R, angle beta over two and opposite side E over two.
+
+From phasor arc to intensity. The arc has length $E_0$ and its end radii enclose the angle $\beta$, so $R = E_0/\beta$. Bisecting the chord makes a right triangle whose side opposite $\beta/2$ is $E/2$, so $E = 2R\sin(\beta/2)$. On the website, step through the full derivation from path difference to $\mathrm{sinc}^2$. In the last step, find the first dark fringe and then double the slit width. Where does the minimum move? The screen strip is brightened to show the weak side bands.
+```
 
 Three checks confirm this is the right answer:
 

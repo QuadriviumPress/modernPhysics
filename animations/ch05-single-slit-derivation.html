@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Single-slit intensity derivation</title><link rel="stylesheet" href="lib/derivation.css"></head>
+<body><main class="anim-page derivation">
+  <div class="derivation-body">
+    <svg class="anim-canvas" id="scene" viewBox="0 0 480 400" role="img" aria-label="Single-slit derivation"></svg>
+    <div class="derivation-text">
+      <div aria-live="polite">
+        <span class="step-count" id="step"></span>
+        <div class="swap"><h1 id="heading"></h1></div>
+        <div class="swap"><div id="given" class="math"></div></div>
+        <div id="result" class="math" aria-live="off"></div>
+        <div class="swap"><p id="caption"></p></div>
+      </div>
+      <div class="slit-controls" id="lab" hidden>
+        <div class="row"><label for="angle">Angle θ</label><output id="degrees"></output></div>
+        <input type="range" id="angle" min="-20" max="20" step="any" value="0">
+        <div class="row"><label for="width">Slit width a</label><output id="size"></output></div>
+        <input type="range" id="width" min="5" max="20" step="0.5" value="10">
+        <div class="row anim-controls"><button type="button" id="center">Center</button><button type="button" id="zero">First dark fringe</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="anim-controls" id="controls">
+    <input id="time" type="range" aria-label="Derivation timeline" min="0" max="8" step="0.001" value="0" data-duration="64">
+    <button type="button" id="prev">Back</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="explore">Explore</button>
+  </div>
+</main><script type="module" src="lib/scenes/single-slit-derivation.js"></script></body></html>

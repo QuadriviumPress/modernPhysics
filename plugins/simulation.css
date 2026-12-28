@@ -234,6 +234,19 @@
   padding-bottom: max(75%, 360px) !important;
 }
 
+/* A derivation stacks its diagram above its equations when the frame is
+   narrow. Keep these heights in step with frameHeight() in
+   visual-style/catalog.mjs and the breakpoint in animations/lib/derivation.css. */
+.animation-derivation { container-type: inline-size; }
+.animation-derivation > div {
+  padding-bottom: 480px !important;
+}
+@container (max-width: 640px) {
+  .animation-derivation > div {
+    padding-bottom: 790px !important;
+  }
+}
+
 .video-aspect-4x3 > div {
   padding-bottom: 75% !important;
 }

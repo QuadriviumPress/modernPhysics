@@ -12,8 +12,8 @@
  * @module animations/lib/animlib
  */
 
-import { ROLES, COLORS, WIDTH } from './style.js';
-export { COLORS, CYCLE } from './style.js';
+import { ROLES, COLORS, WIDTH } from '../style.js';
+export { COLORS, CYCLE } from '../style.js';
 
 /**
  * True when the reader's OS/browser asks for reduced motion.

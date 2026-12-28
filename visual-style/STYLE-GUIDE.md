@@ -31,8 +31,8 @@ The initial scan covers 14 chapter files and 176 figure placements. There are 73
 | Source | Existing conventions | Review priority |
 | --- | --- | --- |
 | [Matplotlib](../scripts/figures/figstyle.py) | White surface, DejaVu Sans outlined as paths, 11 pt labels, 10 pt ticks, 1.8 pt curves, 0.9 pt axes | Check final text size after scaling, especially in multipanel figures |
-| [Animation runtime](../animations/lib/animlib.js) | Same five series colors and two neutrals, 1.8 px default curve | Verify the same quantity keeps its color between media |
-| [Drawing helpers](../animations/lib/visual-drawing.js) and [priority scenes](../animations/lib/priority-scenes.js) | 14 px system labels in dark blue versus 11 px sans-serif in gray | Normalize label hierarchy and contrast |
+| [Animation runtime](../animations/lib/core/animlib.js) | Same five series colors and two neutrals, 1.8 px default curve | Verify the same quantity keeps its color between media |
+| [Drawing helpers](../animations/lib/core/drawing.js) and [optics scenes](../animations/lib/scenes/optics-wavefronts.js) | 14 px system labels in dark blue versus 11 px sans-serif in gray | Normalize label hierarchy and contrast |
 | [Base controls](../animations/lib/animlib.css) | 16 pages link directly, gray pill buttons, 0.85 rem text | Review compact layouts and tap targets |
 | [Extended controls](../animations/lib/visuals.css) | 57 pages import the base through this sheet, pale blue buttons and responsive text | Retain responsive sizing when consolidating controls |
 

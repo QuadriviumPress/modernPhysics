@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shift, endpoints, energy, speed, bounce, exposure } from '../animations/lib/visual-models.js';
+import { shift, endpoints, energy, speed, bounce, exposure } from '../animations/lib/models/motion-and-coherence.js';
 
 const close = (a, b) => assert.ok(Math.abs(a-b) < 1e-12, a + ' differs from ' + b);
 

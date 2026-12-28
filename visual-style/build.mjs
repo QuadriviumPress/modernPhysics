@@ -57,7 +57,7 @@ const inventory = {
   entries,
   svg: scan([...images].filter(f => f.endsWith('.svg')).map(f => 'images/' + f)),
   animation: scan([...pages].map(f => 'animations/' + f).concat(
-    files('animations/lib', /\.(css|js)$/).map(f => 'animations/lib/' + f)))
+    readdirSync('animations/lib', { recursive: true }).filter(f => /\.(css|js)$/.test(f)).map(f => 'animations/lib/' + f)))
 };
 mkdirSync(out + '/images', { recursive: true });
 for (const file of images) cpSync('images/' + file, out + '/images/' + file);

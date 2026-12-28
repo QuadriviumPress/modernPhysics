@@ -19,9 +19,9 @@ test('every drawing role and series resolves to a palette color', () => {
 
 test('figure and animation sources use shared series colors and font families', () => {
   const literals = [...CYCLE, COLORS.ink, COLORS.gray, COLORS.light];
-  for (const dir of ['animations', 'animations/lib', 'scripts/figures']) {
-    for (const name of readdirSync(dir)) {
-      if (!/\.(html|js|css|py)$/.test(name) || ['style.js', 'style.css', 'brand_assets.py'].includes(name)) continue;
+  for (const dir of ['animations', 'scripts/figures']) {
+    for (const name of readdirSync(dir, { recursive: true })) {
+      if (!/\.(html|js|css|py)$/.test(name) || ['style.js', 'style.css', 'brand_assets.py'].includes(name.split('/').pop())) continue;
       const path = dir + '/' + name;
       const source = readFileSync(path, 'utf8');
       for (const hex of literals) assert.ok(!source.toLowerCase().includes(hex), path + ' duplicates ' + hex);

@@ -12,7 +12,7 @@ import {
   envelope,
   wavelengthPM,
   pair,
-} from '../animations/lib/comparison-models.js';
+} from '../animations/lib/models/frames-and-photons.js';
 
 const close = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' differs from ' + b);
 

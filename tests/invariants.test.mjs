@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { transform, normalizedIntensity, pair } from '../animations/lib/comparison-models.js';
-import { levelEnergy, emissionNM, wellProbability, stepFlux } from '../animations/lib/atomic-models.js';
-import { survivors, recoilDisplacement } from '../animations/lib/final-chapter-models.js';
-import { resolvingLines, gratingPeak } from '../animations/lib/optics-relativity.js';
+import { transform, normalizedIntensity, pair } from '../animations/lib/models/frames-and-photons.js';
+import { levelEnergy, emissionNM, wellProbability, stepFlux } from '../animations/lib/models/atomic.js';
+import { survivors, recoilDisplacement } from '../animations/lib/models/molecules-nuclei-particles.js';
+import { resolvingLines, gratingPeak } from '../animations/lib/models/optics-relativity.js';
 
 function close(actual, expected) {
   assert.ok(Math.abs(actual - expected) < 1e-10, actual + ' versus ' + expected);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { events, film, gamma, race, slitProfile, visibility } from '../animations/lib/optics-relativity.js';
+import { events, film, gamma, race, slitProfile, visibility } from '../animations/lib/models/optics-relativity.js';
 
 const close = (x, y, tolerance = 1e-10) => assert.ok(Math.abs(x - y) < tolerance, x + ' differs from ' + y);
 

@@ -1,16 +1,8 @@
-import { TYPE } from './style.js';
-import { COLORS } from './animlib.js';
-import { line, dot, label, curve } from './visual-drawing.js';
-import {
-  wavelength,
-  wellProbability,
-  stepFlux,
-  multiplets,
-  ionDensity,
-  ionEnergy,
-  deflection,
-  screening,
-} from './atomic-models.js';
+import { mount } from '../core/explore.js';
+import { TYPE } from '../style.js';
+import { COLORS } from '../core/animlib.js';
+import { line, dot, label, curve } from '../core/drawing.js';
+import { wavelength, wellProbability, stepFlux, multiplets, ionDensity, ionEnergy, deflection, screening } from '../models/atomic.js';
 
 const { blue, red, green, purple, gray, light } = COLORS;
 const title = (s) => label(s, 200, 15, COLORS.ink, TYPE.title, 650);
@@ -188,4 +180,4 @@ function slater(Z) {
   return 'Z = ' + Z + '  ·  Effective charge = ' + f(effective) + ' e';
 }
 
-export const atomic = { electronWave, dispersion, well, flux, counting, ions, silver, slater };
+mount({ electronWave, dispersion, well, flux, counting, ions, silver, slater });

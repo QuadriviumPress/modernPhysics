@@ -1,5 +1,5 @@
-import { TYPE, FAMILY, WIDTH, DASH } from './style.js';
-import { COLORS, drawArrow } from './animlib.js';
+import { TYPE, FAMILY, WIDTH, DASH } from '../style.js';
+import { COLORS, drawArrow } from '../core/animlib.js';
 
 const { light } = COLORS;
 const ink = COLORS.ink;

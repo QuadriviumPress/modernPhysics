@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { startLoop } from '../animations/lib/animlib.js';
+import { startLoop } from '../animations/lib/core/animlib.js';
 
 test('paused animations redraw on demand and resume without a time jump', t => {
   const frames = [];

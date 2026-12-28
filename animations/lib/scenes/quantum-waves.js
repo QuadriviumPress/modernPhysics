@@ -1,21 +1,8 @@
-import { TYPE, DASH } from './style.js';
-import { COLORS } from './animlib.js';
-import { line, arrow, dot, label, curve } from './visual-drawing.js';
-import {
-  neutron,
-  marked,
-  spread,
-  stationary,
-  current,
-  bins,
-  box,
-  potential,
-  radial,
-  enclosed,
-  transitions,
-  dipole,
-  inversion,
-} from './quantum-models.js';
+import { mount } from '../core/explore.js';
+import { TYPE, DASH } from '../style.js';
+import { COLORS } from '../core/animlib.js';
+import { line, arrow, dot, label, curve } from '../core/drawing.js';
+import { neutron, marked, spread, stationary, current, bins, box, potential, radial, enclosed, transitions, dipole, inversion } from '../models/quantum.js';
 
 const { blue, red, green, gray, purple, light } = COLORS;
 const tau = 2 * Math.PI;
@@ -295,16 +282,4 @@ function laser(upper) {
   return upper + ' excited  ·  Inversion: ' + (upper > 50 ? 'both' : upper ? 'four-level only' : 'neither');
 }
 
-export const quantum = {
-  gravity,
-  eraser,
-  packet,
-  phase,
-  microscope,
-  correspondence,
-  quantumDot,
-  barrier,
-  hydrogenShell,
-  selection,
-  laser,
-};
+mount({ gravity, eraser, packet, phase, microscope, correspondence, quantumDot, barrier, hydrogenShell, selection, laser });

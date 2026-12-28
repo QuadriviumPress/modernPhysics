@@ -14,7 +14,7 @@ import {
   dipole,
   transitions,
   inversion,
-} from '../animations/lib/quantum-models.js';
+} from '../animations/lib/models/quantum.js';
 
 const close = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' differs from ' + b);
 

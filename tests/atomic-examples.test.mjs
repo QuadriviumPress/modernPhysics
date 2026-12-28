@@ -9,7 +9,7 @@ import {
   ionEnergy,
   deflection,
   screening,
-} from '../animations/lib/atomic-models.js';
+} from '../animations/lib/models/atomic.js';
 
 const close = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, a + ' differs from ' + b);
 

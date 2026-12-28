@@ -11,7 +11,7 @@ import {
   muon,
   hadrons,
   totals,
-} from '../animations/lib/final-chapter-models.js';
+} from '../animations/lib/models/molecules-nuclei-particles.js';
 
 const close = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' differs from ' + b);
 

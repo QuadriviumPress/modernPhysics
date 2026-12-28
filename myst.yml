@@ -1,4 +1,6 @@
 version: 1
+# Shared navigation, theme and link rules. Run npm ci first.
+extends: node_modules/@quadriviumpress/myst-tools/myst.base.yml
 project:
   title: Modern Physics
   subtitle: Relativity, Quantum Theory, and the Structure of Matter
@@ -200,13 +202,7 @@ project:
     - file: SOURCES.md
       searchable: false
 site:
-  template: book-theme
   title: Modern Physics
-  nav:
-    - title: Book catalogue
-      url: https://quadriviumpress.github.io/
-    - title: Sources & Attribution
-      url: /sources
   actions:
     - title: GitHub
       url: https://github.com/QuadriviumPress/modernPhysics

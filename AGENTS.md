@@ -33,7 +33,7 @@ npm run build:docx
 - `verify` runs the H5P check, project validator, and `npm test`.
 - `check:project` and `check:figures` are extra checks. `test:exports`, `build:exports`, `build:pdf`, `build:chapters`, and `build:docx` build the print editions.
 - `devDependencies` includes `fflate` for the H5P packages.
-- `scripts/setup-pwa.mjs` deletes the duplicate `/build/h5p` copy MyST emits and marks H5P iframes `loading="lazy"`.
+- `myst-tools pwa` deletes the duplicate `/build/h5p` copy MyST emits and marks H5P iframes `loading="lazy"`.
 
 ## Presentation gap
 
@@ -47,7 +47,7 @@ Chapter 5 uses a prediction card. The print plugin retains its title and body
 in both editions. Check the adjacent heading selector in simulation.css if the
 heading changes, since book-theme currently omits the card class in HTML.
 
-Both `build` and `check` run `scripts/check-site.mjs`. This checks
+Both `build` and `check` run `myst-tools check-site`. This checks
 MyST's public.json against published files, including the stable animation and
 H5P paths, and reports total bytes including any available exports. The
 service worker caches visited resources on demand. Passing this check does

@@ -332,11 +332,12 @@ Young's experiment works only because both slits are carved out of the *same* wa
 
 An ordinary thermal source — a filament, a flame, a fluorescent tube — emits light as an enormous number of independent atomic events. Each excited atom radiates a short burst, a **wave train** lasting perhaps $10^{-8}\ \text{s}$, and the next atom to radiate does so with no memory of the phase of the last. What emerges is therefore a chain of wave trains whose phase jumps randomly every few nanoseconds, as sketched in {numref}`Figure %s <fig:ch04:coherence>`.
 
-```{figure} ../images/ch04-coherence.svg
+```{animation} ch04-coherence
 :label: fig:ch04:coherence
-:alt: Top, an unbroken sinusoid representing a perfectly coherent source. Bottom, a sinusoid whose phase jumps abruptly at regular intervals, representing a real source emitting short wave trains.
+:aspect: 4:3
+:alt: Wave trains with changing relative phase produce sharp fringes in one exposure and a nearly uniform pattern when many exposures are averaged.
 
-Coherence. An ideal source (top) maintains a predictable phase indefinitely. A real thermal source (bottom) emits short wave trains whose phase resets at random every coherence time $\tau_c$; any interference pattern formed by one train is replaced by a differently positioned pattern from the next, far faster than a detector can follow. Original schematic generated with matplotlib; see `scripts/figures/`.
+Each interval lasts one coherence time $\tau_c$ in this model. Compare a single fringe pattern with the detector's average of successive **intensities**. For independent sources the fringes shift between intervals, leaving a little residual contrast after a finite exposure. What happens to the average when the relative phase stays fixed?
 ```
 
 Two independent sources therefore do produce an interference pattern — but a different one every few nanoseconds, in a random new position each time. Averaged over the nanoseconds to milliseconds that any real detector needs, the fringes wash out completely and the intensities simply add. The pattern is not weak; it is scrambled.

@@ -84,9 +84,10 @@ export function setupCanvas( canvas, onResize = () => {} ) {
  *   canvas's CSS width/height.
  * @param {HTMLElement} [opts.controls] - Element to receive the play/pause button.
  * @param {number} [opts.speed] - Multiplier on elapsed time (default 1).
- * @returns {{setPlaying: function(boolean): void, isPlaying: function(): boolean}}
+ * @param {boolean} [opts.paused] - Wait for the reader to start playback.
+ * @returns {{requestDraw: function(): void, setPlaying: function(boolean): void, isPlaying: function(): boolean}}
  */
-export function startLoop( { canvas, draw, controls, speed = 1 } ) {
+export function startLoop( { canvas, draw, controls, speed = 1, paused = false } ) {
   let pending = false;
   function requestDraw() {
     if ( !pending ) {
@@ -95,7 +96,7 @@ export function startLoop( { canvas, draw, controls, speed = 1 } ) {
     }
   }
   const ctx = setupCanvas( canvas, requestDraw );
-  let playing = !prefersReducedMotion();
+  let playing = !paused && !prefersReducedMotion();
   let t = 0;
   let last = null;
 
@@ -139,7 +140,7 @@ export function startLoop( { canvas, draw, controls, speed = 1 } ) {
     controls.appendChild( button );
   }
 
-  return { setPlaying, isPlaying: () => playing };
+  return { setPlaying, requestDraw, isPlaying: () => playing };
 }
 
 /**

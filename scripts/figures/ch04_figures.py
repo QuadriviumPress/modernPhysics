@@ -80,7 +80,9 @@ def coherence():
     t = np.linspace(0, 12, 6000)
     tau_c = 2.0
 
-    fig, axes = plt.subplots(2, 1, figsize=(7.6, 4.0), sharex=True)
+    fig = plt.figure(figsize=(7.6, 5.9), layout="constrained")
+    grid = fig.add_gridspec(4, 1, height_ratios=[3, 3, 1, 1])
+    axes = [fig.add_subplot(grid[i]) for i in range(2)]
 
     axes[0].plot(t, np.sin(2 * np.pi * 2.2 * t), color=BLUE, lw=1.2)
     axes[0].set_title("Ideal coherent source: one unbroken wave train")
@@ -104,7 +106,14 @@ def coherence():
         ax.spines["bottom"].set_visible(False)
     axes[1].set_xlabel("time")
     axes[1].set_xticks([])
-    fig.tight_layout()
+    delta = np.linspace(0, 12*np.pi, 1500)
+    phases = rng.uniform(0, 2*np.pi, 64)
+    patterns = (1 + np.cos(delta + phases[:, None])) / 2
+    for i, values, title in [(2, patterns[-1], "One exposure · independent sources"),
+                             (3, patterns.mean(axis=0), "Detector average · 64 exposures")]:
+        ax = fig.add_subplot(grid[i])
+        fringe_strip(ax, delta, values)
+        ax.set_title(title, fontsize=10)
     save(fig, "ch04-coherence")
 
 

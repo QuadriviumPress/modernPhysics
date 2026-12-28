@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photoelectron multiplication at three dynodes</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="multiplier">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Photoelectron multiplication at three dynodes"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Cascade progress</label>
+      <input id="position" type="range" min="0" max="6" step="0.01" value="0" data-duration="9">
+      <button data-value="0">Reset</button>
+      <button data-value="2">D₁</button>
+      <button data-value="3">D₂</button>
+      <button data-value="4">D₃</button>
+      <button data-value="6">Pulse</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

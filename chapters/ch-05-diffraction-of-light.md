@@ -103,11 +103,12 @@ $$
 \frac{a}{2}\sin\theta = \frac{\lambda}{2} \qquad\Longrightarrow\qquad a\sin\theta = \lambda .
 $$
 
-```{figure} ../images/ch05-single-slit-pairing.svg
+```{animation} ch05-single-slit-pairing
 :label: fig:ch05:pairing
-:alt: Two panels showing a slit divided into two halves and into four quarters, with a highlighted pair of source points separated by a over 2 and a over 4 and the extra path each pair accumulates.
+:aspect: 4:3
+:alt: A slit divided into halves in panel a and quarters in panel b. Paired points are a half wavelength out of phase at the respective minima.
 
-Canceling the slit against itself. Dividing the slit into two strips pairs each point with a partner $a/2$ away; when those pairs are a half wavelength out of step, the whole slit cancels, giving $a\sin\theta = \lambda$. Dividing into four strips pairs points $a/4$ apart and gives $a\sin\theta = 2\lambda$, and so on. Original schematic generated with matplotlib; see `scripts/figures/`.
+Canceling the slit against itself. In (a), points $a/2$ apart cancel at $a\sin\theta=\lambda$. In (b), points $a/4$ apart cancel at $a\sin\theta=2\lambda$. Pair strips 1 and 2, then 3 and 4. As the pair moves, why does the extra path remain $\lambda/2$?
 ```
 
 Repeat the argument with four strips ({numref}`Figure %s(b) <fig:ch05:pairing>`): now partners are $a/4$ apart, each pair cancels when $(a/4)\sin\theta = \lambda/2$, and the whole slit cancels at $a\sin\theta = 2\lambda$. With $2m$ strips the condition is $a\sin\theta = m\lambda$. The complete set of **single-slit minima** is therefore
@@ -603,17 +604,24 @@ Record an off-axis hologram, then reconstruct it using the reference beam. Predi
 
 There is one more thing to extract from single-slit diffraction, and it is the reason this chapter belongs in a book on modern physics.
 
-Take the pattern seriously as a statement about photons. A photon that passes through a slit of width $a$ has, at that moment, a position along the slit known to within
+Take the pattern seriously as a statement about photons. A photon that passes through a slit of width $a$ has, at that moment, a position across the slit known to within
 
 $$
 \Delta y \approx a .
 $$
 
-It arrives traveling straight ahead, with no transverse momentum. Yet it lands somewhere within the central diffraction maximum, which means that on emerging it has acquired a transverse momentum of order $p\sin\theta_1$, where $\theta_1$ is the angle to the first minimum. Using $\sin\theta_1 = \lambda/a$ and the photon momentum $p = h/\lambda$ (established in [Chapter 6](#ch-particle-properties-of-waves)),
+For normally incident light the incoming transverse momentum is approximately zero. Most detections fall in the central maximum, with some in the side lobes. The distance from the center to the first minimum gives a characteristic transverse momentum spread of order $p\sin\theta_1$, where $\theta_1$ is the angle to the first minimum. Using $\sin\theta_1 = \lambda/a$ and the photon momentum $p = h/\lambda$ (established in [Chapter 6](#ch-particle-properties-of-waves)),
 
 $$
 \Delta p_y \approx p\sin\theta_1 = \frac{h}{\lambda}\cdot\frac{\lambda}{a} = \frac{h}{a}.
 $$
+
+```{figure} ../images/ch05-momentum-spread.svg
+:label: fig:ch05:momentum-spread
+:alt: Halving the slit width moves the first zeros from plus and minus h over a to plus and minus twice h over a. Smaller side lobes persist.
+
+Both patterns use the same momentum scale and have been normalized to unit peak height. Halving the width from $a$ to $a/2$ doubles the distance to the first zero. This measure of spread is a characteristic width, not a standard deviation.
+```
 
 Multiply:
 

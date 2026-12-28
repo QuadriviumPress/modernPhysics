@@ -57,11 +57,12 @@ $$
 
 Compare the vertical arrows in {numref}`Figure %s <fig:ch03:bounce-components>`. The particles have equal masses, yet their transverse speeds in $S$ differ.
 
-```{figure} ../images/ch03-bounce-components.svg
+```{animation} ch03-bounce-components
 :label: fig:ch03:bounce-components
-:alt: A moves right and down before the collision and right and up afterward. B moves straight up, then straight down. B has the longer vertical arrow.
+:aspect: 4:3
+:alt: A moves horizontally in S and B moves horizontally in S prime. The particle with horizontal motion has the smaller vertical speed. Both vertical velocities reverse at contact.
 
-Velocity components in $S$ for $v=0.60c$ and $w_0=0.50c$. The dotted diagonals give $A$'s resultant velocity. Its vertical component has magnitude $w_0/\gamma=0.40c$, while $B$'s has magnitude $0.50c$. Both reverse direction vertically.
+The same bounce in two frames, each with its own clock set to zero at contact. For $v=0.60c$ and $w_0=0.50c$, the transverse speed of $A$ in $S$ is $w_0/\gamma=0.40c$, while $B$ moves vertically at $0.50c$. Which particle has the smaller transverse speed in $S'$? The dotted diagonals in the velocity diagrams show the resultants.
 ```
 
 In $S$, $A$ therefore has an $x$ component $v$ and a $y$ component $-w_0/\gamma(v)$ before the bounce, while $B$ has a $y$ component $+w_0$. After the bounce, both $y$ components reverse sign. Writing the momentum of a particle moving at speed $u$ as $p = m(u)\,u$, for some as-yet-undetermined function $m(u)$ that reduces to the particle's ordinary mass at $u=0$, conservation of $y$ momentum says that the incoming and outgoing transverse momenta are equal. Since the outgoing total is the negative of the incoming total, each must be zero; hence
@@ -153,11 +154,12 @@ which is exactly $K = (\gamma - 1)mc^2$ — confirming, by direct integration of
 
 Work also has a geometric interpretation. For motion along a straight line, each small increase $dp$ in momentum adds $dK=u\,dp$ to the kinetic energy. In {numref}`Figure %s <fig:ch03:work-area>`, this is the area of a narrow vertical strip under the curve.
 
-```{figure} ../images/ch03-work-area.svg
+```{animation} ch03-work-area
 :label: fig:ch03:work-area
-:alt: Speed rises toward c as momentum increases. The shaded area ends at momentum four thirds mc, where the speed is 0.8c.
+:aspect: 4:3
+:alt: The highlighted strip adds to the shaded area under the speed curve. At momentum four thirds mc the speed is 0.8c and the area is two thirds in rest-energy units.
 
-Starting from rest, a particle reaches $u=0.80c$ at $p=4mc/3$. The shaded area gives $K/(mc^2)=2/3$, in agreement with $\gamma=5/3$. The slope of the curve decreases, but each additional strip of a given width contributes more energy.
+From rest to $p=4mc/3$, the speed reaches $0.80c$ and the shaded area gives $K/(mc^2)=2/3$, in agreement with $\gamma=5/3$. Compare successive strips of width $mc/3$. Why does each add more energy even as the curve flattens?
 ```
 
 It is useful to expand this for $u \ll c$ using the binomial approximation $\gamma \approx 1 + \tfrac{1}{2}u^2/c^2 + \cdots$:

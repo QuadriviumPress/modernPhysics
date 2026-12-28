@@ -92,7 +92,16 @@ $$
 \langle E \rangle = \frac{hf}{e^{hf/k_BT} - 1},
 $$
 
-which suppresses high-frequency (short-wavelength) modes because at high $f$, $hf \gg k_BT$ makes a single quantum too "expensive" to be thermally excited: the Boltzmann factor $e^{-hf/k_BT}$ governing how likely a mode is to hold even one quantum falls off exponentially, cutting off the ultraviolet divergence entirely. This leads to **Planck's radiation law** for the spectral energy density,
+which suppresses high-frequency (short-wavelength) modes because at high $f$, $hf \gg k_BT$ makes a single quantum too "expensive" to be thermally excited: the Boltzmann factor $e^{-hf/k_BT}$ governing how likely a mode is to hold even one quantum falls off exponentially, cutting off the ultraviolet divergence entirely.
+
+```{figure} ../images/ch06-mode-populations.svg
+:label: fig:ch06:mode-populations
+:alt: At a common temperature the first excited population relative to the ground population falls from 0.61 to 0.0067 as the level spacing increases from half to five times kBT.
+
+The short lines mark allowed energies. The bars show populations relative to the ground state, $P_n/P_0=e^{-nhf/(k_BT)}$. At the same temperature, compare the first excited levels. Why does a mode with $hf=5k_BT$ contribute so little energy?
+```
+
+This leads to **Planck's radiation law** for the spectral energy density,
 
 $$
 u(\lambda, T) = \frac{8\pi hc}{\lambda^5}\, \frac{1}{e^{hc/\lambda k_B T} - 1},
@@ -141,6 +150,13 @@ Planck's quantization hypothesis was aimed narrowly at the blackbody spectrum, a
 ### The Photoelectric Effect
 
 When light of sufficiently short wavelength strikes a metal surface, electrons are ejected — the **photoelectric effect**. A typical apparatus measures the photocurrent as a function of a retarding voltage $V$ applied between the emitting surface and a collector; the voltage at which the current just reaches zero, the **stopping potential** $V_0$, gives the maximum kinetic energy of the ejected electrons, $K_{\max} = eV_0$. Plotting the measured photocurrent against retarding voltage traces out a curve that falls smoothly to zero at $V_0$ rather than dropping abruptly, because the ejected electrons are emitted with a distribution of kinetic energies up to $K_{\max}$, not a single sharp value; $V_0$ marks where even the *fastest* electrons are turned back.
+
+```{figure} ../images/ch06-stopping-potential.svg
+:label: fig:ch06:stopping-potential
+:alt: A slow electron turns back while a faster one reaches the negative collector. Two photocurrent curves for cesium at 250 nanometers reach zero at the same 2.82 volts.
+
+The two colored dots mark the $1.50\ \text{V}$ retarding voltage shown at left. For the cesium example below, brighter light raises the current while the cutoff stays at $2.82\ \text{V}$. Which feature measures the maximum kinetic energy? The curves are schematic.
+```
 
 Three experimental features of this effect resist any explanation in terms of classical electromagnetic waves, in which energy is delivered continuously and is proportional to intensity:
 
@@ -207,6 +223,14 @@ which falls in the visible (yellow) part of the spectrum. Cesium is therefore ph
 #### Applications: Photomultipliers and Photovoltaic Cells
 
 The photoelectric effect underlies two technologies central to modern experimental physics and everyday life. A **photomultiplier tube** exploits a low-work-function photocathode (often a cesium compound, as in the worked example above) to convert a single incoming photon into a single ejected photoelectron, then accelerates that electron into a series of intermediate electrodes (**dynodes**), each of which is struck hard enough to eject several additional electrons by **secondary emission**; the resulting cascade, multiplying the electron count by a factor of a few at each of perhaps ten dynode stages, converts the arrival of a single photon into a macroscopic, easily measured current pulse containing millions of electrons. This single-photon sensitivity makes photomultiplier tubes essential wherever extremely faint light must be detected and counted, including the gamma-ray detectors used in PET scanners (discussed later in this chapter) and in nuclear and particle-physics experiments generally.
+
+```{animation} ch06-photomultiplier
+:aspect: 4:3
+:label: fig:ch06:photomultiplier
+:alt: A photon frees an electron at the cathode. Three dynodes multiply the electron count to four, sixteen and sixty-four before collection at the anode.
+
+A photomultiplier with three dynodes. The power supply accelerates electrons between successive electrodes. With an illustrative gain of four per stage, one photoelectron gives $4^3=64$ electrons at the anode. In the animation, each moving dot represents a group once the count exceeds four. How many electrons would ten stages yield?
+```
 
 A closely related but distinct effect, the **photovoltaic effect**, underlies solar cells: rather than ejecting an electron entirely from the material, an absorbed photon in a semiconductor promotes an electron across the material's band gap (the semiconductor analog of the work function, examined further in solid-state contexts), and a built-in electric field at a junction between two differently doped semiconductor layers then separates the resulting electron and the vacancy (hole) it leaves behind before they can recombine, driving a current through an external circuit. As in the ordinary photoelectric effect, only photons with energy exceeding a threshold (the band-gap energy) contribute usable electrons, which is why solar-cell efficiency depends sensitively on matching the semiconductor's band gap to the solar spectrum.
 

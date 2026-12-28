@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interference during successive exposures</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="coherence">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Interference during successive exposures"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Intervals</label>
+      <input id="position" type="range" min="1" max="64" step="1" value="1" data-duration="16">
+      <select aria-label="Source relationship"><option value="random">Independent</option><option value="fixed">Fixed phase</option></select>
+      <button data-value="1">Reset</button>
+      <button data-value="next">+1</button>
+      <button data-value="4">4</button>
+      <button data-value="16">16</button>
+      <button data-value="64">64</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

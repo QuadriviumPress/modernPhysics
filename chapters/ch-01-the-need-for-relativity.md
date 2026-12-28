@@ -151,11 +151,12 @@ comfortably above the apparatus's sensitivity of about $0.01$ fringe — roughly
 
 To picture the predicted shift, follow the bright fringe at position 1 in {numref}`Figure %s <fig:ch01:fringe-displacement>`.
 
-```{figure} ../images/ch01-fringe-displacement.svg
+```{animation} ch01-fringe-displacement
 :label: fig:ch01:fringe-displacement
-:alt: Two intensity curves have the same spacing. The peak at 1 would move to 1.37 if the predicted shift occurred.
+:aspect: 4:3
+:alt: The predicted peak shifts from 1 to 1.37 fringes as the arms exchange orientations relative to a hypothetical ether wind.
 
-The stationary-ether prediction for a $90^\circ$ rotation. One unit on the horizontal axis is the distance between adjacent bright fringes. The dashed curve shows the expected displacement, drawn to the right for illustration. Neither curve represents measured data.
+The stationary-ether prediction for equal arms. One horizontal unit separates adjacent bright fringes. Halfway through a quarter turn, the predicted shift is $0.185$ fringe. After $90^\circ$ it is $0.37$ fringe. The direction is illustrative. Neither curve represents measured data.
 ```
 
 #### The Null Result
@@ -214,6 +215,13 @@ The Kennedy–Thorndike null result therefore rules out length contraction as a 
 ### A Complication: The Fizeau Experiment
 
 The ether's troubles did not begin with Michelson and Morley. Decades earlier, in 1851, Hippolyte Fizeau performed a related but distinct experiment: rather than looking for an effect of Earth's motion through vacuum, he measured the speed of light *inside a moving medium* — water flowing rapidly through a pipe. Splitting a light beam so that one part traveled with the flow and the other against it, then recombining them interferometrically, Fizeau could measure how much the water's motion changed the light's speed compared to light in stationary water, $c/n$ (where $n\approx1.33$ is water's refractive index).
+
+```{figure} ../images/ch01-fizeau-paths.svg
+:label: fig:ch01:fizeau-paths
+:alt: Two light beams travel to the right through equal lengths of water. The upper stream flows right and the lower stream flows left.
+
+Fizeau's measurement, simplified to show the two water paths. The beam traveling with the flow arrives first. What happens to the sign of the travel-time difference if both flows reverse?
+```
 
 :::{margin}
 The refractive index $n$ is defined so that light travels at speed $c/n$ in a stationary medium; $n>1$ for every ordinary transparent material, so $c/n<c$.

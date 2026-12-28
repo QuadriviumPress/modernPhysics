@@ -14,10 +14,10 @@ def single_slit_pairing():
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.6))
 
     a = 3.0
-    theta = np.radians(24)
-    u = np.array([np.cos(theta), np.sin(theta)])
 
     for ax, (nstrip, order) in zip(axes, [(2, 1), (4, 2)]):
+        theta = np.arcsin(order / 4)  # a = 4 wavelengths
+        u = np.array([np.cos(theta), np.sin(theta)])
         ax.add_patch(Rectangle((-0.16, a / 2), 0.32, 1.4, color="#5a5a5a", zorder=3))
         ax.add_patch(Rectangle((-0.16, -a / 2 - 1.4), 0.32, 1.4, color="#5a5a5a", zorder=3))
 
@@ -62,7 +62,7 @@ def single_slit_pairing():
         ax.text(B[0] + 1.45, B[1] + 0.16, r"$\theta$", fontsize=13, color=DARK)
 
         ax.set_title(
-            rf"split into {nstrip}:  $\dfrac{{a}}{{{nstrip}}}\sin\theta = \dfrac{{\lambda}}{{2}}$"
+            f"({'ab'[order-1]}) " rf"split into {nstrip}:  $\dfrac{{a}}{{{nstrip}}}\sin\theta = \dfrac{{\lambda}}{{2}}$"
             rf"   $\Longrightarrow$   $a\sin\theta = {order}\lambda$", fontsize=11)
         ax.set_xlim(-2.8, 4.6)
         ax.set_ylim(-3.6, 3.1)

@@ -124,22 +124,25 @@ def doppler():
 
 
 def bounce():
-    fig, ax = drawing(13, 5.7)
-    # v = 0.6c and w0 = 0.5c. One drawing unit represents 0.2c.
-    for x, sign, title in [(3.6, -1, "Before"), (10.1, 1, "After")]:
-        label(ax, x-.45, 5.25, title, weight="bold")
-        a = (x-1.5, 2.35-sign)
-        arrow(ax, a, (a[0]+3, a[1]), BLUE)
-        arrow(ax, (a[0]+3, a[1]), (a[0]+3, a[1]+2*sign), BLUE)
-        ax.plot([a[0], a[0]+3], [a[1], a[1]+2*sign], ":", color=BLUE)
-        label(ax, x, a[1]-.33*sign, "$v$", BLUE)
-        label(ax, a[0]-.34, a[1], "A", BLUE, weight="bold")
-        label(ax, x+2.17, 2.35, r"$w_0/\gamma$", BLUE)
-        bx = x-2.7
-        by = 2.35+1.25*sign
-        arrow(ax, (bx, by), (bx, by-2.5*sign), RED)
-        label(ax, bx, by+.38*sign, "B", RED, weight="bold")
-        label(ax, bx-.44, 2.35, "$w_0$", RED)
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.2))
+    for row, frame in enumerate(["S", "S′"]):
+        for col, sign in enumerate([-1, 1]):
+            ax = axes[row, col]
+            ax.set(xlim=(-2.35, 2.35), ylim=(-1.9, 1.9), aspect="equal")
+            ax.axis("off")
+            ax.set_title(frame + (" · Before" if sign < 0 else " · After"))
+            for name, color, x, y in [("A", BLUE, -1, .6), ("B", RED, 1, -.6)]:
+                moving = (name == "A") == (row == 0)
+                dx = (-1.2*x) if moving else 0
+                dy = (.8 if moving else 1) * sign * np.sign(y)
+                x0 = x - dx/2
+                y0 = y - dy/2
+                if moving:
+                    arrow(ax, (x0, y0), (x0+dx, y0), color)
+                    ax.plot([x0, x0+dx], [y0, y0+dy], ":", color=color)
+                arrow(ax, (x0+dx, y0), (x0+dx, y0+dy), color)
+                label(ax, x0+.28*np.sign(x), y0, name, color, weight="bold")
+                label(ax, x0+dx+(.65 if moving else -.55)*np.sign(x), y + (.98 * np.sign(y) if moving else 0), "0.40c" if moving else "0.50c", color)
     save(fig, "ch03-bounce-components")
 
 

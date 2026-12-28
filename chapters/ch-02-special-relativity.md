@@ -175,11 +175,12 @@ This is **length contraction**: an object of proper length $L_0$, measured by an
 
 Try measuring a $5.0\ \text{m}$ rod in {numref}`Figure %s <fig:ch02:rod-endpoints>`. In $S'$ the rod moves to the left at $0.60c$. Choose any horizontal line and read off both endpoint positions.
 
-```{figure} ../images/ch02-rod-endpoints.svg
+```{animation} ch02-rod-endpoints
 :label: fig:ch02:rod-endpoints
-:alt: Two parallel lines slope left as time increases. At ct prime equal to 2 meters the ends are at 1.5 and 5.5 meters.
+:aspect: 4:3
+:alt: A horizontal line intersects the two endpoint worldlines at positions 1.5 and 5.5 meters when ct prime is 2 meters. Their separation stays at 4 meters.
 
-Each sloping line tracks one end of the rod. A horizontal cut selects two events at the same $t'$, giving $L=5.5\ \text{m}-1.5\ \text{m}=4.0\ \text{m}$. Choosing a different time shifts both positions equally.
+Each sloping line tracks one end of the rod. Online, drag the horizontal line or use the arrow keys on the time control. At $ct'=2.0\ \text{m}$ the length is $5.5\ \text{m}-1.5\ \text{m}=4.0\ \text{m}$. At $ct'=4.0\ \text{m}$, which two positions give the same length?
 ```
 
 :::{dropdown} Why transverse lengths cannot contract

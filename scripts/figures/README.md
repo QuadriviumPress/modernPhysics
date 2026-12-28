@@ -9,6 +9,7 @@ only — there is no Python available at build time.
 
 ```bash
 python3 -m pip install -r requirements-figures.txt
+python3 scripts/figures/early_chapters.py   # moving water, diffraction and photons
 python3 scripts/figures/relativity.py       # in-text figures for chapters 1–3
 python3 scripts/figures/ch01_solutions.py    # figures embedded in ch. 1 worked solutions
 python3 scripts/figures/ch02_solutions.py    # figures embedded in ch. 2 worked solutions
@@ -46,6 +47,7 @@ any change to the scripts, so the site and the source stay in step.
 | File | Contents |
 |---|---|
 | `figstyle.py` | Shared rcParams, color palette, `save()`, and the `fringe_strip()` helper that renders an intensity profile as the bright/dark bands seen on a screen |
+| `early_chapters.py` | Fizeau paths, momentum spread, thermal populations, stopping potential and photomultiplier cascade |
 | `relativity.py` | Moving frames, fringe displacement, aberration, radar time, rod endpoints, Doppler shifts, scattering velocities, momentum, energy, production thresholds, work, mass shell, annihilation, inelastic collisions and electron acceleration |
 | `ch01_solutions.py` | Solution-only figures: river-crossing/Michelson-arm analogy and ether-signal scale comparison |
 | `ch02_solutions.py` | Solution-only figures: Earth-vs-muon-frame atmospheric crossing, worldline angles, twin-trip worldlines |
@@ -56,7 +58,7 @@ any change to the scripts, so the site and the source stay in step.
 | `ch05_figures.py` | Single-slit $\mathrm{sinc}^2$, slit-width scaling, double-slit envelope with missing orders, grating resolving power, Airy pattern and the Rayleigh criterion |
 | `ch05_schematics.py` | Single-slit pairwise cancellation, the circular phasor arc, Bragg reflection |
 | `ch05_solutions.py` | Solution-only figures: grating order-overlap map, Bragg order-existence limit, EHT single-dish-vs-array resolution comparison, CD/DVD order comparison |
-| `ch06_solutions.py` | Solution-only figures (ch. 6 has no body figures at all): tungsten blackbody spectrum vs. visible band, two-point photoelectric $h$/$\phi$ fit, Compton shift vs. angle with visible/X-ray fractional-shift comparison, pair-production energy budget, idealized Compton-edge/photopeak spectrum |
+| `ch06_solutions.py` | Solution-only figures: tungsten blackbody spectrum vs. visible band, two-point photoelectric $h$/$\phi$ fit, Compton shift vs. angle with visible/X-ray fractional-shift comparison, pair-production energy budget, idealized Compton-edge/photopeak spectrum |
 | `ch07_solutions.py` | Solution-only figures (ch. 7 has no body figures at all): de Broglie wavelength scale comparison, $n=1$ Bohr standing-wave (wrapped and unrolled), Lorentzian natural linewidth, relativistic phase-vs-group velocity, wavepacket spreading-time scale comparison |
 | `ch08_solutions.py` | Solution-only figures (ch. 8 has no body figures at all): infinite-well energy ladder with photon transition, step-reflection $R$ vs. $V_0/E$, tunneling-barrier amplitude envelope (proton vs. alpha), oscillator level ladder + H$_2$ zero-point spread, $\Delta n=\pm1$ selection-rule ladder, correspondence-principle $n=0$ vs. $n=20$ probability density, finite-well graphical bound-state count |
 | `ch09_solutions.py` | Solution-only figures (ch. 9 has no body figures at all): $\ell=2$/$\ell=3$ angular-momentum vector cones, centrifugal-barrier term vs. $r$, isotropic-oscillator shell filling vs. nuclear magic numbers, $s$ vs. $p_z$ angular probability density, orbital Zeeman splitting |

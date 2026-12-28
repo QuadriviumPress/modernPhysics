@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area under the speed versus momentum curve</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="work">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Area under the speed versus momentum curve"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Momentum steps</label>
+      <input id="position" type="range" min="0" max="9" step="1" value="4" data-duration="9">
+      <button data-value="0">Reset</button>
+      <button data-value="next">+⅓ mc</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

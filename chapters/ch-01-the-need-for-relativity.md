@@ -67,6 +67,15 @@ $$
 x' = x - vt, \qquad y' = y, \qquad z' = z, \qquad t' = t.
 $$
 
+Where does the minus sign in $x'=x-vt$ come from? In {numref}`Figure %s <fig:ch01:moving-origin>`, start at the moving origin $O'$ and measure the remaining distance to the event.
+
+```{figure} ../images/ch01-moving-origin.svg
+:label: fig:ch01:moving-origin
+:alt: The distance x from O to an event is split into the displacement vt of the moving origin and the remaining distance x prime.
+
+At time $t$, the origin of $S'$ has moved a distance $vt$ to the right. Both observers locate the same event, so $vt+x'=x$.
+```
+
 The last equation encodes an assumption so natural to everyday experience that it usually goes unstated: time flows identically for every observer, regardless of how they are moving. Differentiating the transformation for $x$ gives the familiar classical velocity-addition rule. If an object moves with velocity $u_x$ in frame $S$, its velocity in $S'$ is
 
 $$
@@ -139,6 +148,15 @@ $$
 $$
 
 comfortably above the apparatus's sensitivity of about $0.01$ fringe — roughly a factor of $37$ in signal-to-noise. This is the calculation, worked in reverse from the design specifications, that told Michelson and Morley their apparatus was more than sensitive enough for the job.
+
+To picture the predicted shift, follow the bright fringe at position 1 in {numref}`Figure %s <fig:ch01:fringe-displacement>`.
+
+```{figure} ../images/ch01-fringe-displacement.svg
+:label: fig:ch01:fringe-displacement
+:alt: Two intensity curves have the same spacing. The peak at 1 would move to 1.37 if the predicted shift occurred.
+
+The stationary-ether prediction for a $90^\circ$ rotation. One unit on the horizontal axis is the distance between adjacent bright fringes. The dashed curve shows the expected displacement, drawn to the right for illustration. Neither curve represents measured data.
+```
 
 #### The Null Result
 
@@ -279,6 +297,15 @@ The stellar-aberration bullet above asserts a value of about $20.5$ arcseconds; 
 $$
 \tan\theta = \frac{v}{c} = \frac{3.0\times10^4\ \text{m/s}}{3.0\times10^8\ \text{m/s}} = 1.0\times10^{-4}.
 $$
+
+Trace the two components in {numref}`Figure %s <fig:ch01:aberration>` from the common starting point of the light vectors.
+
+```{figure} ../images/ch01-aberration.svg
+:label: fig:ch01:aberration
+:alt: A downward velocity c and a leftward correction v add to a diagonal velocity pointing down and left. Earth moves right.
+
+Stellar aberration in the Galilean approximation. Subtracting Earth's velocity tips the incoming ray to the left, so the telescope must point to the right of vertical to look back along the ray. The tilt is exaggerated.
+```
 
 :::{margin}
 The ratio $v/c \sim 10^{-4}$ for Earth's orbital motion is the recurring small number of this chapter: it sets the size of the Michelson–Morley fringe shift, the aberration angle, and the fractional Galilean speed shift in Exercise 1 alike.

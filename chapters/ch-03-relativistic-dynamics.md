@@ -55,6 +55,15 @@ $$
 u_y(A) = \frac{w_0}{\gamma(v)}, \qquad \text{as measured in } S.
 $$
 
+Compare the vertical arrows in {numref}`Figure %s <fig:ch03:bounce-components>`. The particles have equal masses, yet their transverse speeds in $S$ differ.
+
+```{figure} ../images/ch03-bounce-components.svg
+:label: fig:ch03:bounce-components
+:alt: A moves right and down before the collision and right and up afterward. B moves straight up, then straight down. B has the longer vertical arrow.
+
+Velocity components in $S$ for $v=0.60c$ and $w_0=0.50c$. The dotted diagonals give $A$'s resultant velocity. Its vertical component has magnitude $w_0/\gamma=0.40c$, while $B$'s has magnitude $0.50c$. Both reverse direction vertically.
+```
+
 In $S$, $A$ therefore has an $x$ component $v$ and a $y$ component $-w_0/\gamma(v)$ before the bounce, while $B$ has a $y$ component $+w_0$. After the bounce, both $y$ components reverse sign. Writing the momentum of a particle moving at speed $u$ as $p = m(u)\,u$, for some as-yet-undetermined function $m(u)$ that reduces to the particle's ordinary mass at $u=0$, conservation of $y$ momentum says that the incoming and outgoing transverse momenta are equal. Since the outgoing total is the negative of the incoming total, each must be zero; hence
 
 $$
@@ -92,6 +101,15 @@ Many older textbooks (and Einstein himself, in some early writing) call the comb
 #### Worked Example: Testing $p = \gamma m u$ Against Data
 
 The formula $\vec p = \gamma m \vec u$ is not merely a theoretical nicety; it has been tested directly by measuring the momentum and speed of fast electrons and protons independently — momentum from the radius of curvature in a known magnetic field ($p = qBr$), speed from time-of-flight over a measured distance. Measurements of this kind confirm $p/(mu) = \gamma(u)$ across a wide range of speeds and rule out the Newtonian prediction $p/(mu) = 1$ at appreciable fractions of $c$. For a proton with $u = 0.60c$, for instance, $\gamma = 1/\sqrt{1-0.36} = 1.25$, so the relativistic momentum is $25\%$ larger than the Newtonian formula predicts.
+
+The proton example gives the two marked points in {numref}`Figure %s <fig:ch03:momentum-speed>`. Dividing momentum by $mc$ lets us use the same graph for any massive particle.
+
+```{figure} ../images/ch03-momentum-speed.svg
+:label: fig:ch03:momentum-speed
+:alt: Relativistic momentum bends upward from the Newtonian straight line. At speed 0.6c the two momenta are 0.75 and 0.60 in units of mc.
+
+At $u=0.60c$, the ratio of the two heights is $0.75/0.60=1.25$. As $u$ approaches $c$, the Newtonian prediction approaches $mc$ while the relativistic momentum grows without bound.
+```
 
 :::{tip}
 Before reaching for $\vec p = \gamma m\vec u$ or $K = (\gamma-1)mc^2$ in a problem, check where the given speed sits relative to $c$. If $u/c \lesssim 0.1$ or so, $\gamma \approx 1 + \tfrac12(u/c)^2$ is within about $0.5\%$ of unity, and the Newtonian formulas $p \approx mu$ and $K \approx \tfrac12mu^2$ are an excellent, much simpler approximation. If instead $u$ is a substantial fraction of $c$ — or if a kinetic energy $K$ is given that turns out to be comparable to or larger than the rest energy $mc^2$ — the relativistic expressions are mandatory; the worked example at the end of this chapter shows just how badly the Newtonian formula fails once $K \gtrsim mc^2$.
@@ -158,6 +176,15 @@ E_0 = mc^2.
 $$
 
 Then $K = E - E_0$: kinetic energy is the energy *above and beyond* the energy $mc^2$ a particle possesses simply by virtue of having rest mass $m$, even at rest ($u=0$, $\gamma=1$). This is the celebrated **mass–energy equivalence**: rest mass is a form of energy, convertible (in principle and, in nuclear and particle processes, routinely in practice) into other forms of energy, and vice versa. The conversion factor $c^2 \approx 9\times 10^{16}\ \text{m}^2/\text{s}^2$ is enormous, which is why converting even a small amount of rest mass releases a very large amount of energy — the physical basis of the energy released in nuclear fission and fusion, examined in [Chapter 13](#ch-nuclear-physics).
+
+At what speed does kinetic energy first exceed rest energy? Look for the change between the top two bars in {numref}`Figure %s <fig:ch03:energy-budget>`.
+
+```{figure} ../images/ch03-energy-budget.svg
+:label: fig:ch03:energy-budget
+:alt: Each bar starts with one unit of rest energy. Kinetic energy rises from zero to 0.25, 0.67 and 1.50 units as speed increases.
+
+Each bar gives the total energy of the same particle at a different speed. The two contributions are equal when $\gamma-1=1$, or $u=(\sqrt{3}/2)c\approx0.866c$. Values are rounded.
+```
 
 :::{admonition} Historical context
 Einstein did not present $E=mc^2$ in his main June 1905 relativity paper; it appeared in a short follow-up note submitted that September, "Does the Inertia of a Body Depend Upon Its Energy Content?", which asked what happens to a body's mass when it emits energy as radiation. Einstein's argument there — analyzing a body emitting two equal light pulses in opposite directions, as measured in two different frames — concluded that a body losing energy $L$ must lose mass $L/c^2$, and he suggested, remarkably prescient for 1905, that this might one day be tested with radioactive salts like those Marie and Pierre Curie were studying. The clean experimental confirmation, precisely measuring the mass deficit of a nucleus against the kinetic energy released in its reactions, would not come until nuclear physics matured decades later.
@@ -285,6 +312,15 @@ $$
 The threshold *kinetic* energy is $K_1 = E_1 - mc^2 = 6mc^2$. With $mc^2 = 938\ \text{MeV}$ for the proton, this is $K_1 = 6(938\ \text{MeV}) = 5.6\ \text{GeV}$ — dramatically larger than the naive $2mc^2 = 2(938\ \text{MeV}) = 1.9\ \text{GeV}$ one might have guessed from simply counting the rest-mass energy of the new particle pair. The extra factor of three arises because, in the lab frame, the newly created particles must all share the *same* velocity as the CM frame itself (since at threshold they are at rest *in* the CM frame, which is itself moving relative to the lab), so a substantial fraction of the beam's kinetic energy is unavoidably "wasted" maintaining the overall forward motion of the collision products rather than being converted into new rest mass. The Bevatron was deliberately designed to reach a beam energy of $6.2\ \text{GeV}$, comfortably above this threshold, and the antiproton was discovered there later that same year by Owen Chamberlain, Emilio Segrè, and collaborators.
 
 This "wasted energy" problem is exactly why modern particle physics favors **colliders**, in which two beams travel toward each other and collide head-on. If the beam and target in the reaction above were replaced by two protons of equal and opposite momentum (so that the lab frame *is* the CM frame), the threshold condition becomes simply $2E_1 = 4mc^2$, i.e., $K_1 = mc^2$ per beam — six times less kinetic energy required per proton than the fixed-target case, precisely because no energy needs to be spent maintaining a net forward CM velocity.
+
+To compare the total kinetic energy supplied by the accelerators, count **both** beams in a collider. Follow the horizontal line in {numref}`Figure %s <fig:ch03:threshold-curves>` to the two threshold points.
+
+```{figure} ../images/ch03-threshold-curves.svg
+:label: fig:ch03:threshold-curves
+:alt: The center-of-momentum energy reaches four proton rest energies at a total incident kinetic energy of two units for opposing beams and six units for a fixed target.
+
+Antiproton production requires $E_{\rm CM}=4mc^2$ at threshold. Equal opposing beams supply a total kinetic energy of $2mc^2$, one $mc^2$ per proton. A single beam striking a stationary proton must supply $6mc^2$. The ratio of the total kinetic energies is three.
+```
 
 The contrast between the two arrangements is summarized in {numref}`Figure %s <fig:ch03:collider>`.
 

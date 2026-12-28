@@ -77,6 +77,15 @@ $$
 t_2 = \frac{t_1 + t_3}{2}.
 $$
 
+Read {numref}`Figure %s <fig:ch02:radar-time>` from bottom to top. Which reading on Amy's clock is simultaneous with the reflection?
+
+```{figure} ../images/ch02-radar-time.svg
+:label: fig:ch02:radar-time
+:alt: A pulse travels from Amy to a mirror and back. A horizontal line through the reflection bisects the time between sending and receiving.
+
+Clock synchronization in the frame where Amy and the mirror are at rest a distance $D$ apart. Each leg takes $D/c$. The dashed line pairs the reflection with the midpoint of the round trip on Amy's clock.
+```
+
 Amy can use this fact to synchronize a second clock, placed at the mirror's location: she instructs whoever is stationed there to set their clock to read $t_2$ at the moment the light pulse arrives. Any two clocks synchronized this way — by "radar," bouncing a light signal and splitting the round-trip time evenly — will agree with each other and with any other pair of clocks in the same frame synchronized by the same method. (An equivalent, more homely method: synchronize two clocks side by side, then separate them by moving them apart *very slowly*; since relativistic effects on a moving clock's rate are of order $v^2/c^2$, they can be made as small as desired by transporting the clocks slowly enough.)
 
 This procedure defines, unambiguously, a notion of "simultaneous" *within* a single inertial frame — but it is frame-dependent by construction, because it relies on the frame in which the observer doing the synchronizing is at rest. An observer in a second frame $S'$, moving relative to $S$, will synchronize clocks by the identical procedure applied within $S'$, and — as the train example already showed — the two resulting sets of "simultaneous" clocks will not agree with each other. Both sets of clocks are perfectly well synchronized, each within its own frame; there is simply no frame-independent fact about which distant events are simultaneous with a given event here and now.
@@ -163,6 +172,15 @@ L = \frac{L_0}{\gamma} = L_0\sqrt{1 - v^2/c^2}.
 $$
 
 This is **length contraction**: an object of proper length $L_0$, measured by an observer relative to whom it moves at speed $v$ along its own length, is found to have length $L = L_0/\gamma \le L_0$. Only lengths *along* the direction of relative motion contract; lengths perpendicular to the motion are unaffected (a consequence one can show is required for consistency between the two observers' descriptions of, e.g., a rod passing through a ring). Note the resemblance to the Fitzgerald–Lorentz contraction of [Chapter 1](#ch-need-for-relativity) — the same formula, but now derived as a necessary consequence of the postulates rather than invented to hide a null result.
+
+Try measuring a $5.0\ \text{m}$ rod in {numref}`Figure %s <fig:ch02:rod-endpoints>`. In $S'$ the rod moves to the left at $0.60c$. Choose any horizontal line and read off both endpoint positions.
+
+```{figure} ../images/ch02-rod-endpoints.svg
+:label: fig:ch02:rod-endpoints
+:alt: Two parallel lines slope left as time increases. At ct prime equal to 2 meters the ends are at 1.5 and 5.5 meters.
+
+Each sloping line tracks one end of the rod. A horizontal cut selects two events at the same $t'$, giving $L=5.5\ \text{m}-1.5\ \text{m}=4.0\ \text{m}$. Choosing a different time shifts both positions equally.
+```
 
 :::{dropdown} Why transverse lengths cannot contract
 The light-clock argument also rules out a transverse contraction. Let a light clock have mirror separation $L_0$ perpendicular to the relative motion. In the clock's rest frame its proper tick time is $\Delta t_0=2L_0/c$. Suppose, temporarily, that the separation perpendicular to the motion were $kL_0$ in a frame where the clock moves at speed $v$. In that frame,
@@ -335,6 +353,15 @@ with the source's speed $v$ measured relative to the observer; a source approach
 $$
 f_{\text{obs}} = f_0\sqrt{\frac{1 + v/c}{1 - v/c}}, \qquad \text{(approaching)}.
 $$
+
+At a fixed speed, reversing the direction of motion turns the frequency ratio into its reciprocal. The marked points in {numref}`Figure %s <fig:ch02:doppler-ratios>` show what this means at $0.60c$.
+
+```{figure} ../images/ch02-doppler-ratios.svg
+:label: fig:ch02:doppler-ratios
+:alt: Both frequency ratios start at one. At 0.6 times the speed of light, the approaching source has ratio 2 and the receding source has ratio 0.5.
+
+Longitudinal Doppler shifts for light. At $v=0.60c$ the observer receives twice the emitted frequency during approach and half the emitted frequency during recession.
+```
 
 For $v \ll c$, expanding to first order in $v/c$ recovers $f_{\text{obs}} \approx f_0(1 \mp v/c)$, the same leading-order shift familiar from the classical (sound) Doppler effect. The distinctively relativistic feature appears at *second* order and in a special geometric case: even a source moving **perpendicular** to the line of sight at the instant of emission — for which there is no classical Doppler shift at all, since the source is neither approaching nor receding — shows a purely relativistic **transverse Doppler shift**,
 

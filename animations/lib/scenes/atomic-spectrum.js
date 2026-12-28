@@ -34,7 +34,8 @@ function hydrogenScene() {
         const selected = initial === ni && final === nf;
         line( ctx, px, y - 8, px, y + 8, selected ? c : rgba( c, 0.5 ), selected ? 4 : 1.5 );
       }
-      text( ctx, 'λ →', panelX, y + 16, COLORS.gray, tickFont );
+      text( ctx, Math.round( limit ) + ' nm', panelX, y + 20, COLORS.gray, tickFont );
+      text( ctx, Math.round( first ) + ' nm', panelX + panelW, y + 20, COLORS.gray, tickFont, 'right' );
     }
   } };
 }

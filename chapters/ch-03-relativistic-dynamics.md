@@ -395,7 +395,7 @@ The historical setting of this threshold calculation is shown in {numref}`Figure
 :label: fig:ch03:bevatron-historical
 :alt: Historical photograph of the interior of the Bevatron accelerator building at Lawrence Berkeley National Laboratory.
 
-Interior of the former Bevatron building at Lawrence Berkeley National Laboratory. Photograph by Daniel Parks, 2010; CC BY 2.0 via Wikimedia Commons. The photograph shows the surviving facility structure, not the operating 1955 machine.
+Interior of the former Bevatron building at Lawrence Berkeley National Laboratory. What does the size of the hall suggest about the bending radius of high-momentum protons in a fixed magnetic field? Photograph by Daniel Parks, 2010; CC BY 2.0 via Wikimedia Commons. The photograph shows the surviving facility structure, not the operating 1955 machine.
 ```
 
 ### Aside: Why There Are No Faster-Than-Light Massive Particles

@@ -168,7 +168,7 @@ Particle physicists routinely quote a particle's rest mass directly in energy un
 :label: fig:ch14:atlas-historical
 :alt: Historical photograph looking down into the ATLAS detector cavern at CERN during its construction, showing the detector's large wheel-shaped toroid magnet structures.
 
-The ATLAS detector at CERN, photographed during construction in February 2007; the detector's wheel-shaped toroid magnets, used to bend and measure the momentum of outgoing muons, are visible at either side. Photograph by Sindre Skrede, 2007; released into the public domain via Wikimedia Commons.
+The ATLAS detector at CERN, photographed during construction in February 2007; the detector's wheel-shaped toroid magnets, used to bend and measure the momentum of outgoing muons, are visible at either side. Locate the magnets. At the same field and charge, which muon track bends more sharply, one with large or small transverse momentum relative to the field? Photograph by Sindre Skrede, 2007; released into the public domain via Wikimedia Commons.
 ```
 
 Not every particle produced in a collision leaves a readily visible signal. A neutrino — carrying no electric charge and feeling only the weak interaction — usually passes through even a large, modern detector's tracking, calorimetry, and muon layers essentially undisturbed, exactly as it passes through the Earth itself. A small fraction do undergo a weak interaction in detector material, and those interactions provide direct event-by-event neutrino detections in dedicated neutrino experiments. In a collider detector, however, an escaping neutrino is usually inferred from missing transverse momentum, much as Pauli inferred the neutrino's existence from the continuous beta-decay energy spectrum ([Chapter 13](#ch-nuclear-physics)), but applied now to *momentum*: because the incoming beams have negligible net transverse momentum, any transverse momentum imbalance among everything the detector *does* see may have been carried away by one or more unseen particles. Detector resolution and unobserved beam remnants can also contribute to the imbalance, so missing transverse momentum is evidence rather than an exact identification by itself.
@@ -201,7 +201,7 @@ with magnitude $|\vec p^{\,\text{miss}}| = \sqrt{(12.4)^2+(5.1)^2}\ \text{GeV}/c
 ```{animation} ch14-missing-momentum
 :label: fig:ch14:missing-momentum
 :aspect: 4:3
-:alt: The visible sum points right and down. The missing vector points left and up with the same magnitude, restoring zero total transverse momentum.
+:alt: The missing transverse momentum has the same magnitude as the visible sum and points in the opposite direction.
 
 Change the measured transverse components. The missing vector must cancel the entire visible sum for an initial transverse momentum of zero. The vector alone cannot tell us how many particles escaped detection.
 ```

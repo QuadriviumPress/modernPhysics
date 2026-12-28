@@ -210,7 +210,7 @@ The surviving photograph in {numref}`Figure %s <fig:ch01:historical-apparatus>` 
 :label: fig:ch01:historical-apparatus
 :alt: Historical photograph of the 1887 Michelson–Morley interferometer setup.
 
-The Michelson–Morley apparatus at Case Western Reserve University, circa 1887. Photograph attributed to Case Western Reserve University; public domain via Wikimedia Commons.
+The Michelson–Morley apparatus at Case Western Reserve University, circa 1887. Find the common platform supporting both arms. Why rotate the whole apparatus together? Photograph attributed to Case Western Reserve University; public domain via Wikimedia Commons.
 ```
 
 One gap in the Michelson–Morley result deserves attention before moving on, because the way it was closed illustrates how tightly interlocking the eventual relativistic explanation would have to be. The Michelson–Morley experiment used two arms of *equal* length, and looked only for a fringe shift as the whole apparatus was *rotated*. This design has a subtle limitation: a length contraction (the Fitzgerald–Lorentz contraction, discussed below in "Attempts to Save the Ether") of exactly the right amount would make $t_\parallel = t_\perp$ for *any* direction of the apparatus relative to the ether, since whichever arm happens to be aligned with the direction of motion at a given moment contracts by just enough to keep $t_\parallel$ equal to $t_\perp$ regardless of orientation — so rotating the equal-armed apparatus can never distinguish "no ether effects at all" from "an ether effect perfectly canceled by length contraction alone." It says nothing about whether the *round-trip time itself* depends on velocity through the ether, only about whether the two perpendicular round-trip times remain equal to each other.

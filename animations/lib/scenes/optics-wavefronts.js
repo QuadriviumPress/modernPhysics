@@ -6,23 +6,49 @@ function huygensScene() {
   let aperture = 5;
   rangeControl( 'Aperture a/λ:', 1, 10, 5, 0.5, value => { aperture = value; } );
   return { speed: 0.55, draw( ctx, t, w, h ) {
-    const gateX = w * 0.34, center = h * 0.48, gap = mix( 32, h * 0.68, ( aperture - 1 ) / 9 );
-    const phase = ( t % 2.5 ) / 2.5, radius = phase * w * 0.34;
-    ctx.fillStyle = '#e8ecef'; ctx.fillRect( gateX - 6, 10, 12, center - gap / 2 - 10 ); ctx.fillRect( gateX - 6, center + gap / 2, 12, h - center - gap / 2 - 12 );
-    for ( let k = 0; k < 4; k++ ) line( ctx, gateX - 38 - k * 34 + phase * 34, center - gap / 2, gateX - 38 - k * 34 + phase * 34, center + gap / 2, COLORS.blue, 1.4, [ 4, 3 ] );
-    const count = Math.max( 1, Math.round( aperture * 1.5 ) );
-    for ( let i = 0; i < count; i++ ) {
-      const y = count === 1 ? center : center - gap / 2 + gap * i / ( count - 1 );
-      ctx.save(); ctx.beginPath(); ctx.rect( gateX, 0, w - gateX, h ); ctx.clip(); ctx.strokeStyle = rgba( COLORS.blue, 0.22 ); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc( gateX, y, radius, -Math.PI / 2, Math.PI / 2 ); ctx.stroke(); ctx.restore();
-      ctx.beginPath(); ctx.fillStyle = COLORS.red; ctx.arc( gateX, y, 2.2, 0, TAU ); ctx.fill();
+    const gateX = w * 0.34, center = h / 2 + 6;
+    const lambda = ( h - 68 ) / 12;
+    const half = aperture * lambda / 2;
+    const top = center - half, bottom = center + half;
+    const radius = ( ( t + 1 ) % 2.5 ) * lambda / 2.5;
+    ctx.fillStyle = '#e8ecef';
+    ctx.fillRect( gateX - 6, 25, 6, top - 25 );
+    ctx.fillRect( gateX - 6, bottom, 6, h - bottom - 21 );
+    for ( let x = gateX + radius - lambda; x > 0; x -= lambda ) {
+      line( ctx, x, top, x, bottom, COLORS.blue, 1.4, [ 4, 3 ] );
     }
-    const spread = clamp( 2.3 / aperture, 0.14, 1.15 );
-    ctx.save(); ctx.strokeStyle = COLORS.orange; ctx.lineWidth = 2.5; ctx.beginPath();
-    for ( let i = 0; i <= 60; i++ ) { const q = i / 60; const angle = mix( -spread, spread, q ); const x = gateX + radius * Math.cos( angle ); const y = center + radius * Math.sin( angle ); if ( i === 0 ) ctx.moveTo( x, y ); else ctx.lineTo( x, y ); } ctx.stroke(); ctx.restore();
-    line( ctx, gateX, center, w - 15, center, COLORS.gray, 1, [ 5, 5 ] );
-    text( ctx, 'incident wavefronts', 12, 18, COLORS.blue, labelFont );
+    // A new set of secondary sources launches with each incident crest.
+    const intervals = Math.ceil( aperture * 2 );
+    for ( let i = 0; i <= intervals; i++ ) {
+      const y = top + 2 * half * i / intervals;
+      ctx.beginPath();
+      ctx.strokeStyle = rgba( COLORS.blue, 0.4 );
+      ctx.lineWidth = 1.2;
+      ctx.arc( gateX, y, radius, -Math.PI / 2, Math.PI / 2 );
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.fillStyle = COLORS.red;
+      ctx.arc( gateX, y, 1.6, 0, TAU );
+      ctx.fill();
+    }
+    // Tangent to all wavelets across the slit, then follow the edge wavelets.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect( gateX, 38, w - gateX, h - 60 );
+    ctx.clip();
+    for ( let r = radius; r < w - gateX; r += lambda ) {
+      ctx.strokeStyle = r === radius ? COLORS.orange : rgba( COLORS.orange, 0.32 );
+      ctx.lineWidth = r === radius ? 2.5 : 1.3;
+      ctx.beginPath();
+      ctx.arc( gateX, top, r, -Math.PI / 2, 0 );
+      ctx.lineTo( gateX + r, bottom );
+      ctx.arc( gateX, bottom, r, 0, Math.PI / 2 );
+      ctx.stroke();
+    }
+    ctx.restore();
+    text( ctx, 'incident crests', 8, 18, COLORS.blue, labelFont );
     text( ctx, 'secondary wavelets', gateX + 12, 18, COLORS.red, labelFont );
-    text( ctx, 'next wavefront = envelope', w - 12, 34, COLORS.orange, boldLabel, 'right' );
+    text( ctx, 'forward envelope', w - 12, 34, COLORS.orange, boldLabel, 'right' );
     text( ctx, aperture > 5 ? 'a ≫ λ: nearly ray-like' : aperture < 2.5 ? 'a ≈ λ: strong diffraction' : 'edge wavelets spread into the shadow', w / 2, h - 8, COLORS.gray, boldLabel, 'center' );
   } };
 }
@@ -96,9 +122,13 @@ function thinFilmScene() {
     text( ctx, 'ray 1: reflection adds π', leftW * 0.32, 17, COLORS.red, tickFont ); text( ctx, 'extra optical path 2nt', 18, top + filmPx + 17, COLORS.orange, tickFont );
     text( ctx, `film drains: t = ${ thickness.toFixed( 0 ) } nm`, 10, h - 12, COLORS.blue, boldLabel );
     ctx.save(); ctx.translate( leftW, 0 ); const panelW = w - leftW; const mapper = makeMapper( { width: panelW, height: h * 0.72, xMin: 0, xMax: 320, yMin: 0, yMax: 1.12, margin: 25 } );
-    drawAxes( ctx, mapper, 0, 320, 0, 1.05, 'film thickness (nm)', 'reflectance' ); const xs = linspace( 0, 320, 240 );
+    drawAxes( ctx, mapper, 0, 320, 0, 1.05, 'film thickness (nm)' );
+    text( ctx, 'Normalized intensity', panelW / 2, 17, COLORS.gray, boldTick, 'center' );
+    const xs = linspace( 0, 320, 240 );
     wavelengths.forEach( ( lambda, i ) => plotCurve( ctx, mapper, xs, xs.map( value => Math.sin( TAU * n * value / lambda ) ** 2 ), { color: colors[ i ], lineWidth: 1.8 } ) );
     intensities.forEach( ( value, i ) => plotPoint( ctx, mapper, thickness, value, { color: colors[ i ], radius: 4 } ) );
+    wavelengths.forEach( ( lambda, i ) => text( ctx, lambda + ' nm',
+      ( i + 0.5 ) * panelW / 3, h * 0.77 - 4, colors[i], tickFont, 'center' ) );
     const swatchX = 25, swatchY = h * 0.77; ctx.fillStyle = `rgb(${ rgb.join( ',' ) })`; ctx.fillRect( swatchX, swatchY, panelW - 50, 27 ); ctx.strokeStyle = COLORS.gray; ctx.strokeRect( swatchX, swatchY, panelW - 50, 27 );
     text( ctx, thickness < 20 ? 'nearly black film' : 'reflected color', panelW / 2, swatchY + 44, COLORS.gray, boldTick, 'center' ); ctx.restore();
   } };
@@ -106,13 +136,22 @@ function thinFilmScene() {
 
 function michelsonScene() {
   return { speed: 0.5, draw( ctx, t, w, h ) {
-    const center = [ w * 0.42, h * 0.58 ], source = [ w * 0.08, center[ 1 ] ], mirrorX = [ w * 0.78, center[ 1 ] ], baseY = h * 0.16;
+    const center = [ w * 0.42, h * 0.58 ], source = [ w * 0.08, center[ 1 ] ], mirrorX = [ w * 0.78, center[ 1 ] ], baseY = Math.max( 70, h * 0.16 );
     const fringes = ( t % 10 ) * 0.65; const mirrorY = baseY - 10 * ( fringes / 6.5 ); const detector = [ center[ 0 ], h * 0.9 ];
     line( ctx, center[ 0 ] - 18, center[ 1 ] + 18, center[ 0 ] + 18, center[ 1 ] - 18, '#99aabb', 5 );
     line( ctx, mirrorX[ 0 ], mirrorX[ 1 ] - 24, mirrorX[ 0 ], mirrorX[ 1 ] + 24, COLORS.gray, 5 ); line( ctx, center[ 0 ] - 24, mirrorY, center[ 0 ] + 24, mirrorY, COLORS.gray, 5 );
-    const armA = [ source, center, mirrorX, center, detector ]; const armB = [ source, center, [ center[ 0 ], mirrorY ], center, detector ]; const pulse = ( t % 3.5 ) / 3.1;
+    const armA = [ center, mirrorX, center, detector ];
+    const armB = [ center, [ center[ 0 ], mirrorY ], center, detector ];
+    const incoming = center[0] - source[0];
+    const tail = detector[1] - center[1];
+    const lengthA = 2 * ( mirrorX[0] - center[0] ) + tail;
+    const lengthB = 2 * ( center[1] - mirrorY ) + tail;
+    const distance = ( t % 3.5 ) / 3.1 * ( incoming + Math.max( lengthA, lengthB ) );
+    line( ctx, ...source, ...center, COLORS.light, 1, [ 4, 4 ] );
+    polyline( ctx, [ source, center ], COLORS.orange, 2.2, distance / incoming );
     polyline( ctx, armA, rgba( COLORS.red, 0.18 ), 1.2, 1, [ 4, 4 ] ); polyline( ctx, armB, rgba( COLORS.blue, 0.18 ), 1.2, 1, [ 4, 4 ] );
-    polyline( ctx, armA, COLORS.red, 2.2, pulse ); polyline( ctx, armB, COLORS.blue, 2.2, pulse );
+    polyline( ctx, armA, COLORS.red, 2.2, ( distance - incoming ) / lengthA );
+    polyline( ctx, armB, COLORS.blue, 2.2, ( distance - incoming ) / lengthB );
     text( ctx, 'source', source[ 0 ], source[ 1 ] - 12, COLORS.orange, tickFont, 'center' ); text( ctx, 'beam splitter', center[ 0 ] + 22, center[ 1 ] + 20, COLORS.gray, tickFont );
     text( ctx, 'movable mirror', center[ 0 ], mirrorY - 10, COLORS.blue, tickFont, 'center' ); text( ctx, 'fixed mirror', mirrorX[ 0 ], mirrorX[ 1 ] - 34, COLORS.red, tickFont, 'center' );
     const radius = Math.min( 55, w * 0.12 ); ctx.save(); ctx.translate( w * 0.86, h * 0.2 ); for ( let i = 0; i < 5; i++ ) { ctx.beginPath(); ctx.strokeStyle = i % 2 ? COLORS.gray : COLORS.blue; ctx.globalAlpha = 0.55; ctx.arc( 0, 0, ( ( i + fringes ) % 5 ) * radius / 5, 0, TAU ); ctx.stroke(); } ctx.restore();

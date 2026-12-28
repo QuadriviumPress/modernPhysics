@@ -158,8 +158,8 @@ def bragg():
                 solid_capstyle="butt", zorder=5)
     for Q in (C, D):
         ax.plot([A[0], Q[0]], [A[1], Q[1]], color=GREEN, lw=1.2, zorder=4)
-    ax.text(1.18, -0.42, "wavefronts\nthrough $A$", color=GREEN,
-            fontsize=9, ha="left", va="center")
+    ax.text(0.79, -0.36, "wavefronts\nthrough $A$", color=GREEN,
+            fontsize=8, ha="left", va="center")
     ax.text(-0.16, 0.26, "$A$", color=BLUE, fontsize=TYPE["title"], ha="right")
     ax.text(-0.16, -d - 0.12, "$B$", color=RED, fontsize=TYPE["title"], ha="right", va="top")
 
@@ -167,9 +167,9 @@ def bragg():
                 arrowprops=dict(arrowstyle="<->", color=PURPLE, lw=1.3))
     ax.text(-3.75, -d / 2, "$d$", ha="right", va="center", fontsize=13, color=PURPLE)
 
-    ax.add_patch(Arc(A, 3.0, 3.0, theta1=180, theta2=180 + np.degrees(theta),
+    ax.add_patch(Arc(A, 3.0, 3.0, theta1=180 - np.degrees(theta), theta2=180,
                      edgecolor=DARK, lw=1.1))
-    ax.text(-1.72, -0.44, r"$\theta$", fontsize=13, color=DARK)
+    ax.text(-1.72, 0.31, r"$\theta$", fontsize=13, color=DARK)
     ax.text(-3.5, 2.05, r"incoming X-rays, wavelength $\lambda$",
             fontsize=TYPE["tick"], color=DARK)
 

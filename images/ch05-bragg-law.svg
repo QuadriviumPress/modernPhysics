@@ -45,9 +45,9 @@ L 440.699178 246.713425
 " clip-path="url(#p7264c445e6)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.8"/>
    </g>
    <g id="patch_2">
-    <path d="M 180.581918 114.450411 
-C 180.581918 120.229702 181.339504 125.984138 182.835294 131.566504 
-C 184.331085 137.148871 186.552214 142.511152 189.44186 147.516164 
+    <path d="M 189.44186 81.384658 
+C 186.552214 86.38967 184.331085 91.751951 182.835294 97.334318 
+C 181.339504 102.916684 180.581918 108.67112 180.581918 114.450411 
 " clip-path="url(#p7264c445e6)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
@@ -839,7 +839,7 @@ z
    </g>
    <g id="text_6">
     <!-- wavefronts -->
-    <g style="fill: #2e7d5b" transform="translate(298.736877 129.903541) scale(0.09 -0.09)">
+    <g style="fill: #2e7d5b" transform="translate(281.542685 127.598691) scale(0.08 -0.08)">
      <defs>
       <path id="DejaVuSans-5a" d="M 269 3500 
 L 844 3500 
@@ -974,7 +974,7 @@ z
      <use xlink:href="#DejaVuSans-56" transform="translate(501.65625 0)"/>
     </g>
     <!-- through $A$ -->
-    <g style="fill: #2e7d5b" transform="translate(298.736877 140.707409) scale(0.09 -0.09)">
+    <g style="fill: #2e7d5b" transform="translate(281.542685 137.202129) scale(0.08 -0.08)">
      <defs>
       <path id="DejaVuSans-4b" d="M 3513 2113 
 L 3513 0 
@@ -1180,7 +1180,7 @@ z
    </g>
    <g id="text_10">
     <!-- $\theta$ -->
-    <g style="fill: #333333" transform="translate(170.88263 133.848986) scale(0.13 -0.13)">
+    <g style="fill: #333333" transform="translate(170.88263 100.783233) scale(0.13 -0.13)">
      <defs>
       <path id="DejaVuSans-Oblique-34c" d="M 2913 2219 
 L 925 2219 

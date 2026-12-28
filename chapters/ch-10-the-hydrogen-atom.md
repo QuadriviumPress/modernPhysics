@@ -235,7 +235,7 @@ Every property established so far — discrete $E_n$, the selection rule develop
 :aspect: 4:3
 :alt: Hydrogen energy levels for n equals 1 through 5 on a compressed vertical scale, with clusters of arrows showing the Lyman series converging on n=1, the Balmer series converging on n=2, and the Paschen series converging on n=3.
 
-Hydrogen energy levels $n=1$–$5$ (vertical position compressed for legibility; labels give the real $E_n=-13.6\ \text{eV}/n^2$), with the Lyman, Balmer, and Paschen series drawn as clusters of downward transitions converging on $n_f=1$, $2$, and $3$ respectively. Each series' shortest-wavelength member is its series limit, reached only as $n_i\to\infty$. Computed directly from $E_n$; see `scripts/figures/`.
+Hydrogen energy levels $n=1$–$5$ (vertical position compressed for legibility; labels give the real $E_n=-13.6\ \text{eV}/n^2$), with the Lyman, Balmer, and Paschen series drawn as clusters of downward transitions converging on $n_f=1$, $2$, and $3$ respectively. The animation uses a different wavelength scale for each row. Compare the labeled endpoints before comparing lines across rows. Each series' shortest-wavelength member is its series limit, reached only as $n_i\to\infty$. Computed directly from $E_n$; see `scripts/figures/`.
 ```
 
 #### Worked Example: The Balmer Series and the Visible Spectrum

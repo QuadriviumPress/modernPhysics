@@ -139,7 +139,7 @@ This is a purely geometrical recipe, proposed nearly two centuries before Maxwel
 :label: fig:ch04:huygens
 :alt: Three panels showing Huygens wavelets rebuilding a plane wavefront, a wide aperture where only the edges bend, and a narrow aperture where the transmitted wave spreads in all directions.
 
-Huygens's construction. (a) Each point of a wavefront emits a spherical wavelet; the envelope of the wavelets is the wavefront an instant later. (b) At an aperture much wider than a wavelength, the wavelets in the middle rebuild a flat wavefront and only the edges bend, so the beam looks like a ray. (c) When the aperture is comparable to a wavelength, a single wavelet survives and the transmitted wave spreads over the whole region beyond the slit. Original schematic generated with matplotlib; see `scripts/figures/`.
+Each point across the opening emits a secondary wavelet. Their forward envelope is flat across the opening and curves around its edges. Compare openings of one and ten wavelengths. How much of the front looks flat after the same travel time? The three print panels show the construction and the wide and narrow limits. A single wavelet approximates the narrow opening.
 ```
 
 Two honest caveats. First, taken literally the construction also predicts a backward-traveling wave, which does not exist; Fresnel and later Kirchhoff repaired this by attaching an *obliquity factor* to each wavelet that suppresses backward emission, and by insisting that the wavelets be added *with their phases* rather than merely enveloped. That upgraded version — the Huygens–Fresnel principle — is the tool of [Chapter 5](#ch-diffraction-of-light). Second, Huygens's principle by itself says nothing about intensity. To get intensities we need the superposition principle, which is where we turn next.
@@ -587,7 +587,7 @@ The most familiar interference in everyday life needs no slits at all. The color
 :label: fig:ch04:thin-film-rays
 :alt: A ray striking a thin film, splitting into a front-surface reflection labeled with a pi phase shift and a back-surface reflection with no phase shift, and the extra optical path 2 n t marked.
 
-Thin-film interference. Ray 1 reflects from the front surface, where the index increases, and picks up a $\pi$ phase shift. The rays are drawn obliquely for clarity. At normal incidence, ray 2 makes a round trip inside the film, acquiring an extra optical path $2n_{\text{film}}t$, and reflects from the back surface, where the index decreases, with no shift. The net phase difference is the sum of the two effects. Original schematic generated with matplotlib; see `scripts/figures/`.
+Thin-film interference. Ray 1 reflects from the front surface, where the index increases, and picks up a $\pi$ phase shift. The rays are drawn obliquely for clarity. At normal incidence, ray 2 makes a round trip inside the film, acquiring an extra optical path $2n_{\text{film}}t$, and reflects from the back surface, where the index decreases, with no shift. The net phase difference is the sum of the two effects. Each color curve is scaled to its own maximum. The color patch combines three sample wavelengths.
 ```
 
 #### The Two Contributions
@@ -743,7 +743,7 @@ The **Michelson interferometer** ({numref}`Figure %s <fig:ch04:michelson>`) is Y
 :aspect: 4:3
 :alt: Schematic of a Michelson interferometer with a source, beam splitter, compensator plate, a movable mirror and a fixed mirror on perpendicular arms, and circular fringes at the detector.
 
-The Michelson interferometer. A beam splitter divides the incoming light into two perpendicular arms; each returns from a mirror and the two recombine at the splitter. Moving one mirror by $\delta$ changes that arm's round trip by $2\delta$ and sweeps $2\delta/\lambda$ fringes past the detector. The compensator plate equalizes the amount of glass traversed by the two beams. Original schematic generated with matplotlib; see `scripts/figures/`.
+The Michelson interferometer. A beam splitter divides the incoming light into two perpendicular arms; each returns from a mirror and the two recombine at the splitter. Moving one mirror by $\delta$ changes that arm's round trip by $2\delta$ and sweeps $2\delta/\lambda$ fringes past the detector. The compensator plate shown in the print diagram equalizes the amount of glass traversed by the two beams. Original schematic generated with matplotlib; see `scripts/figures/`.
 ```
 
 A beam splitter — a half-silvered mirror — divides an incoming beam into two perpendicular paths of lengths $L_1$ and $L_2$. Each path ends at a mirror that sends the light back, and the beam splitter recombines the two returning beams and sends them to a detector. The round-trip path difference is $2(L_1 - L_2)$, so the recombined beams interfere according to

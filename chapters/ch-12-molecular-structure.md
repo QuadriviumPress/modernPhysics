@@ -374,7 +374,7 @@ $$
 \Delta J = \pm 1
 $$
 
-(for a diatomic molecule, whose single vibrational mode necessarily oscillates the dipole moment along the bond axis itself, quantum-mechanical selection rules for this type of vibration forbid $\Delta J = 0$ — the analog of a missing $Q$ branch — leaving only $\Delta J = \pm 1$ available; some polyatomic vibrations that shift the dipole moment perpendicular to a molecular symmetry axis do permit a weak $Q$ branch, but a diatomic never has that option). Writing the combined vibration–rotation energy as $E_{v,J} = \left(v+\tfrac12\right)\hbar\omega + BJ(J+1)$, with the **rotational constant** $B \equiv \hbar^2/2I$ (an energy, in the convention used throughout this chapter), the photon energy absorbed in a transition from $(v=0,J)$ to $(v=1,J')$ is
+for the infrared-active vibration of a molecule such as HCl in its $^1\Sigma^+$ ground state. In this model the electrons carry no angular momentum along the bond, and a transition with $\Delta J=0$ is forbidden. Some diatomic molecules, such as NO in a $\Pi$ state, can show a $Q$ branch. Writing the combined vibration–rotation energy as $E_{v,J} = \left(v+\tfrac12\right)\hbar\omega + BJ(J+1)$, with the **rotational constant** $B \equiv \hbar^2/2I$ (an energy, in the convention used throughout this chapter), the photon energy absorbed in a transition from $(v=0,J)$ to $(v=1,J')$ is
 
 $$
 h\nu = \hbar\omega + B\big[J'(J'+1) - J(J+1)\big].
@@ -386,7 +386,7 @@ Two families of lines result, sketched in {numref}`Figure %s <fig:ch12:rovibrati
 :label: fig:ch12:rovibrational
 :alt: Stick spectrum of a rovibrational absorption band, showing a P branch of lines below the band origin and an R branch above it, each spaced by 2B, with a gap at the band origin where the forbidden Q branch would fall.
 
-A rovibrational absorption band. The $R$ branch ($\Delta J=+1$) and $P$ branch ($\Delta J=-1$) each consist of lines spaced by $2B$; the missing $Q$ branch ($\Delta J=0$, forbidden for a diatomic) leaves a gap of about $4B$ at the band origin. Line intensities (schematic here) track the thermal population of each rotational level before absorption.
+A rovibrational absorption band. The $R$ branch ($\Delta J=+1$) and $P$ branch ($\Delta J=-1$) each consist of lines spaced by $2B$; the missing $Q$ branch ($\Delta J=0$, forbidden in this model) leaves a gap of about $4B$ at the band origin. Compare the first two $R$ transitions. How does the increasing spacing of rotational levels produce lines at $2B$ and $4B$ above the band origin? Line intensities (schematic here) track the thermal population of each rotational level before absorption.
 ```
 
 Because $B$ depends only on the molecule's moment of inertia, measuring the line spacing in a single rovibrational (infrared) spectrum determines $I$ — and hence the bond length $r_0$ — directly, without needing a separate microwave (pure-rotation) measurement at all.
@@ -462,7 +462,7 @@ A bond's dissociation energy — the energy needed to pull two bonded atoms apar
 - A bonded diatomic molecule has quantized **vibrational** levels, $E_v=(v+\tfrac12)\hbar\omega$ (harmonic oscillator in the reduced mass $\mu$), and **rotational** levels, $E_J = \hbar^2J(J+1)/2I$ (rigid rotor), with $E_{\text{elec}}\gg E_{\text{vib}}\gg E_{\text{rot}}$, placing electronic, vibrational, and rotational spectra in the UV/visible, infrared, and microwave regions respectively.
 - The **$\sigma_{2p}/\pi_{2p}$ ordering inverts** between light second-row diatomics ($\text{B}_2$–$\text{N}_2$, $\pi_{2p}$ lower via strong $s$–$p$ mixing) and heavier ones ($\text{O}_2$–$\text{Ne}_2$, $\sigma_{2p}$ lower); higher bond order predicts a shorter, stronger bond, confirmed across N–N single/double/triple bonds and by ionizing $\text{N}_2$, $\text{O}_2$, and $\text{F}_2$.
 - **Intermolecular forces** — London dispersion (universal, grows with polarizability), dipole–dipole (permanent dipoles), and **hydrogen bonding** (an unusually strong dipole–dipole interaction specific to H bonded to N, O, or F) — act *between* already-bonded molecules and set melting and boiling points; comparing molecules of similar size isolates each contribution.
-- A **rovibrational spectrum** combines a vibrational transition with a simultaneous rotational one, producing $R$-branch ($\Delta J=+1$) and $P$-branch ($\Delta J=-1$) lines spaced by $2B=\hbar^2/I$, with a missing central $Q$ branch ($\Delta J=0$, forbidden for a diatomic); **anharmonicity** of the real interatomic potential crowds vibrational levels together at high $v$ and permits weak overtone transitions.
+- In the rigid-rotor model for HCl, a **rovibrational spectrum** combines a vibrational transition with a simultaneous rotational one, producing $R$-branch ($\Delta J=+1$) and $P$-branch ($\Delta J=-1$) lines spaced by $2B=\hbar^2/I$, with a missing central $Q$ branch ($\Delta J=0$, forbidden in this model); **anharmonicity** of the real interatomic potential crowds vibrational levels together at high $v$ and permits weak overtone transitions.
 
 (review-12-check)=
 ## Check Your Understanding

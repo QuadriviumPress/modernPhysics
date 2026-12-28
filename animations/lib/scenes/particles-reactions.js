@@ -32,7 +32,7 @@ function balanceMomentum(x) {
   label('Missing', 328, 36, red);
   label('Visible sum (' + x.toFixed(1) + ', ' + y.toFixed(1) + ')', 103, 229, blue);
   label('Missing (' + p.x.toFixed(1) + ', ' + p.y.toFixed(1) + ')', 298, 229, red);
-  return 'Missing magnitude ' + p.magnitude.toFixed(1) + ' GeV/c  ·  Net transverse momentum 0';
+  return 'Visible (' + x.toFixed(1) + ', ' + y.toFixed(1) + ') · Missing (' + p.x.toFixed(1) + ', ' + p.y.toFixed(1) + ') GeV/c · Missing magnitude ' + p.magnitude.toFixed(1) + ' GeV/c  ·  Net transverse momentum 0';
 }
 
 function flight(distance) {

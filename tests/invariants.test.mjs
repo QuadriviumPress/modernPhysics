@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { transform, normalizedIntensity, pair } from '../animations/lib/models/frames-and-photons.js';
 import { levelEnergy, emissionNM, wellProbability, stepFlux, aboveGap, electronGain } from '../animations/lib/models/atomic.js';
-import { survivors, recoilDisplacement, branches, populationWeight, vertices, charge, chargeTerms } from '../animations/lib/models/molecules-nuclei-particles.js';
+import { survivors, recoilDisplacement, branches, rotationalEnergy, populationWeight, vertices, charge, chargeTerms } from '../animations/lib/models/molecules-nuclei-particles.js';
 import { resolvingLines, gratingPeak, trainArrivals } from '../animations/lib/models/optics-relativity.js';
 import { tone, beatEnvelope, modeShape, travelingWave, response, phaseDegrees, target, partialSum } from '../animations/lib/models/waves.js';
 
@@ -87,11 +87,12 @@ test('photon absorption threshold, dynode gain and rotational branches', () => {
   assert.equal(aboveGap(1.1, 1.1), true);
   assert.equal(electronGain(3, 4), 64);
   close(populationWeight(0), 1);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(rotationalEnergy), [0, 2, 6, 12, 20, 30]);
   assert.equal(branches.length, 10);
   for (const [branch, j, offset] of branches) {
     const next = branch === 'P' ? j - 1 : j + 1;
     assert.ok(next >= 0);
-    close(offset, next*(next+1) - j*(j+1));
+    close(offset, rotationalEnergy(next) - rotationalEnergy(j));
   }
 });
 

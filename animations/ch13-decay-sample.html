@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Individual decays and the ensemble mean</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="survival">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Individual decays and the ensemble mean"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Time</label>
+      <input id="position" type="range" min="0" max="5" step="0.01" value="1" data-duration="8">
+      <select id="sample" aria-label="Random sample"><option value="0">Sample 1</option><option value="1">Sample 2</option><option value="2">Sample 3</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

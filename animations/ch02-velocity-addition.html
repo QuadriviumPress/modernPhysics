@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launching a projectile from a moving ship</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="launch">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Launching a projectile from a moving ship"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Time</label>
+      <input id="position" type="range" min="0" max="1" step="0.01" value="0.8" data-duration="8">
+      <select id="ship" aria-label="Ship speed"><option value="0.6">Ship 0.6c</option><option value="0.2">Ship 0.2c</option><option value="0.9">Ship 0.9c</option></select>
+      <select id="projectile" aria-label="Launch speed relative to ship"><option value="0.6">Shot 0.6c</option><option value="0.2">Shot 0.2c</option><option value="0.9">Shot 0.9c</option><option value="1">Light</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

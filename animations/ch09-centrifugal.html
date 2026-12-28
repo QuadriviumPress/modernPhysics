@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coulomb attraction and the centrifugal barrier</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="barrier">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Coulomb attraction and the centrifugal barrier"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Radius</label>
+      <input id="position" type="range" min="0.25" max="12" step="0.05" value="2" data-duration="8">
+      <select id="orbital" aria-label="Orbital angular momentum"><option value="1">ℓ = 1</option><option value="0">ℓ = 0</option><option value="2">ℓ = 2</option><option value="3">ℓ = 3</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

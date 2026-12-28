@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing orders in double-slit diffraction</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="orders">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Missing orders in double-slit diffraction"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Width</label>
+      <input id="position" type="range" min="1" max="4" step="0.1" value="2" data-duration="8">
+      <select id="separation" aria-label="Slit separation"><option value="10">d = 10 μm</option><option value="5">d = 5 μm</option><option value="6">d = 6 μm</option><option value="8">d = 8 μm</option><option value="12">d = 12 μm</option></select>
+      <button data-value="2">2 μm</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

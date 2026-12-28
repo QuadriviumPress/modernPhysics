@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three-level and four-level population inversion</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="laser">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Three-level and four-level population inversion"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Excited</label>
+      <input id="position" type="range" min="0" max="100" step="1" value="30" data-duration="8">
+      <button data-value="50">Half</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

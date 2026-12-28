@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Available energy in two collision geometries</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="collider">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Available energy in two collision geometries"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Time</label>
+      <input id="position" type="range" min="0" max="1" step="0.01" value="0.1" data-duration="8">
+      <select id="budget" aria-label="Total lab kinetic energy"><option value="6">K = 6 mc²</option><option value="2">K = 2 mc²</option><option value="12">K = 12 mc²</option><option value="30">K = 30 mc²</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

@@ -161,6 +161,14 @@ $$
 
 Such solutions are called **stationary states**: although $\Psi(x,t)$ itself oscillates in time through the phase factor $e^{-iEt/\hbar}$, the probability density $|\Psi(x,t)|^2 = |\psi(x)|^2$ is time-independent, and $E$ is the definite, sharply-valued energy of the state. Because the time-independent equation is a linear, second-order differential equation with boundary conditions imposed by the requirement that $\psi$ be normalizable, it typically admits solutions — and hence allowed values of $E$ — only for a discrete set of energies when the particle is confined (bound) by the potential. This is the origin of **energy quantization** in quantum mechanics: not an assumption added by hand, as in the Bohr model, but a direct mathematical consequence of solving a boundary-value problem for a confined wave. When the particle is *not* confined (as in the potential step below, where the particle can escape to $x\to+\infty$), the same equation instead admits solutions for a continuous range of $E$, describing **scattering states** rather than bound states.
 
+```{animation} ch08-stationary-phase
+:label: fig:ch08:stationary-phase
+:aspect: 4:3
+:alt: Real and imaginary parts oscillate while their squared sum stays fixed at every point.
+
+In an infinite well, the real and imaginary parts of a single energy eigenstate exchange amplitude as its phase advances. Stop at $Et/\hbar=\pi/2$. Why is the probability density still present when the real part vanishes? Amplitudes are in units of $\sqrt{2/L}$ and density in units of $2/L$.
+```
+
 ## Bound and Scattering States in One Dimension
 
 ### The Infinite Square Well
@@ -225,6 +233,14 @@ $$
 
 without needing to evaluate the defining integral explicitly — the particle is, on average, found at the center of the well, exactly as classical intuition would suggest, even though (unlike a classical particle) it is never actually found moving through the center with a definite velocity. By the same symmetry, $\langle p \rangle = 0$: the stationary state carries no net probability current in either direction. However, $\langle p^2 \rangle \ne 0$: since the ground-state energy is purely kinetic ($V=0$ inside the well), $E_1 = \langle p^2\rangle/2m$, so $\langle p^2 \rangle = 2mE_1 = \pi^2\hbar^2/L^2 \ne 0$. The particle has a nonzero *typical* momentum magnitude, $\sqrt{\langle p^2\rangle} = \pi\hbar/L$, even though its *average* momentum is zero — a direct, quantitative illustration of the uncertainty principle at work: a particle confined to width $\Delta x \sim L$ cannot have $p=0$ exactly, only $\langle p \rangle = 0$ with a nonzero spread $\Delta p = \sqrt{\langle p^2\rangle - \langle p\rangle^2} = \pi\hbar/L$, consistent with $\Delta x\,\Delta p \sim \hbar$.
 
+```{animation} ch08-well-area
+:label: fig:ch08:well-area
+:aspect: 4:3
+:alt: The area under the density from the left wall to a movable guide measures probability. At the center the area is one half even for a state with a node there.
+
+Slide the guide to $L/2$. Compare $n=1$ and $n=2$. The density at the guide changes from a maximum to zero. Why does the probability of finding the particle in the left half stay the same?
+```
+
 ### The Potential Step: Partial Reflection and Transmission
 
 Before turning to bound states in a finite well, it is instructive to consider a simpler, unbound configuration: a **potential step**, $V(x) = 0$ for $x<0$ and $V(x) = V_0$ for $x>0$, with a particle of energy $E>V_0$ incident from $x=-\infty$. Classically, the particle simply slows down (its kinetic energy dropping from $E$ to $E-V_0$) as it crosses $x=0$, but continues forward with certainty — transmission probability $1$, reflection probability $0$.
@@ -242,6 +258,14 @@ R = \left(\frac{k_1-k_2}{k_1+k_2}\right)^2, \qquad T = \frac{4k_1k_2}{(k_1+k_2)^
 $$
 
 the last equality expressing overall conservation of probability: every incident particle is eventually found either reflected or transmitted. If instead $E < V_0$, then $k_2$ becomes imaginary, the "transmitted" solution turns into a decaying exponential (no propagating wave in region II at all), and $R=1$ exactly — total reflection, as classically expected — but, just as in the wave-packet argument of [Chapter 7](#ch-wave-properties-of-particles), the wave function does not vanish abruptly at $x=0$; writing $k_2 = i\kappa$ with $\kappa = \sqrt{2m(V_0-E)}/\hbar$ real, the wave function in region II becomes $\psi_{\text{II}}(x) \propto e^{-\kappa x}$, decaying with a characteristic **penetration depth** $1/\kappa$ rather than vanishing abruptly at $x=0$. The particle therefore has a small but nonzero probability of being found some distance *into* the classically forbidden region, even though it is certain, eventually, to be reflected back the way it came — a preview of the tunneling phenomenon developed below, in which a *second* boundary, ending the forbidden region before $\psi$ has fully decayed away, allows the particle to escape entirely rather than merely penetrate and return.
+
+```{animation} ch08-step-flux
+:label: fig:ch08:step-flux
+:aspect: 4:3
+:alt: As a step rises toward the incident energy, the transmitted density grows while the speed and the transmitted flux decrease.
+
+The three bars use the incident traveling wave as their reference, marked by the dashed line. Multiply the transmitted density ratio $|C/A|^2$ by the speed ratio $k_2/k_1$ to find $T$. Try $V_0/E=0.50$ and then approach the threshold. How can the density ratio exceed one without violating probability conservation?
+```
 
 Both halves of that story — partial reflection at a step the particle has the energy to cross, and exponential decay into a step it does not — can be run against a real wave packet rather than a plane wave in {numref}`Figure %s <fig:ch08:tunneling-sim>`. Send a packet at a step with $E > V_0$ and it visibly splits: part of it continues, slower and stretched, and part comes back, with the areas under the two pieces reproducing the $T$ and $R$ computed above. Lower the energy below $V_0$ and the packet is entirely reflected, but during the encounter it leaks a decaying tail into the barrier. Replacing the step by a barrier of finite thickness — the simulation's next potential — is the whole of tunneling: the tail reaches the far side before it has died away, and what emerges there is a transmitted packet.
 
@@ -313,6 +337,14 @@ $$
 
 roughly an order of magnitude per angstrom of vertical displacement — exactly the extreme sensitivity that allows an STM to resolve individual atoms on a surface by tracking tiny changes in tunneling current as the tip scans across atomic-scale height variations.
 
+```{animation} ch08-stm-gap
+:label: fig:ch08:stm-gap
+:aspect: 4:3
+:alt: As a tip rises by 0.10 nm, the current falls to about thirteen percent of its reference value.
+
+Retract the tip from its starting position at fixed bias. The graph uses $I/I_0=\exp(-2\kappa\Delta L)$ with $\kappa=10.25\ \text{nm}^{-1}$, rounded from the 4 eV barrier estimate. Compare two successive steps of 0.10 nm. Does each remove the same fraction of the remaining current?
+```
+
 #### Worked Example: Order-of-Magnitude Estimate for Alpha Decay
 
 Alpha decay ([Chapter 13](#ch-nuclear-physics)) is understood as an alpha particle ($m_\alpha \approx 6.64\times10^{-27}\ \text{kg}$) tunneling through the Coulomb barrier confining it inside a heavy nucleus. As a rough, illustrative model, approximate this barrier as rectangular, with the alpha particle's energy falling $\Delta E \approx V_0-E = 20\ \text{MeV}$ below the barrier height and an effective barrier width $L \approx 7\ \text{fm} = 7\times10^{-15}\ \text{m}$ (real barriers are Coulombic, not rectangular, and a proper treatment integrates $\kappa(r)$ over the barrier's actual shape — the **Gamow factor** — but the rectangular approximation captures the essential physics). Then
@@ -380,6 +412,14 @@ The same principle explains why quantum effects are unobservable for everyday ma
 ::::{seealso}
 [](#ch-quantum-mechanics-in-three-dimensions) extends exactly this program — solve the time-independent Schrödinger equation subject to boundary conditions, and let quantization emerge from requiring a normalizable solution — to three dimensions, where the same separation-of-variables strategy used here for stationary states produces the quantum numbers that organize the hydrogen atom of [Chapter 10](#ch-the-hydrogen-atom).
 ::::
+
+```{animation} ch08-oscillator-bins
+:label: fig:ch08:oscillator-bins
+:aspect: 4:3
+:alt: Ground-state probability is greatest near the center. At high excitation the binned probabilities approach the classical peaks near the turning points.
+
+Compare the probability of finding the oscillator in each interval of width $0.2A$, where $A$ is the classical turning amplitude at the same energy. Dashed lines mark $\pm A$. Increase $n$ and compare the blue and red bars near each turning point. The bars integrate over position, smoothing the fine oscillations of the quantum density.
+```
 
 (review-08-summary)=
 ## Summary

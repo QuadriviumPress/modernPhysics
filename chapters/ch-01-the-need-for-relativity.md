@@ -220,6 +220,14 @@ Roy Kennedy and Edward Thorndike closed this gap in 1932 with a modified apparat
 The Kennedy–Thorndike null result therefore rules out length contraction as a stand-alone patch within this class of ether models. More precisely, it constrains how lengths and the frequency of the light source transform with velocity; interpreted together with Michelson–Morley and independent clock-comparison experiments, it supports the linked length and time effects predicted by the Lorentz transformation. It does not, by itself, constitute a direct measurement of time dilation or uniquely derive the full transformation. This is a useful methodological lesson that recurs throughout physics: a single null result can usually be explained by more than one patch, and it typically takes a *family* of independent experiments, each closing off a different escape route, to establish a genuinely new theory.
 :::
 
+```{animation} ch01-seasonal-drift
+:label: fig:ch01:seasonal-drift
+:aspect: 4:3
+:alt: Earth orbits the Sun as the length-only model predicts a seasonal fringe drift. The relativistic prediction stays at zero.
+
+What changes when the arms have unequal lengths? For illustration, take 500 nm light, an orbital speed of 30 km/s and a hypothetical solar speed of 300 km/s in the orbital plane. Length contraction alone leaves a seasonal variation in the travel-time difference. Relativistic clock rates cancel that variation in the fringe count. The curves are predictions, not measured data.
+```
+
 ### A Complication: The Fizeau Experiment
 
 The ether's troubles did not begin with Michelson and Morley. Decades earlier, in 1851, Hippolyte Fizeau performed a related but distinct experiment: rather than looking for an effect of Earth's motion through vacuum, he measured the speed of light *inside a moving medium* — water flowing rapidly through a pipe. Splitting a light beam so that one part traveled with the flow and the other against it, then recombining them interferometrically, Fizeau could measure how much the water's motion changed the light's speed compared to light in stationary water, $c/n$ (where $n\approx1.33$ is water's refractive index).
@@ -353,6 +361,14 @@ If not, which assumption has to change?
 :::
 
 This is a genuinely radical move. Rather than asking "what medium is light waving in?", Einstein asked what kinematics — what set of rules for relating space and time coordinates between observers — is consistent with light having the same speed for everyone. The answer is not the Galilean transformation but the *Lorentz transformation*, and working out its consequences — the relativity of simultaneity, time dilation, length contraction, and (as noted above) the Fizeau drag coefficient as a special case of velocity addition — is the subject of [Chapter 2](#ch-special-relativity).
+
+```{animation} ch01-light-grids
+:label: fig:ch01:light-grids
+:aspect: 4:3
+:alt: A transformed laboratory grid tilts behind two light rays. Only the Lorentz transformation keeps both rays at 45 degrees.
+
+Follow two pulses emitted at the origin. The red dots mark the same pair of events on the rays in both diagrams. Increase the frame speed and watch the gray laboratory grid. Which transformation keeps both light speeds equal to $c$?
+```
 
 :::{seealso}
 [](#ch-special-relativity) derives the Lorentz transformation from these two postulates and works out its consequences in detail — time dilation and length contraction (the effects this chapter's ether patches had to invent piecemeal), the relativity of simultaneity, and the relativistic velocity-addition formula used above to recover the Fizeau coefficient.

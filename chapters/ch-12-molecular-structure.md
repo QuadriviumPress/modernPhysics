@@ -67,6 +67,13 @@ Bond polarity as a continuous function of the electronegativity difference betwe
 The labels $\sigma$ and $\pi$ describe the *symmetry* of the orbital overlap about the bond axis, not the bond's strength or order directly: a single bond is always exactly one $\sigma$ bond, however the orbitals forming it are hybridized, and every bond beyond the first in a double or triple bond is necessarily a $\pi$ bond.
 :::
 
+```{figure} ../images/ch12-sigma-pi.svg
+:label: fig:ch12:sigma-pi
+:alt: The sigma bond has density on the internuclear axis. The pi bond has two regions separated by a nodal plane through both nuclei.
+
+Bonding combinations shown in a plane through the nuclei. The $1s$ orbitals overlap end to end in the $\sigma$ example. In the $\pi$ example, parallel $p$ orbitals overlap sideways. The colors distinguish opposite signs of the wave function. The dashed line marks the edge of the nodal plane.
+```
+
 ### Hybrid Orbitals
 
 Simple atomic $s$ and $p$ orbitals, taken directly from the hydrogen-like solutions of [Chapter 10](#ch-the-hydrogen-atom), generally point in the wrong directions (or have the wrong shapes) to account for the observed bond angles and geometries of real molecules — the observed near-$109.5°$ bond angles of methane, $\text{CH}_4$, for instance, are not reproduced by combinations of the atom's unmodified $2s$ and three $2p$ orbitals directly. The resolution is that the atomic orbitals actually used in bonding are not the pure $s$, $p$, $d$ orbitals of an isolated atom, but specific linear combinations of them, called **hybrid orbitals**, that better match the geometry demanded by minimizing electron-pair repulsion among the atom's bonding and lone electron pairs (the same qualitative principle underlying the electron-domain, or VSEPR, geometries encountered in general chemistry). Mixing one $s$ orbital with a varying number of $p$ (and, for some geometries, $d$) orbitals produces hybrid sets with characteristic, experimentally matched geometries:
@@ -131,6 +138,14 @@ $$
 $$
 
 The symmetric combination, $\psi_{\text{MO}}^{+} = \psi_A + \psi_B$, adds constructively in the region between the two nuclei, producing enhanced electron density there and a lower energy than the separate atomic orbitals — a **bonding orbital**, denoted $\sigma_{1s}$. The antisymmetric combination, $\psi_{\text{MO}}^{-} = \psi_A - \psi_B$, has a node exactly at the midpoint between the nuclei, *depleting* electron density in the internuclear region and yielding a *higher* energy than the separate atomic orbitals — an **antibonding orbital**, denoted $\sigma_{1s}^{*}$. In general, combining $N$ atomic orbitals produces exactly $N$ molecular orbitals (never more, never fewer) — a direct consequence of treating the LCAO expansion as a change of basis for the same underlying space of trial wave functions. The resulting orbitals can be bonding, antibonding, or, when an orbital has little net interaction with the others, nonbonding; the bonding and antibonding energies need not be symmetrically displaced from the original atomic-orbital energy.
+
+```{animation} ch12-molecular-density
+:label: fig:ch12:molecular-density
+:aspect: 4:3
+:alt: The sum of two hydrogen 1s orbitals gives finite density between the nuclei. Their difference has a node at the midpoint for every separation.
+
+The dashed lines locate two protons. Compare axial cuts through the densities of the normalized sum and difference of hydrogen $1s$ orbitals. Both use the same scale, relative to the peak density of one isolated orbital. As the nuclei approach, why does the lower curve still vanish at the midpoint?
+```
 
 :::{dropdown} Why the Antibonding Orbital Rises More Than the Bonding Orbital Falls
 The qualitative claim that $\psi_{\text{MO}}^+$ is lower in energy and $\psi_{\text{MO}}^-$ is higher can be made quantitative. Define three integrals: the **overlap integral** $S=\int\psi_A\psi_B\,d\tau$ (how much the two atomic orbitals overlap in space, $0\le S\le1$), the **Coulomb integral** $\alpha=\int\psi_A\hat H\psi_A\,d\tau=\int\psi_B\hat H\psi_B\,d\tau$ (essentially the original atomic-orbital energy, perturbed by the presence of the other nucleus), and the **resonance integral** $\beta=\int\psi_A\hat H\psi_B\,d\tau$ (negative, and nonzero only because the orbitals overlap). Normalizing $\psi_{\text{MO}}^{\pm}=(\psi_A\pm\psi_B)/\sqrt{2(1\pm S)}$ and evaluating $\langle\psi_{\text{MO}}^{\pm}|\hat H|\psi_{\text{MO}}^{\pm}\rangle$ gives
@@ -279,6 +294,14 @@ down from $3$ for neutral $\text{N}_2$. Removing an electron from a *bonding* or
 
 Compare this with the $\text{O}_2$ family of [Problem 6](#ex:molecular-structure:6): there, removing an electron from the *antibonding* $\pi_{2p}^{*}$ orbital *strengthens* the bond rather than weakening it, because $\text{O}_2$'s highest-occupied orbital is antibonding while $\text{N}_2$'s is bonding. The same operation — ionization, removing one electron — can strengthen or weaken a bond depending entirely on the character of the specific orbital the electron is removed from, information only the molecular orbital diagram supplies and that a Lewis structure alone cannot.
 
+```{animation} ch12-ionization
+:label: fig:ch12:ionization
+:aspect: 4:3
+:alt: Ionizing nitrogen reduces bond order from 3 to 2.5. Ionizing oxygen raises it from 2 to 2.5.
+
+Remove one electron from each molecule. Each dot counts one valence electron. The highest occupied orbital is bonding in $\mathrm{N}_2$ and antibonding in $\mathrm{O}_2$. Which molecule should contract on ionization?
+```
+
 ## Intermolecular Forces and Molecular Spectra
 
 ### Intermolecular Forces
@@ -310,6 +333,14 @@ E_v = \left(v + \tfrac12\right)\hbar\omega, \qquad v = 0, 1, 2, \ldots,
 $$
 
 where $\omega = \sqrt{k/\mu}$, $k$ is the effective "spring constant" of the bond (obtained from the curvature of the potential at its minimum), and $\mu = m_1m_2/(m_1+m_2)$ is the **reduced mass** of the two-nucleus system (the appropriate effective mass for relative motion of a two-body system, reducing the two-body vibration problem to an equivalent single-particle problem).
+
+```{animation} ch12-isotope-stretch
+:label: fig:ch12:isotope-stretch
+:aspect: 4:3
+:alt: The heavier isotope moves less about the center of mass, and the heavier molecule vibrates more slowly than hydrogen.
+
+Compare classical stretches with identical force constants and the same initial extension. The dashed guides mark fixed centers of mass. Approximate isotope masses by their mass numbers and use $\omega=\sqrt{k/\mu}$ to predict the frequency ratio. This illustrates the normal mode, not individual nuclear trajectories in a stationary quantum state.
+```
 
 The parabola is an approximation, and it is useful to see what it approximates. {numref}`Figure %s <fig:ch12:interatomic-sim>` plots the interatomic potential energy of a diatomic pair as a function of separation: strongly repulsive at short range, attractive at long range, with a minimum at $r_0$ whose depth is the bond energy and whose curvature is the $k$ in $\omega = \sqrt{k/\mu}$. Pull the atoms far from $r_0$ and the curve is visibly not a parabola — it flattens out toward dissociation on one side and rises much faster than quadratically on the other — which is why real molecular vibrational levels crowd together at high $v$ instead of staying evenly spaced at $\hbar\omega$.
 

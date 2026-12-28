@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing a single-layer antireflection coating</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="designer">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Designing a single-layer antireflection coating"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Film</label>
+      <input id="position" type="range" min="0" max="250" step="0.1" value="99.6" data-duration="8">
+      <select id="index" aria-label="Coating index"><option value="1.38">n = 1.38</option><option value="1.2328828005937953">Ideal index</option><option value="1.48">n = 1.48</option></select>
+      <button data-value="0">Bare</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

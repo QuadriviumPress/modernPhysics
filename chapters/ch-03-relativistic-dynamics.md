@@ -327,11 +327,12 @@ Relativistic collisions viewed from any inertial frame, with before-and-after to
 
 Suppose two identical particles stick together and no energy escapes as radiation. In {numref}`Figure %s <fig:ch03:sticking>` the total momentum vanishes, so the final object must be at rest. Where did the initial kinetic energy go?
 
-```{figure} ../images/ch03-sticking.svg
+```{animation} ch03-sticking
 :label: fig:ch03:sticking
+:aspect: 4:3
 :alt: Two equal masses approach at 0.60c each. Each has total energy 1.25 times its rest energy. The stationary composite has mass 2.50 times either initial mass.
 
-A perfectly inelastic collision in the CM frame. The incoming kinetic energy of $0.50mc^2$ becomes internal energy of the composite, increasing its mass above $2m$. The invariant mass of the **whole system** is $2.50m$ both before and after the collision.
+At $0.60c$ per particle, the incoming kinetic energy of $0.50mc^2$ becomes internal energy of the composite, increasing its mass above $2m$. The invariant mass of the **whole system** is $2.50m$ both before and after the collision. Change the speed to see how the energy fractions change.
 ```
 
 #### Worked Example: The Threshold for Antiproton Production
@@ -371,11 +372,12 @@ Antiproton production requires $E_{\rm CM}=4mc^2$ at threshold. Equal opposing b
 
 The contrast between the two arrangements is summarized in {numref}`Figure %s <fig:ch03:collider>`.
 
-```{figure} ../images/ch03-fixed-target-collider.svg
+```{animation} ch03-fixed-target-collider
 :label: fig:ch03:collider
-:alt: Comparison of a fixed-target collision, which retains forward momentum, and a head-on collider collision, whose total momentum is zero.
+:aspect: 4:3
+:alt: The fixed-target system carries momentum forward. Opposing equal beams have zero net momentum, leaving more energy for new particles.
 
-Fixed-target versus collider kinematics. In a head-on collider the center-of-momentum frame can coincide with the laboratory, so more of the beam energy is available to create rest mass. Original schematic by the author.
+Give both experiments the same total kinetic energy $K$, split equally between beams in the collider. The energy available for new particles is the center-of-momentum energy beyond the original $2mc^2$. In the animation, the bars show this surplus and the purple markers track the centers of momentum after impact. How much of $K$ remains available to create additional mass?
 ```
 
 The same comparison, for every reaction in this chapter and a few more, is in {numref}`Figure %s <fig:ch03:thresholds-sim>`. Go to threshold and the products sit still in the center-of-momentum frame while, in the lab, they all move off together: the beam's leftover kinetic energy is locked up in the motion of the center of momentum. Switch from a fixed target to a collider and the threshold drops, from $5.6\ \text{GeV}$ to $938\ \text{MeV}$ per beam for the antiproton, and from about $44\ \text{GeV}$ to $105\ \text{MeV}$ for $e^+e^- \to \mu^+\mu^-$.

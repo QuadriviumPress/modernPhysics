@@ -1,3 +1,7 @@
+import { finalChapters } from './final-chapter-scenes.js';
+import { atomic } from './atomic-scenes.js';
+import { quantum } from './quantum-scenes.js';
+import { comparisons } from "./comparison-scenes.js";
 import { setContext, line, arrow, dot, label, curve } from './visual-drawing.js';
 import { scenes } from './chapter-scenes.js';
 import { COLORS, startLoop } from './animlib.js';
@@ -228,7 +232,7 @@ function multiplier(stage) {
     'Dynodes passed: ' + (Math.floor(stage)-1) + '  ·  ' + 4**(Math.floor(stage)-1) + ' e⁻';
 }
 
-const render = { ...scenes, rotation, rod, collision, work, coherence, pairing, multiplier }[document.body.dataset.scene];
+const render = { ...scenes, ...comparisons, ...quantum, ...atomic, ...finalChapters, rotation, rod, collision, work, coherence, pairing, multiplier }[document.body.dataset.scene];
 const min = Number(slider.min), max = Number(slider.max);
 const duration = Number(slider.dataset.duration);
 let start = slider.valueAsNumber;

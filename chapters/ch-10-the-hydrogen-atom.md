@@ -128,7 +128,15 @@ $$
 a_1(\text{He}^+) = \frac{a_0}{Z} = \frac{0.0529\ \text{nm}}{2} = 0.0265\ \text{nm},
 $$
 
-half of hydrogen's Bohr radius: the electron in $\text{He}^+$ is bound four times more tightly and orbits, on average, twice as close to the nucleus as the electron in neutral hydrogen — both consequences of the same doubled nuclear charge, entering the energy quadratically and the size linearly (inversely).
+half of hydrogen’s Bohr radius. Doubling the nuclear charge quadruples the binding energy and halves the most probable electron–nucleus separation.
+
+```{animation} ch10-ion-scaling
+:label: fig:ch10:ion-scaling
+:aspect: 4:3
+:alt: Increasing nuclear charge narrows the radial distribution and moves its peak inward while the ionization energy grows quadratically.
+
+Keep one electron and vary the number of protons. Compare the peak of the blue radial distribution with hydrogen’s dashed reference. Both distributions have unit area. What happens to the most probable radius and the binding energy when $Z$ doubles?
+```
 
 ### Quantum Numbers and Degeneracy in Hydrogen
 
@@ -208,7 +216,15 @@ $$
 V_{\text{eff}}(r) = V(r) + \frac{\hbar^2\,\ell(\ell+1)}{2m_er^2} = -\frac{e^2}{4\pi\epsilon_0 r} + \frac{\hbar^2\,\ell(\ell+1)}{2m_er^2},
 $$
 
-the attractive Coulomb term plus the repulsive **centrifugal barrier** introduced there. For $\ell=0$ ($s$-states), $V_{\text{eff}}(r)=V(r)$: nothing but the bare attractive well, all the way in to $r=0$. This is why only $\ell=0$ states can have a nonzero **probability density** $|\psi(0)|^2$ at the nucleus. The radial probability $P(r)=r^2|R(r)|^2$, however, is zero at $r=0$ for every state because the spherical volume element contributes the factor $r^2$; accordingly, the $1s$, $2s$, and $3s$ curves in {numref}`Figure %s <fig:ch10:radial-probability>` all rise from zero at the origin even though their wave functions themselves need not. For $\ell>0$, the centrifugal term ($\propto 1/r^2$) dominates the attractive term ($\propto 1/r$) at small $r$ and produces a genuine barrier that pushes the wave function away from the nucleus; the larger $\ell$ is, the taller that barrier and the farther out the first significant probability appears, exactly as seen in the figure, where $2p$, $3p$, and $3d$ all start at zero and rise more gradually than their same-$n$ $s$-state counterparts, and where $3d$ — the largest $\ell$ at $n=3$ — peaks farthest from the origin of the three $n=3$ curves. This $\ell$-dependent "penetration" toward the nucleus is purely qualitative for hydrogen's single electron, but it becomes quantitatively essential in [Chapter 11](#ch-many-electron-atoms), where it explains why an $s$-electron in a multi-electron atom is attracted more strongly by (and screens other electrons from) the nuclear charge than a $p$- or $d$-electron of the same $n$ — the mechanism that breaks hydrogen's accidental $\ell$-independent degeneracy once more than one electron is present.
+the attractive Coulomb term plus the repulsive **centrifugal barrier** introduced there. For $\ell=0$ ($s$-states), $V_{\text{eff}}(r)=V(r)$: nothing but the bare attractive well, all the way in to $r=0$. This is why only $\ell=0$ states can have a nonzero **probability density** $|\psi(0)|^2$ at the nucleus. The radial probability $P(r)=r^2|R(r)|^2$, however, is zero at $r=0$ for every state because the spherical volume element contributes the factor $r^2$; accordingly, the $1s$, $2s$, and $3s$ curves in {numref}`Figure %s <fig:ch10:radial-probability>` all rise from zero at the origin even though their wave functions themselves need not. For $\ell>0$, the centrifugal term ($\propto 1/r^2$) dominates the attractive term ($\propto 1/r$) at small $r$ and produces a genuine barrier that pushes the wave function away from the nucleus. Compare the $n=3$ curves near the origin. The $3d$ state has the least probability there, yet its single peak at $9a_0$ lies **inside** the outer peaks of $3p$ and $3s$ at $12a_0$ and about $13.1a_0$. Penetration describes the probability close to the nucleus, which the location of the largest peak alone cannot tell us. This $\ell$-dependent "penetration" toward the nucleus is purely qualitative for hydrogen's single electron, but it becomes quantitatively essential in [Chapter 11](#ch-many-electron-atoms), where it explains why an $s$-electron in a multi-electron atom is attracted more strongly by (and screens other electrons from) the nuclear charge than a $p$- or $d$-electron of the same $n$ — the mechanism that breaks hydrogen's accidental $\ell$-independent degeneracy once more than one electron is present.
+
+```{animation} ch10-shell-probability
+:label: fig:ch10:shell-probability
+:aspect: 4:3
+:alt: Local density peaks at the nucleus, while probability per unit radius peaks at one Bohr radius.
+
+Slide the guide outward from the nucleus. The upper curve shows the local $1s$ density relative to its central value. Multiplying by the shell area $4\pi r^2$ converts the actual density into the radial distribution below, shown in units of $1/a_0$. The readout integrates that distribution from zero to the guide. Does the most probable radius enclose half the probability?
+```
 
 ### Spectral Series and the Energy-Level Diagram
 
@@ -319,6 +335,14 @@ $$
 
 apart on the screen — comfortably resolvable, and the same order of magnitude as the splitting Stern and Gerlach actually measured in 1922 with a weaker gradient over a shorter path, which is what made their two-spot pattern (rather than one smeared band) unambiguous.
 
+```{animation} ch10-silver-beam
+:label: fig:ch10:silver-beam
+:aspect: 4:3
+:alt: Two silver beams curve apart inside the magnet and continue along straight diverging paths after leaving it.
+
+Pause at the end of the magnet and compare the separation there with the separation at the screen. Why does it keep increasing after the force disappears? Double the forward speed while holding the gradient fixed and compare the final spot separations.
+```
+
 #### The Zeeman Effect
 
 [Chapter 9](#ch-quantum-mechanics-in-three-dimensions) introduced the (normal) **Zeeman effect** qualitatively: an external field $\vec B$ along $z$ adds an energy $-\vec\mu_L\cdot\vec B = m_\ell\mu_B B$ to each otherwise-degenerate $m_\ell$ sublevel of a given $(n,\ell)$. Including the spin moment as well, the total field-induced shift of a state $(m_\ell,m_s)$ is
@@ -409,6 +433,14 @@ and the magnetic quantum number must obey $\Delta m_\ell=0,\pm1$; the electron's
 :::{tip}
 When checking whether a transition is allowed, check $\Delta\ell$ first and don't spend time on $\Delta n$ — the principal selection rule places no restriction on $n$. Then check $\Delta m_\ell$ if the magnetic sublevels are specified. A quick way to keep this straight while scanning a level diagram grouped by orbital letter: an allowed electric-dipole transition always moves exactly one letter over ($s\leftrightarrow p$, $p\leftrightarrow d$, etc.), never staying within the same letter and never skipping one, regardless of how far it jumps between $n$ values.
 :::
+
+```{animation} ch10-dipole-rules
+:label: fig:ch10:dipole-rules
+:aspect: 4:3
+:alt: Transitions between neighboring orbital columns can satisfy the electric dipole rules. A change of two magnetic units rules out even a neighboring-column transition.
+
+Compare six candidate emissions, keeping spin fixed. The columns give $\ell$ and $m$ denotes $m_\ell$. A solid arrow marks an allowed electric dipole transition and a dashed segment marks a forbidden one. Compare the two $3d\to2p$ examples. The rows are evenly spaced to emphasize quantum numbers rather than photon energies.
+```
 
 (review-10-summary)=
 ## Summary

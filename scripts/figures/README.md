@@ -10,6 +10,10 @@ only — there is no Python available at build time.
 ```bash
 python3 -m pip install -r requirements-figures.txt
 python3 scripts/figures/visual_comparisons.py  # relativity, optics and solar cell comparisons
+python3 scripts/figures/comparisons.py  # interactive comparisons and holography
+python3 scripts/figures/quantum_comparisons.py  # chapters 7–11
+python3 scripts/figures/atomic_examples.py  # wave and atomic worked examples
+python3 scripts/figures/final_chapters.py  # chapters 12–14
 python3 scripts/figures/early_chapters.py   # moving water, diffraction and photons
 python3 scripts/figures/relativity.py       # in-text figures for chapters 1–3
 python3 scripts/figures/ch01_solutions.py    # figures embedded in ch. 1 worked solutions
@@ -49,6 +53,10 @@ any change to the scripts, so the site and the source stay in step.
 |---|---|
 | `figstyle.py` | Shared rcParams, color palette, `save()`, and the `fringe_strip()` helper that renders an intensity profile as the bright/dark bands seen on a screen |
 | `visual_comparisons.py` | Ether paths, Bell’s spaceships, event order, photon pair, thin films, spatial coherence, Fresnel patterns, Poisson spot and photovoltaic cell |
+| `comparisons.py` | Seasonal drift, light grids, twins, velocity addition, fringe balance, coatings, missing orders, holography, X-ray cutoff and pair recoil |
+| `quantum_comparisons.py` | Matter waves, stationary states, tunneling, oscillator bins, quantum dots, effective potentials, hydrogen, X-rays and laser inversion |
+| `atomic_examples.py` | Electron waves, dispersion, well probability, step flux, angular nodes, oscillator shells, ion scaling, beam splitting, screening and orbital boxes |
+| `final_chapters.py` | Orbital overlap, bond order, vibration, nuclear size, decay and recoil, proton–proton chain, transverse momentum, muons and quarks |
 | `early_chapters.py` | Fizeau paths, momentum spread, thermal populations, stopping potential and photomultiplier cascade |
 | `relativity.py` | Moving frames, fringe displacement, aberration, radar time, rod endpoints, Doppler shifts, scattering velocities, momentum, energy, production thresholds, work, mass shell, annihilation, inelastic collisions and electron acceleration |
 | `ch01_solutions.py` | Solution-only figures: river-crossing/Michelson-arm analogy and ether-signal scale comparison |

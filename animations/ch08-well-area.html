@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability in part of an infinite well</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="well">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Probability in part of an infinite well"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Position</label>
+      <input id="position" type="range" min="0" max="1" step="0.005" value="0.25" data-duration="8">
+      <select id="state" aria-label="Well state"><option value="1">n = 1</option><option value="2">n = 2</option><option value="3">n = 3</option><option value="4">n = 4</option></select>
+      <button data-value="0.5">Center</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

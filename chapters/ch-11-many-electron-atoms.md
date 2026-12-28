@@ -107,6 +107,14 @@ $$
 
 Moving across period 3 from sodium to chlorine, the true nuclear charge grows by $6$ protons, but the added electrons (all in the *same* shell) screen each other only weakly ($0.35$ each rather than $0.85$ or $1.00$), so $Z_{\text{eff}}$ very nearly *keeps pace* with $Z$, rising from $2.20$ to $6.10$ — nearly a threefold increase. This is the quantitative content behind the qualitative statement that effective nuclear charge rises sharply across a period, and it is the mechanism explored further below in connection with ionization energy and atomic size.
 
+```{animation} ch11-slater-screening
+:label: fig:ch11:slater-screening
+:aspect: 4:3
+:alt: Each additional valence electron screens 0.35 units of the extra nuclear charge. The selected electron is excluded from its own screening sum.
+
+Follow a selected outer electron from sodium to argon. Each filled dot contributes the weight shown for its group. The open circle contributes nothing. Compare sodium and chlorine, then predict the change in $Z_{\mathrm{eff}}$ for one further step to argon.
+```
+
 ## Electron Configurations and the Periodic Table
 
 Combining the exclusion principle with the $n$,$\ell$-dependent ordering of subshell energies, the ground-state **electron configuration** of an atom is built by filling the lowest-energy available subshells first, two electrons (spin up and spin down) per orbital, up to $2(2\ell+1)$ electrons per subshell — this is the **Aufbau ("building-up") principle**. Because screening shifts subshell energies, the filling order does not simply follow increasing $n$; the empirical (and largely first-principles-derivable) order is approximately
@@ -210,6 +218,13 @@ Beryllium's configuration is $1s^22s^2$. Removing an electron from boron ($1s^22
 
 Nitrogen's configuration is $1s^22s^22p^3$: a *half-filled* $2p$ subshell, with all three $2p$ electrons in separate orbitals with parallel spin, by Hund's rule. Oxygen ($1s^22s^22p^4$) must place its fourth $2p$ electron into an orbital that already holds one — pairing two electrons in the same spatial orbital, with opposite spins, for the first time in the $2p$ subshell. That pairing adds direct Coulomb repulsion between the two electrons sharing an orbital and removes some of the exchange stabilization associated with the half-filled arrangement. Both effects make oxygen's *paired* electron easier to remove than any of nitrogen's three unpaired ones, despite oxygen's larger nuclear charge — exactly the same underlying mechanism (exchange-energy stabilization of half-filled subshells) that pins chromium at $3d^54s^1$ rather than $3d^44s^2$.
 
+```{figure} ../images/ch11-ionization-dips.svg
+:label: fig:ch11:ionization-dips
+:alt: Orbital boxes show boron adding a lone 2p electron and oxygen pairing one of the three 2p electrons. Red arrows mark the electron removed.
+
+Compare the neutral atoms just before ionization. In boron the electron removed comes from the higher $2p$ subshell. In oxygen removing a paired electron leaves three singly occupied $2p$ orbitals. The common $1s^2$ core is omitted. Box positions indicate occupancy only.
+```
+
 ## Atomic Spectra, X-Rays, and Lasers
 
 ### Atomic Spectra and X-Rays
@@ -221,6 +236,13 @@ A distinct and higher-energy class of spectral lines, **characteristic X-rays**,
 :::{margin}
 The Greek-letter subscript counts how many shells the initial electron dropped: $\alpha$ for a jump from the adjacent shell ($\Delta n=1$, e.g. $L\to K$), $\beta$ for a jump from two shells up ($\Delta n=2$, e.g. $M\to K$), and so on — the same convention used for the Lyman/Balmer-series labels of [Chapter 10](#ch-the-hydrogen-atom).
 :::
+
+```{figure} ../images/ch11-xray-vacancy.svg
+:label: fig:ch11:xray-vacancy
+:alt: Three separate vacancies are filled by transitions from L to K, M to K, and M to L. The M to K jump releases the most energy.
+
+Three ways to produce a characteristic X-ray. Each open circle marks a vacancy before emission. Follow the occupied state down to the vacancy to identify the line. Which two lines end in the same shell, and which two begin in the same shell? The schematic omits subshell splitting.
+```
 
 Henry Moseley (1913) measured the characteristic X-ray frequencies of many elements and found that the frequency of the $K_\alpha$ line follows a strikingly simple pattern, **Moseley's law**:
 
@@ -295,6 +317,14 @@ Ordinarily, stimulated emission is masked by the competing process of absorption
 The **helium–neon (He-Ne) laser**, one of the first lasers built (1961) and still common in classrooms and barcode scanners, illustrates a **four-level scheme**. An electrical discharge through a low-pressure He-Ne gas mixture excites helium atoms into a long-lived metastable state at $20.61\ \text{eV}$ above the helium ground state — an $s$-state whose direct decay to the (also $s$-state) helium ground level is forbidden by the $\Delta\ell=\pm1$ selection rule, not merely unlikely because of its energy, so helium atoms accumulate there in large numbers, exactly the metastable-state bottleneck described above. That energy happens to very nearly match a neon excited state near $20.66\ \text{eV}$, so an excited helium atom colliding with a ground-state neon atom can transfer its energy directly, exciting the neon (and leaving the helium atom free to be re-excited by the discharge) — helium serves purely as an energy-transfer intermediary, never itself the lasing species. The excited neon atom then undergoes stimulated emission down to a lower excited state, emitting the familiar $632.8\ \text{nm}$ red beam; because that lower level is itself well above the neon ground state and decays away rapidly through further (non-lasing) transitions, it never accumulates a large population, so the population inversion between the upper and lower laser levels is easy to sustain — the defining advantage of a four-level design over a three-level one.
 
 The **ruby laser**, built by Theodore Maiman in 1960 (the first laser of any kind to operate), is a **three-level system** and correspondingly harder to pump. Ruby is aluminum oxide doped with a small fraction of chromium ions ($\text{Cr}^{3+}$), whose electronic transitions (not those of the aluminum oxide host) do the lasing. An intense flash lamp pumps chromium ions from the ground state into two broad, short-lived absorption bands (centered in the blue and green, which is why ruby appears red — it absorbs the complementary colors); those ions decay almost immediately, without emitting a photon, to a metastable level about $1.79\ \text{eV}$ above the ground state, with a comparatively long lifetime of several milliseconds. Because the *lower* laser level in this scheme is the atomic ground state itself, which starts out fully populated, achieving a population inversion requires pumping *more than half* of all the chromium ions into the metastable state simultaneously — a substantially harder threshold to cross than in a four-level scheme, where the lower laser level is nearly empty to begin with. Once inverted, stimulated emission from the metastable level back to the ground state produces ruby's characteristic $694.3\ \text{nm}$ deep-red beam, historically in short, intense pulses rather than the continuous output a He-Ne laser can sustain.
+
+```{animation} ch11-laser-inversion
+:label: fig:ch11:laser-inversion
+:aspect: 4:3
+:alt: At thirty excited atoms out of one hundred, only the four-level system has more atoms in its upper laser level than in its lower one.
+
+Compare idealized populations after rapid relaxation, with equal level degeneracies. Purple arrows show pumping, gray arrows fast relaxation and red arrows the laser transition. Blue bars count atoms. In the four-level model the lower laser level empties immediately. Find the first positive $\Delta N=N_{\rm upper}-N_{\rm lower}$ in each system. Overcoming cavity losses requires sufficient gain as well.
+```
 
 Every ingredient of that description is separately adjustable in {numref}`Figure %s <fig:ch11:laser-sim>`, which is the best way to see that a laser is a threshold device rather than a bright lamp. Pump a two-level medium as hard as you like and it will not lase: absorption and stimulated emission from a two-level system saturate at equal populations, so no inversion is possible. Switch to three levels, so that atoms accumulate in a metastable state, and the inversion appears; add the cavity mirrors and, above a pump rate that the simulation makes it easy to bracket from below, the output collapses from a random scatter of spontaneous photons into a single coherent beam.
 

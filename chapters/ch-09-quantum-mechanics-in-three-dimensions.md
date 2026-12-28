@@ -83,6 +83,14 @@ $$
 
 a confinement energy of a few tens of millielectronvolts, comparable to $k_BT$ at room temperature ($\approx 26\ \text{meV}$) — which is why quantum-dot devices are often cooled to enhance the visibility of their discrete energy levels. Because $L_x=L_y \ne L_z$, the box retains a *partial* symmetry: states $(n_x,n_y,n_z)$ and $(n_y,n_x,n_z)$ are degenerate for any choice of $n_z$ (swapping the two equal dimensions changes nothing), but states that instead permute the unequal dimension, such as $(1,1,2)$ versus $(2,1,1)$, are generally *not* degenerate with $(1,1,1)$ or with each other. A box with $L_x=L_y=L_z$ would restore full degeneracy among all permutations of a given $(n_x,n_y,n_z)$ triple, while a fully generic box ($L_x \ne L_y \ne L_z$) would show no degeneracy at all — the amount of degeneracy is a direct fingerprint of how much geometric symmetry the confining potential actually has.
 
+```{animation} ch09-box-splitting
+:label: fig:ch09:box-splitting
+:aspect: 4:3
+:alt: Three permutations of the state 211 have equal energy in a cube. Stretching the height leaves just two of them together.
+
+Each three-digit label gives $(n_x,n_y,n_z)$ for one state. Keep $L_x=5$ nm and stretch $L_z$ to 10 nm. Which pair remains degenerate? Change $L_y$ to 7 nm, then find the height at which a different pair shares an energy.
+```
+
 ### Central Potentials and Spherical Coordinates
 
 The Coulomb potential, and most potentials of physical interest in atomic and nuclear physics, depend only on the distance from a fixed point: $V(x,y,z) = V(r)$, where $r = \sqrt{x^2+y^2+z^2}$. Such a potential is generally not separable in Cartesian coordinates (the isotropic oscillator discussed later is an important exception), but it *is* separable in **spherical coordinates** $(r,\theta,\phi)$, precisely because its symmetry matches that coordinate system. Written in spherical coordinates, the Schrödinger equation for a central potential admits solutions of the separable form
@@ -106,6 +114,13 @@ and already illustrate the general pattern. The $\ell=0$ harmonic, $Y_0^0$, is c
 :::{margin}
 **Counting nodes.** A real orbital with angular quantum number $\ell$ has $\ell$ angular nodes in total. For the complex spherical harmonic $Y_\ell^{m_\ell}$ itself, the associated Legendre factor gives $\ell-|m_\ell|$ polar nodes; the phase factor $e^{im_\ell\phi}$ does not create additional zeros. Real combinations such as $p_x$, $p_y$, and $p_z$ redistribute the nodes into familiar nodal planes — the same node-counting logic used for 1D bound states in [Chapter 8](#ch-the-schrodinger-equation).
 :::
+
+```{figure} ../images/ch09-angular-nodes.svg
+:label: fig:ch09:angular-nodes
+:alt: Meridian sections of the s, p z and d z squared angular functions show no node, an equatorial plane and two cones respectively.
+
+Angular factors on a sphere, shown in a section through the $z$ axis. Blue and orange indicate opposite signs. Rotate the dashed boundaries about $z$ to recover the nodal plane of $p_z$ and the two nodal cones of $d_{z^2}$. Color intensity shows the magnitude of the angular factor, independent of distance from the center.
+```
 
 ```{openlyceum} QuantumAtom3D
 :screens: 1
@@ -148,6 +163,14 @@ $$
 
 exactly the one-dimensional-looking form quoted in the main text. The simplification comes with a boundary condition: for a usual regular central potential, physical regularity requires $R(r)=u(r)/r$ to stay finite as $r\to0$, and hence $u(0)=0$ — playing the same role here that $\psi(0)=0$ plays at the rigid wall of a one-dimensional infinite well.
 :::
+
+```{animation} ch09-centrifugal
+:label: fig:ch09:centrifugal
+:aspect: 4:3
+:alt: The bare Coulomb curve falls toward the origin. For nonzero angular momentum the effective potential turns upward at small radius.
+
+For a Coulomb field, write $x=r/a_0$. In Hartree units the effective potential is $-1/x+\ell(\ell+1)/(2x^2)$. Compare it with the dashed attraction alone. Find the radius of the minimum for $\ell=1$ and $2$. The readout continues beyond the vertical range of the graph.
+```
 
 ## Orbital Angular Momentum
 
@@ -277,6 +300,14 @@ depending only on the *sum* $N$, not on how it is distributed among $n_x$, $n_y$
 :::{margin}
 **Where $(N+1)(N+2)/2$ comes from.** This is the number of ways to write a fixed total $N$ as an ordered sum of three non-negative integers, $n_x+n_y+n_z=N$ — a standard "stars and bars" counting result, independent of any physics.
 :::
+
+```{animation} ch09-shell-count
+:label: fig:ch09:shell-count
+:aspect: 4:3
+:alt: The ten spatial states for shell three form rows of four, three, two and one in Cartesian coordinates and multiplets of seven and three in spherical coordinates.
+
+On the left, each row fixes $n_z$, starting at zero at the top. Each dot represents a different split of $N-n_z$ between $n_x$ and $n_y$. On the right, each row contains the $2\ell+1$ magnetic substates for one allowed $\ell$. Both bases span the same space. The dots do not imply a one-to-one matching of basis vectors. Spin is excluded.
+```
 
 This may look like a mathematical curiosity, but the isotropic harmonic oscillator is directly useful: it is the starting point for the nuclear **shell model** ([Chapter 13](#ch-nuclear-physics)), in which each nucleon moves, to a first approximation, in an average central potential produced by all the other nucleons — a potential that resembles a finite well but is often approximated, for the purpose of a first, analytically tractable calculation, by an isotropic harmonic oscillator. The oscillator's degenerate energy levels, once a spin-orbit correction (introduced in [Chapter 13](#ch-nuclear-physics)) is added, reproduce the empirically observed nuclear **magic numbers** — proton or neutron counts (2, 8, 20, 28, 50, 82, 126) at which nuclei are unusually stable — in much the same way that filled electron shells explain the chemical stability of the noble gases ([Chapter 11](#ch-many-electron-atoms)).
 

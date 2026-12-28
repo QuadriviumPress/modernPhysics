@@ -254,6 +254,14 @@ $$
 
 known as the **Duane–Hunt limit**. Most electrons instead lose their energy gradually over many collisions, radiating photons of smaller energy at each step and producing a continuous spectrum of wavelengths longer than $\lambda_{\min}$ — but no photon in the entire spectrum can have a wavelength shorter than $\lambda_{\min}$, since no single electron carries more than $eV$ of kinetic energy to begin with. Superimposed on this continuous bremsstrahlung spectrum are sharp **characteristic X-ray lines**, produced when an incident electron knocks an inner-shell electron out of a target atom and an outer electron falls down to fill the vacancy, emitting a photon of energy fixed by the target element's inner-shell energy levels (Moseley's law for these characteristic energies is developed in [Chapter 11](#ch-many-electron-atoms)). Unlike the continuous bremsstrahlung background, the characteristic lines depend on the target material, not on the accelerating voltage (once $V$ is large enough to eject the inner-shell electron in the first place).
 
+```{animation} ch06-xray-cutoff
+:label: fig:ch06:xray-cutoff
+:aspect: 4:3
+:alt: An electron deflects near a nucleus and emits an X-ray. A marker on the continuum approaches the short-wavelength cutoff as the photon takes more energy.
+
+For one idealized encounter, select the fraction of the electron’s kinetic energy carried away by one photon. The dot locates its wavelength on a normalized Kramers continuum (radiated energy per unit wavelength). The wavelength axis rescales with voltage. At full energy transfer the dot reaches the limiting wavelength. Target recoil and characteristic lines are omitted.
+```
+
 Bremsstrahlung is worth separating into its classical and its quantum halves, because only the second is new here. The classical half — that a charge which accelerates radiates, and that the radiation carries energy away — is already in Maxwell's equations, and {numref}`Figure %s <fig:ch06:radiating-charge-sim>` is that statement on its own: shake a charge and kinks in its field propagate outward at $c$, taking energy with them. Stopping a charge dead is an acceleration like any other, so an electron slamming into a tungsten anode must radiate. What classical physics cannot supply is the sharp edge at $\lambda_{\min}$: a continuous field theory sets no floor on the wavelength radiated in a single event, and the Duane–Hunt limit exists only because the radiated energy comes in quanta $hf$ and one electron brings only $eV$ to spend.
 
 ```{openlyceum} RadioWaves
@@ -373,6 +381,14 @@ $$
 requiring a photon energy of at least $2m_ec^2 = 1.022\ \text{MeV}$ (twice the electron rest energy) — a direct manifestation of mass–energy equivalence ([Chapter 3](#ch-relativistic-dynamics)), converting a massless particle's energy into the rest mass of two massive particles.
 
 A nearby massive third body — typically an atomic nucleus — is required to conserve momentum. This can be seen directly from the energy–momentum four-vector formalism of [Chapter 3](#ch-relativistic-dynamics): an isolated photon of energy $E_\gamma$ has momentum $p_\gamma = E_\gamma/c$, but a resulting electron–positron pair with the *same* total energy $E_\gamma$ (by energy conservation) necessarily has total momentum strictly *less* than $E_\gamma/c$, because each massive particle satisfies $E^2 = (pc)^2+(mc^2)^2 > (pc)^2$, so $pc < E$ for each — the pair's combined momentum cannot match the photon's original momentum at the same total energy. A nucleus nearby can absorb the small difference in momentum (recoiling with negligible kinetic energy, because its mass is so much larger than $m_e$) while barely affecting the energy balance, resolving the mismatch; in a vacuum with no such third body available, momentum conservation alone forbids the process outright, regardless of how much energy the lone photon carries.
+
+```{animation} ch06-pair-recoil
+:label: fig:ch06:pair-recoil
+:aspect: 4:3
+:alt: Even parallel leptons sharing energy equally fall short of the incoming photon momentum. A nucleus takes up the difference with little kinetic energy.
+
+Give the electron and positron equal energies and parallel momenta to maximize their combined momentum. Can any photon energy close the gap in vacuum? Add a stationary nucleus of mass $100\ \text{GeV}/c^2$ and compare the momentum it takes with its recoil energy. The arrows are scaled to the incident momentum.
+```
 
 The reverse process, **pair annihilation**, $e^- + e^+ \to 2\gamma$ (two photons are required, rather than one, to conserve momentum in the electron–positron center-of-momentum frame — see [Chapter 3](#ch-relativistic-dynamics), [Problem 3](#ex:relativistic-dynamics:3)), converts rest mass entirely back into photon energy and is used, for example, in positron-emission tomography (PET) imaging, where each annihilation of an injected positron-emitting tracer with a nearby atomic electron produces two back-to-back $511\ \text{keV}$ gamma rays that a ring of detectors uses to reconstruct the tracer's location.
 

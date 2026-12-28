@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An electron radiates an X-ray photon</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="braking">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="An electron radiates an X-ray photon"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Time</label>
+      <input id="position" type="range" min="0" max="1" step="0.01" value="0.85" data-duration="8">
+      <select id="voltage" aria-label="Tube voltage"><option value="80">80 kV</option><option value="40">40 kV</option><option value="120">120 kV</option></select>
+      <select id="loss" aria-label="Fraction of energy radiated"><option value="0.5">50% loss</option><option value="0.25">25% loss</option><option value="0.75">75% loss</option><option value="1">100% loss</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

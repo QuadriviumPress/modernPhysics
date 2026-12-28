@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two speeds from a dispersion curve</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="dispersion">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Two speeds from a dispersion curve"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Wave number</label>
+      <input id="position" type="range" min="0.25" max="2" step="0.01" value="1" data-duration="8">
+      <select id="law" aria-label="Dispersion relation"><option value="0">Free particle</option><option value="1">Light</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

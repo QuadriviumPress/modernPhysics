@@ -307,6 +307,14 @@ that is, whenever $m\,(a/d)$ is an integer. If $d/a$ is itself an integer, every
 
 **Missing orders are a measurement, not a curiosity.** Counting how many interference fringes fit inside the central diffraction maximum can reveal $d/a$, without measuring either $d$ or $a$: the central envelope spans $|\sin\theta| < \lambda/a$ and fringes are spaced by $\lambda/d$ in $\sin\theta$. When $d/a=q$ is an integer, the visible orders are $|m|\le q-1$, giving $2q-1$ bright fringes inside the central envelope; the orders at $|m|=q$ are missing at its edges. For a noninteger ratio, use the integer orders satisfying $|m|<d/a$ instead; the count then gives the corresponding integer bound, while the missing-order pattern can identify a rational ratio. Looking at a laboratory double-slit pattern and counting bright fringes between the first envelope zeros is therefore a genuine measurement of a ratio of two dimensions far too small to measure with a ruler.
 
+```{animation} ch05-missing-orders
+:label: fig:ch05:missing-orders
+:aspect: 4:3
+:alt: Red crosses mark the missing fifth orders where the dashed diffraction envelope vanishes for a separation five times the slit width.
+
+Vary the width $a$ and separation $d$ independently. The horizontal scale counts interference orders and the dashed curve is the single-slit envelope. Compare $d/a=5$ with $d/a=5/2$. Which orders vanish in both cases?
+```
+
 #### Worked Example: Reading a Double-Slit Pattern
 
 A double slit has slit width $a = 0.0200\ \text{mm}$ and separation $d = 0.100\ \text{mm}$, illuminated at $\lambda = 633\ \text{nm}$. (a) Which orders are missing? (b) How many bright fringes lie inside the central diffraction maximum? (c) Find the angular width of the central envelope.
@@ -594,6 +602,13 @@ An ordinary photograph records intensity and throws away phase, which is why it 
 The recording step splits a laser beam in two. One part, the *object beam*, illuminates the subject and scatters from it onto the film. The other, the *reference beam*, goes straight to the film. Where the two arrive in phase the film is exposed; where they arrive out of phase it is not. What the film records is therefore a dense, fine interference pattern — nothing resembling a picture, just an apparently random speckle of microscopic fringes — which encodes both the amplitude and the phase of the light arriving from every point of the object.
 
 The reconstruction step is pure diffraction. Illuminate the developed film with the reference beam alone, and the recorded fringe pattern acts as a complicated diffraction grating, diffracting the reference beam into exactly the wavefront that the object originally sent out. An observer looking into the film sees that wavefront and cannot tell it from the object: it has full parallax, and looking around the edge of a foreground object reveals what is behind it.
+
+```{figure} ../images/ch05-holography.svg
+:label: fig:ch05:holography
+:alt: A point source sends a diverging wave to the film alongside a tilted plane wave. During reconstruction the same plane wave produces diverging rays whose backward extensions meet at the original point.
+
+Recording and reconstructing one object point. The blue reference beam illuminates the plate at the same angle in both steps. On the right, trace the green diffracted rays backward along the dotted lines to locate the virtual image. Only the diffracted order that reproduces the object wave is shown.
+```
 
 Two properties follow directly from this account. First, holography demands a source with a coherence length longer than the depth of the scene, which is why it was impossible before the laser and why Gabor's original demonstrations were so limited. Second, every part of the hologram receives light from every part of the object, so a hologram cut in half still reconstructs the whole scene — from a smaller effective aperture, and therefore, by the Rayleigh criterion, with correspondingly poorer resolution.
 

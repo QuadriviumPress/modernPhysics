@@ -144,6 +144,14 @@ The resolution is that the situation is **not** symmetric between the twins, and
 
 The physical content of the paradox's resolution is this: there is no contradiction, because *only Bob* can locally detect (with an accelerometer, for instance) that he underwent a change of inertial frame. That detectable asymmetry is exactly what breaks the naive symmetry argument and picks out which twin's elapsed time is shorter.
 
+```{animation} ch02-turnaround
+:label: fig:ch02:turnaround
+:aspect: 4:3
+:alt: Alice stays at Earth. Bob travels four light-years at 0.8c and returns. The two simultaneity lines at turnaround meet Earth at 1.8 and 8.2 years.
+
+Bob travels at $0.8c$ on each leg. Step across year 5 and follow the purple line to the Earth clock that Bob considers simultaneous with his present event. His change of frame changes that assignment from 1.8 to 8.2 years. Alice’s clock runs continuously. At reunion Alice has aged ten years and Bob six.
+```
+
 ```{video} https://www.youtube.com/watch?v=ERgwVm9qWKA
 :video-title: Special Relativity and the Twin Paradox
 :label: fig:ch02:twin-paradox-video
@@ -320,6 +328,14 @@ u_x = \frac{c + v}{1 + v/c} = c,
 $$
 
 for *any* $v < c$ — exactly consistent with the second postulate: adding any sub-light velocity to $c$ still gives $c$. More generally, if $|u_x'|<c$ and $|v|<c$, then $|u_x|<c$ always: no combination of sub-light velocities, added relativistically, ever reaches or exceeds $c$.
+
+```{animation} ch02-velocity-addition
+:label: fig:ch02:velocity-addition
+:aspect: 4:3
+:alt: A projectile launched at 0.6c from a ship moving at 0.6c moves at 0.882c in the lab. Galilean addition puts it ahead of light.
+
+The ship passes the origin and launches a projectile forward alongside a flash of light. Compare the two predictions for the projectile’s position at the same lab time. Choose light as the projectile to test the limiting case.
+```
 
 #### Worked Example: Explaining the Fizeau Coefficient
 

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two ways to count oscillator states</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="counting">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Two ways to count oscillator states"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Shell</label>
+      <input id="position" type="range" min="0" max="8" step="1" value="3" data-duration="8">
+      <button data-value="3">N = 3</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

@@ -67,6 +67,14 @@ $$
 
 so nuclear *volume* is proportional to $A$ — each nucleon occupies, on average, the same volume regardless of the size of the nucleus it belongs to, exactly as one would expect for an (nearly) incompressible fluid of tightly packed, closely spaced constituents. This is the empirical basis of the **liquid-drop model** of the nucleus, in which the nucleus is treated, for many purposes, as a droplet of incompressible nuclear fluid.
 
+```{animation} ch13-nuclear-size
+:label: fig:ch13:nuclear-size
+:aspect: 4:3
+:alt: A sphere with mass number 96 has twice the radius and eight times the volume of the reference sphere with mass number 12.
+
+These sections through the centers of two spherical nuclei share a length scale. Increase the mass number from 12 to 96. Compare the change in radius with the change in volume. The smooth liquid-drop model allows any integer $A$ without assuming every choice is stable.
+```
+
 The corresponding mass density is therefore nearly independent of $A$:
 
 $$
@@ -260,6 +268,14 @@ $$
 It is tempting to picture a radioactive nucleus as "aging" toward its half-life, becoming more likely to decay the longer it has already survived — as if $T_{1/2}$ were a fuse burning down. It is not: the decay constant $\lambda$ is fixed and history-independent, so a nucleus that has already survived ten half-lives is exactly as likely to decay in the next second as one created a moment ago. A related error is treating $T_{1/2}$ and the mean lifetime $\tau$ as interchangeable — they are not. $\tau=T_{1/2}/\ln2\approx1.44\,T_{1/2}$ is *longer* than the half-life, because the relatively rare nuclei that survive far longer than typical pull the average up, even though the *median* survival time is exactly $T_{1/2}$.
 :::
 
+```{animation} ch13-decay-sample
+:label: fig:ch13:decay-sample
+:aspect: 4:3
+:alt: Blue dots mark survivors among one hundred nuclei. Their count falls in irregular steps around a smooth exponential curve.
+
+Each nucleus has an independent random lifetime. Compare the three samples after one half-life. The dashed curve gives the expected count $100\,2^{-t/T_{1/2}}$. Rewinding replays the same sample so you can follow individual nuclei.
+```
+
 The **activity**, $\mathcal{A} \equiv -dN/dt = \lambda N(t) = \mathcal{A}_0 e^{-\lambda t}$, is the physically measured decay rate (in decays per second, or the traditional unit the curie), and decays with the same exponential form and the same $T_{1/2}$ as $N(t)$ itself, since $\mathcal A$ is simply proportional to $N$ at every instant.
 
 :::{margin}
@@ -404,6 +420,14 @@ $$
 
 in close agreement with the measured value. Because momentum must also be conserved and the thorium daughter recoils, the alpha particle itself carries slightly less than the full $Q$: momentum conservation splits $Q$ between the two products in inverse proportion to their masses, so the much lighter alpha particle ($m_\alpha \ll M_{\text{Th}}$) carries away the large majority of it, close to the experimentally observed $4.20\ \text{MeV}$ alpha kinetic energy for this decay, with the small remainder appearing as the recoiling thorium nucleus's kinetic energy.
 
+```{animation} ch13-alpha-recoil
+:label: fig:ch13:alpha-recoil
+:aspect: 4:3
+:alt: The alpha particle and thorium nucleus have opposite momenta. The lighter alpha particle carries almost all the kinetic energy.
+
+Follow the products after the decay of a stationary uranium nucleus. Arrows indicate momenta and the bar shows the division of $Q=4.27$ MeV. With equal momentum magnitudes, $K=p^2/(2m)$ makes the energy ratio the inverse mass ratio. Mass numbers approximate the masses. Particle symbols are enlarged.
+```
+
 :::{tip} Track Electrons Before Plugging In a Mass
 Binding-energy and $Q$-value calculations mix "nuclear" bookkeeping (protons and neutrons) with tabulated *atomic* masses (nucleus plus electrons), and the two must be reconciled before any numbers go into a formula. The rule that keeps this honest: compare only mass values that carry the same total number of electrons. The $^{56}\text{Fe}$ binding-energy example above uses $m(^1\text{H})$ in place of a bare $m_p$ specifically so that all $26$ atomic electrons cancel exactly rather than approximately; the $^{238}\text{U}$ alpha-decay $Q$-value works directly from atomic masses with no correction at all, because the same $92$ electrons are present on both sides, split between the daughter thorium atom ($90$) and the emerging helium atom ($2$). Whenever the electron count does not match up this neatly, the mismatch has to be added back in by hand before the result can be trusted.
 :::
@@ -467,6 +491,13 @@ $$
 $$
 
 converting four ordinary hydrogen nuclei into one helium-4 nucleus, two positrons (which promptly annihilate with ambient electrons, releasing further gamma-ray energy), and two neutrinos (which, interacting only weakly, escape the Sun's interior directly, carrying off a small fraction of the released energy without contributing to solar heating). The full sequence releases a net $26.7\ \text{MeV}$ per helium-4 nucleus formed — about $0.7\%$ of the rest-mass energy of the four consumed protons converted directly to energy — which, multiplied by the enormous number of such reactions occurring per second in the Sun's core, accounts for the Sun's entire luminosity ([Chapter 3](#ch-relativistic-dynamics), [Problem 6](#ex:relativistic-dynamics:6)). The first step — two protons fusing directly, with one simultaneously beta-plus-converting to a neutron — is both essential (it is the chain's only entry point from pure hydrogen) and extraordinarily slow, mediated by the weak interaction ([Chapter 14](#ch-elementary-particles-and-the-standard-model)) at the same instant as the strong-force capture, giving an individual proton in the Sun's core a mean waiting time of order *billions of years* before it fuses — the single biggest reason the Sun burns for billions rather than millions of years despite its core temperature and density being otherwise sufficient for fusion to proceed immediately.
+
+```{figure} ../images/ch13-pp-chain.svg
+:label: fig:ch13:pp-chain
+:alt: Two parallel sequences each form deuterium and then helium-3. The helium-3 nuclei fuse to helium-4 and release two protons.
+
+Follow both branches of the solar pp I chain. Six protons enter the individual reactions, but the last reaction returns two. Count the net number consumed and the positrons, neutrinos and photons emitted before positron annihilation.
+```
 
 Terrestrial fusion research targets a different, much faster reaction than the Sun's own, since the proton-proton chain's bottleneck first step is far too slow to be useful outside a star: **deuterium-tritium (D-T) fusion**,
 

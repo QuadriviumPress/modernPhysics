@@ -198,6 +198,14 @@ $$
 
 with magnitude $|\vec p^{\,\text{miss}}| = \sqrt{(12.4)^2+(5.1)^2}\ \text{GeV}/c \approx 13.4\ \text{GeV}/c$. A sizable "missing transverse momentum" of exactly this kind, event after event, was part of the experimental signature used to identify $W$-boson production and decay ($W \to e^-+\bar\nu_e$ or $\mu^-+\bar\nu_\mu$) in the collider experiments of the 1980s, and remains a routine tool today for tagging any collision producing a neutrino (or, in searches for physics beyond the Standard Model, any other weakly-interacting particle that would likewise escape undetected — including, potentially, a dark-matter particle of the kind discussed in Open Questions below).
 
+```{animation} ch14-missing-momentum
+:label: fig:ch14:missing-momentum
+:aspect: 4:3
+:alt: The visible sum points right and down. The missing vector points left and up with the same magnitude, restoring zero total transverse momentum.
+
+Change the measured transverse components. The missing vector must cancel the entire visible sum for an initial transverse momentum of zero. The vector alone cannot tell us how many particles escaped detection.
+```
+
 #### Worked Example: Threshold Energy for Pion Production
 
 The fixed-target threshold method of [Chapter 3](#ch-relativistic-dynamics)'s worked example on antiproton production applies to any particle-creation reaction, not only that one. Consider a proton beam striking a stationary proton target and producing a neutral pion, $p+p \to p+p+\pi^0$, with $m_{\pi^0}c^2 = 135.0\ \text{MeV}$. Following exactly the same method, with $M = 2m_p + m_{\pi^0}$ in place of the antiproton reaction's $4m_p$:
@@ -248,6 +256,14 @@ L = v\tau = (0.965)(3.00\times10^8\ \text{m/s})(8.44\times10^{-6}\ \text{s}) \ap
 $$
 
 Even with time dilation stretching the muon's lifetime nearly fourfold, one mean decay length of $2.4\ \text{km}$ reduces the beam to $e^{-1}\approx 37\%$ of its initial intensity — a distance that accelerator and neutrino-beam facilities (which create intense neutrino beams by steering a pion beam down a long "decay pipe" and collecting neutrinos from the resulting pion decays) must design around explicitly. This is exactly the same time-dilation effect responsible for cosmic-ray muons reaching Earth's surface, applied here to a laboratory beam instead of the atmosphere.
+
+```{animation} ch14-muon-flight
+:label: fig:ch14:muon-flight
+:aspect: 4:3
+:alt: The beam with relativistic time dilation retains about 37 percent of its muons after one mean decay length. The comparison beam falls much faster.
+
+Place the detector one mean decay length $L=\beta\gamma c\tau_0$ downstream. The surviving fraction is $e^{-x/L}$. The dashed comparison uses the same speed but omits the factor $\gamma$ in the lifetime. Change the kinetic energy and find the new distance at which $1/e$ of the beam survives.
+```
 
 **Quarks** are fermions that do feel the strong interaction, and — unlike leptons — are never observed as free, isolated particles (a phenomenon called **confinement**, discussed further below). The three generations are: up ($u$) and down ($d$) (generation 1, the constituents of ordinary protons and neutrons); charm ($c$) and strange ($s$) (generation 2); and top ($t$) and bottom ($b$) (generation 3). Quarks carry fractional electric charge, $+\tfrac23 e$ ($u$, $c$, $t$) or $-\tfrac13 e$ ($d$, $s$, $b$), the only known particles to do so, and additionally carry a strong-interaction charge called **color** (in three varieties, whimsically named red, green, and blue, with no relation to visible color), which plays a role for the strong force directly analogous to the role electric charge plays for the electromagnetic force.
 
@@ -302,6 +318,14 @@ Q(K^+) = Q(u) + Q(\bar s) = +\frac23e + \frac13e = +e,
 $$
 
 matching the kaon's experimentally known charge of $+e$ exactly. Like the pion, the $K^+$ is a boson with baryon number zero — but unlike the pion, it carries a nonzero **strangeness**: the strange antiquark $\bar s$ carries strangeness $+1$ (opposite the strange quark's $S=-1$, by the sign convention introduced below), while the up quark carries $S=0$, giving $S(K^+) = +1$. This one extra bookkeeping number, absent from the pion, is exactly what made kaons behave so differently from pions when both were first encountered in cosmic-ray data — the subject of the next section.
+
+```{animation} ch14-quark-sums
+:label: fig:ch14:quark-sums
+:aspect: 4:3
+:alt: Quark rows add to the total charge, baryon number and strangeness. An antistrange quark gives a kaon positive strangeness.
+
+Add the columns for electric charge in units of $e$, baryon number $B$ and strangeness $S$. Compare the two kaons, then compare the proton and antiproton. An antiquark reverses all three signs relative to its quark.
+```
 
 #### Historical Context: The Particle Zoo
 
@@ -367,6 +391,13 @@ $$
 Neither the pion nor the proton on the left of the first reaction contains a strange quark ($\pi^- = \bar u d$, $p = uud$), so the total initial strangeness is $S_i = 0$. On the right, $K^0 = d\bar s$ carries $S=+1$ (from its $\bar s$) and $\Lambda^0=uds$ carries $S=-1$ (from its $s$), for a total final strangeness $S_f = (+1)+(-1) = 0$. Strangeness is conserved — consistent with this reaction proceeding via the strong interaction, exactly the associated-production mechanism described above, with the $K^0$ and $\Lambda^0$ created together, their strangeness values canceling. (Charge and baryon number are conserved as well: $Q$: $-e+e=0=0+0$; $B$: $1+0=0+1$.)
 
 The second reaction, the $\Lambda^0$'s actual decay, is different: $S_i = S(\Lambda^0) = -1$, while $S_f = S(p) + S(\pi^-) = 0+0=0$, a change of $\Delta S = +1$ — forbidden for the strong or electromagnetic interaction, but allowed, one unit at a time, for the weak interaction. This is consistent with the $\Lambda^0$'s measured mean lifetime of about $2.6\times10^{-10}\ \text{s}$, squarely in the weak-interaction range, roughly $10^{13}$ times longer than the strong-interaction timescale on which the very same particle was created in the first reaction.
+
+```{figure} ../images/ch14-associated-production.svg
+:label: fig:ch14:associated-production
+:alt: Production creates strangeness plus one and minus one together. The subsequent weak decay of the lambda changes its strangeness from minus one to zero.
+
+Follow the $\Lambda^0$ from associated production into its weak decay. The $K^0$ carries the compensating positive strangeness in the first reaction. It is a spectator to the second reaction, where the diagram counts only the decaying baryon and its products.
+```
 
 ### The Higgs Mechanism
 

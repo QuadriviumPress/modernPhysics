@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inferring the missing transverse momentum</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="balanceMomentum">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Inferring the missing transverse momentum"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Visible x</label>
+      <input id="position" type="range" min="-15" max="15" step="0.1" value="12.4" data-duration="8">
+      <select id="vertical" aria-label="Visible y momentum in GeV per c"><option value="-5.1">y = −5.1</option><option value="7">y = +7</option></select>
+      <button data-value="12.4">x = 12.4</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

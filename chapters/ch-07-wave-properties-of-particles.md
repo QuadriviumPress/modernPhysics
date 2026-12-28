@@ -82,6 +82,14 @@ $$
 
 This convenient combination is often written $\lambda[\text{nm}] \approx 1.226/\sqrt{V[\text{volts}]}$ for nonrelativistic electrons. The result, $0.123\ \text{nm}$, is comparable to the spacing between atomic planes in a crystal ($\sim 0.1$–$0.3\ \text{nm}$) — exactly the condition needed for the crystal to act as a diffraction grating for the electrons, as the next section describes.
 
+```{animation} ch07-electron-wave
+:label: fig:ch07:electron-wave
+:aspect: 4:3
+:alt: An electron wave is drawn across three crystal spacings of 0.20 nm each. Quadrupling the voltage halves the wavelength.
+
+Use the crystal planes as a ruler. Start at 100 V and predict how many cycles will fit across the same distance at 400 V. The curve shows the real part of a plane wave at one instant. Its vertical displacement represents amplitude.
+```
+
 #### A Consistency Check: The Relativistic Origin of $\lambda = h/p$
 
 De Broglie did not simply guess $\lambda = h/p$; he arrived at it by demanding consistency between the photon relations of [Chapter 6](#ch-particle-properties-of-waves) and the relativistic energy–momentum relation of [Chapter 3](#ch-relativistic-dynamics). A wave of frequency $f$ and phase speed $v_p$ has wavelength $\lambda = v_p/f$. Associating a particle of energy $E$ with a wave of frequency $f=E/h$ (the Planck–Einstein relation, extended by hypothesis to matter) and demanding that the resulting phase velocity be consistent with the particle's momentum $p$ via $E=pc^2/u$ (the relativistic relation between energy, momentum, and velocity established in [Chapter 3](#ch-relativistic-dynamics)) leads, after eliminating $f$ and $v_p$ in favor of $E$, $p$, and the particle's actual velocity $u$, directly to $\lambda = h/p$ — the same relation obtained by simply carrying the photon formula over to matter, but now derived from relativistic energy–momentum consistency rather than asserted by analogy alone. This is one reason de Broglie's hypothesis, though speculative, was taken seriously immediately: it was not an arbitrary guess but the unique relation consistent with treating matter and light on the same relativistic footing.
@@ -124,6 +132,14 @@ Electrons, unambiguously particles in every other respect (they have definite ch
 #### Neutron Interferometry
 
 Because neutrons are electrically neutral, they can be split into two coherent beams and recombined using **neutron interferometers** built from a single, precisely machined crystal of silicon, without the beam-steering complications that an electron's charge would introduce in a magnetic or electric field. A landmark 1975 experiment by Colella, Overhauser, and Werner (the "COW experiment") used exactly this technique to observe a measurable phase shift between the two arms of a neutron interferometer when one arm was raised slightly in the Earth's gravitational field relative to the other — a direct demonstration that a quantum matter wave, not merely a mathematical bookkeeping device, is affected by gravity precisely as its de Broglie wavelength and the classical gravitational potential energy predict [@cow1975]. Neutron interferometry has since been used to test the sign and magnitude of gravitational and even rotational (Sagnac) phase shifts on matter waves with high precision, extending the reach of wave–particle duality from crystal diffraction to macroscopic-scale sensitivity to gravity itself.
+
+```{animation} ch07-neutron-phase
+:label: fig:ch07:neutron-phase
+:aspect: 4:3
+:alt: Raising one neutron path changes the fractions reaching detectors A and B in opposite directions.
+
+Raise the upper arm of an ideal balanced interferometer. Over a horizontal length $L$, a height difference $h$ adds a phase lag of magnitude $m_nghL/(\hbar v)$ at neutron speed $v$. The paths are schematic and the connecting sections are assumed to contribute equally. Try halving the speed. What height now gives the same detector counts?
+```
 
 #### The Bohr Quantization Condition Revisited
 
@@ -200,6 +216,14 @@ A macroscopic analogy — not a mechanism quantum mechanics itself uses — for 
 #### Delayed Choice and the Quantum Eraser
 
 A particularly striking variant, proposed by John Wheeler in 1978 and since realized experimentally, asks whether the decision to measure which-path information can be postponed until *after* a particle has, in some naive classical sense, "already passed" through the slits. In a **delayed-choice experiment**, the choice of whether to record which-path information (destroying the interference pattern) or to erase it before the particle is detected (restoring the interference pattern) is made only at the very last possible moment — in some realizations, only after the particle has already traversed the region of the slits. Experiments of this kind confirm quantum mechanics' prediction exactly: interference reappears in the appropriate measurement outcomes whenever the alternatives are made indistinguishable, regardless of when in the experiment that choice is made. A related arrangement, the **quantum eraser**, first correlates each particle with a "marker" that could reveal which path it took, then either reads that marker (destroying the interference pattern in the corresponding subset of detection events) or measures it in a basis that erases the path distinction (revealing interference only in appropriately sorted subsets). Neither experiment allows sending a signal backward in time or violates causality. If the marker result is ignored, the unconditional detection pattern remains interference-free; the fringes in a sorted subset become visible only after the corresponding marker records are compared. These results reinforce the same lesson as the ordinary double-slit experiment: a quantum system does not carry a hidden, predetermined trajectory waiting to be revealed, and complementarity is a statement about what information can coexist, not merely about the limits of measurement technology.
+
+```{animation} ch07-quantum-eraser
+:label: fig:ch07:quantum-eraser
+:aspect: 4:3
+:alt: Two complementary fringe patterns add to a smooth distribution identical to the unsorted pattern.
+
+Each upper curve gives one marker group’s contribution to the screen counts. In the erasing basis, a peak in one group coincides with a trough in the other. Shift the relative phase and then read the path markers instead. Could an observer with only the combined counts tell which measurement was made?
+```
 
 ### Wave Packets
 
@@ -287,9 +311,25 @@ $$
 The first factor is a rapidly oscillating carrier wave moving at the phase velocity $\omega/k$; the second factor is a slowly varying envelope — the "beat" pattern familiar from superposing two close sound frequencies — whose crests (where the cosine argument is constant) move at speed $\Delta\omega/\Delta k$. Adding more and more component waves in a narrow band around $k$ sharpens this beat pattern into a single, well-localized wave packet, and in the limit $\Delta k \to 0$ the envelope speed $\Delta\omega/\Delta k$ becomes exactly $d\omega/dk$, the group velocity used in the main text.
 :::
 
+```{animation} ch07-dispersion-slopes
+:label: fig:ch07:dispersion-slopes
+:aspect: 4:3
+:alt: On a parabola the tangent is twice as steep as the line from the origin. On a straight line both slopes coincide.
+
+In scaled units the two curves are $\omega=k^2$ for a nonrelativistic free particle and $\omega=k$ for light in vacuum. The blue line from the origin measures $\omega/k$. The dashed tangent measures $d\omega/dk$. Move the point along each curve. When do the slopes agree?
+```
+
 #### Wave Packet Spreading
 
 The nonrelativistic dispersion relation in Equation {eq}`eq:ch07:dispersion` is not linear in $k$ (unlike the dispersion relation $\omega = ck$ for light in vacuum), which has a further consequence beyond fixing the group velocity: different Fourier components of a wave packet, corresponding to different momenta, travel at slightly different group velocities $v_g(k) = \hbar k/m$, since a component with larger $k$ (larger momentum) simply moves faster. A packet initially localized to a narrow width $\Delta x_0$ therefore does not maintain its shape as it propagates; because it necessarily contains a spread $\Delta k \sim 1/\Delta x_0$ of wave numbers (the same uncertainty relation used earlier in this section), and each component travels at a slightly different speed, the packet's spatial width grows with time — it **spreads**. A careful calculation shows the spreading time scale is of order $\tau \sim m(\Delta x_0)^2/\hbar$: a light particle (small $m$) confined to a very small initial region (small $\Delta x_0$) spreads apart quickly, while a macroscopic object's wave packet spreads on a time scale so astronomically long that the effect is entirely unobservable — one more reason, alongside the negligible de Broglie wavelength itself, that ordinary macroscopic objects appear to follow sharp, well-defined classical trajectories rather than visibly diffusing.
+
+```{animation} ch07-packet-spreading
+:label: fig:ch07:packet-spreading
+:aspect: 4:3
+:alt: The electron probability density broadens and falls in height while a proton packet of the same initial width changes very little.
+
+Follow the center of a free Gaussian packet with initial position standard deviation $\sigma_0=0.20\ \text{nm}$. For an initially minimum-uncertainty packet, $\sigma(t)^2=\sigma_0^2+[\hbar t/(2m\sigma_0)]^2$. The purple interval extends one standard deviation to either side. Compare the two masses after 5 fs.
+```
 
 ## The Heisenberg Uncertainty Principle
 

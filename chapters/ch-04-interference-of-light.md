@@ -462,6 +462,14 @@ which is exactly the two slits' worth of light that entered. Interference does n
 
 This is worth stating sharply, because it is the cleanest possible refutation of a classical particle picture of light: opening a second slit makes some places on the screen *darker* than they were with one slit open. No stream of independent corpuscles can do that.
 
+```{animation} ch04-fringe-balance
+:label: fig:ch04:fringe-balance
+:aspect: 4:3
+:alt: Over three fringe periods the blue excess above twice the single-slit intensity equals the orange deficit below it.
+
+Change the relative phase of two equal waves. The bright bands move, but the excess above $2I_0$ exactly fills the deficit below it over any whole number of periods. The readout averages the intensity across the plotted interval.
+```
+
 #### Worked Example: Intensity Between the Fringes
 
 For the mercury-lamp double slit above ($d = 0.100\ \text{mm}$, $\lambda = 546\ \text{nm}$, $L = 1.20\ \text{m}$), at what distance from the center of the pattern does the intensity fall to half its maximum?
@@ -673,6 +681,14 @@ t = \frac{\lambda}{4n_{\text{MgF}_2}} = \frac{550\ \text{nm}}{4(1.38)} = 99.6\ \
 $$
 
 the standard "quarter-wave" coating. Two remarks. First, the cancellation is not perfect even at $550\ \text{nm}$, because the two reflected beams have slightly different amplitudes; complete cancellation would require $n_{\text{coating}} = \sqrt{n_{\text{air}}n_{\text{glass}}} = 1.23$, and $\text{MgF}_2$ at $1.38$ is simply the closest durable material available. Second, the condition is wavelength-specific: at $450\ \text{nm}$ and $700\ \text{nm}$ the same coating still suppresses reflection, but only partially. The residual reflection is therefore richer in blue and red than in green, which is exactly the faint purple sheen you see on a coated lens.
+
+```{animation} ch04-coating
+:label: fig:ch04:coating
+:aspect: 4:3
+:alt: The two reflected fields oppose one another at a quarter wavelength of optical thickness. The reflectance minimum is deeper for an index-matched coating.
+
+Light enters from air at normal incidence onto coated glass of index 1.52. The dashed field includes all returns from inside the film. Tune the thickness for the least reflection at 550 nm, then repeat with the ideal index $\sqrt{1.52}$. Why does the optimum thickness change?
+```
 
 #### Wedges and Newton's Rings
 

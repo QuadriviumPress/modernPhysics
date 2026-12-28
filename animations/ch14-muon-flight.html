@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muon beam survival over distance</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="flight">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Muon beam survival over distance"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Distance</label>
+      <input id="position" type="range" min="0" max="8" step="0.01" value="2.44" data-duration="8">
+      <select id="energy" aria-label="Kinetic energy"><option value="300">300 MeV</option><option value="100">100 MeV</option><option value="600">600 MeV</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

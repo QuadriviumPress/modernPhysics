@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adding the quantum numbers of valence quarks</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="quarkSum">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Adding the quantum numbers of valence quarks"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Particle</label>
+      <input id="position" type="range" min="0" max="6" step="1" value="1" data-duration="8">
+      <button data-value="1">K⁺</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

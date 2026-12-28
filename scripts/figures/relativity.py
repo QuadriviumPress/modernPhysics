@@ -187,6 +187,85 @@ def threshold():
     save(fig, "ch03-threshold-curves")
 
 
+def work_area():
+    fig, ax = graph("Momentum  $p/(mc)$", "Speed  $u/c$", 2, 1.05)
+    q = np.linspace(0, 2, 601)
+    speed = q / np.sqrt(1 + q**2)
+    ax.fill_between(q, speed, where=q <= 4/3, color="#c7e4da")
+    ax.plot(q, speed, color=BLUE, lw=2.5)
+    ax.hlines(.8, 0, 4/3, color=GRAY, ls=":", lw=1.2)
+    ax.vlines(4/3, 0, .8, color=GREEN, lw=1.6)
+    ax.plot(4/3, .8, "o", color=BLUE)
+    ax.set_xticks([0, .5, 1, 4/3, 2], ["0", "0.5", "1", "$4/3$", "2"])
+    label(ax, .84, .3, "$K/(mc^2)=2/3$", GREEN)
+    ax.axhline(1, color=GRAY, ls="--", lw=1)
+    save(fig, "ch03-work-area")
+
+
+def mass_shell():
+    fig, ax = graph(r"Signed momentum  $p_x/(mc)$", "Energy  $E/(mc^2)$", 3, 3.4)
+    ax.set_xlim(-3, 3)
+    q = np.linspace(-3, 3, 601)
+    ax.plot(q, np.sqrt(1 + q**2), color=BLUE, lw=2.5, label="Massive particle")
+    ax.plot(q, abs(q), "--", color=RED, label=r"Light  $E=|p_x|c$")
+    for x, text in [(-4/3, "$-0.8c$"), (0, "At rest"), (4/3, "$+0.8c$")]:
+        y = np.sqrt(1+x*x)
+        ax.plot(x, y, "o", color=BLUE)
+        label(ax, x, y+.38, text, BLUE)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.18), ncol=2)
+    save(fig, "ch03-mass-shell")
+
+
+def annihilation():
+    fig, ax = drawing(12, 5.2)
+    for y, title in [(3.65, "One photon"), (1.15, "Two photons")]:
+        label(ax, 1.45, y, title, weight="bold")
+        ax.plot(7, y, "o", color=GRAY, ms=6)
+    ax.axhline(2.4, color=LIGHT, lw=1)
+    for y, end, energy in [(3.65, 11, "1.022 MeV"), (1.15, 5, "511 keV"),
+                           (1.15, 9, "511 keV")]:
+        arrow(ax, (7, y), (end, y), RED if y > 2 else BLUE)
+        label(ax, (7+end)/2, y+.45, energy)
+    label(ax, 7, 3.1, r"$p_{\rm total}=1.022$ MeV$/c$", RED)
+    label(ax, 7, .5, r"$p_{\rm total}=0$", BLUE)
+    save(fig, "ch03-annihilation")
+
+
+def sticking():
+    fig, ax = drawing(12, 5.3)
+    for y, title in [(3.85, "Before"), (1.25, "After")]:
+        label(ax, 1.15, y, title, weight="bold")
+    ax.axhline(2.55, color=LIGHT, lw=1)
+    for x, end, sign in [(3.4, 6.2, "+"), (10.6, 7.8, "-")]:
+        arrow(ax, (x, 3.85), (end, 3.85), BLUE)
+        ax.plot(x, 3.85, "o", color=BLUE, ms=27)
+        label(ax, x, 3.85, "$m$", "white")
+        label(ax, (x+end)/2, 4.31, f"${sign}0.60c$", BLUE)
+        label(ax, x, 3.06, "$E=1.25mc^2$")
+    ax.plot(7, 1.25, "o", ms=40, color=GREEN)
+    label(ax, 7, 1.25, "$M$", "white")
+    label(ax, 4.5, 1.25, "At rest", GREEN)
+    label(ax, 9.7, 1.25, "$Mc^2=2.50mc^2$", GREEN)
+    save(fig, "ch03-sticking")
+
+
+def electron_voltage():
+    fig, ax = graph("Accelerating voltage (MV)", "Electron speed  $u/c$", 2.2, 1.23)
+    voltage = np.linspace(0, 2.2, 1001)
+    gamma = 1 + voltage/.511
+    speed = np.sqrt(1 - gamma**-2)
+    ax.plot(voltage, speed, color=BLUE, lw=2.5)
+    ax.axhline(1, color=GRAY, ls="--", lw=1.2)
+    label(ax, .38, 1.1, "Speed of light")
+    for v, offset in [(.1, (32, -25)), (.5, (20, -42)), (2, (-60, -45))]:
+        u = np.sqrt(1 - (1+v/.511)**-2)
+        ax.plot(v, u, "o", color=BLUE)
+        ax.annotate(f"{v:.2f} MV\n{u:.3f}$c$", (v, u), xytext=offset,
+                    textcoords="offset points", color=BLUE, ha="center",
+                    arrowprops=dict(arrowstyle="-", color=BLUE))
+    save(fig, "ch03-electron-voltage")
+
+
 if __name__ == "__main__":
     use_style()
     origins()
@@ -199,3 +278,8 @@ if __name__ == "__main__":
     momentum()
     energy()
     threshold()
+    work_area()
+    mass_shell()
+    annihilation()
+    sticking()
+    electron_voltage()

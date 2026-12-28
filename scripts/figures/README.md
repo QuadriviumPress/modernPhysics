@@ -46,7 +46,7 @@ any change to the scripts, so the site and the source stay in step.
 | File | Contents |
 |---|---|
 | `figstyle.py` | Shared rcParams, color palette, `save()`, and the `fringe_strip()` helper that renders an intensity profile as the bright/dark bands seen on a screen |
-| `relativity.py` | Moving frames, fringe displacement, aberration, radar time, rod endpoints, Doppler shifts, scattering velocities, momentum, energy and production thresholds |
+| `relativity.py` | Moving frames, fringe displacement, aberration, radar time, rod endpoints, Doppler shifts, scattering velocities, momentum, energy, production thresholds, work, mass shell, annihilation, inelastic collisions and electron acceleration |
 | `ch01_solutions.py` | Solution-only figures: river-crossing/Michelson-arm analogy and ether-signal scale comparison |
 | `ch02_solutions.py` | Solution-only figures: Earth-vs-muon-frame atmospheric crossing, worldline angles, twin-trip worldlines |
 | `ch03_solutions.py` | Solution-only figures: back-to-back two-body products and fixed-target-vs-collider threshold comparison |

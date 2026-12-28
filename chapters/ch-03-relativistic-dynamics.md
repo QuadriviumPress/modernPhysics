@@ -151,6 +151,15 @@ $$
 which is exactly $K = (\gamma - 1)mc^2$ — confirming, by direct integration of the relativistic work-energy theorem, the result quoted in the main text.
 :::
 
+Work also has a geometric interpretation. For motion along a straight line, each small increase $dp$ in momentum adds $dK=u\,dp$ to the kinetic energy. In {numref}`Figure %s <fig:ch03:work-area>`, this is the area of a narrow vertical strip under the curve.
+
+```{figure} ../images/ch03-work-area.svg
+:label: fig:ch03:work-area
+:alt: Speed rises toward c as momentum increases. The shaded area ends at momentum four thirds mc, where the speed is 0.8c.
+
+Starting from rest, a particle reaches $u=0.80c$ at $p=4mc/3$. The shaded area gives $K/(mc^2)=2/3$, in agreement with $\gamma=5/3$. The slope of the curve decreases, but each additional strip of a given width contributes more energy.
+```
+
 It is useful to expand this for $u \ll c$ using the binomial approximation $\gamma \approx 1 + \tfrac{1}{2}u^2/c^2 + \cdots$:
 
 $$
@@ -248,13 +257,31 @@ Three limits of the energy–momentum relation are worth committing to memory:
 - **Massless particle** ($m = 0$), such as a photon: $E = pc$. Massless particles carry momentum and energy but no rest energy, and — consistent with the momentum argument above, which forbids a *massive* particle from reaching $u=c$ — they travel at exactly $c$ in every inertial frame.
 - **Ultrarelativistic massive particle** ($pc \gg mc^2$, equivalently $K \gg mc^2$): $E \approx pc$ and $u \approx c$. The massless relation is therefore also an excellent approximation for a sufficiently energetic massive particle.
 
+How can two observers disagree about the direction of motion yet agree on the energy? Compare the outer two points in {numref}`Figure %s <fig:ch03:mass-shell>` for a particle moving along the $x$-axis.
+
+```{figure} ../images/ch03-mass-shell.svg
+:label: fig:ch03:mass-shell
+:alt: A symmetric energy curve has its minimum at zero momentum. Points at opposite momenta have equal energies. The dashed light lines approach the curve at large momentum magnitudes.
+
+Three frames describe the same massive particle. At $u_x=\pm0.80c$ both observers measure $E=5mc^2/3$, with opposite momenta $p_x=\pm4mc/3$. The observer moving with the particle measures $E=mc^2$. The dashed lines show the photon relation using the same mass scale $m$ for the axes.
+```
+
 The energy–momentum relation is often more convenient than working with $u$ and $\gamma$ directly, particularly for high-energy particles and for photons, where speed is fixed at $c$ and carries no information about energy.
 
 #### Why the Four-Vector Formalism Earns Its Keep
 
 The payoff of packaging $(E/c, \vec p)$ as a single object is that **the energy–momentum four-vector is exactly conserved in every collision or decay, in every inertial frame, component by component** — precisely because the underlying, separately-conserved quantities (in every frame) are energy and the three components of momentum. This means a conservation calculation can be carried out entirely by four-vector addition: add up the four-vectors of everything going into a collision, add up the four-vectors of everything coming out, and set the two sums equal, four components at a time. Because the four-vector's magnitude, $(E/c)^2 - p^2 = (mc)^2$, is invariant, this magnitude can be computed in *whichever* frame is most convenient — often a frame in which one particle is initially at rest, or the frame in which the total three-momentum is zero (the subject of the next section) — and the resulting relation between energies and masses will hold in every other frame as well.
 
-**Electron–positron annihilation**, revisited: consider an electron and a positron (each of mass $m$), both essentially at rest, annihilating. Charge conservation alone would permit $e^- + e^+ \to \gamma$ (a single photon), but the four-vector of the initial state is $(2mc, 0,0,0)$ (both particles at rest, energies $mc^2$ each, zero total momentum), while any single photon's four-vector must satisfy $E=pc$, i.e., have equal, nonzero energy and momentum magnitude — it cannot have zero momentum unless its energy is also zero. A single outgoing photon is therefore impossible; conservation of the energy–momentum four-vector, not merely of energy or momentum separately, forces at least two photons, emitted back-to-back so that their momenta cancel, each carrying energy $mc^2$. This is the same conclusion reached by separate energy and momentum arguments in [Problem 3](#ex:relativistic-dynamics:3) below, but the four-vector language makes clear that both conservation laws are really a single, unified statement, and this is exactly the physical process (positron annihilation, producing two back-to-back $511\ \text{keV}$ gamma rays) exploited in medical positron-emission tomography (PET) scans to locate a radioactive tracer inside the body.
+**Electron–positron annihilation**, revisited: consider an electron and a positron (each of mass $m$), both essentially at rest, annihilating. Charge conservation alone would permit $e^- + e^+ \to \gamma$ (a single photon), but the four-vector of the initial state is $(2mc, 0,0,0)$ (both particles at rest, energies $mc^2$ each, zero total momentum), while any single photon's four-vector must satisfy $E=pc$, i.e., have nonzero momentum magnitude $p=E/c$ for any positive energy — it cannot have zero momentum unless its energy is also zero. A single outgoing photon is therefore impossible; conservation of the energy–momentum four-vector, not merely of energy or momentum separately, requires at least two photons for a purely photonic final state. In the two-photon case, the photons emerge back-to-back with equal energies $mc^2$ so that their momenta cancel. This is the same conclusion reached by separate energy and momentum arguments in [Problem 3](#ex:relativistic-dynamics:3) below, but the four-vector language makes clear that both conservation laws are really a single, unified statement, and this is exactly the physical process (positron annihilation, producing two back-to-back $511\ \text{keV}$ gamma rays) exploited in medical positron-emission tomography (PET) scans to locate a radioactive tracer inside the body.
+
+Both rows of {numref}`Figure %s <fig:ch03:annihilation>` account for the full $1.022\ \text{MeV}$ of initial energy. Add the momentum arrows in each row to see which outcome is possible.
+
+```{figure} ../images/ch03-annihilation.svg
+:label: fig:ch03:annihilation
+:alt: One photon carries all the energy to the right. Two photons with half that energy travel in opposite directions and their momenta cancel.
+
+An isolated electron and positron annihilate at rest. Arrow lengths represent photon momenta. A single photon would carry away a net momentum of $1.022\ \text{MeV}/c$. Two oppositely directed $511\ \text{keV}$ photons conserve both energy and momentum.
+```
 
 ### Center-of-Momentum Frame and Threshold Energies
 
@@ -285,6 +312,15 @@ Classical collisions with the center of mass and the momentum vectors displayed.
 :label: fig:ch03:relativistic-collision-sim
 
 Relativistic collisions viewed from any inertial frame, with before-and-after totals for $\sum\gamma m\vec u$, $\sum E$, rest energy and kinetic energy, and optionally Newton's $\sum m\vec u$. The presets reproduce this section's derivation, the less-than-$90^\circ$ opening angle of equal masses with the target at rest, and a head-on collision that sticks.
+```
+
+Suppose two identical particles stick together and no energy escapes as radiation. In {numref}`Figure %s <fig:ch03:sticking>` the total momentum vanishes, so the final object must be at rest. Where did the initial kinetic energy go?
+
+```{figure} ../images/ch03-sticking.svg
+:label: fig:ch03:sticking
+:alt: Two equal masses approach at 0.60c each. Each has total energy 1.25 times its rest energy. The stationary composite has mass 2.50 times either initial mass.
+
+A perfectly inelastic collision in the CM frame. The incoming kinetic energy of $0.50mc^2$ becomes internal energy of the composite, increasing its mass above $2m$. The invariant mass of the **whole system** is $2.50m$ both before and after the collision.
 ```
 
 #### Worked Example: The Threshold for Antiproton Production
@@ -381,6 +417,15 @@ so $p = 2.458\ \text{MeV}/c$.
 **Speed:** from $E = \gamma mc^2$, $\gamma = E/mc^2 = (2.511\ \text{MeV})/(0.511\ \text{MeV}) = 4.914$, and $u = c\sqrt{1 - 1/\gamma^2} = 0.979c$.
 
 Note that a Newtonian calculation of the speed from $K = \tfrac12 mu^2$ would give $u = c\sqrt{2K/mc^2} = c\sqrt{2(2.00\ \text{MeV})/(0.511\ \text{MeV})} \approx 2.8c$ — an unphysical result exceeding $c$, and a sharp reminder that the Newtonian kinetic-energy formula must not be used once $K$ is comparable to or larger than $mc^2$.
+
+Trace the last two marked points in {numref}`Figure %s <fig:ch03:electron-voltage>`. Quadrupling the accelerating voltage quadruples the kinetic energy, yet the speed increases by only about $13\%$.
+
+```{figure} ../images/ch03-electron-voltage.svg
+:label: fig:ch03:electron-voltage
+:alt: An electron starting from rest reaches 0.548c at 0.10 megavolts, 0.863c at 0.50 megavolts and 0.979c at 2.00 megavolts.
+
+Electron speed for acceleration from rest through a potential difference of magnitude $V$. The energy gain $eV$ raises $\gamma$ linearly with voltage, while $u=c\sqrt{1-\gamma^{-2}}$ approaches the dashed line ever more slowly.
+```
 
 (review-03-summary)=
 ## Summary

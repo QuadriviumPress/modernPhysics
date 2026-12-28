@@ -36,11 +36,11 @@
     "build:docx": "scripts/build-exports.sh docx"
   },
   "devDependencies": {
+    "mystmd": "1.15.0",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1",
     "@quadriviumpress/myst-tools": "file:vendor/myst-tools.tgz",
     "fflate": "0.8.4",
-    "mystmd": "1.15.0",
-    "playwright": "1.66.1",
-    "sharp": "0.35.6",
-    "yaml": "2.9.1"
+    "playwright": "1.66.1"
   }
 }

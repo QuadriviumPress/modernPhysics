@@ -122,6 +122,52 @@ def phasor_arc():
     save(fig, "ch05-phasor-arc")
 
 
+def single_slit_derivation():
+    """Find the arc's radius, then bisect its chord to get the resultant."""
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.6))
+    beta = 2.4
+    radius = 1 / beta
+    turn = np.linspace(-beta / 2, beta / 2, 200)
+    left, right = (radius * np.array([np.sin(t), np.cos(t)]) for t in (-beta / 2, beta / 2))
+    foot = np.array([0, right[1]])
+
+    for ax, tag in zip(axes, ["(a)", "(b)"]):
+        bisected = tag == "(b)"
+        if bisected:
+            ax.fill(*np.array([[0, 0], foot, right]).T, color=GREEN, alpha=0.14, lw=0)
+            ax.plot([0, 0], [0, foot[1]], color=GRAY, lw=WIDTH["axis"], ls="--")
+            ax.plot([0.022, 0.022, 0], [foot[1], foot[1] - 0.022, foot[1] - 0.022],
+                    color=GRAY, lw=WIDTH["axis"])
+        for end in (left, right):
+            ax.plot([0, end[0]], [0, end[1]], color=GREEN, lw=1.5)
+        ax.plot(radius * np.sin(turn), radius * np.cos(turn), color=BLUE, lw=2.4)
+        ax.plot([left[0], right[0]], [left[1], right[1]], color=RED, lw=1.8)
+        if bisected:
+            ax.plot([0, right[0]], [foot[1], right[1]], color=RED, lw=3.4, solid_capstyle="butt")
+        ax.plot(*np.array([left, right]).T, "o", ms=4.5, color=RED)
+
+        half = np.degrees(beta / 2)
+        ax.add_patch(Arc((0, 0), 0.12, 0.12, theta1=90 - half, theta2=90 if bisected else 90 + half,
+                         color=GREEN, lw=1.2))
+        ax.text(0, radius + 0.02, "$E_0$", color=BLUE, ha="center", va="bottom")
+        ax.text(0.225, 0.045, "$R$", color=GREEN, ha="center", va="center")
+        if bisected:
+            ax.text(0.052, 0.088, r"$\beta/2$", color=GREEN, ha="center", va="center")
+            ax.text(0.195, foot[1] + 0.018, "$E/2$", color=RED, ha="center", va="bottom")
+        else:
+            ax.text(0, 0.098, r"$\beta$", color=GREEN, ha="center", va="center")
+            ax.text(0, foot[1] + 0.018, "$E$", color=RED, ha="center", va="bottom")
+        note = r"$\sin(\beta/2)=(E/2)/R$" if bisected else r"$E_0=R\beta$"
+        ax.text(0, -0.05, note, ha="center", va="top")
+        ax.text(-0.47, radius + 0.035, tag, fontweight="bold", va="bottom")
+        ax.set_xlim(-0.48, 0.48)
+        ax.set_ylim(-0.12, radius + 0.09)
+        ax.set_aspect("equal")
+        ax.axis("off")
+    fig.tight_layout()
+    save(fig, "ch05-single-slit-derivation")
+
+
 def bragg():
     """X-rays reflecting from successive atomic planes pick up 2 d sin(theta)."""
     fig, ax = plt.subplots(figsize=(7.8, 4.8))
@@ -196,4 +242,5 @@ if __name__ == "__main__":
     print("Chapter 5 schematics:")
     single_slit_pairing()
     phasor_arc()
+    single_slit_derivation()
     bragg()

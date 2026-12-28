@@ -1,0 +1,63 @@
+@import url("./animlib.css");
+
+/* Layout for a derivation that pairs a diagram with moving equations. */
+[hidden] { display: none !important; }
+.derivation { max-width: 960px; margin: auto; padding: 8px; }
+.derivation-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-content: center;
+}
+.derivation .anim-canvas { display: block; align-self: start; font: var(--mp-title) var(--mp-family); }
+.derivation-text { padding: 4px 4px 0 12px; min-width: 0; }
+.derivation h1 { font-size: 1.15rem; line-height: 1.3; margin: 0; }
+.derivation p { font-size: var(--mp-control); line-height: 1.5; margin: 8px 0 0; }
+.step-count { font-size: var(--mp-tick); color: var(--mp-gray); }
+
+/* Outgoing wording lies over its replacement while they trade places. */
+.swap { position: relative; }
+.derivation .old { position: absolute; inset: 0; margin: 0; }
+
+.math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.19em;
+  min-height: 2.7em;
+  font: clamp(19px, 3.1vw, 25px)/1.5 Georgia, serif;
+  white-space: nowrap;
+}
+.frac { display: inline-grid; text-align: center; line-height: 1.24; font-size: 0.88em; }
+.frac > span:first-child { position: relative; padding: 0 0.15em; }
+.bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; }
+.math :is(b, i, em, .glyph) { display: inline-block; font-weight: normal; font-style: normal; }
+.math .variable { font-style: italic; }
+.math b, .math b .glyph { color: var(--arc); }
+.math em, .math em .glyph { color: var(--chord); }
+.math i, .math i .glyph { color: var(--radius); }
+#result {
+  position: relative;
+  min-height: 3.5em;
+  background: var(--mp-surface);
+  border-radius: var(--mp-radius);
+}
+.pose { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.19em; }
+
+.slit-controls { padding-top: 8px; font-size: var(--mp-control); }
+.slit-controls .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.slit-controls input { width: 100%; margin: 0; min-height: 28px; accent-color: var(--mp-accent); }
+.slit-controls output { font-variant-numeric: tabular-nums; }
+.derivation .anim-controls { padding-top: 6px; gap: 6px; }
+.derivation .anim-controls input { flex: 1; min-width: 70px; min-height: var(--mp-height); margin: 0; }
+.derivation .anim-toggle { min-width: 74px; }
+.anim-controls button[aria-disabled="true"] { color: var(--mp-gray); border-style: dashed; cursor: default; }
+
+@media (max-width: 640px) {
+  .derivation-body { grid-template-columns: 100%; align-content: start; }
+  .derivation .anim-canvas { max-width: 400px; margin: auto; }
+  .derivation-text { padding: 0; }
+  .derivation .anim-controls input { order: -1; flex-basis: 100%; }
+  .derivation .anim-controls button { flex: auto; }
+}

@@ -12,7 +12,7 @@
 #         npm run build:pdf                (the two book PDFs only)
 #
 # Requires Node 26, npm 11.20.0, TeX Live with XeLaTeX and latexmk, Inkscape
-# for SVG conversion and poppler-utils for PDF validation. The DOCX also
+# for SVG conversion and qpdf plus poppler-utils for PDF validation. The DOCX also
 # requires Pandoc. See README.md.
 #
 # Two environment variables steer plugins/export.mjs; neither is set for the
@@ -43,11 +43,8 @@ step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 build_book_pdf() {
   MYST_PRINT="$1" MYST_SITE_URL= npx myst build --strict --tex
   # MyST can return success even when XeLaTeX produces a partial PDF.
-  pdfinfo "$BOOK" >/dev/null
-  local log="$OUT/modern-physics_pdf_logs/modern-physics.log"
-  if [[ -f "$log" ]] && grep -E 'LaTeX Error:|^! ' "$log" >&2; then
-    return 1
-  fi
+  if [[ "$1" == student ]]; then mv "$BOOK" "$OUT/modern-physics-student.pdf"; fi
+  python3 scripts/check-exports.py "$1"
 }
 
 build_book() {
@@ -64,7 +61,6 @@ build_book() {
 build_student() {
   step "Student edition (exercises without solutions)"
   build_book_pdf student
-  mv "$BOOK" "$OUT/modern-physics-student.pdf"
 }
 
 build_chapters() {
@@ -81,6 +77,7 @@ build_chapters() {
   for chapter in chapters/*.md; do
     MYST_PRINT=full MYST_SITE_URL="$SITE_URL" npx myst build --strict --pdf "$chapter"
   done
+  python3 scripts/check-exports.py chapters
 }
 
 build_docx() {
@@ -90,6 +87,7 @@ build_docx() {
   build_book
   step "Word edition"
   python3 scripts/tex-to-docx.py
+  python3 scripts/check-exports.py docx
 }
 
 case "$TARGET" in

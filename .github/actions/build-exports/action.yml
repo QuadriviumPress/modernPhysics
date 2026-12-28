@@ -36,7 +36,7 @@ runs:
           texlive-plain-generic \
           texlive-xetex \
           pandoc \
-          poppler-utils
+          poppler-utils qpdf
         # Not a nicety: MyST converts SVG to PDF with Inkscape and with nothing
         # else (`svgToPdf` in myst-cli falls back to a warning). Most book
         # figures are SVG, so without it they are missing.

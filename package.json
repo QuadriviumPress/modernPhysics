@@ -25,6 +25,7 @@
     "check:figures": "scripts/check-figures.sh",
     "style:generate": "node visual-style/generate.mjs",
     "check:visuals": "npm run gallery:build && node visual-style/regression.mjs",
+    "check:interactions": "npm run gallery:build && node visual-style/interactions.mjs",
     "visuals:update": "npm run gallery:build && node visual-style/regression.mjs --update",
     "gallery:build": "node visual-style/build.mjs",
     "gallery": "npm run gallery:build && python3 -m http.server 8765 --bind 127.0.0.1 --directory .generated/visual-style",
@@ -41,6 +42,7 @@
     "sharp": "0.35.6",
     "yaml": "2.9.1",
     "@quadriviumpress/myst-tools": "file:vendor/myst-tools.tgz",
+    "axe-core": "4.14.1",
     "fflate": "0.8.4",
     "playwright": "1.66.1"
   }

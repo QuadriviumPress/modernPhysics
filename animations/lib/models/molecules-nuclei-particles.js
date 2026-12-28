@@ -63,3 +63,10 @@ export function totals(quarks) {
 
 export const survivors = (initial, halfLives) => initial * 2 ** -halfLives;
 export const recoilDisplacement = distance => -distance * 4 / 234;
+
+// Rigid rotor with equal rotational constants in both vibrational states.
+// Offsets are measured in units of the rotational constant B.
+export const branches = Array.from({ length: 5 }, (_, j) => [
+  ['P', j + 1, -2 * (j + 1)], ['R', j, 2 * (j + 1)]
+]).flat();
+export const populationWeight = j => (2 * j + 1) * Math.exp(-0.18 * j * (j + 1));

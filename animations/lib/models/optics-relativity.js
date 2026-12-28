@@ -63,3 +63,10 @@ export function gratingPeak(x, wavelength, lines) {
   const z = Math.PI * (x - wavelength) / (wavelength / lines);
   return Math.abs(z) < 1e-8 ? 1 : (Math.sin(z) / z) ** 2;
 }
+
+// In units c = 1, pulses start together at the center of the train.
+export function trainArrivals(beta, ground, restHalf = 1.7) {
+  const half = ground ? restHalf / gamma(beta) : restHalf;
+  const speed = ground ? beta : 0;
+  return { half, hitBack: half / (1 + speed), hitFront: half / (1 - speed) };
+}

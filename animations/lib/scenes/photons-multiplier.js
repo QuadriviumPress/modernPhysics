@@ -1,3 +1,4 @@
+import { electronGain } from "../models/atomic.js";
 import { mount } from '../core/explore.js';
 import { TYPE } from '../style.js';
 import { line, dot, label, curve } from '../core/drawing.js';
@@ -33,8 +34,8 @@ function multiplier(stage) {
   curve(336, 55, q => 157 - (stage >= 5 && q <= stage-5 ? 76*Math.exp(-100*(q-.5)**2) : 0), green);
   label('Pulse', 365, 63, green);
   label('Gain per dynode ×4', 200, 208, ink, 16, 600);
-  return stage < 1 ? 'Incident photon' : stage >= 5 ? 'Anode collects 64 electrons' :
-    'Dynodes passed: ' + (Math.floor(stage)-1) + '  ·  ' + 4**(Math.floor(stage)-1) + ' e⁻';
+  return stage < 1 ? 'Incident photon' : stage >= 5 ? 'Anode collects ' + electronGain(3, 4) + ' electrons' :
+    'Dynodes passed: ' + (Math.floor(stage)-1) + '  ·  ' + electronGain(Math.floor(stage)-1, 4) + ' e⁻';
 }
 
 mount({ multiplier });

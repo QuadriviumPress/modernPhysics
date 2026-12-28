@@ -1,3 +1,4 @@
+import { trainArrivals } from "../models/optics-relativity.js";
 import { COLORS } from '../core/animlib.js';
 import { mount, TAU, rgba, tickFont, boldTick, boldLabel, boldTitle, text, line, selectControl } from '../core/continuous.js';
 
@@ -5,8 +6,8 @@ function simultaneityScene() {
   let frame = 'ground';
   selectControl( 'Frame:', [ [ 'ground', 'Ground frame' ], [ 'train', 'Train frame' ] ], frame, value => { frame = value; } );
   return { speed: 0.65, draw( ctx, t, w, h ) {
-    const phase = t % 5.6; const localT = Math.max( 0, phase - 0.7 ); const v = 0.43; const c = 1; const half = 1.7 * ( frame === 'ground' ? Math.sqrt( 1 - ( v / c ) ** 2 ) : 1 );
-    const hitBack = frame === 'ground' ? half / ( c + v ) : half; const hitFront = frame === 'ground' ? half / ( c - v ) : half;
+    const phase = t % 5.6; const localT = Math.max( 0, phase - 0.7 ); const v = 0.43; const c = 1;
+    const { half, hitBack, hitFront } = trainArrivals(v, frame === 'ground');
     const scale = Math.min( w / 8.5, h / 3.8 ); const ox = w / 2; const railY = h * 0.73;
     const carCenter = frame === 'ground' ? v * localT : 0; const observer = frame === 'ground' ? 0 : -v * localT;
     const px = x => ox + x * scale;

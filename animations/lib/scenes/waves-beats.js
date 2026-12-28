@@ -1,3 +1,4 @@
+import { tone, beatEnvelope } from '../models/waves.js';
 import { DASH, FAMILY, TYPE, WIDTH } from '../style.js';
 import { startLoop, makeMapper, plotCurve, drawZeroLine, COLORS, linspace } from '../core/animlib.js';
 
@@ -22,7 +23,7 @@ function draw( ctx, t, width, height ) {
   ctx.save();
   const m1 = makeMapper( { width, height: rowHeight, xMin: 0, xMax: WINDOW, yMin: -1.3, yMax: 1.3, margin: 12 } );
   drawZeroLine( ctx, m1, 0, WINDOW );
-  plotCurve( ctx, m1, relTimes, times.map( tt => Math.sin( 2 * Math.PI * F1 * tt ) ), { color: COLORS.blue, lineWidth: 1.1 } );
+  plotCurve( ctx, m1, relTimes, times.map( tt => tone(F1, tt) ), { color: COLORS.blue, lineWidth: 1.1 } );
   ctx.fillStyle = COLORS.blue;
   ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ F1 } Hz`, 6, 14 );
@@ -33,7 +34,7 @@ function draw( ctx, t, width, height ) {
   ctx.translate( 0, rowHeight );
   const m2 = makeMapper( { width, height: rowHeight, xMin: 0, xMax: WINDOW, yMin: -1.3, yMax: 1.3, margin: 12 } );
   drawZeroLine( ctx, m2, 0, WINDOW );
-  plotCurve( ctx, m2, relTimes, times.map( tt => Math.sin( 2 * Math.PI * F2 * tt ) ), { color: COLORS.orange, lineWidth: 1.1 } );
+  plotCurve( ctx, m2, relTimes, times.map( tt => tone(F2, tt) ), { color: COLORS.orange, lineWidth: 1.1 } );
   ctx.fillStyle = COLORS.orange;
   ctx.font = TYPE.compactLabel + 'px ' + FAMILY;
   ctx.fillText( `${ F2 } Hz`, 6, 14 );
@@ -44,8 +45,8 @@ function draw( ctx, t, width, height ) {
   ctx.translate( 0, 2 * rowHeight );
   const m3 = makeMapper( { width, height: rowHeight, xMin: 0, xMax: WINDOW, yMin: -2.6, yMax: 2.6, margin: 12 } );
   drawZeroLine( ctx, m3, 0, WINDOW );
-  const sum = times.map( tt => Math.sin( 2 * Math.PI * F1 * tt ) + Math.sin( 2 * Math.PI * F2 * tt ) );
-  const envelope = times.map( tt => 2 * Math.abs( Math.cos( Math.PI * BEAT_RATE * tt ) ) );
+  const sum = times.map( tt => tone(F1, tt) + tone(F2, tt) );
+  const envelope = times.map( tt => beatEnvelope(BEAT_RATE, tt) );
   plotCurve( ctx, m3, relTimes, sum, { color: COLORS.purple, lineWidth: WIDTH.guide } );
   plotCurve( ctx, m3, relTimes, envelope, { color: COLORS.red, lineWidth: WIDTH.primary, dash: DASH.dashed } );
   plotCurve( ctx, m3, relTimes, envelope.map( v => -v ), { color: COLORS.red, lineWidth: WIDTH.primary, dash: DASH.dashed } );

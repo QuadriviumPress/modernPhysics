@@ -34,3 +34,6 @@ export function screening(Z) {
 // Bound levels in eV and photon wavelength in nm (chapter 10 precision).
 export const levelEnergy = n => -ionEnergy(1) / n ** 2;
 export const emissionNM = (initial, final) => 1240 / (levelEnergy(initial) - levelEnergy(final));
+
+export const aboveGap = (photonEV, gapEV) => photonEV >= gapEV;
+export const electronGain = (stages, yieldPerStage) => yieldPerStage ** stages;

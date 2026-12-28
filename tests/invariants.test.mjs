@@ -57,3 +57,44 @@ test('photon conversion conserves energy and longitudinal momentum with recoil',
     close(Math.hypot(p, 1.022) + recoil, energy);
   }
 });
+
+import { tone, beatEnvelope, modeShape, travelingWave, response, phaseDegrees, target, partialSum } from '../animations/lib/models/waves.js';
+import { aboveGap, electronGain } from '../animations/lib/models/atomic.js';
+import { trainArrivals } from '../animations/lib/models/optics-relativity.js';
+import { branches, populationWeight } from '../animations/lib/models/molecules-nuclei-particles.js';
+
+test('resonance, Fourier synthesis and standing waves agree with analytic limits', () => {
+  for (const q of [1.5, 5, 15]) {
+    close(response(1, q), q);
+    close(phaseDegrees(1, q), 90);
+  }
+  assert.ok(Math.abs(partialSum(Math.PI/2, 40) - target(Math.PI/2)) < 0.01);
+  for (let n = 1; n <= 4; n++) {
+    for (let i = 0; i <= n; i++) close(modeShape(n, i/n), 0);
+  }
+  for (let t = 0; t <= 2; t += 0.1) {
+    close(travelingWave(1, 2*Math.PI, 0.5, t) + travelingWave(1, 2*Math.PI, 0.5, -t), 0);
+    close(tone(4, t) + tone(4.75, t), 2 * tone(4.375, t) * Math.cos(Math.PI * 0.75 * t));
+  }
+  close(beatEnvelope(0.75, 1/1.5), 0);
+});
+
+test('arrival times coincide on the train and differ on the ground', () => {
+  const train = trainArrivals(0.6, false);
+  close(train.hitBack, train.hitFront);
+  const ground = trainArrivals(0.6, true);
+  close(ground.hitFront / ground.hitBack, 4);
+});
+
+test('photon absorption threshold, dynode gain and rotational branches', () => {
+  assert.equal(aboveGap(1, 1.1), false);
+  assert.equal(aboveGap(1.1, 1.1), true);
+  assert.equal(electronGain(3, 4), 64);
+  close(populationWeight(0), 1);
+  assert.equal(branches.length, 10);
+  for (const [branch, j, offset] of branches) {
+    const next = branch === 'P' ? j - 1 : j + 1;
+    assert.ok(next >= 0);
+    close(offset, next*(next+1) - j*(j+1));
+  }
+});

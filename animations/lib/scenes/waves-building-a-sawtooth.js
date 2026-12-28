@@ -1,3 +1,4 @@
+import { target, partialSum } from '../models/waves.js';
 import { DASH, FAMILY, TYPE } from '../style.js';
 import { startLoop, makeMapper, plotCurve, drawZeroLine, plotPoint, COLORS, linspace } from '../core/animlib.js';
 
@@ -8,18 +9,6 @@ const controls = document.getElementById( 'controls' );
 const xs = linspace( -Math.PI, Math.PI - 0.002, 500 );
 const HARMONIC_COUNTS = [ 1, 2, 3, 5, 10, 40 ];
 const HOLD = 1.6; // seconds per harmonic count
-
-function target( x ) {
-  return x / Math.PI;
-}
-
-function partialSum( x, n ) {
-  let sum = 0;
-  for ( let k = 1; k <= n; k++ ) {
-    sum += ( ( k % 2 === 0 ) ? -1 : 1 ) / k * Math.sin( k * x );
-  }
-  return ( 2 / Math.PI ) * sum;
-}
 
 function draw( ctx, t, width, height ) {
   const step = Math.floor( t / HOLD ) % HARMONIC_COUNTS.length;

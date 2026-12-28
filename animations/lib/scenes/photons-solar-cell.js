@@ -1,3 +1,4 @@
+import { aboveGap } from "../models/atomic.js";
 import { mount } from '../core/explore.js';
 import { TYPE } from '../style.js';
 import { COLORS } from '../core/animlib.js';
@@ -10,7 +11,7 @@ const title = (text) => label(text, 200, 14, ink, TYPE.title, 650);
 
 function cell(t, ctx) {
   const E = Number(choice('photon'));
-  const absorbed = E >= 1.1;
+  const absorbed = aboveGap(E, 1.1);
   title('Photovoltaic junction · gap 1.1 eV');
   for (const [x, fill, name] of [
     [44, '#dbeefa', 'n type'],

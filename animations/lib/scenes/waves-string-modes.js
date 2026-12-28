@@ -1,3 +1,4 @@
+import { modeShape } from '../models/waves.js';
 import { FAMILY, TYPE } from '../style.js';
 import { startLoop, makeMapper, plotCurve, fillBetween, drawZeroLine, plotPoint, COLORS, linspace } from '../core/animlib.js';
 
@@ -32,7 +33,7 @@ function draw( ctx, t, width, height ) {
     ctx.translate( 0, row * rowHeight );
     const mapper = makeMapper( { width, height: rowHeight, xMin: 0, xMax: 1, yMin: -1.5, yMax: 1.5, margin: 14 } );
 
-    const shape = xs.map( x => Math.sin( mode.n * Math.PI * x ) );
+    const shape = xs.map( x => modeShape(mode.n, x) );
     const envelopeTop = shape;
     const envelopeBottom = shape.map( v => -v );
     fillBetween( ctx, mapper, xs, envelopeTop, envelopeBottom, { color: mode.color, alpha: 0.1 } );

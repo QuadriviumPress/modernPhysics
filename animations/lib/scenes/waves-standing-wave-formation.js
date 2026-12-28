@@ -1,3 +1,4 @@
+import { travelingWave } from '../models/waves.js';
 import { DASH, WIDTH } from '../style.js';
 import { startLoop, makeMapper, plotCurve, drawZeroLine, plotPoint, COLORS, linspace } from '../core/animlib.js';
 
@@ -16,8 +17,8 @@ function draw( ctx, t, width, height ) {
   const mapper = makeMapper( { width, height, xMin: 0, xMax: L, yMin: -2.3, yMax: 2.3 } );
   drawZeroLine( ctx, mapper, 0, L );
 
-  const yRight = xs.map( x => A * Math.sin( K * x - OMEGA * t ) );
-  const yLeft = xs.map( x => A * Math.sin( K * x + OMEGA * t ) );
+  const yRight = xs.map( x => travelingWave(A, K, x, -OMEGA * t) );
+  const yLeft = xs.map( x => travelingWave(A, K, x, OMEGA * t) );
   const ySum = xs.map( ( _, i ) => yRight[ i ] + yLeft[ i ] );
 
   plotCurve( ctx, mapper, xs, yRight, { color: COLORS.blue, dash: DASH.dashed, lineWidth: WIDTH.secondary, alpha: 0.75 } );

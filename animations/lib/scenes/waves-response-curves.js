@@ -1,16 +1,9 @@
+import { response, phaseDegrees } from '../models/waves.js';
 import { DASH, FAMILY, TYPE, WIDTH } from '../style.js';
 import { startLoop, makeMapper, plotCurve, plotPoint, drawZeroLine, COLORS, linspace } from '../core/animlib.js';
 
 const canvas = document.getElementById( 'canvas' );
 const controls = document.getElementById( 'controls' );
-
-function response( ratio, q ) {
-  return 1 / Math.sqrt( ( 1 - ratio * ratio ) ** 2 + ( ratio / q ) ** 2 );
-}
-
-function phaseDegrees( ratio, q ) {
-  return ( Math.atan2( ratio / q, 1 - ratio * ratio ) * 180 ) / Math.PI;
-}
 
 const ratios = linspace( 0.05, 2.4, 400 );
 const CURVES = [
@@ -178,7 +171,7 @@ function drawCurves( ctx, width, height, ratio ) {
   const logMin = Math.log10( 0.05 );
   const logMax = Math.log10( 30 );
   const topMapper = makeMapper( { width, height: topHeight, xMin: 0, xMax: 2.4, yMin: logMin, yMax: logMax } );
-  drawZeroLine( ctx, { x: topMapper.x, y: v => topMapper.y( Math.log10( 1 ) ) }, 0, 2.4 );
+  drawZeroLine( ctx, { x: topMapper.x, y: () => topMapper.y( Math.log10( 1 ) ) }, 0, 2.4 );
   CURVES.forEach( ( curve, index ) => {
     const ys = ratios.map( r => Math.log10( response( r, curve.q ) ) );
     plotCurve( ctx, topMapper, ratios, ys, { color: curve.color, dash: curve.dash, lineWidth: curve.q === TRACKED_Q ? WIDTH.resultant : WIDTH.secondary, alpha: curve.q === TRACKED_Q ? 1 : 0.55 } );

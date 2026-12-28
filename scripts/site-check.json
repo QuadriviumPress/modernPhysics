@@ -4,6 +4,7 @@
     "h5p"
   ],
   "required": [
+    "animations/lib/animlib.js",
     "animations/lib/core/animlib.js",
     "h5p/embed.html"
   ],

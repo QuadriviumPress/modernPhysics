@@ -17,11 +17,10 @@
     "prestart": "npm run check:toolchain && npm run h5p:prepare",
     "start": "myst start",
     "prebuild": "npm run check:toolchain && npm run h5p:prepare",
-    "build": "node scripts/prepare-reader.mjs && myst build --html && npm run finalize:site",
+    "build": "myst build --html && node scripts/setup-pwa.mjs && node scripts/check-site.mjs",
     "precheck": "npm run check:toolchain",
     "verify": "node scripts/verify-myst.mjs && npm run h5p:check && npm run h5p:prepare && npm run check:project && npm test",
-    "check": "npm run verify && node scripts/prepare-reader.mjs && myst build --html --strict --check-links && npm run finalize:site",
-    "finalize:site": "node scripts/setup-pwa.mjs && node scripts/check-site.mjs && node scripts/check-reader.mjs",
+    "check": "npm run verify && myst build --html --strict --check-links && node scripts/check-site.mjs",
     "check:figures": "scripts/check-figures.sh",
     "style:generate": "node visual-style/generate.mjs",
     "check:visuals": "npm run gallery:build && node visual-style/regression.mjs",
@@ -35,7 +34,10 @@
     "build:exports": "scripts/build-exports.sh all",
     "build:pdf": "scripts/build-exports.sh pdf",
     "build:chapters": "scripts/build-exports.sh chapters",
-    "build:docx": "scripts/build-exports.sh docx"
+    "build:docx": "scripts/build-exports.sh docx",
+    "posth5p:prepare": "node scripts/prepare-reader.mjs",
+    "postcheck": "node scripts/setup-pwa.mjs && node scripts/check-site.mjs && npm run postbuild",
+    "postbuild": "node scripts/check-reader.mjs"
   },
   "devDependencies": {
     "mystmd": "1.15.0",

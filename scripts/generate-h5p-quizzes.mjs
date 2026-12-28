@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { replaceReview } from './h5p-review-fallback.mjs';
+import { replaceReview } from '@quadriviumpress/myst-media/h5p-review-fallback.mjs';
 
 const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' );
 const CONTENT_ROOT = path.join( ROOT, 'h5p', 'content' );

@@ -1,0 +1,27 @@
+version: 1
+project:
+  title: Export test book
+  date: 2026-01-01
+  bibliography: [fixture.bib]
+  abbreviations:
+    ABC: Alphabet Broadcasting Company
+  authors:
+    - name: Modern Physics
+  plugins:
+    - node_modules/@quadriviumpress/myst-media/simulation.mjs
+    - node_modules/@quadriviumpress/myst-media/export.mjs
+  exports:
+    - id: book
+      format: pdf+tex
+      template: ./templates/book
+      output: exports/smoke.pdf
+      articles:
+        - file: preface.md
+          level: 0
+        - title: Test part
+          level: -1
+        - file: chapter.md
+          level: 0
+  toc:
+    - file: preface.md
+    - file: chapter.md

@@ -43,7 +43,8 @@
     "mystmd": "1.15.0",
     "sharp": "0.35.6",
     "yaml": "2.9.1",
-    "@quadriviumpress/myst-tools": "2.4.0",
+    "@quadriviumpress/myst-media": "1.0.0",
+    "@quadriviumpress/myst-tools": "2.5.0",
     "axe-core": "4.14.1",
     "fflate": "0.8.4",
     "playwright": "1.66.1"

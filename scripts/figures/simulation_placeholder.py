@@ -1,6 +1,6 @@
 """Generic fallback card for the {simulation} directive.
 
-Every simulation embedded by ``plugins/simulation.mjs`` carries a screenshot for
+Every simulation embedded by ``myst-media/simulation.mjs`` carries a screenshot for
 the outputs that cannot run JavaScript -- PDF, DOCX, Markdown, and print. The
 OpenLyceum and PhET providers supply one automatically, and an author can point
 at their own with ``:placeholder:``. This card is what is left: the default for a

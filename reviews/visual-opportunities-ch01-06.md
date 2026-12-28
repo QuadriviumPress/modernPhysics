@@ -60,6 +60,6 @@ Convert [the velocity-component diagram](../chapters/ch-03-relativistic-dynamics
 ## Implementation notes
 
 - For a small first change, build the chapter 6 stopping-potential SVG and the chapter 2 adjustable slice. Both have numerical checks already in the text.
-- Preserve figure labels, numbered references and the chapter 5 panel letters. Use the existing [animation directive](../plugins/animation.mjs) for canvas conversions and the [figure generators](../scripts/figures/README.md) for print artwork. Check the static version independently in print and with motion disabled.
+- Preserve figure labels, numbered references and the chapter 5 panel letters. Use the existing [animation directive](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/animation.mjs) for canvas conversions and the [figure generators](../scripts/figures/README.md) for print artwork. Check the static version independently in print and with motion disabled.
 - Provide a readable paused view, keyboard controls and a short caption that states the comparison. Test narrow screens with the longest labels visible. For paired graphs, keep corresponding scales fixed.
 - Defer additional animations of the light clock, grating controls, hologram reconstruction and Compton momentum triangle. The embedded activities already target those operations. This review compared chapter text, captions, source figures and embed descriptions. It did not test live external simulations.

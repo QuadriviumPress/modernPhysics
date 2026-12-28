@@ -7,6 +7,10 @@ only — there is no Python available at build time.
 
 ## Regenerating
 
+The pinned Pillow security fix builds from source. Install a C compiler and
+Python, JPEG and zlib development headers first. On Ubuntu these are
+`build-essential python3-dev libjpeg-dev zlib1g-dev`.
+
 ```bash
 python3 -m pip install -r requirements-figures.txt
 python3 scripts/figures/visual_comparisons.py  # relativity, optics and solar cell comparisons

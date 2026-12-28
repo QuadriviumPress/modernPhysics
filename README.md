@@ -179,6 +179,10 @@ palette and styling conventions. Generated assets are committed because the
 Pages build runs `myst build --html` only and has no Python. Regenerate the
 affected script after editing it, or check the entire set with:
 
+The pinned Pillow security fix builds from source. Install a C compiler and
+Python, JPEG and zlib development headers first. On Ubuntu these are
+`build-essential python3-dev libjpeg-dev zlib1g-dev`.
+
 ```bash
 python3 -m pip install -r requirements-figures.txt
 npm run check:figures

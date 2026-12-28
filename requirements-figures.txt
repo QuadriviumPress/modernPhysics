@@ -2,7 +2,8 @@
 matplotlib==3.11.2
 numpy==2.5.5
 scipy==1.18.1
-pillow==13.0.0
+# GHSA-rr9w-vmjp-9cg9 is fixed upstream but has no patched PyPI release yet.
+Pillow @ https://codeload.github.com/python-pillow/Pillow/tar.gz/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08#sha256=df52016021bf423b62e56a09d5feb303d3ff429c320df4b2dbe7dff6bff25e05
 contourpy==1.4.0
 cycler==0.12.1
 fonttools==4.69.1

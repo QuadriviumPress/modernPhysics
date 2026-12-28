@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy and momentum of a particle in different frames</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="shell">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Energy and momentum of a particle in different frames"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Observer v/c</label>
+      <input id="position" type="range" min="-0.8" max="0.8" step="0.01" value="-0.8" data-duration="9">
+      <button data-value="-0.8">−0.8c</button>
+      <button data-value="0">Rest</button>
+      <button data-value="0.8">+0.8c</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

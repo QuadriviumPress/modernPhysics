@@ -49,6 +49,13 @@ A member of that committee, François Arago, went and looked. The spot was there
 
 That bright point — now called the Poisson spot, or the Arago spot, depending on whose role in the story one prefers to emphasize — is a fair emblem for this chapter. **Diffraction** is what waves do when they encounter an obstacle or a finite aperture: they bend into the geometric shadow, and they interfere with themselves in the process, producing patterns of light and dark that no ray-tracing argument can generate.
 
+```{figure} ../images/ch05-poisson-spot.svg
+:label: fig:ch05:poisson-spot
+:alt: Light from the circular rim travels equal distances to the center of the geometric shadow. A calculated intensity map shows a small bright central spot.
+
+The Poisson spot. At left, two paths in a cross-section represent contributions from the entire rim. At right, the Fresnel calculation uses a plane wave and an opaque disk of radius $b$ with $b^2/(\lambda L)=5$. The on-axis intensity equals the unobstructed intensity. Why do all points on the rim contribute with the same phase?
+```
+
 [Chapter 4](#ch-interference-of-light) worked with idealized slits: point-like Huygens sources, infinitesimally narrow, contributing one wavelet apiece. A real slit has a finite width $a$, and *every* point across that width emits a wavelet. Summing those contributions is the whole subject of this chapter. Three results follow, in increasing order of consequence. First, a single slit, all by itself, produces a pattern of bright and dark bands. Second, real multiple-slit devices — above all the diffraction grating — combine the sharp interference maxima of [Chapter 4](#ch-interference-of-light) with a diffraction envelope that decides how bright each of those maxima actually is. Third, and most importantly, because every real optical instrument gathers light through an aperture of finite size, diffraction sets an absolute limit on the fineness of detail any instrument can resolve — a limit that no improvement in polishing, alignment, or manufacture can evade, because it is imposed by the wavelength of light itself.
 
 ## Diffraction Basics and the Single Slit
@@ -88,6 +95,14 @@ $F$ is dimensionless — $a^2$ and $L\lambda$ are both areas — so it can be co
 :::
 
 where $a$ is the aperture size and $L$ the aperture-to-screen distance. Fraunhofer diffraction applies when $F \ll 1$; Fresnel diffraction when $F \gtrsim 1$. For a $0.05\ \text{mm}$ slit, $550\ \text{nm}$ light, and a screen $2\ \text{m}$ away, $F = (5\times10^{-5}\ \text{m})^2/[(2\ \text{m})(5.5\times10^{-7}\ \text{m})] = 2\times10^{-3}$, comfortably in the far field. Conveniently, a lens converts the far field into something you can put on a bench: any lens placed after the aperture brings the parallel bundles to a focus in its focal plane, so the Fraunhofer pattern appears there no matter how short the bench.
+
+```{animation} ch05-fresnel
+:aspect: 4:3
+:label: fig:ch05:fresnel
+:alt: As the screen recedes, the structured near-field pattern becomes a broad central peak with weak side lobes in the far field.
+
+Move the screen away from a $0.50\ \text{mm}$ slit illuminated at $500\ \text{nm}$. Each Fresnel calculation uses the same scaled coordinate $ax/(\lambda L)$ and sets the peak intensity to one. The physical pattern continues to widen even when its scaled shape settles down. Where do the first minima approach as $F$ becomes small?
+```
 
 :::{admonition} Historical context
 Joseph von Fraunhofer, the optician whose name now labels the entire far-field regime, made his most consequential discovery almost as a side effect. Testing prism spectrometers around 1814, he noticed that the Sun's spectrum was crossed by hundreds of sharp dark lines at fixed wavelengths — the Fraunhofer lines — and went on to rule some of the first precision diffraction gratings by hand, specifically to measure those wavelengths accurately. Decades later, Gustav Kirchhoff and Robert Bunsen explained the lines as absorption by specific elements in the Sun's outer atmosphere, founding the science of spectroscopy that the diffraction grating, later in this chapter, still serves.

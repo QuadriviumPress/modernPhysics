@@ -118,6 +118,14 @@ $$
 t_\perp = \frac{2L}{c}\left(1 - \frac{v^2}{c^2}\right)^{-1/2}.
 $$
 
+```{animation} ch01-ether-race
+:aspect: 4:3
+:label: fig:ch01:ether-race
+:alt: Equal arms move to the right. The transverse pulse follows a triangular path and returns before the pulse traveling along the motion.
+
+The stationary-ether hypothesis tested with an exaggerated speed $v=0.60c$. The beam splitter moves while the pulses travel. In units of $L/c$, the transverse pulse returns at $2.500$ and the longitudinal pulse at $3.125$. Why does the faster return leg fail to make up for the slower outward leg?
+```
+
 :::{tip}
 When a small parameter like $v/c$ appears, expand *before* subtracting, not after. Here $t_\parallel$ and $t_\perp$ individually differ from $2L/c$ only at order $(v/c)^2$; keeping just one or two terms of the binomial series for each is exactly precise enough to see that they don't cancel completely, while still being simple enough to work with by hand. Trying to compute $t_\parallel - t_\perp$ exactly first, then approximating, obscures the very cancellation that makes the leading term of order $(v/c)^2$ rather than $(v/c)$.
 :::
@@ -306,13 +314,14 @@ $$
 \tan\theta = \frac{v}{c} = \frac{3.0\times10^4\ \text{m/s}}{3.0\times10^8\ \text{m/s}} = 1.0\times10^{-4}.
 $$
 
-Trace the two components in {numref}`Figure %s <fig:ch01:aberration>` from the common starting point of the light vectors.
+Compare the vertical and horizontal velocity components in {numref}`Figure %s <fig:ch01:aberration>` from the common starting point of the light vectors.
 
-```{figure} ../images/ch01-aberration.svg
+```{animation} ch01-aberration
 :label: fig:ch01:aberration
-:alt: A downward velocity c and a leftward correction v add to a diagonal velocity pointing down and left. Earth moves right.
+:aspect: 4:3
+:alt: The telescope moves right as light travels down. In the telescope frame the incoming ray slopes down and left.
 
-Stellar aberration in the Galilean approximation. Subtracting Earth's velocity tips the incoming ray to the left, so the telescope must point to the right of vertical to look back along the ray. The tilt is exaggerated.
+Stellar aberration in the Galilean approximation. In the Sun's frame the telescope moves while the light crosses it. In Earth's frame the ray travels down and to the left, so the telescope points to the right. The exaggerated speed makes the geometry visible. Only the small-angle result is used for Earth's orbit.
 ```
 
 :::{margin}

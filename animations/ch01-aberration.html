@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light entering a moving telescope</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="aberration">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Light entering a moving telescope"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Transit</label>
+      <input id="position" type="range" min="0" max="1" step="0.01" value="0" data-duration="5">
+      <select id="frame" aria-label="Reference frame"><option value="sun">Sun</option><option value="earth">Earth</option></select>
+      <select id="speed" aria-label="Orbital speed"><option value="0.32">Exaggerated</option><option value="0.0001">Earth orbit</option></select>
+      <button data-value="0">Reset</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

@@ -259,13 +259,14 @@ Three limits of the energy–momentum relation are worth committing to memory:
 - **Massless particle** ($m = 0$), such as a photon: $E = pc$. Massless particles carry momentum and energy but no rest energy, and — consistent with the momentum argument above, which forbids a *massive* particle from reaching $u=c$ — they travel at exactly $c$ in every inertial frame.
 - **Ultrarelativistic massive particle** ($pc \gg mc^2$, equivalently $K \gg mc^2$): $E \approx pc$ and $u \approx c$. The massless relation is therefore also an excellent approximation for a sufficiently energetic massive particle.
 
-How can two observers disagree about the direction of motion yet agree on the energy? Compare the outer two points in {numref}`Figure %s <fig:ch03:mass-shell>` for a particle moving along the $x$-axis.
+How can two observers disagree about the direction of motion yet agree on the energy? Compare the two opposite velocities in {numref}`Figure %s <fig:ch03:mass-shell>` for a particle moving along the $x$-axis.
 
-```{figure} ../images/ch03-mass-shell.svg
+```{animation} ch03-mass-shell
 :label: fig:ch03:mass-shell
-:alt: A symmetric energy curve has its minimum at zero momentum. Points at opposite momenta have equal energies. The dashed light lines approach the curve at large momentum magnitudes.
+:aspect: 4:3
+:alt: A point moves along the positive-energy hyperbola as the observer changes speed. Energy is smallest in the particle rest frame.
 
-Three frames describe the same massive particle. At $u_x=\pm0.80c$ both observers measure $E=5mc^2/3$, with opposite momenta $p_x=\pm4mc/3$. The observer moving with the particle measures $E=mc^2$. The dashed lines show the photon relation using the same mass scale $m$ for the axes.
+Measure the observer's velocity relative to the particle's rest frame. At $v=\pm0.80c$ the particle has $p_x=\mp4mc/3$ and $E=5mc^2/3$. At $v=0$ it has $E=mc^2$. The dashed lines show the photon relation. Check that $E^2-(p_xc)^2$ stays equal to $m^2c^4$.
 ```
 
 The energy–momentum relation is often more convenient than working with $u$ and $\gamma$ directly, particularly for high-energy particles and for photons, where speed is fixed at $c$ and carries no information about energy.
@@ -283,6 +284,14 @@ Both rows of {numref}`Figure %s <fig:ch03:annihilation>` account for the full $1
 :alt: One photon carries all the energy to the right. Two photons with half that energy travel in opposite directions and their momenta cancel.
 
 An isolated electron and positron annihilate at rest. Arrow lengths represent photon momenta. A single photon would carry away a net momentum of $1.022\ \text{MeV}/c$. Two oppositely directed $511\ \text{keV}$ photons conserve both energy and momentum.
+```
+
+```{animation} ch03-light-box
+:aspect: 4:3
+:label: fig:ch03:light-box
+:alt: Two photons of equal energy reflect simultaneously from opposite walls. Their momenta cancel while their energies add.
+
+**Can two massless photons have a nonzero system mass?** Two photons of energy $E$ each travel in opposite directions and reflect simultaneously from ideal mirrors. Their total momentum is zero, so the pair has invariant mass $M=2E/c^2$. This excludes the walls. Doubling both photon energies leaves each photon massless. What happens to $M$?
 ```
 
 ### Center-of-Momentum Frame and Threshold Energies

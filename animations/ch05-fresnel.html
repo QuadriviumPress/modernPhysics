@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresnel to Fraunhofer diffraction</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="fresnel">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Fresnel to Fraunhofer diffraction"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Distance (log scale)</label>
+      <input id="position" type="range" min="0" max="9" step="0.01" value="0" data-duration="12">
+      <button data-value="0">Near</button>
+      <button data-value="3">F = 1</button>
+      <button data-value="9">Far</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

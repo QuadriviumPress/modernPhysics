@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time order of two spacelike events</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="order">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Time order of two spacelike events"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Frame v/c</label>
+      <input id="position" type="range" min="0" max="0.8" step="0.01" value="0" data-duration="9">
+      <button data-value="0">Lab</button>
+      <button data-value="0.5">0.50c</button>
+      <button data-value="0.6">0.60c</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

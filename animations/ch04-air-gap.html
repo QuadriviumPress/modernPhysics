@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air wedges and Newton’s rings</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="rings">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Air wedges and Newton’s rings"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">λ (nm)</label>
+      <input id="position" type="range" min="400" max="700" step="1" value="550" data-duration="10">
+      <select id="shape" aria-label="Air gap shape"><option value="lens">Lens</option><option value="wedge">Wedge</option></select>
+      <select id="radius" aria-label="Radius of curvature"><option value="1">R = 1 m</option><option value="0.75">R = 0.75 m</option><option value="2">R = 2 m</option></select>
+      <select id="gap" aria-label="Wedge thickness"><option value="2">D = 2 μm</option><option value="1">D = 1 μm</option><option value="3">D = 3 μm</option></select>
+      <select id="view" aria-label="Observation side"><option value="reflected">Reflection</option><option value="transmitted">Transmission</option></select>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

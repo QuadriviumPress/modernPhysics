@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bell’s spaceships and the stretching string</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="bell">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Bell’s spaceships and the stretching string"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Speed v/c</label>
+      <input id="position" type="range" min="0" max="0.8" step="0.01" value="0" data-duration="8">
+      <button data-value="0">Rest</button>
+      <button data-value="0.6">0.60c</button>
+      <button data-value="0.8">0.80c</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

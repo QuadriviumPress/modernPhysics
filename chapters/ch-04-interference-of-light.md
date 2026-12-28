@@ -382,9 +382,17 @@ White light gives you two or three fringes — which is exactly what Young saw, 
 
 #### Spatial Coherence
 
-Temporal coherence is about a single point in the beam staying predictable *over time*. **Spatial coherence** is about two *different* points across the beam having a fixed phase relationship *at the same time*, and it is what Young's first slit provides. An extended source — the Sun's disk, a broad filament — has poor spatial coherence, because light arriving at $S_1$ and light arriving at $S_2$ come from different, unrelated emitters. Passing the light through a pinhole first discards almost all of it but leaves what remains spatially coherent, since it all now originates from a region small enough to act as a single point.
+Temporal coherence is about a single point in the beam staying predictable *over time*. **Spatial coherence** is about two *different* points across the beam having a fixed phase relationship *at the same time*, and it is what Young's first slit provides. An extended source — the Sun's disk, a broad filament — has poor spatial coherence when its independent emitters illuminate the two slits from a wide enough range of directions. Each emitter produces its own fringe pattern, and those patterns are displaced relative to one another. Passing the light through a pinhole first discards almost all of it but leaves what remains spatially coherent, since it all now originates from a region small enough to act as a single point.
 
 A laser is coherent in both senses at once, which is why a laser pointer and a pair of razor-blade slits reproduce in seconds an experiment that took Young considerable ingenuity.
+
+```{animation} ch04-spatial-coherence
+:aspect: 4:3
+:label: fig:ch04:spatial-coherence
+:alt: Independent source points give displaced fringe patterns. A broad uniform source washes out the average and a pinhole restores contrast.
+
+Each point of a uniform line source illuminates both slits. The five sample patterns shift with the angle of incidence. The average includes the entire admitted source. At angular width $\lambda/d$, where $d$ is the slit separation, the patterns span one full fringe period. What changes when a pinhole narrows the source? The displays normalize brightness to compare contrast. A real pinhole also reduces the light reaching the screen.
+```
 
 #### Worked Example: Will the Fringes Survive?
 
@@ -685,6 +693,14 @@ r_m = \sqrt{m\lambda R}, \qquad m = 0, 1, 2,\ldots
 $$
 
 with a dark spot at the center. The rings crowd together as $m$ grows, since $r_m\propto\sqrt m$. Newton's rings remain a standard optical-shop test: any departure of the ring pattern from perfect circles reveals a departure of the surface from a perfect sphere, at a sensitivity of a fraction of a wavelength.
+
+```{animation} ch04-air-gap
+:aspect: 4:3
+:label: fig:ch04:air-gap
+:alt: A wedge produces equally spaced straight fringes. A curved lens produces concentric rings whose spacing decreases outward.
+
+Compare the enlarged air gap with the pattern viewed from above. At $\lambda=550\ \text{nm}$, a lens of radius of curvature $R=1\ \text{m}$ gives a first dark ring at $0.742\ \text{mm}$. How does doubling the wedge thickness $D$ affect the fringe spacing? Compare reflection and transmission at contact. The animation uses false color and normalized contrast.
+```
 
 :::{warning}
 The bright/dark conditions derived in this section describe light reflected back toward the source. Viewed in transmission instead — looking through the wedge or the lens rather than at its reflection — the same film shows the *complementary* pattern: wherever the reflected light is dark, the transmitted light is bright, and vice versa. This is not a separate phase-shift rule to memorize; it follows from energy conservation in a film that absorbs essentially nothing, so whatever fraction of the light is not reflected must be transmitted. A dark spot at the center of Newton's rings in reflection is therefore a bright spot at the center in transmission.

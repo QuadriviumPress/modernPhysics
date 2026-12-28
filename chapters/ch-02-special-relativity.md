@@ -79,11 +79,12 @@ $$
 
 Read {numref}`Figure %s <fig:ch02:radar-time>` from bottom to top. Which reading on Amy's clock is simultaneous with the reflection?
 
-```{figure} ../images/ch02-radar-time.svg
+```{animation} ch02-radar-time
 :label: fig:ch02:radar-time
-:alt: A pulse travels from Amy to a mirror and back. A horizontal line through the reflection bisects the time between sending and receiving.
+:aspect: 4:3
+:alt: A pulse leaves Amy at zero microseconds, reaches a mirror at one microsecond and returns at two. The reflection is simultaneous with the midpoint on Amy’s clock.
 
-Clock synchronization in the frame where Amy and the mirror are at rest a distance $D$ apart. Each leg takes $D/c$. The dashed line pairs the reflection with the midpoint of the round trip on Amy's clock.
+With Amy and the mirror at rest $D=300\ \text{m}$ apart, each leg takes $D/c=1.00\ \mu\text{s}$. Follow the horizontal line from the reflection event back to Amy's clock. Why does it intersect her worldline before she receives the pulse?
 ```
 
 Amy can use this fact to synchronize a second clock, placed at the mirror's location: she instructs whoever is stationed there to set their clock to read $t_2$ at the moment the light pulse arrives. Any two clocks synchronized this way — by "radar," bouncing a light signal and splitting the round-trip time evenly — will agree with each other and with any other pair of clocks in the same frame synchronized by the same method. (An equivalent, more homely method: synchronize two clocks side by side, then separate them by moving them apart *very slowly*; since relativistic effects on a moving clock's rate are of order $v^2/c^2$, they can be made as small as desired by transporting the clocks slowly enough.)
@@ -202,9 +203,17 @@ Length contraction is a statement about a *measurement* — the positions of bot
 
 Length contraction raises a subtle question about rigid bodies that is worth working through carefully, since getting it wrong is a common source of confusion. Consider two identical spaceships, initially at rest a fixed distance $L_0$ apart in some frame $S$, connected by a taut string of exactly that length. At $t=0$ (in $S$), both ships fire identical engines, executing identical acceleration profiles, so that at every later instant in $S$ each ship has exactly the same velocity as the other. Does the string, stretched between them, break?
 
-The naive answer is "no": since both ships always move identically, the distance between them, measured in $S$, never changes from $L_0$. But this overlooks what happens to the string. The string is a physical object with its own proper length, and *in the frame in which it is momentarily at rest*, the separation of its endpoints must grow, not stay fixed — because the string's own rest frame changes as it accelerates, and simultaneously requiring the ships to keep the *same* $S$-frame separation $L_0$ is a different condition from requiring their separation to stay constant *as measured by the string itself*. Since the ships' separation, measured in $S$, stays exactly $L_0$ while the ships (and any observer moving with them) are increasingly length-contracted relative to $S$, the string's own rest-frame length would have to *increase* to keep up — equivalently, the distance between the ships, measured in the ships' own instantaneous rest frame, grows beyond $L_0$ as their common speed increases. A string of fixed material length cannot stretch to match this demand, and it snaps.
+The naive answer is "no": since both ships always move identically, the distance between them, measured in $S$, never changes from $L_0$. To see what the string must do, imagine cutting both engines at the same lab time. Once the ships are coasting, they share an inertial rest frame. Their separation in that frame is their proper separation, so the lab measures $L_0=L_{\text{rest}}/\gamma$. The string must therefore span $L_{\text{rest}}=\gamma L_0$, even though its relaxed length is only $L_0$. If the ships follow their prescribed paths, a string that cannot stretch far enough will snap.
 
 The paradox dissolves once it is clear that "the two ships have identical velocity at every instant of $S$-time" is a statement *specific to frame $S$*; it does not mean the ships are relatively at rest, nor does it mean the string, whose integrity depends on physics internal to its own rest frame, experiences no strain. This scenario (due to John Bell, 1976, who reported that it caused genuine disagreement even among professional physicists at CERN) is a useful check on intuition: length contraction is a real, physical effect with real, physical (and sometimes destructive) consequences for extended objects undergoing acceleration, not merely a bookkeeping artifact of coordinate choices.
+
+```{animation} ch02-bell-ships
+:aspect: 4:3
+:label: fig:ch02:bell-ships
+:alt: The ships stay one initial length apart in the lab. After coasting at 0.60c their separation in their common rest frame is 1.25 initial lengths.
+
+Suppose both engines shut off at the same **lab time** and the ships then coast. Their lab separation stays $L_0$. In the final inertial frame of the ships, their separation is $\gamma L_0$. At $0.60c$ the string would need to stretch by $25\%$. If the string could stretch by only $10\%$ before breaking, would it survive this trip?
+```
 
 ## The Lorentz Transformation and Causality
 
@@ -257,6 +266,14 @@ t_2' &= \gamma\left(t_2 - \frac{vx_2}{c^2}\right) = 1.25\left[1.00\times10^{-6}\
 $$
 
 In $S$, the interval is $(\Delta s)^2 = c^2(\Delta t)^2 - (\Delta x)^2 = (300\ \text{m})^2 - (600\ \text{m})^2 = -270{,}000\ \text{m}^2$ (using $c\,\Delta t = 300\ \text{m}$). In $S'$, $c\,\Delta t' = (3.00\times10^8\ \text{m/s})(-0.25\times10^{-6}\ \text{s}) = -75\ \text{m}$, so $(\Delta s')^2 = (-75\ \text{m})^2 - (525\ \text{m})^2 = 5625\ \text{m}^2 - 275{,}625\ \text{m}^2 = -270{,}000\ \text{m}^2$ — the same value, confirming invariance. Note also that $t_2' < 0$: event 2 occurs *before* event 1 in $S'$, even though event 2 occurs after event 1 in $S$. This is only possible because, as the next section shows, the interval between these two events is spacelike.
+
+```{animation} ch02-event-order
+:aspect: 4:3
+:label: fig:ch02:event-order
+:alt: Event 2 occurs after event 1 in the lab, simultaneously at frame speed 0.50c, and before it at 0.60c.
+
+Change the observer's speed while keeping the two events fixed. At $v=0.50c$, both occur at $t'=0$. At $0.60c$, event 2 occurs $0.25\ \mu\text{s}$ earlier than event 1. The interval remains $-270{,}000\ \text{m}^2$. Why can neither event cause the other?
+```
 
 ### Light Cones and Causality
 

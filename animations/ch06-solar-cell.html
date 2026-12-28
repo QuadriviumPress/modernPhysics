@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electron and hole separation in a photovoltaic cell</title>
+  <link rel="stylesheet" href="lib/visuals.css">
+</head>
+<body data-scene="cell">
+  <main class="anim-page">
+    <canvas class="anim-canvas" aria-label="Electron and hole separation in a photovoltaic cell"></canvas>
+    <output for="position"></output>
+    <div class="anim-controls">
+      <label for="position">Progress</label>
+      <input id="position" type="range" min="0" max="4" step="0.01" value="0" data-duration="8">
+      <select id="photon" aria-label="Photon energy"><option value="1.8">1.8 eV</option><option value="0.8">0.8 eV</option><option value="1.2">1.2 eV</option></select>
+      <button data-value="0">Reset</button>
+      <button data-value="1">Junction</button>
+    </div>
+  </main>
+  <script type="module" src="lib/visuals.js"></script>
+</body>
+</html>

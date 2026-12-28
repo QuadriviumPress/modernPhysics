@@ -234,6 +234,14 @@ A photomultiplier with three dynodes. The power supply accelerates electrons bet
 
 A closely related but distinct effect, the **photovoltaic effect**, underlies solar cells: rather than ejecting an electron entirely from the material, an absorbed photon in a semiconductor promotes an electron across the material's band gap (the semiconductor analog of the work function, examined further in solid-state contexts), and a built-in electric field at a junction between two differently doped semiconductor layers then separates the resulting electron and the vacancy (hole) it leaves behind before they can recombine, driving a current through an external circuit. As in the ordinary photoelectric effect, only photons with energy exceeding a threshold (the band-gap energy) contribute usable electrons, which is why solar-cell efficiency depends sensitively on matching the semiconductor's band gap to the solar spectrum.
 
+```{animation} ch06-solar-cell
+:aspect: 4:3
+:label: fig:ch06:solar-cell
+:alt: An absorbed photon creates an electron and a hole. The junction field drives the electron toward the n side and the hole toward the p side. Electrons flow through the external load.
+
+A simplified photovoltaic cell with a $1.1\ \text{eV}$ band gap. Compare photons of $0.8$ and $1.8\ \text{eV}$. Which can create an electron–hole pair? Follow the electron through the load. Conventional current flows in the opposite direction.
+```
+
 ### X-Ray Production: Bremsstrahlung
 
 The photoelectric effect converts a photon into an energetic electron; an energetic electron can conversely give up part of its energy as radiation when it is abruptly decelerated in matter. This **bremsstrahlung** process is the standard laboratory and industrial method of producing X-rays. It is an energy-bookkeeping inverse of the photoelectric effect, not its literal microscopic time reverse (which would involve radiative recombination into a bound state). In an X-ray tube, electrons are accelerated from rest through a large potential difference $V$ (typically tens to hundreds of kilovolts) and strike a dense metal target (commonly tungsten). As each electron decelerates within the target — bremsstrahlung, German for "braking radiation" — it radiates part or all of its kinetic energy as one or more photons.

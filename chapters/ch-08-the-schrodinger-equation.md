@@ -79,6 +79,14 @@ Max Born's probabilistic reading of $\Psi$, introduced almost as an aside in a 1
 A first-principles, math-forward companion to the Born rule above, building the same superposition idea up from state vectors rather than from the coin-and-polarizer examples.
 ```
 
+::::{warning} Common Misconception: The Wave Function Is a Smeared-Out Electron
+:class: qp-misconception
+
+Schrödinger's hope is still a common mental picture, but detectors never find a fraction of an electron. Each detection registers one whole electron, with charge $-e$, at one place. The quantity spread through space is the probability *amplitude*. The picture fails even more clearly for two electrons: their joint wave function depends on six coordinates, so it cannot be a cloud of material in ordinary three-dimensional space.
+
+**Check yourself.** An electron's $|\Psi|^2$ has two equal, well-separated peaks. A detector covers one of them completely. What charge can it register in a single trial, and how often does it register anything over many trials?
+::::
+
 #### Expectation Values and Operators
 
 Because $|\Psi(x,t)|^2$ gives only a probability distribution, not a definite trajectory, a quantum "measurement" of position generally yields different results on identically prepared systems, with a statistical average — the **expectation value** — defined by
@@ -336,6 +344,14 @@ $$
 
 showing that tunneling probability falls off exponentially with both the barrier's width and the square root of $m(V_0-E)$ — which is why tunneling is significant for light particles (electrons) through thin barriers but utterly negligible for macroscopic objects. Tunneling is not a mathematical curiosity; it is the mechanism behind alpha decay ([Chapter 13](#ch-nuclear-physics)), the scanning tunneling microscope, and (approximately) the operation of tunnel diodes.
 
+::::{warning} Common Misconception: A Particle Loses Energy by Tunneling
+:class: qp-misconception
+
+The wave function shrinks inside the barrier, and it is easy to read that decay as energy being used up. What decreases is the *amplitude*, and with it the probability of finding the particle on the far side. For a barrier that does not change with time, the solution has the same energy $E$ everywhere. A particle that gets through has all of its original energy.
+
+**Check yourself.** An electron with $E = 1.0\ \text{eV}$ tunnels through a static barrier $5.0\ \text{eV}$ high, with $V=0$ on both sides. What is its kinetic energy on the far side? If the barrier were made thicker, would that energy change, or would something else?
+::::
+
 #### Worked Example: Distance Sensitivity of a Scanning Tunneling Microscope
 
 A scanning tunneling microscope (STM) images a conducting surface by scanning a sharp metal tip a fraction of a nanometer above it and measuring the tunneling current of electrons crossing the vacuum gap — a gap that acts as a potential barrier of height roughly equal to the metal's work function, here taken as $V_0 - E \approx 4.0\ \text{eV}$. The decay constant is
@@ -415,8 +431,12 @@ $$
 
 with $\omega$ the classical angular frequency of the corresponding classical oscillator. Two features stand out. First, unlike the square well, the spacing between adjacent levels, $\hbar\omega$, is the *same* for every $n$ — a distinctive signature of the parabolic potential. Second, the ground state ($n=0$) has energy $E_0 = \tfrac12\hbar\omega \ne 0$, called the **zero-point energy**: even in its lowest possible energy state, a quantum oscillator retains irreducible energy and motion, again a manifestation of the uncertainty principle (a particle at rest, at the exact bottom of the well, would have $\Delta x = \Delta p = 0$, forbidden by $\Delta x\,\Delta p \geq \hbar/2$).
 
-::::{warning}
+::::{warning} Common Misconception: Zero-Point Energy Is Leftover Heat
+:class: qp-misconception
+
 It is tempting to picture the zero-point energy $E_0 = \tfrac12\hbar\omega$ as ordinary thermal-like jiggling that persists even at absolute zero, and then to wonder whether it could be tapped as a source of free energy or whether it violates the third law of thermodynamics. Neither concern applies: $E_0$ is the *irreducible* energy of a single stationary state, present even though $\langle p \rangle = 0$ in that state (exactly as for the infinite well's ground state) — there is no net directed motion to extract as work, and no colder state available for heat to flow toward. Zero-point energy is a firm floor set by $\Delta x\,\Delta p \geq \hbar/2$, not leftover thermal agitation that a sufficiently cold environment could remove.
+
+**Check yourself.** An oscillator is placed in contact with colder and colder surroundings. What value does its average energy approach as $T \to 0$?
 ::::
 
 The ground-state wave function, $\psi_0(x) \propto e^{-m\omega x^2/2\hbar}$, is a Gaussian, peaked (unlike the classical oscillator, which spends most of its time near the turning points, where it moves slowest) at the center $x=0$ — another qualitative divergence from classical intuition that only disappears, via the correspondence principle, for large $n$, where the quantum probability distribution begins to average out to resemble the classical one.

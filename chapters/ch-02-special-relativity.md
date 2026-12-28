@@ -136,6 +136,14 @@ A light clock at rest beside an identical one moving at $\beta = v/c$, with the 
 
 Time dilation is not a hypothesis awaiting confirmation; it is routinely observed. Muons created by cosmic rays in the upper atmosphere have a mean lifetime, at rest, of about $2.2\ \mu\text{s}$ — long enough, at nearly the speed of light, to travel only a few hundred meters before decaying, far short of the several kilometers to Earth's surface. Yet large numbers of these muons are detected at sea level. In Earth's frame, the muons' internal "clock" — the process governing decay — runs slow by the factor $\gamma$, extending their mean range by that same factor, which is exactly what is observed. (This effect was confirmed with precision in a classic 1941 experiment by Bruno Rossi and David Hall, comparing muon flux measured at the top of Mount Washington in New Hampshire to the flux at a lower elevation.)
 
+:::{warning} Common Misconception: Time Dilation Is an Optical Illusion
+:class: qp-misconception
+
+What you *see* depends on how long light takes to reach you. Time dilation is what remains after every observer has corrected for that delay, using synchronized clocks at the places where the events occur. The muons show that the effect is physical: whether a muon reaches the ground before decaying cannot depend on how light travels to anyone's eye.
+
+**Check yourself.** A clock flies straight toward you, flashing once per second of its own time. Each flash has a shorter distance to cover than the one before. Can the flashes *arrive* more often than once per second even though the moving clock is *measured* to run slow?
+:::
+
 #### The Twin Paradox
 
 Time dilation invites an apparent paradox that is worth confronting directly. Suppose Alice stays on Earth while her twin Bob boards a spaceship, accelerates to a large fraction of $c$, travels to a distant star, turns around, and returns to Earth. From Alice's perspective, Bob's clock runs slow throughout the trip (by the factor $\gamma$), so Bob should be younger than Alice when he returns. But motion is relative — can't Bob equally well claim that *he* was at rest the whole time, and that it was Alice, receding and then approaching, whose clock ran slow? If so, each twin should conclude the other has aged less, which is a genuine contradiction: when they are reunited at the same place, they can directly compare clocks, and only one answer can be correct.
@@ -143,6 +151,14 @@ Time dilation invites an apparent paradox that is worth confronting directly. Su
 The resolution is that the situation is **not** symmetric between the twins, and the asymmetry is exactly the thing time dilation was derived for: proper time is measured by a clock that is present at both endpoint events, without changing inertial frames in between. Alice never leaves a single inertial frame. Bob does not: he must decelerate, reverse course, and re-accelerate at the turnaround point (and again to land back on Earth), and no inertial frame is present at all three key moments of his trip — departure, turnaround, and return — the way Alice's single frame is present at both departure and return. Time dilation, as derived above, compares proper time in one frame to elapsed time in *a single other* inertial frame; it does not directly apply to a clock that switches frames partway through. When the trip is analyzed correctly — by computing the proper time elapsed along each twin's actual worldline in a single, fixed inertial frame (say, Earth's) — Bob's path necessarily accumulates less proper time than Alice's straight, inertial path between the same two events, essentially because his path involves a nonzero, non-inertial detour that always makes his elapsed proper time work out to be shorter, not the same. Bob really is younger when he returns, and both twins, correctly accounting for Bob's acceleration, agree on this.
 
 The physical content of the paradox's resolution is this: there is no contradiction, because *only Bob* can locally detect (with an accelerometer, for instance) that he underwent a change of inertial frame. That detectable asymmetry is exactly what breaks the naive symmetry argument and picks out which twin's elapsed time is shorter.
+
+:::{warning} Common Misconception: The Turnaround Acceleration Causes the Whole Age Difference
+:class: qp-misconception
+
+Bob's acceleration tells us *which* twin changed inertial frames. It does not by itself set *how much* less he ages. That depends on his speed along his entire path, so lengthening the coasting legs increases the age difference even if the turnaround is identical. An ideal clock's rate in a given inertial frame depends on its speed, not on its acceleration. Muons circulating in storage rings confirm this: despite enormous accelerations, their lifetimes are extended by the factor $\gamma$ expected from their speed alone.
+
+**Check yourself.** Two travelers coast at the same speed and make identical, very brief turnarounds, but one goes twice as far before turning back. How do their age differences with the twin at home compare?
+:::
 
 ```{animation} ch02-turnaround
 :label: fig:ch02:turnaround
@@ -203,8 +219,12 @@ $$
 Using the already established time-dilation result $\Delta t=\gamma\Delta t_0$ and $\Delta t_0=2L_0/c$ gives $k^2=\gamma^2(1-v^2/c^2)=1$. Therefore $k=1$: $y'=y$ and $z'=z$, as the Lorentz transformation states directly. Only the component parallel to the relative motion contracts.
 :::
 
-:::{warning}
+:::{warning} Common Misconception: Length Contraction Is What a Camera Would Show
+:class: qp-misconception
+
 Length contraction is a statement about a *measurement* — the positions of both ends of an object recorded simultaneously in the observer's frame — not a statement about what a fast-moving object would look like in an instantaneous photograph. A photograph also encodes differences in light-travel time from different parts of the object to the camera, and properly accounting for those shows that a rapidly moving object appears *rotated* rather than simply flattened (the Terrell–Penrose effect). "Measured length" and "visual appearance" are genuinely different questions, easy to conflate but with different answers.
+
+**Check yourself.** A camera records light that *arrives* at a single instant. If the two ends of a moving rod are at different distances from the camera, did the light in the photograph leave both ends at the same time?
 :::
 
 #### Application: Bell's Spaceship Paradox

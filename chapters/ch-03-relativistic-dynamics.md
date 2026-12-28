@@ -95,8 +95,12 @@ $$
 
 where $m$ is the particle's **rest mass** — an intrinsic, frame-independent property of the particle, equal to the mass measured by an observer at rest relative to it — and $u$ is the particle's speed in the frame in question. For $u \ll c$, $\gamma \to 1$ and this reduces to the Newtonian $\vec p = m\vec u$. As $u \to c$, however, $\gamma \to \infty$, so $p \to \infty$ as well: **a finite force acting for a finite time supplies only a finite impulse, whereas reaching the speed of light would require an unbounded impulse and work.** This is the precise dynamical reason no massive object can reach or exceed $c$, complementing the kinematic argument of [Chapter 2](#ch-special-relativity) (relativistic velocity addition never produces $u \ge c$ from sub-light inputs).
 
-:::{warning}
+:::{warning} Common Misconception: A Particle's Mass Grows as It Speeds Up
+:class: qp-misconception
+
 Many older textbooks (and Einstein himself, in some early writing) call the combination $\gamma m$ the particle's "relativistic mass," treating $p = m_{\text{rel}}u$ as formally identical to the Newtonian formula with an ordinary, speed-dependent mass substituted in. Modern usage in physics avoids this language: $m$ denotes only the single, frame-independent **rest mass**, and the factor of $\gamma$ is understood to belong to the *kinematics* of momentum and energy, not to a literally growing mass. "Relativistic mass" also fails to generalize cleanly — it does not, for instance, correctly describe how a moving object's inertia to *transverse* versus *longitudinal* forces differs — so treat it as a historical notational convenience at best, not a physical mass increase.
+
+**Check yourself.** An accelerator raises a proton's total energy from $2\ \text{GeV}$ to $4\ \text{GeV}$. Which of these change: $E$, $p$, $\gamma$, $m$?
 :::
 
 #### Worked Example: Testing $p = \gamma m u$ Against Data
@@ -196,6 +200,14 @@ E_0 = mc^2.
 $$
 
 Then $K = E - E_0$: kinetic energy is the energy *above and beyond* the energy $mc^2$ a particle possesses simply by virtue of having rest mass $m$, even at rest ($u=0$, $\gamma=1$). This is the celebrated **mass–energy equivalence**: rest mass is a form of energy, convertible (in principle and, in nuclear and particle processes, routinely in practice) into other forms of energy, and vice versa. The conversion factor $c^2 \approx 9\times 10^{16}\ \text{m}^2/\text{s}^2$ is enormous, which is why converting even a small amount of rest mass releases a very large amount of energy — the physical basis of the energy released in nuclear fission and fusion, examined in [Chapter 13](#ch-nuclear-physics).
+
+:::{warning} Common Misconception: Only Nuclear Reactions Change Mass
+:class: qp-misconception
+
+The relation $E_0 = mc^2$ applies to every kind of energy. A system at rest that gives up energy $\Delta E$ loses mass $\Delta E/c^2$, whether the source is a nucleus, a chemical bond, or a compressed spring. Warming $1\ \text{kg}$ of water by $1\ \text{K}$ takes about $4.2\ \text{kJ}$ and adds about $5\times10^{-14}\ \text{kg}$. Nuclear reactions are special only because they release a much larger fraction of the rest energy, enough for the change in mass to be measured easily.
+
+**Check yourself.** A candle burns inside a sealed, perfectly insulated box that lets neither matter nor energy escape. Does the mass of the box and its contents change while the candle burns? What happens to that mass if the box is then allowed to cool to its original temperature?
+:::
 
 At what speed does kinetic energy first exceed rest energy? Look for the change between the top two bars in {numref}`Figure %s <fig:ch03:energy-budget>`.
 
@@ -343,6 +355,14 @@ Suppose two identical particles stick together and no energy escapes as radiatio
 
 At $0.60c$ per particle, the incoming kinetic energy of $0.50mc^2$ becomes internal energy of the composite, increasing its mass above $2m$. The invariant mass of the **whole system** is $2.50m$ both before and after the collision. Change the speed to see how the energy fractions change.
 ```
+
+:::{warning} Common Misconception: A System's Mass Is the Sum of Its Particles' Masses
+:class: qp-misconception
+
+Mass is invariant, but it is not additive. The mass of a system follows from its *total* energy and *total* momentum, $(Mc^2)^2 = E_{\text{tot}}^2 - (p_{\text{tot}}c)^2$, so internal motion and interaction energy both count. A box of hot gas has more mass than the same box of gas when cold, and a bound nucleus has less mass than its separated protons and neutrons.
+
+**Check yourself.** Two photons each have energy $E$. What is the mass of the two-photon system if they travel in the same direction? What if they travel in opposite directions?
+:::
 
 #### Worked Example: The Threshold for Antiproton Production
 

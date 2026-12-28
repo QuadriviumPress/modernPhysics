@@ -117,6 +117,14 @@ neglecting the tiny differences in atomic electron-binding energies. The hydroge
 The **atomic mass unit** is defined as exactly $1/12$ the mass of a neutral $^{12}_6\text{C}$ atom, $1\ \text{u}=1.660539\times10^{-27}\ \text{kg}$, converting to energy as $1\ \text{u}\,c^2=931.494\ \text{MeV}$ — the conversion factor used throughout this chapter's worked examples.
 :::
 
+:::{warning} Common Misconception: Binding Energy Is Stored Inside the Nucleus
+:class: qp-misconception
+
+Binding energy is energy the nucleus does *not* have. It was released when the nucleons came together, and it must be supplied to pull them apart again. This is why a bound nucleus has less mass than its separated parts, and why a large binding energy *per nucleon* marks a tightly bound nucleus rather than one full of available energy.
+
+**Check yourself.** Two nuclei contain the same numbers of protons and neutrons, but one is in an excited state. Which has the greater mass? Which has the greater binding energy?
+:::
+
 Plotting $E_B/A$ against $A$ for all known nuclides gives one of the most important curves in nuclear physics: $E_B/A$ rises sharply from very light nuclei, peaks at around $E_B/A \approx 8.7\ \text{MeV}$ near $A \approx 56$ (iron and its neighbors), and then decreases slowly for heavier nuclei. This shape is easiest to absorb by looking at it directly, plotted from real nuclear data, in {numref}`Figure %s <fig:ch13:binding-curve>`.
 
 :::{margin}
@@ -283,8 +291,12 @@ $$
 T_{1/2} = \frac{\ln 2}{\lambda}, \qquad \tau = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2}.
 $$
 
-:::{warning} A Half-Life Is Not a Countdown Timer
+:::{warning} Common Misconception: A Nucleus Ages Toward Its Half-Life
+:class: qp-misconception
+
 It is tempting to picture a radioactive nucleus as "aging" toward its half-life, becoming more likely to decay the longer it has already survived — as if $T_{1/2}$ were a fuse burning down. It is not: the decay constant $\lambda$ is fixed and history-independent, so a nucleus that has already survived ten half-lives is exactly as likely to decay in the next second as one created a moment ago. A related error is treating $T_{1/2}$ and the mean lifetime $\tau$ as interchangeable — they are not. $\tau=T_{1/2}/\ln2\approx1.44\,T_{1/2}$ is *longer* than the half-life, because the relatively rare nuclei that survive far longer than typical pull the average up, even though the *median* survival time is exactly $T_{1/2}$.
+
+**Check yourself.** A nucleus with a half-life of $10$ minutes has already survived for $30$ minutes. What is the probability that it survives the next $10$?
 :::
 
 ```{animation} ch13-decay-sample
@@ -486,6 +498,14 @@ Binding-energy and $Q$-value calculations mix "nuclear" bookkeeping (protons and
 ### Fission
 
 **Nuclear fission** is the splitting of a heavy nucleus (typically after absorbing a neutron, which excites the nucleus into oscillation, distorting the initially spherical liquid drop) into two lighter, roughly comparable-mass fragments, plus several free neutrons. Because the binding-energy-per-nucleon curve rises steeply from heavy $A$ toward the $A\approx56$ peak, the fragments are individually more tightly bound (per nucleon) than the original heavy nucleus was, and the reaction releases a large amount of energy, typically around $200\ \text{MeV}$ per fission event for a nucleus such as $^{235}_{92}\text{U}$ — overwhelmingly larger than typical chemical reaction energies (electron-volts per bond, versus roughly $10^8$ times more energy per fission event), directly reflecting the vastly greater strength of the nuclear force compared to the electromagnetic forces governing chemical bonding.
+
+:::{warning} Common Misconception: Splitting Any Nucleus Releases Energy
+:class: qp-misconception
+
+Fission releases energy only when the fragments are more tightly bound *per nucleon* than the original nucleus. That holds for heavy nuclei, on the falling side of the binding-energy curve. For nuclei lighter than the iron–nickel peak, splitting into smaller fragments generally moves *down* the curve and costs energy. The same curve explains why fusion releases energy for light nuclei and not for heavy ones.
+
+**Check yourself.** The binding energy per nucleon is $8.79\ \text{MeV}$ for $^{56}\text{Fe}$ and $8.45\ \text{MeV}$ for $^{28}\text{Si}$. Would splitting one $^{56}\text{Fe}$ nucleus into two $^{28}\text{Si}$ nuclei release energy or require it? How much?
+:::
 
 Because each fission event releases, on average, more than one free neutron, and each of those neutrons can potentially induce a further fission event in a neighboring nucleus, a **chain reaction** is possible if enough fissile material is present (a **critical mass**) to sustain, on average, at least one neutron-induced fission per neutron released — the basis of both controlled fission (nuclear power reactors, where the reaction rate is regulated, e.g. via neutron-absorbing control rods) and uncontrolled fission (fission weapons). A power reactor adds one further ingredient beyond control rods: because the neutrons released promptly by fission are fast (born with roughly $1$–$2\ \text{MeV}$ of kinetic energy) while $^{235}\text{U}$ fissions far more readily on absorbing a *slow* (thermal, $\sim0.025\ \text{eV}$) neutron, most reactor designs surround the fuel with a **moderator** — a light-nuclide material such as ordinary water, heavy water, or graphite — whose job is to slow fast neutrons toward thermal energies through repeated elastic collisions (most efficient, per collision, with nuclei of mass comparable to the neutron itself, which is why light nuclei make good moderators and heavy ones make poor ones) without absorbing them outright, so that they are far more likely to induce a further fission before escaping the reactor core or being captured non-productively.
 

@@ -119,6 +119,14 @@ Molecular geometry built from electron domains. Bond angles are displayed live, 
 Explore the $sp$, $sp^2$ and $sp^3$ presets and inspect how amplitudes and relative signs form directional combinations of $s$ and $p$ orbitals. This hydrogenic model illustrates the mathematics of superposition; it is not a many-electron molecular calculation. If components have different energies, their relative phase evolves in time, unlike a stationary hybrid-orbital basis used to describe a bond.
 ```
 
+:::{warning} Common Misconception: Atoms Hybridize First and Bond Afterward
+:class: qp-misconception
+
+Hybridization is a way of *describing* electrons in a molecule, not a step an atom goes through before bonding. Hybrid orbitals are combinations of the same $s$ and $p$ orbitals, chosen to match the directions of the bonds. The bonding lowers the energy, and the hybrids are a convenient language for the result. Molecular orbital theory, introduced below, describes the same molecules without using hybrids as a starting point.
+
+**Check yourself.** A single carbon atom in its ground state drifts alone in a vacuum. Does it make sense to say that it is $sp^3$ hybridized?
+:::
+
 #### Worked Example: The Geometry of Xenon Tetrafluoride
 
 Predict the hybridization and molecular geometry of $\text{XeF}_4$.
@@ -180,8 +188,12 @@ Bond order need not be an integer. Whenever an odd number of electrons occupies 
 
 A bond order of zero predicts no net covalent energy lowering relative to separated atoms; a bond order of $1, 2, 3, \ldots$ corresponds roughly to a single, double, triple, $\ldots$ bond, with higher bond order generally correlating with a shorter, stronger bond. For $\text{H}_2$ (two electrons, both in $\sigma_{1s}$), the bond order is $(2-0)/2 = 1$, consistent with the known stable single bond; for the hypothetical $\text{He}_2$ (four electrons, two in $\sigma_{1s}$ and two forced by the exclusion principle into $\sigma_{1s}^{*}$), the bond order is $(2-2)/2 = 0$ — correctly predicting that $\text{He}_2$ has no conventional covalent bond, a conclusion valence bond theory (which has no natural way to place electrons in an antibonding orbital) does not straightforwardly reach. A neutral helium dimer can nevertheless exist as an extraordinarily weak van der Waals-bound state, an intermolecular effect outside this simple covalent MO diagram. MO theory additionally predicts a molecule's magnetic behavior directly from its orbital diagram: any unpaired electrons (occurring, per Hund's rule applied to degenerate molecular orbitals, when a set of same-energy orbitals is only partially filled) make the molecule **paramagnetic** (weakly attracted into a magnetic field), while a fully paired configuration makes it **diamagnetic** (weakly repelled) — famously correctly predicting that $\text{O}_2$ is paramagnetic (two unpaired electrons in degenerate antibonding $\pi^*$ orbitals), a fact simple Lewis-structure/valence-bond reasoning does not anticipate.
 
-:::{warning} Antibonding Is Not the Same as Nonbonding
+:::{warning} Common Misconception: An Antibonding Orbital Has No Effect on the Bond
+:class: qp-misconception
+
 It is tempting to think of an antibonding orbital as simply "not contributing" to the bond, the way a lone pair sitting in an uninvolved orbital does. That is wrong: an antibonding orbital actively *raises* the energy of an electron placed in it above the energy of the separated atomic orbitals, because destructive interference at the internuclear midpoint removes electron density from between the nuclei rather than merely failing to add any. A fully occupied antibonding orbital does not leave a bond unaffected — paired with a corresponding fully occupied bonding orbital, it cancels the bond outright, exactly as for $\text{He}_2$ above. "Antibonding" means actively destabilizing, not neutral.
+
+**Check yourself.** Add one electron to $\text{H}_2$. What is the bond order if it enters $\sigma_{1s}^{*}$? What would it be if the electron could instead enter a nonbonding orbital?
 :::
 
 The bonding and antibonding pair are not a chemical convention; they are what the Schrödinger equation returns for two wells brought close together, and {numref}`Figure %s <fig:ch12:double-well-sim>` solves that problem directly. Start with two widely separated square wells: each has its own ground state, and the two are degenerate. Slide them together and the degeneracy lifts into exactly two states — one symmetric, with no node between the wells and an energy *below* the isolated-atom level, and one antisymmetric, with a node at the midpoint and an energy above it. That is $\sigma_{1s}$ and $\sigma_{1s}^*$, obtained without mentioning chemistry, and the splitting between them grows as the wells approach, which is why bond strength depends on overlap.
@@ -297,6 +309,14 @@ Bond order is a prediction about two directly measurable quantities: bond length
 ```
 
 Tripling the bond order roughly quintuples the dissociation energy while shortening the bond by nearly a quarter — and the relationship is not linear in dissociation energy: going from a single to a double bond adds $251\ \text{kJ/mol}$, while going from a double to a triple bond adds $524\ \text{kJ/mol}$, more than double the first increment, because the additional $\pi$ bonds of a multiple bond form between orbitals already held close together by the existing $\sigma$ bond and so overlap unusually well. This is also why $\text{N}_2$, held together by one of the strongest common bonds in chemistry, is so notoriously unreactive that converting it into a chemically usable form of nitrogen (the industrial Haber–Bosch process) is one of the most energy-intensive reactions carried out on Earth.
+
+:::{warning} Common Misconception: Breaking a Bond Releases Energy
+:class: qp-misconception
+
+Phrases such as “energy stored in chemical bonds” suggest that a bond is a loaded spring. It is the reverse. Every dissociation energy in {numref}`Table %s <tab:ch12-nn-bonds>` is positive because separating bonded atoms always *costs* energy, and energy is released when bonds *form*. A reaction gives off energy when the bonds it makes are stronger, in total, than the bonds it breaks.
+
+**Check yourself.** Burning hydrogen, $2\text{H}_2+\text{O}_2\to2\text{H}_2\text{O}$, releases energy even though the H–H and O=O bonds must be broken. What must be true of the O–H bonds that form?
+:::
 
 :::{tip} Read the HOMO Before You Refill the Whole Diagram
 When a problem asks how ionizing (or reducing) a molecule changes its bond length or bond strength, there is rarely a need to refill an entire molecular orbital diagram from scratch. Identify only the **highest occupied molecular orbital (HOMO)** — the orbital the added or removed electron actually occupies — and ask whether it is bonding or antibonding. Removing an electron from a bonding HOMO weakens the bond (as for $\text{N}_2\to\text{N}_2^+$ below); removing one from an antibonding HOMO strengthens it (as for $\text{O}_2\to\text{O}_2^+$ in [Problem 6](#ex:molecular-structure:6)). That one fact settles the direction of the change before a bond order is ever computed.

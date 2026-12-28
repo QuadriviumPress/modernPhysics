@@ -138,6 +138,14 @@ That same year, working independently in Britain, George Paget Thomson fired hig
 
 Electrons, unambiguously particles in every other respect (they have definite charge and mass, and leave localized tracks and point-like impacts on a detector), diffract like waves when their de Broglie wavelength is comparable to the spacing of the diffracting structure. The effect has since been confirmed for neutrons, atoms, and — in experiments beginning in the late 1990s — even large molecules: neutron diffraction is now a standard tool for probing crystal and magnetic structure (complementing X-ray diffraction, since neutrons, being uncharged, scatter primarily from nuclei rather than electron clouds), and a landmark 1999 experiment by Arndt, Zeilinger, and collaborators observed diffraction of $C_{60}$ "buckyball" molecules — each containing 60 carbon atoms, with a mass roughly $10^6$ times that of a single electron — through a microfabricated grating, with a measured de Broglie wavelength of only a few picometers, far smaller than the molecule itself, yet still large enough to produce a measurable diffraction pattern [@arndt1999]. Matter-wave interference is not a special property of electrons; it is a universal feature of quantum objects, observable whenever a system can be prepared with a de Broglie wavelength comparable to some accessible length scale. The same phenomenon is the operating principle of the electron microscope, whose resolution — set by the wavelength of the imaging "light," per ordinary diffraction limits ([Chapter 5](#ch-diffraction-of-light)) — can be far finer than any visible-light microscope because electron de Broglie wavelengths, as the worked example above shows, can be made far shorter than visible wavelengths simply by choosing a sufficiently large accelerating voltage.
 
+:::{warning} Common Misconception: Only Tiny Particles Have a Wavelength
+:class: qp-misconception
+
+The relation $\lambda = h/p$ contains no size limit. Large objects differ from electrons in degree: their momentum is so great that $\lambda$ is far smaller than any slit or crystal spacing we could use to reveal it. Large objects also interact constantly with their surroundings, which destroys the coherence that interference requires. The $C_{60}$ experiment shows that a wavelength need not even be as large as the object itself.
+
+**Check yourself.** A $0.15\ \text{kg}$ baseball travels at $40\ \text{m/s}$. Estimate its de Broglie wavelength. Would slowing it to $1\ \text{mm/s}$ make its diffraction observable?
+:::
+
 #### Neutron Interferometry
 
 Because neutrons are electrically neutral, they can be split into two coherent beams and recombined using **neutron interferometers** built from a single, precisely machined crystal of silicon, without the beam-steering complications that an electron's charge would introduce in a magnetic or electric field. A landmark 1975 experiment by Colella, Overhauser, and Werner (the "COW experiment") used exactly this technique to observe a measurable phase shift between the two arms of a neutron interferometer when one arm was raised slightly in the Earth's gravitational field relative to the other — a direct demonstration that a quantum matter wave, not merely a mathematical bookkeeping device, is affected by gravity precisely as its de Broglie wavelength and the classical gravitational potential energy predict [@cow1975]. Neutron interferometry has since been used to test the sign and magnitude of gravitational and even rotational (Sagnac) phase shifts on matter waves with high precision, extending the reach of wave–particle duality from crystal diffraction to macroscopic-scale sensitivity to gravity itself.
@@ -213,10 +221,22 @@ That accumulation is the thing to watch, and it is what {numref}`Figure %s <fig:
 Single particles sent through a double slit, one at a time, with the detection screen accumulating hits. The wave function is displayed alongside the record of impacts: one object, propagating as a wave and detected as a particle.
 ```
 
+:::{warning} Common Misconception: The Fringes Come from Particles Interfering with One Another
+:class: qp-misconception
+
+If that were so, the fringes would fade when the source was turned down until only one particle at a time crossed the apparatus. They do not. What interferes is the pair of probability amplitudes for *each* particle, one for each slit. A single particle still produces only one spot. The pattern appears because many independent particles are all governed by the same probability distribution.
+
+**Check yourself.** You cut the rate of electrons to one hundredth and run the experiment one hundred times longer, so the total number detected is the same. How does the final pattern change?
+:::
+
 Crucially, if a measurement is added to the apparatus that determines *which* slit each particle actually passed through — "which-path" information — the interference pattern disappears entirely, replaced by the simple sum of the two single-slit patterns, exactly as if the particles were classical objects going through one slit or the other. The loss of interference is not limited to a literal momentum kick: a which-path detector can also mark the alternatives by entangling the particle with another degree of freedom, such as polarization or an internal detector state. Once those alternatives are distinguishable even in principle, their amplitudes no longer combine to produce interference; an uncertainty-principle momentum disturbance is one important realization, not the general explanation. It is tempting, but incorrect, to imagine that a photon or electron is "really" a tiny wave packet that sometimes behaves like a particle, or "really" a tiny particle that sometimes behaves like a wave; the two descriptions are complementary, and a full account of quantum behavior (developed starting in [Chapter 8](#ch-the-schrodinger-equation)) requires a mathematical object — the wave function — that reduces to particle-like or wave-like predictions depending on what is measured, without being fully captured by either classical picture on its own.
 
-:::{warning}
+:::{warning} Common Misconception: Uncertainty Comes Only from Clumsy Measurements
+:class: qp-misconception
+
 The "measurement disturbs the momentum" language above is a useful first picture, but it is easy to over-read it as saying the uncertainty principle is merely a practical limitation of clumsy detectors that a sufficiently gentle measurement could someday evade. As the wave-packet discussion later in this chapter makes precise, the deeper reason is that a particle with a well-defined path through one specific slit cannot be described by a matter wave with a single well-defined wavelength; localizing the wave enough to carry which-path information *necessarily* broadens its spread in momentum. The trade-off lives in the mathematics of the wave itself, not in the clumsiness of any particular detector.
+
+**Check yourself.** You prepare many electrons in the same state. You measure only the position of half of them and only the momentum of the other half, so no electron is measured twice. Must the spreads of the two sets of results still satisfy the uncertainty principle?
 :::
 
 ```{video} https://www.youtube.com/watch?v=WIyTZDHuarQ

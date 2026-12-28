@@ -91,6 +91,14 @@ $$
 
 where $\lambda$ is the vacuum wavelength. In water ($n = 1.33$), $550\ \text{nm}$ green light has a wavelength of only $414\ \text{nm}$.
 
+:::{warning} Common Misconception: Light Changes Color When It Enters Water
+:class: qp-misconception
+
+The wavelength shrinks, and we often label colors by wavelength, so it is natural to expect the color to change too. Those labels refer to *vacuum* wavelengths. The frequency is the same on both sides of the surface, and frequency determines the photon energy that the pigments in the eye respond to.
+
+**Check yourself.** A red laser with a vacuum wavelength of $650\ \text{nm}$ has a wavelength of about $489\ \text{nm}$ in water. In vacuum, $489\ \text{nm}$ light is blue-green. What color does a diver looking at the laser spot under water see?
+:::
+
 **Optical path length is what counts.** Because interference depends on how many *wavelengths* fit into a path, and a medium packs more wavelengths into the same physical distance, the useful quantity is the **optical path length**: for a geometric distance $d$ traversed in a medium of index $n$,
 
 $$
@@ -106,6 +114,14 @@ The picture behind all of this — a transverse electric field, a magnetic field
 
 A monochromatic electromagnetic wave with its electric and magnetic fields drawn perpendicular to each other and to the direction of propagation. Later screens send the wave through polarizers and birefringent plates, where two components of one wave are given different optical paths — the same mechanism as the thin films of this chapter, applied to polarization rather than to geometry.
 ```
+
+:::{warning} Common Misconception: Light Wiggles from Side to Side as It Travels
+:class: qp-misconception
+
+The sine curve in a drawing of a light wave is a *graph*, not a path. Each arrow gives the strength and direction of the electric field at a point on the axis, in volts per meter. Nothing moves sideways by the length of the arrow, and in vacuum the light itself travels straight ahead.
+
+**Check yourself.** The amplitude $E_0$ of a laser beam is doubled, so the sine curve is drawn twice as tall. Does the beam become wider? What happens to its intensity?
+:::
 
 ### Why Wave Effects Are So Hard to See
 
@@ -772,6 +788,14 @@ The two reflection shifts cancel in the phase difference. The quarter-wave coati
 
 Light enters from air at normal incidence onto coated glass of index 1.52. The dashed field includes all returns from inside the film. Tune the thickness for the least reflection at 550 nm, then repeat with the ideal index $\sqrt{1.52}$. Why does the optimum thickness change?
 ```
+
+:::{warning} Common Misconception: An Antireflection Coating Absorbs the Unwanted Light
+:class: qp-misconception
+
+An ideal coating absorbs nothing. Destructive interference removes light from the *reflected* direction, and energy conservation requires that light to appear in the *transmitted* beam. This is the same redistribution that moves light from the dark fringes to the bright fringes of a double slit. It is why camera lenses are coated: the picture becomes brighter, and stray reflections become weaker.
+
+**Check yourself.** Uncoated glass reflects about $4\%$ of the light striking one surface. An ideal nonabsorbing coating reduces the reflection to zero at one wavelength. What fraction of that light now passes through the surface?
+:::
 
 #### Wedges and Newton's Rings
 

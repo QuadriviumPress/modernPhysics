@@ -86,6 +86,14 @@ their predecessors — each firing photons at an atom and producing a spectrum.
 The models that agree on $E_n$ disagree entirely about where the electron is.
 ```
 
+:::{warning} Common Misconception: Electrons Orbit the Nucleus Like Planets
+:class: qp-misconception
+
+A planet has a definite position and velocity at every moment. An electron in a stationary state has neither: it has a probability density that does not change with time. The ground state has $\ell=0$, so it has no orbital angular momentum at all, which is impossible for a circular orbit. An *orbital*, unlike an *orbit*, is a wave function, not a track.
+
+**Check yourself.** A classical electron circling a proton would radiate and spiral inward. Use the time-independent probability density and the existence of a lowest energy level to explain why a hydrogen atom in its ground state does not.
+:::
+
 #### Historical Context: Bohr's 1913 Model and Its Limits
 
 It is worth pausing on why a model built on postulates that turned out to be simply wrong — definite orbits, angular momentum quantized as $L=n\hbar$ — nonetheless earned Niels Bohr the 1922 Nobel Prize and remains the picture most people first encounter. In 1913, thirteen years before Schrödinger's equation existed, Bohr combined classical circular-orbit mechanics with a single ad hoc quantization rule and reproduced the empirical Rydberg formula for hydrogen's spectral lines essentially exactly, including its dependence on nuclear charge for hydrogenic ions (below) — a stunning success for a model with no derivation behind its central assumption. The de Broglie standing-wave argument of [Chapter 7](#ch-wave-properties-of-particles) later supplied a retroactive justification for $L=n\hbar$, which is part of why the Bohr model survived as long as it did before being fully superseded.
@@ -179,8 +187,12 @@ $$
 
 is the **Bohr radius** — reappearing here not as the radius of a Bohr orbit but as the natural length scale over which the ground-state probability density falls off. The **radial probability distribution**, $P(r) = r^2|R_{n\ell}(r)|^2$ (the probability per unit $r$ of finding the electron at distance $r$ from the nucleus, obtained by integrating $|\psi|^2$ over all angles at fixed $r$), peaks at $r = a_0$ for the ground state — the most probable electron-nucleus distance in hydrogen's ground state is exactly the Bohr radius, even though the electron has zero orbital angular momentum and hence, unlike in the Bohr picture, is not "orbiting" in any classical sense.
 
-:::{warning}
+:::{warning} Common Misconception: The Most Probable Radius Is the Average Radius
+:class: qp-misconception
+
 "Most probable radius" is not the same thing as "average radius," and for hydrogen the two are not equal except by coincidence. The ground state's $P(r)$ peaks at $r=a_0$, but the curve falls off more gently on the outside of that peak than it rises on the inside, so the distribution is skewed toward larger $r$ — enough that the average $\langle r\rangle = \int_0^\infty rP(r)\,dr$ works out to $\tfrac32a_0$, fifty percent farther out than the peak. Don't assume a probability distribution is symmetric about its maximum just because it has a single, well-defined peak.
+
+**Check yourself.** The long tail of $P(r)$ lies at large $r$. In the ground state, is the electron more likely to be found inside or outside $r=a_0$?
 :::
 
 Written out in full, with proper normalization, the lowest few radial wave functions are
@@ -308,6 +320,14 @@ S = \sqrt{s(s+1)}\,\hbar = \frac{\sqrt3}{2}\hbar, \qquad S_z = m_s\hbar, \qquad 
 $$
 
 The two allowed values of $m_s$ — "spin up" and "spin down" — account exactly for the two Stern–Gerlach spots. A complete specification of an electron's state in hydrogen therefore requires **four** quantum numbers, $(n,\ell,m_\ell,m_s)$, and the count of degenerate states for a given $n$ becomes $2n^2$ rather than $n^2$, the factor of 2 from the two spin orientations — a result central to the structure of the periodic table in [Chapter 11](#ch-many-electron-atoms).
+
+:::{warning} Common Misconception: Electron Spin Is the Rotation of a Tiny Ball
+:class: qp-misconception
+
+Try the numbers. A solid ball with the electron's mass and a radius of $2.8\ \text{fm}$ (the classical electron radius) would need a surface speed of roughly $170c$ to have an angular momentum of $\hbar/2$. Experiments indicate that any electron radius is much smaller still, which makes the required speed even larger. Spin is real angular momentum, and it produces a real magnetic moment, but it is an intrinsic property like charge or mass. It is not the motion of parts around an axis.
+
+**Check yourself.** Friction can slow a spinning top until it stops. Can anything slow an electron's spin in the same way? Which spin quantum number can change, and which cannot?
+:::
 
 ## Magnetic Moments and Selection Rules
 

@@ -92,6 +92,11 @@ chapter, not per section — and only where there's a genuine fit:
   - `` ```{tip} `` — problem-solving strategies (e.g. check units first, or
     when a relativistic correction can be dropped).
   - `` ```{warning} `` — a misconception or pitfall specific to that topic.
+    Each chapter has three misconception boxes, titled
+    `Common Misconception: <the mistaken claim>` with
+    `:class: qp-misconception`. State the correction, then end with a
+    `**Check yourself.**` question that the correction lets the reader answer.
+    Sign, notation, and convention pitfalls stay as untitled warnings.
   - `` ```{seealso} `` — a pointer to related material elsewhere in the book,
     via `[](#label)`.
 - **Margin notes** (`` ```{margin} ``) — a short aside that would be a

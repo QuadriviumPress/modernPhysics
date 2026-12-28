@@ -183,6 +183,14 @@ exactly the one-dimensional-looking form quoted in the main text. The simplifica
 For a Coulomb field, write $x=r/a_0$. In Hartree units the effective potential is $-1/x+\ell(\ell+1)/(2x^2)$. Compare it with the dashed attraction alone. Find the radius of the minimum for $\ell=1$ and $2$. The readout continues beyond the vertical range of the graph.
 ```
 
+:::{warning} Common Misconception: Zero Angular Momentum Means the Particle Is Not Moving
+:class: qp-misconception
+
+The quantum number $\ell$ describes motion *around* the center only. An $\ell=0$ state still has kinetic energy, because its wave function varies with $r$. Its average momentum is zero, but its average *squared* momentum is not. A confined particle cannot have $\langle p^2\rangle = 0$, as the uncertainty principle showed in [Chapter 7](#ch-wave-properties-of-particles).
+
+**Check yourself.** A particle is in the lowest $\ell=0$ state of a hard-walled spherical box. The box is slowly squeezed to a smaller radius while $\ell$ remains zero. Does the particle's kinetic energy increase, decrease, or stay at zero?
+:::
+
 ## Orbital Angular Momentum
 
 The separation above is not a mathematical accident: it reflects the fact that a central potential exerts no torque about the force center (the force is always radial), so **orbital angular momentum**, $\vec L = \vec r\times\vec p$, is conserved, exactly as in classical central-force motion (e.g., Kepler orbits). Solving the angular equation subject to the single-valuedness of $Y(\theta,\phi)$ shows that the magnitude and one Cartesian component (conventionally the $z$-component) of $\vec L$ are simultaneously quantized:
@@ -197,11 +205,23 @@ $$
 
 where $\ell$ is the **orbital angular momentum quantum number** and $m_\ell$ is the **magnetic quantum number**, so named because $L_z$ determines how the system's energy shifts in an external magnetic field ([Chapter 11](#ch-many-electron-atoms)). For a given $\ell$, there are $2\ell+1$ allowed values of $m_\ell$, corresponding to $2\ell+1$ distinct orientations of the angular momentum vector relative to the chosen $z$-axis — a specific, testable manifestation of **space quantization**: the orbital angular momentum vector does not merely have a quantized *length*, it can only point in a discrete set of directions relative to an external axis, rather than any direction whatsoever as classical mechanics would allow.
 
-:::{warning}
+:::{warning} Common Misconception: The Quantum Number ℓ Must Always Be Less Than n
+:class: qp-misconception
+
 The bound $\ell \le n-1$ that holds for Coulomb bound states is easy to mistake for a universal law of quantum mechanics — it isn't. That particular relationship between $n$ and $\ell$ is a special feature of the Coulomb potential, worked out in [Chapter 10](#ch-the-hydrogen-atom), where the radial equation happens to tie the two labels together. For a generic central potential, $\ell$ simply runs over $0,1,2,\ldots$ with no corresponding ceiling; the isotropic harmonic oscillator later in this chapter is a clean counterexample, where $n_r$ and $\ell$ combine into $N=2n_r+\ell$ rather than one bounding the other.
+
+**Check yourself.** For the isotropic oscillator, which values of $\ell$ are possible when $N=3$? If $n_r=0$, is there a largest possible $\ell$ as $N$ increases?
 :::
 
 Two features are worth emphasizing, since both run against classical intuition. First, $L = \sqrt{\ell(\ell+1)}\hbar$, not $\ell\hbar$ — the "extra" factor means that for any $\ell>0$ the angular momentum vector's length is slightly *larger* than its maximum possible $z$-component, $m_{\ell,\max}\hbar = \ell\hbar$; the vector can never point exactly along the $z$-axis. Second, because $L_x$ and $L_y$ are not simultaneously measurable with $L_z$, only the magnitude $L$ and a single component $L_z$ can be assigned definite values at once — the other two components remain fundamentally indeterminate, consistent with the vector never lying exactly along any single axis.
+
+:::{warning} Common Misconception: The z-Axis Is a Special Direction in the Atom
+:class: qp-misconception
+
+A central potential has no preferred direction. We *choose* the $z$-axis, usually along an applied field or the axis of a measuring device. Whatever axis is chosen, a measurement of $\vec L$ along it gives one of the values $m_\ell\hbar$. An isolated atom does not carry a built-in set of allowed directions in space. The discreteness belongs to the possible *results* of measuring any one component.
+
+**Check yourself.** A colleague measures $L_x$ instead of $L_z$ for an atom with $\ell=1$. What are the possible results?
+:::
 
 Historically, states of a given $\ell$ are labeled by spectroscopic letters inherited from early atomic spectroscopy: $\ell = 0,1,2,3,4,\ldots$ are denoted $s, p, d, f, g,\ldots$ respectively — a labeling convention used throughout atomic physics (Chapters [10](#ch-the-hydrogen-atom)–[11](#ch-many-electron-atoms)) and retained today purely by tradition.
 

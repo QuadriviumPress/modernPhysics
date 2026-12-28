@@ -130,8 +130,12 @@ Left: two electrons scatter by exchanging a virtual photon — the same photon w
 
 The left-hand diagram is the quantum-field-theoretic picture underlying ordinary Coulomb repulsion: two electrons never touch, but exchange a virtual photon at a single vertex on each of their two lines, each vertex conserving charge trivially (an electron's charge is unchanged by absorbing or emitting an uncharged photon). The right-hand diagram redraws the beta-decay process already introduced above, but at the level of an individual quark rather than the nucleon as a whole: it is really the neutron's down quark that emits the virtual $W^-$ and converts directly to an up quark, turning $udd$ into $uud$, while the neutron's other two quarks look on as unaffected spectators. This is also the precise reason the weak interaction, uniquely among the four, can change a quark's flavor at all. At a photon or gluon vertex, the boson emitted or absorbed carries zero electric charge, so charge conservation alone forces the quark's charge — and hence its flavor family — to be exactly the same before and after; a $d$ quark ($-\tfrac13e$) simply cannot become a $u$ quark ($+\tfrac23e$) at such a vertex without violating charge conservation right there at the vertex. The $W^\pm$ boson is the only carrier with nonzero electric charge ($\pm e$), and $\pm e$ is exactly the charge difference between an up-type and a down-type quark in the same generation ($Q(u)-Q(d) = \tfrac23e - (-\tfrac13e) = e$), so only a $W^\pm$ vertex has the right charge budget to convert one into the other.
 
-:::{warning}
+:::{warning} Common Misconception: Antiparticles Travel Backward in Time
+:class: qp-misconception
+
 Do not read the backward arrow on an antiparticle line as motion backward in time. The line still advances forward through the diagram; the arrow is a bookkeeping convention for particle flow and conserved charge.
+
+**Check yourself.** A positron is created at one vertex and absorbed at another. In the laboratory, which event happens first? What does the backward arrow on its line tell you instead?
 :::
 
 :::{margin}
@@ -316,6 +320,14 @@ Place the detector one mean decay length $L=\beta\gamma c\tau_0$ downstream. The
 
 For every lepton and quark there exists a corresponding **antiparticle**, with identical mass and spin but opposite electric charge (and, for quarks, opposite color) — the electron's antiparticle, the positron, was introduced already in [Chapter 6](#ch-particle-properties-of-waves)'s discussion of pair production, and the same particle-antiparticle structure is universal across all Standard Model fermions.
 
+:::{warning} Common Misconception: Antimatter Has Negative Mass
+:class: qp-misconception
+
+The prefix *anti* refers to charge and other additive quantum numbers, not to mass or energy. A positron has the same positive mass as an electron, and antihydrogen atoms released in an experiment at CERN were observed to fall downward, as ordinary matter does. When matter and antimatter annihilate, nothing cancels to zero: their combined energy is carried away by the particles that are produced.
+
+**Check yourself.** An electron and a positron annihilate at rest, and detectors record a total of $1.022\ \text{MeV}$. What total would you expect if the positron's rest energy were $-0.511\ \text{MeV}$?
+:::
+
 {numref}`Figure %s <fig:ch14:standard-model-chart>` collects everything cataloged so far — three generations apiece of quarks and leptons, plus the gauge bosons of {numref}`Table %s <tab:ch14-fundamental-interactions>` and the Higgs boson introduced later in this chapter — into a single chart of the Standard Model's complete particle content.
 
 ```{figure} ../images/ch14-standard-model-chart.svg
@@ -470,8 +482,12 @@ A long-standing puzzle in the Standard Model was that the mathematical framework
 
 The strength of a given particle's coupling to the Higgs field is not itself predicted by the mechanism — it is a separate, measured number for every fermion and for the $W^\pm$/$Z^0$ bosons — but the *pattern* it produces is a striking, directly testable success: the more strongly a particle couples, the larger its mass, and the Standard Model's heaviest fermion, the top quark ($m_tc^2 \approx 173\ \text{GeV}$, almost the mass of an entire gold nucleus packed into one point particle), has the largest known Yukawa coupling, of order one. The electron, some $300{,}000$ times lighter, couples correspondingly more weakly. The photon's exact masslessness is, in this same language, simply the statement that the photon has no mass-generating coupling to the Higgs field — a consequence of the specific way electroweak symmetry breaking mixes the underlying gauge bosons of the unified electroweak theory into the photon and the $W^\pm$/$Z^0$ observed today, with only the latter three acquiring mass from the mechanism.
 
-:::{warning} The Higgs Field Explains Mass — But Not Most of Your Mass
+:::{warning} Common Misconception: The Higgs Field Gives You Most of Your Mass
+:class: qp-misconception
+
 It is tempting to read the Higgs mechanism as a complete explanation of why matter has mass, but for ordinary matter it accounts for only a small fraction of it. The Higgs mechanism generates the *fundamental* masses cataloged in {numref}`Figure %s <fig:ch14:standard-model-chart>` — the rest mass of an individual quark or electron, on its own, with nothing else around it. A proton's mass is not simply the sum of its three quarks' Higgs-generated masses: two up quarks and a down quark contribute barely $1\%$ of the proton's $938.3\ \text{MeV}$. The remaining $99\%$ is energy in the quark–gluon field, including confinement and the quarks' relativistic motion, converted to rest mass via $E=mc^2$ exactly as in the nuclear mass defect of [Chapter 13](#ch-nuclear-physics). The Higgs field is why quarks and electrons have mass at all; quantum chromodynamics, not the Higgs field, accounts for almost all of the mass of everyday matter.
+
+**Check yourself.** Imagine reducing the up and down quarks' couplings to the Higgs field to zero. Would the proton's mass drop to nearly zero, or would most of it remain?
 :::
 
 ```{video} https://www.youtube.com/watch?v=Ztc6QPNUqls
@@ -479,7 +495,7 @@ It is tempting to read the Higgs mechanism as a complete explanation of why matt
 :label: fig:ch14:higgs-mass-video
 :alt: An explainer distinguishes the small Higgs-generated rest mass of quarks from the much larger contribution of quantum-chromodynamic binding energy to a proton's mass.
 
-The same point as the warning box above, developed further: most of the mass in the room around you is not Higgs mass at all.
+The same point as the misconception box above, developed further: most of the mass in the room around you is not Higgs mass at all.
 ```
 
 ### Open Questions

@@ -173,8 +173,12 @@ Three experimental features of this effect resist any explanation in terms of cl
 2. **$K_{\max}$ depends linearly on frequency**, and there exists a sharp **threshold frequency** $f_0$, characteristic of the metal, below which no photoelectrons are emitted at all, regardless of intensity or exposure time. Classically, a wave of any frequency should eventually eject electrons if given enough time to deliver sufficient energy, so a hard threshold — and one depending on frequency rather than intensity — has no classical explanation.
 3. **Emission is (essentially) instantaneous**, with no observable time lag even at very low intensity. Classically, a dim wave should take a measurable time to deliver enough energy to an electron to free it; a rough classical estimate for a very weak source predicts delays of minutes to hours, yet no such delay is ever observed.
 
-:::{warning}
-A common misconception is to picture a brighter beam as made of more energetic photons, as if turning up a lamp's intensity somehow "speeds up" each photon. Intensity instead measures the *number* of photons arriving per second; each photon's energy $hf$ is fixed by the light's frequency alone and is completely indifferent to how bright the source is. That is exactly why $K_{\max}$ tracks frequency rather than intensity: doubling the intensity doubles the photocurrent (twice as many photoelectrons ejected per second) but leaves the kinetic energy of each individual electron unchanged.
+:::{warning} Common Misconception: Brighter Light Is Made of More Energetic Photons
+:class: qp-misconception
+
+It is tempting to picture a brighter beam as made of more energetic photons, as if turning up a lamp's intensity somehow "speeds up" each photon. Intensity instead measures the *number* of photons arriving per second; each photon's energy $hf$ is fixed by the light's frequency alone and is completely indifferent to how bright the source is. That is exactly why $K_{\max}$ tracks frequency rather than intensity: doubling the intensity doubles the photocurrent (twice as many photoelectrons ejected per second) but leaves the kinetic energy of each individual electron unchanged.
+
+**Check yourself.** A red lamp and a blue lamp each emit $10\ \text{W}$ of light. Which one emits more photons per second?
 :::
 
 Einstein resolved all three in 1905 by proposing that light itself is quantized [@einstein1905photoelectric]: it consists of discrete packets, **photons**, each carrying energy
@@ -202,6 +206,14 @@ The three stubborn facts are best met in the order Lenard and Millikan met them,
 
 The photoelectric apparatus: a photocathode, an adjustable light source, and a retarding voltage.
 ```
+
+:::{warning} Common Misconception: Dim Light Below Threshold Eventually Ejects Electrons
+:class: qp-misconception
+
+This would be true if an electron could save up energy from one photon after another. At ordinary intensities it cannot. The energy of an absorbed photon is shared with the rest of the metal long before the same electron is likely to absorb a second one. Light below the threshold frequency therefore warms the metal without ejecting electrons, no matter how long it shines. Extremely intense laser pulses can deliver several photons to one electron almost at once, but lamps and sunlight come nowhere near those conditions.
+
+**Check yourself.** A metal has a work function of $2.3\ \text{eV}$. Two photons of $1.8\ \text{eV}$ carry $3.6\ \text{eV}$ in total, more than enough. Why does a $1.8\ \text{eV}$ lamp still eject no electrons, while a much dimmer $2.5\ \text{eV}$ lamp does?
+:::
 
 :::{tip}
 Before computing $K_{\max} = hf - \phi$, check whether the photon energy actually exceeds the work function — a negative result signals light below the threshold frequency (no photoelectrons at all), not a negative kinetic energy. Working consistently in electron-volts, with the shortcut $hc = 1240\ \text{eV}\cdot\text{nm}$, avoids most of the unit-conversion slips these problems invite; convert to joules or SI units only at the very end, if at all.
@@ -358,6 +370,14 @@ $$
 $$
 
 The constant $h/m_ec = 2.426\times 10^{-12}\ \text{m}$ is the **Compton wavelength** of the electron. The formula correctly predicts zero shift at $\theta = 0$ (forward, undeflected "scattering") and maximum shift $2h/m_ec$ at $\theta = 180°$ (photon backscattered), matches the observed angular dependence precisely, and — crucially — is independent of the incident wavelength $\lambda$ itself, matching experiment. Compton scattering is direct, quantitative confirmation that a photon carries momentum $p = h/\lambda$ and transfers it to a free electron exactly as one particle colliding with another.
+
+:::{warning} Common Misconception: A Photon Slows Down When It Loses Energy
+:class: qp-misconception
+
+A baseball that loses kinetic energy slows down, but a photon in vacuum always travels at $c$. Its energy and momentum are set by its frequency, $E = hf$ and $p = hf/c$. A photon that gives energy to an electron therefore emerges with a *lower frequency* and a *longer wavelength*, not a lower speed.
+
+**Check yourself.** A scattered photon has half the energy of the incident photon. By what factor has each of these changed: its speed, frequency, wavelength, and momentum?
+:::
 
 :::{dropdown} The Compton formula in terms of photon energy
 The wavelength form $\lambda' - \lambda = (h/m_ec)(1-\cos\theta)$ is the natural one for X-ray diffraction work, where wavelengths are measured directly, but gamma-ray spectroscopy — including the Compton-edge discussion below — more often calls for the scattered photon's *energy* $E' = hc/\lambda'$ directly in terms of the incident energy $E = hc/\lambda$. Substituting $\lambda = hc/E$ and $\lambda' = hc/E'$ into the Compton formula gives

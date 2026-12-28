@@ -89,6 +89,14 @@ The qualitative picture above — "an electron feels a reduced effective charge 
 
 This procedure makes the $r$-dependence of screening explicit rather than assumed: an electron that penetrates *inside* the charge cloud of the other electrons (small $r$) sees a potential close to the full, unscreened nuclear charge $Z$, while an electron that stays *outside* essentially all the other electrons (large $r$) sees a much-reduced net charge — roughly $Z$ minus the number of electrons enclosed within its orbit. A full SCF calculation is impractical by hand, which is why **Slater's rules** (1930) exist: an empirical, hand-computable recipe, calibrated against Hartree-type results, for estimating a single number $Z_{\text{eff}}$ for a given electron without running the iteration at all.
 
+:::{warning} Common Misconception: Inner Electrons Block the Pull of the Nucleus
+:class: qp-misconception
+
+The word *screening* suggests a wall, but the nucleus attracts an outer electron with its full charge $Ze$ whatever lies between them. The inner electrons add a *repulsion* of their own, and $Z_{\text{eff}}$ describes the net result. For a spherical charge cloud, Gauss's law makes this precise: only the charge closer to the nucleus than the electron contributes to the net force on it.
+
+**Check yourself.** A sodium atom has $Z=11$. What effective charge does its outer electron feel when it is far outside the other ten electrons? What value does it approach on the rare occasions when it is very close to the nucleus?
+:::
+
 #### Worked Example: Effective Nuclear Charge via Slater's Rules
 
 Slater's rules group orbitals as $(1s)$, $(2s,2p)$, $(3s,3p)$, $(3d)$, $(4s,4p)$, $\ldots$ and estimate the total screening $S$ felt by an electron in an $ns$ or $np$ orbital as a sum of contributions: $0.35$ for each *other* electron in the same group ($0.30$ if the group is $1s$), $0.85$ for each electron one shell lower ($n-1$), and $1.00$ (full screening) for each electron two or more shells lower. Then $Z_{\text{eff}} = Z - S$.
@@ -205,8 +213,12 @@ Chromium valence orbitals. Each box holds at most two electrons with opposite sp
 
 The resolution is that single-particle subshell energies are not the whole story; the *total* energy of the atom also includes the electron-electron interaction energy, and that interaction is lower, for a fixed set of occupied orbitals, when as many electrons as possible have parallel spin (the exchange energy discussed in the Historical Context box above). The configuration $3d^54s^1$ places one electron in *each* of the five $3d$ orbitals ($m_\ell = -2,-1,0,1,2$) with parallel spin, and the $4s$ electron can align with them as well. In the naive $3d^44s^2$ configuration, only four $3d$ orbitals are singly occupied, while the $4s$ orbital is paired and the fifth $3d$ orbital is empty. The half-filled $3d$ subshell therefore gains substantial exchange stabilization, and for chromium specifically that extra lowering outweighs the modest single-particle energy cost of moving one electron from $4s$ up into $3d$. Copper ($Z=29$) is analogous: $[\text{Ar}]\,3d^{10}4s^1$ trades a doubly occupied $4s$ for a completely filled, maximally stable $3d^{10}$ shell (all orbitals doubly occupied — no further exchange gain from that shell alone, but a filled subshell carries its own extra stability, being spherically symmetric and having zero net orbital angular momentum) rather than the naive $3d^94s^2$. These familiar exceptions occur at *half-filled* ($d^5$) and *completely filled* ($d^{10}$) subshells, where exchange and subshell-closure effects can favor the promotion.
 
-:::{warning} Exchange Energy Is Not a Classical Force
+:::{warning} Common Misconception: Parallel Spins Lower the Energy Through a Magnetic Force
+:class: qp-misconception
+
 It is tempting to picture the exchange-energy stabilization behind Hund's rule and the chromium/copper exceptions as electrons with parallel spin somehow "repelling less" because of some spin-dependent force between them, the way two bar magnets attract or repel depending on orientation. That picture is wrong: the electron-electron interaction here is the ordinary electrostatic Coulomb repulsion, and there is no additional spin-based force anywhere in the Hamiltonian. The energy difference is a purely statistical consequence of antisymmetry — the antisymmetric *spatial* wave function required for two parallel-spin electrons is forced toward zero as the two electrons approach each other, so they simply spend less time close together, and therefore have lower average Coulomb repulsion, than two opposite-spin electrons whose (symmetric) spatial wave function carries no such restriction. Same-spin electrons are not pushed apart by a force; they are correlated apart by the requirement of exchange antisymmetry.
+
+**Check yourself.** Imagine electrons that obey the same antisymmetry rule but carry no electric charge. Would the exchange-energy difference between parallel and opposite spins survive?
 :::
 
 #### Ionization Energy and Atomic Radius Across the Periodic Table
@@ -349,6 +361,14 @@ A gas discharge tube with the accelerating voltage, the gas, and the atomic ener
 A further application of atomic energy levels involves the interaction between atoms and light more actively than simple absorption/emission spectroscopy. An atom in an excited state can lose energy in two distinct ways: **spontaneous emission**, in which it decays at a random time with a photon emitted in a random direction (governing ordinary fluorescence and, statistically, the exponential decay laws seen throughout atomic and nuclear physics), and **stimulated emission**, in which a passing photon of exactly the transition energy triggers the atom to emit a second, additional photon that is an exact copy of the first — same energy, direction, phase, and polarization. Einstein first predicted stimulated emission in 1917, well before it could be technologically exploited.
 
 Ordinarily, stimulated emission is masked by the competing process of absorption, since a typical collection of atoms in thermal equilibrium has more atoms in lower-energy states than higher ones. A **laser** (light amplification by stimulated emission of radiation) requires engineering a **population inversion** — an atomic sample with more atoms in a higher-energy state than a lower one, typically achieved by "pumping" atoms into a higher state and relying on an intermediate **metastable state** (one with an anomalously long lifetime against spontaneous decay, because its decay to lower states is forbidden or strongly suppressed by selection rules such as the $\Delta\ell=\pm1$ rule of [Chapter 10](#ch-the-hydrogen-atom)) to accumulate a population large enough to exceed that of the lower lasing level. Once inverted, a single spontaneously emitted photon can trigger a cascade of stimulated emission as it passes back and forth through the gain medium (typically between two mirrors forming an optical cavity), producing an intense, coherent, highly directional, single-wavelength beam — a direct, large-scale, technological manifestation of discrete atomic energy levels and the quantum-mechanical description of light-matter interaction developed across this and the preceding chapters.
+
+:::{warning} Common Misconception: A Laser Creates Energy by Copying Photons
+:class: qp-misconception
+
+Stimulated emission adds a photon to the beam, but its energy comes from the excited atom, which drops to a lower level. The pump supplied that energy earlier. A laser *concentrates* energy into one direction and a narrow band of wavelengths. It does not produce more than it receives, and most lasers turn only a fraction of their input into light.
+
+**Check yourself.** A laser draws $5\ \text{W}$ of electrical power and emits a $5\ \text{mW}$ beam. Where does the rest of the energy go? What happens to the beam if the pump is switched off?
+:::
 
 #### Two Concrete Laser Systems: Helium–Neon and Ruby
 

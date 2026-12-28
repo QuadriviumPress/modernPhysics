@@ -196,6 +196,14 @@ The Michelson geometry that Michelson and Morley used, with the arms under direc
 Every measurement of $c$, including Michelson and Morley's, is necessarily a round-trip measurement — a fact that turns out to matter for exactly the synchronization convention this chapter's null results depend on.
 ```
 
+:::{warning} Common Misconception: The Michelson–Morley Experiment Failed
+:class: qp-misconception
+
+An experiment fails when it cannot answer the question it asks. This one answered clearly. The stationary-ether model predicted a shift of about $0.4$ fringe, the apparatus could detect about $0.01$ fringe, and no shift of the predicted size appeared. A null result with that much sensitivity is a measurement: it sets an upper limit on the effect and rules out models that predict anything larger.
+
+**Check yourself.** Suppose the apparatus could detect only shifts larger than $1$ fringe, and again no shift was seen. What could you then conclude about the stationary ether?
+:::
+
 ## Further Null Results: Kennedy–Thorndike and Fizeau
 
 ### A Second Null Result: The Kennedy–Thorndike Experiment
@@ -366,6 +374,14 @@ In 1905, Einstein proposed to stop patching Galilean relativity and instead take
 
 The first postulate was not new — as Galileo's ship illustrates, it already held for Newtonian mechanics, where no mechanical experiment can detect uniform motion (this is why you cannot feel the constant-velocity phase of a smooth flight, and why the butterflies in Galileo's cabin fly about undisturbed). Einstein's step was to insist that this postulate apply to *all* of physics, electromagnetism included, so that no experiment of any kind — mechanical or optical — can distinguish inertial frames; there is no preferred, ether-defined rest frame for anything, including light. The second postulate is the one that clashes head-on with Galilean relativity: if $u_x' = u_x - v$ held for light as it does for baseballs, two observers in relative motion could not both measure the same speed $c$ for the same light beam. Taken together, the postulates require that time and space themselves — not just the "aether wind" — behave differently than Galilean relativity assumes.
 
+:::{warning} Common Misconception: Light Needs a Material to Travel Through
+:class: qp-misconception
+
+Sound is a disturbance of air, so without air there is no sound. Light is a disturbance of the electric and magnetic fields themselves, and those fields can exist where there is no matter at all. The ether was introduced to give light a medium like every other wave, a substance filling even space that appears empty. Special relativity has no use for it: the speed $c$ belongs to every inertial frame, not to the rest frame of a substance.
+
+**Check yourself.** A ringing bell in a glass jar falls silent as the air is pumped out, yet you can still see it. What does this show about light and air? Why would a nineteenth-century physicist not have accepted it as evidence against the ether?
+:::
+
 :::{admonition} Self-check
 If two observers are moving relative to each other, can they both keep the Galilean velocity-addition rule *and* measure the same vacuum speed of light?
 If not, which assumption has to change?
@@ -388,6 +404,14 @@ Follow two pulses emitted at the origin. The red dots mark the same pair of even
 Einstein was not working in a vacuum: Lorentz had already written down transformation equations of essentially the same mathematical form (motivated, as noted above, by fitting the Michelson–Morley and Fizeau data rather than by a physical principle), and Henri Poincaré, in the same year, independently emphasized that the principle of relativity should be regarded as an exact law of nature rather than an approximate consequence of ether dynamics, and showed that the Lorentz transformations form a mathematical group — a property essential for consistency, since applying two velocity boosts in succession must itself be equivalent to some single valid transformation. What distinguished Einstein's paper was not the equations themselves but their derivation: rather than reverse-engineering a transformation to fit the data, he started from the two postulates and showed that the Lorentz transformation is the *unique* kinematic consequence of taking them seriously, with time dilation, length contraction, and the relativity of simultaneity following as necessary theorems rather than independently adjustable assumptions.
 
 It is worth appreciating just how much this single change in starting point accomplishes. The Michelson–Morley null result, stellar aberration, binary-star observations, and the Fizeau drag coefficient were separate empirical constraints that simple ether and emission models struggled to accommodate together. Relativistic kinematics provides a common framework for all four, without assigning light to a material medium or introducing a separate ether parameter for each result.
+
+:::{warning} Common Misconception: Relativity Says That Everything Is Relative
+:class: qp-misconception
+
+Some quantities do depend on the observer: an object's velocity, the time between two events, the length of a moving rod. The theory is built, however, on what does *not* change. The laws of physics and the speed of light in vacuum are the same in every inertial frame, and [Chapter 2](#ch-special-relativity) adds the spacetime interval and the order of cause and effect to that list. The postulates are statements of invariance, and the relative quantities follow from them.
+
+**Check yourself.** Two observers in uniform relative motion watch the same baseball and the same light pulse in vacuum. On which of the two speeds must they agree?
+:::
 
 (review-01-summary)=
 ## Summary

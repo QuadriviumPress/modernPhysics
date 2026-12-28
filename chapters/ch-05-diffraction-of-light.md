@@ -76,6 +76,14 @@ Fresnel's contribution was to make Huygens's construction quantitative. Where Hu
 
 This **Huygens–Fresnel principle** reproduces the results of [Chapter 4](#ch-interference-of-light) when the aperture is a set of very narrow slits, and everything in this chapter when it is not. The sum becomes an integral, but the physics — add fields, account for phase, then square — is unchanged.
 
+:::{warning} Common Misconception: Light Diffracts Because It Bounces off the Edges
+:class: qp-misconception
+
+No collision with the edge is needed. The principle just stated describes the pattern using only the *open* part of the aperture. A complete wavefront continues as a plane wave because the wavelets from all of its points combine that way. Block part of the wavefront, and the remaining wavelets no longer cancel in the sideways directions. The spreading comes from what the barrier removes, not from a push by its edges.
+
+**Check yourself.** Two slits have the same width, many wavelengths across. One is cut in brass and the other in black paper. How should their far-field diffraction patterns compare?
+:::
+
 #### Near Field and Far Field
 
 Whether the sum is easy or hard depends on the geometry, and the distinction matters enough to have names.
@@ -166,6 +174,14 @@ Single-slit patterns for four slit widths. The central maximum spans $\sin\theta
 ```
 
 This is the opposite of the naive expectation that a narrower opening should produce a narrower beam, and it is a genuinely wave-like signature. It also gives the correct picture of the limiting case: when $a \le \lambda$, the condition $\sin\theta = \lambda/a \ge 1$ has no solution, there are no minima anywhere, and the slit radiates into the entire forward hemisphere — behaving, exactly as [Chapter 4](#ch-interference-of-light) assumed, like a single Huygens point source. That is the justification, after the fact, for treating the slits of the double-slit experiment as points.
+
+:::{warning} Common Misconception: Diffraction Requires an Opening About One Wavelength Wide
+:class: qp-misconception
+
+A slit as narrow as a wavelength spreads light through very large angles, but waves diffract at *every* aperture. The width sets only the angle, of order $\lambda/a$. A slit $100$ wavelengths wide spreads light by about $0.01\ \text{rad}$, which is easily seen on a distant screen. For a wide opening, the question is whether the spread is large enough to notice at the distance where you look.
+
+**Check yourself.** A $633\ \text{nm}$ laser beam leaves an opening $1\ \text{mm}$ wide, more than a thousand wavelengths across. Estimate its angular spread. Would you notice the spreading across a tabletop? Across $1\ \text{km}$?
+:::
 
 The inverse relationship between the aperture and its pattern is worth seeing rather than reading about, and {numref}`Figure %s <fig:ch05:diffraction-sim>` shows the two side by side: the aperture on the left, the far-field pattern it produces on the right, with the aperture's size and the wavelength both on sliders. Shrinking the opening spreads the pattern, and by exactly the ratio $\lambda/a$ derived above. Two further controls make the point sharper than a single slit can. Squashing the round aperture into an ellipse produces an elliptical pattern elongated along the *other* axis, so the reciprocity holds direction by direction and not just on average; and the non-circular shapes on offer produce patterns of matching symmetry — an anticipation of the circular-aperture section below, where a round hole is found to give rings rather than a row of bands, and of the crystal lattices at the end of the chapter, where a periodic array of holes gives a periodic array of spots.
 
@@ -535,6 +551,14 @@ Two point sources imaged through a circular aperture, at separations of $0.5$, $
 The crucial thing about the Rayleigh criterion is its universality. It applies to every instrument with aperture $D$, however perfectly made. It is not an engineering shortcoming to be designed away; it is a consequence of light having a wavelength and the instrument having an edge. The only levers available are $\lambda$ and $D$: use a shorter wavelength, or build a bigger aperture.
 
 Both levers are pulled hard in practice. Telescopes get larger, and radio astronomers link dishes thousands of kilometers apart to synthesize an aperture the size of the Earth. Photolithography, which prints circuit features by projecting a mask onto a silicon wafer, has driven its light source from visible wavelengths down through deep ultraviolet to today's extreme-ultraviolet at $13.5\ \text{nm}$ for exactly this reason. And electron microscopy takes the argument to its conclusion by abandoning light altogether in favor of electron matter waves whose wavelength ([Chapter 7](#ch-wave-properties-of-particles)) can be a hundred thousand times shorter than visible light.
+
+:::{warning} Common Misconception: More Magnification Always Reveals More Detail
+:class: qp-misconception
+
+Magnification makes the image larger, including its blur. Once diffraction limits the image, two overlapping Airy disks remain overlapping however much they are enlarged. Extra magnification helps only until the eye or the camera can record all the detail the aperture has let through. Beyond that point it is called *empty magnification*.
+
+**Check yourself.** In a diffraction-limited photograph, the two headlights of a distant car merge into one blob. Which could separate them: enlarging the photograph, or taking it again through a lens with a wider aperture?
+:::
 
 #### Worked Example: The Hubble Space Telescope
 

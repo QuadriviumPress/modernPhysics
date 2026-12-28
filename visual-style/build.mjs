@@ -1,3 +1,4 @@
+import { describe } from './catalog.mjs';
 // Run from the book root. Keep review artifacts out of the published site.
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
@@ -26,7 +27,7 @@ for (const chapter of files('chapters', /^ch-.*\.md$/)) {
       throw Error('Check animation layout for ' + page);
     }
     entries.push({ chapter: chapter.slice(3, 5), source: chapter + ':' + (i + 1),
-      label: options.label, alt: options.alt, page, image, aspect, css });
+      label: options.label, ...describe({ image, page, label: options.label, alt: options.alt }), page, image, aspect, css });
   }
 }
 

@@ -65,7 +65,7 @@ const img = document.querySelector('img');
 function show() {
   const e = entries[item.value];
   $('info').textContent = [ (item.selectedIndex + 1) + ' of ' + item.length,
-    e.source, e.label, e.css, e.aspect ].filter(Boolean).join(' · ');
+    e.concept, e.source, e.label, e.scene, e.controls?.map(c => c.name).join(', '), e.models?.join(', '), e.modelTests?.join(', '), e.aspect ].filter(Boolean).join(' · ');
   $('description').textContent = e.alt;
   $('live').hidden = !e.page;
   if (e.page) {

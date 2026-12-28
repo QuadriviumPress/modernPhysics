@@ -27,7 +27,7 @@ try {
       return draw.call(this, text, ...args);
     };
   });
-  for (const { page: file, aspect } of entries.filter(e => e.page)) {
+  for (const { page: file, aspect, controls: expected } of entries.filter(e => e.page)) {
     try {
       await page.goto('http://gallery.local/animations/' + file);
       const play = page.locator('.anim-toggle');
@@ -49,6 +49,7 @@ try {
       if (violations.length) errors.push(file + ' ' + violations.join(', '));
       assert.ok(await page.locator('canvas').getAttribute('aria-label'));
       const controls = page.locator('input:visible,select:visible,button:visible');
+      assert.equal(await page.locator('input,select,button').count(), expected.length, 'inventory controls');
       const names = [];
       const conditional = await page.locator('select:not(:visible)').elementHandles();
       for (const control of await controls.all()) {
@@ -91,11 +92,19 @@ try {
             }
           }
         } else {
+          const toggle = await control.evaluate(el => el.matches('.anim-toggle'));
+          const slider = page.locator('input[data-duration]');
+          const restart = toggle && await slider.count();
+          if (restart) await slider.evaluate(el => {
+            el.value = el.max;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+          });
           await control.press('Space');
           await check();
           const seek = await control.getAttribute('data-value');
           if (seek && seek !== 'next') assert.equal(Number(await page.locator('input[type=range]').inputValue()), Number(seek));
-          if (await control.evaluate(el => el.matches('.anim-toggle'))) {
+          if (toggle) {
+            if (restart) assert.ok(await slider.evaluate(el => el.valueAsNumber < Number(el.max)), 'restart');
             assert.equal(await play.innerText(), 'Pause');
             await play.press('Space');
             assert.equal(await play.innerText(), 'Play');

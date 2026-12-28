@@ -81,3 +81,11 @@ The gallery includes historical photographs for context. The visual checks cover
 5. After reviewing intentional changes, run `npm run visuals:update` and inspect the PNG diff before committing. Remove obsolete reference files when retiring a figure. Run the checks again. Never update references automatically in CI.
 
 Each 280 × 210 tile is compared independently. The test flags mean absolute RGB channel differences above 0.8 on the 0–255 scale or more than 0.8% of channels differing by over 32 levels. For platform-specific discrepancies check the locked Chromium version and DejaVu Sans availability first. The PNGs are review fixtures and stay out of the published book.
+
+## Find a scene and its checks
+
+Run `npm run gallery:build` to produce `.generated/visual-style/inventory.json`. Each placement has a stable label, chapter source line, concept, alternative text, fallback image and visual baseline when available. Interactive entries also list their HTML page, scene module, controls, model dependencies and related test files. The model and test links describe imports at module scope. A shared module can serve several scenes. Use the named numerical tests to determine which equations they cover.
+
+Keep existing HTML filenames stable. Each page loads a subject module under `animations/lib/scenes/`. Put reusable calculations in `animations/lib/models/` and browser infrastructure in `animations/lib/core/`. The continuous runtime advances time, while the exploration runtime also supports a scrubber and measurement readout.
+
+After installing Chromium with `npx playwright install chromium`, run `npm run check:interactions`. It checks reduced motion, keyboard traversal, control counts against the inventory, readouts, playback and WCAG rules through axe-core. It tests reflow at several viewport sizes, including the equivalent of a 1280 × 720 window at 200% zoom. Use the grayscale review above for canvas content. Automated DOM checks cannot determine whether a student can distinguish the plotted quantities.

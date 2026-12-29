@@ -48,7 +48,7 @@ automatically generated outline:
 
 Chapter files are the source of truth for chapter order and membership. If a
 chapter is added, removed, or renamed, update both the website `toc` and the
-print export list in `myst.yml`; `npm run check:project` reports any mismatch.
+print export list in `myst.yml`; `npx myst-tools structure` reports any mismatch.
 Section titles need no duplicate navigation entry.
 
 The printed book does not use `index.md`. It opens with the title and

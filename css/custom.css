@@ -308,12 +308,6 @@
   }
 }
 
-/* Keep long calculations readable on narrow screens. */
-.math-display {
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
 /* Leave room for wrapped controls and a legible plot on phones. */
 .animation-aspect-2x1 > div {
   padding-bottom: max(50%, 360px) !important;

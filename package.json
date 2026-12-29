@@ -37,7 +37,8 @@
     "build:docx": "scripts/build-exports.sh docx",
     "posth5p:prepare": "node scripts/prepare-reader.mjs",
     "postcheck": "myst-tools pwa && myst-tools check-site && npm run postbuild",
-    "postbuild": "node scripts/check-reader.mjs"
+    "postbuild": "node scripts/check-reader.mjs",
+    "preh5p:prepare": "node -e \"const fs = require('node:fs'); fs.rmSync('h5p/player', {recursive:true, force:true}); fs.cpSync('node_modules/h5p-standalone/dist', 'h5p/player', {recursive:true})\""
   },
   "devDependencies": {
     "mystmd": "1.15.0",
@@ -47,6 +48,7 @@
     "@quadriviumpress/myst-tools": "2.6.0",
     "axe-core": "4.14.1",
     "fflate": "0.8.4",
+    "h5p-standalone": "3.8.2",
     "playwright": "1.66.1"
   }
 }

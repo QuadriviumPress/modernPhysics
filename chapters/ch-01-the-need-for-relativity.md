@@ -145,7 +145,7 @@ $$
 :::{admonition} Self-check
 Before moving on, check two things in words, not algebra:
 
-- Which arm of the interferometer is longer in the ether picture, and why?
+- Which arm of the interferometer has the longer round-trip travel time in the ether picture, and why?
 - Why does the first nonzero term in the fringe shift scale like $(v/c)^2$ instead of $v/c$?
 :::
 
@@ -651,7 +651,7 @@ Therefore, a stationary ether would predict about $75$ fringes for this apparatu
 
 *(Moderate)*
 
-A modern, high-precision version of the Michelson–Morley experiment finds an upper bound on any fringe shift roughly $10^{-5}$ times smaller than the shift $0.4$ fringe originally predicted by Galilean relativity plus a stationary ether. If this bound were instead interpreted (incorrectly, but for the sake of the exercise) as an upper limit on Earth's residual speed through a stationary ether, using the same fringe-shift formula, what upper limit on that speed would it imply? Compare this to Earth's orbital speed.
+A modern, high-precision version of the Michelson–Morley experiment finds an upper bound on any fringe shift roughly $10^{-5}$ times smaller than the shift of $0.4$ fringe originally predicted by Galilean relativity plus a stationary ether. If this bound were instead interpreted (incorrectly, but for the sake of the exercise) as an upper limit on Earth's residual speed through a stationary ether, using the same fringe-shift formula, what upper limit on that speed would it imply? Compare this to Earth's orbital speed.
 :::
 
 :::{solution} ex:need-for-relativity:7
@@ -751,7 +751,7 @@ $$
 =8.9\ \text{arcsec}.
 $$
 
-Therefore, the astronomer on Jupiter would measure an annual aberration ellipse with angular radius about $8.9\ \text{arcsec}$, and the ratio to Earth's angle depends only on $v_J/v_\oplus$ because the common factor $1/c$ cancels.
+Therefore, the astronomer on Jupiter would measure an annual aberration ellipse with an angular radius of about $8.9\ \text{arcsec}$, and the ratio to Earth's angle depends only on $v_J/v_\oplus$ because the common factor $1/c$ cancels.
 :::
 
 :::{exercise}

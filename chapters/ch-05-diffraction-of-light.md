@@ -410,7 +410,7 @@ $$
 
 so the spectrum spreads out more in higher orders and with finer rulings. It also shows that the orders eventually overlap: the red end of order $m$ can fall on top of the blue end of order $m+1$, which is why spectrometers often place a coarse filter in front of the detector to isolate a single order.
 
-Since $|\sin\theta| \le 1$, the mathematical upper bound on the order is $m_{\max} = \lfloor d/\lambda\rfloor$ — a grating so fine that $d < \lambda$ produces no spectrum at all beyond $m = 0$. If $d/\lambda$ is exactly an integer, that limiting order is at grazing angle ($\theta=90^\circ$) and is not usable in an ordinary detector geometry.
+Since $|\sin\theta| \le 1$, the mathematical upper bound on the order is $m_{\max} = \lfloor d/\lambda\rfloor$ — a grating so fine that $d < \lambda$ produces no spectrum at all beyond $m = 0$. If $d/\lambda$ is exactly an integer, that limiting order is at a grazing angle ($\theta=90^\circ$) and is not usable in an ordinary detector geometry.
 
 :::{tip}
 Before trusting any computed grating or Bragg angle, check that the sine you solved for is actually $\le 1$. Both $d\sin\theta = m\lambda$ and $n\lambda = 2d\sin\theta$ are linear in the order and carry no built-in ceiling, so plugging in one order too many silently returns a mathematically valid but physically nonexistent angle. Get in the habit of computing $m_{\max} = \lfloor d/\lambda\rfloor$ (or $n_{\max} = \lfloor 2d/\lambda\rfloor$ for Bragg reflection, later in this chapter) *before* solving for individual angles, so you already know which orders exist.

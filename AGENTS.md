@@ -52,7 +52,7 @@ use the existing chapter slug and problem number to preserve published fragment 
 ## Prediction cards and asset checks
 
 Chapter 5 uses a prediction card. The print plugin retains its title and body
-in both editions. Check the adjacent heading selector in simulation.css if the
+in both editions. Check the adjacent heading selector in `css/custom.css` if the
 heading changes, since book-theme currently omits the card class in HTML.
 
 Both `build` and `check` run `myst-tools check-site`. This checks

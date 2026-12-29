@@ -5,7 +5,7 @@ const read = file => readFileSync(file, 'utf8');
 const tests = readdirSync('tests').filter(name => name.endsWith('.test.mjs'))
   .map(name => ['tests/' + name, read('tests/' + name)]);
 
-// Iframe heights set by plugins/simulation.css, in CSS pixels.
+// Iframe heights set by css/custom.css, in CSS pixels.
 export function frameHeight({ aspect, layout }, width) {
   if (layout === 'derivation') return width <= 640 ? 790 : 480;
   const [w, h] = aspect.split(':').map(Number);

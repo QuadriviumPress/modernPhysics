@@ -214,4 +214,4 @@ site:
     outline_maxdepth: 2
     # Hides static fallbacks for interactive media on screen and restores them
     # for print; see the media plugins in plugins/.
-    style: plugins/simulation.css
+    style: css/custom.css

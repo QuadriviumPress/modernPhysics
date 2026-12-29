@@ -12,7 +12,7 @@ and the book still has to survive PDF, Word, Markdown, and browser printing.
   player and falls back to a poster plus durable source link. Provides `{video}`.
 - [`myst-media/h5p.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/h5p.mjs) — embeds the book's self-hosted, auto-graded chapter
   reviews and retains the written questions as a static fallback. Provides `{h5p}`.
-- [`simulation.css`](simulation.css) — hides all media fallbacks on screen and
+- [`css/custom.css`](../css/custom.css) — hides all media fallbacks on screen and
   restores them for browser print.
 - [`myst-media/export.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/export.mjs) — rewrites the node types no export renderer
   handles into ones every renderer handles. Inert unless `MYST_PRINT` is set.
@@ -32,7 +32,7 @@ project:
     - .generated/h5p
 site:
   options:
-    style: plugins/simulation.css
+    style: css/custom.css
 ```
 
 Edits to a `.mjs` plugin do **not** hot-reload. Restart `myst start` after
@@ -139,7 +139,7 @@ flavor of a multi-sim project is chosen by the `sim` half of the argument.
 | Option | Default | Notes |
 |---|---|---|
 | `width` | `100%` | **Percentages only.** The theme mangles `px` values. |
-| `aspect` | `1024:618` (OpenLyceum), `768:504` (PhET), `4:3` (PhET legacy) | Other ratios need a matching rule in `simulation.css`. |
+| `aspect` | `1024:618` (OpenLyceum), `768:504` (PhET), `4:3` (PhET legacy) | Other ratios need a matching rule in `css/custom.css`. |
 | `placeholder` | provider screenshot | Relative to the `.md` file, `/`-prefixed for the project root, or a URL. Use **PNG or JPEG**. |
 | `no-placeholder` | — | Drop the static fallback entirely. |
 | `alt` | derived | Alternative text for the fallback image. |
@@ -176,7 +176,7 @@ two it understands:
 
 | Output | `iframe` | fallback `image` | Result |
 |---|---|---|---|
-| HTML site | live simulation | hidden by `simulation.css` | the simulation |
+| HTML site | live simulation | hidden by `css/custom.css` | the simulation |
 | Browser print | hidden by `@media print` | shown by `@media print` | the screenshot |
 | `--pdf` / `--tex` | dropped | `\includegraphics` | screenshot + caption |
 | `--typst` | renders nothing | `#image` | screenshot + caption |
@@ -198,7 +198,7 @@ are not:
   that format, and leaves `myst-to-md`'s figure handler dereferencing an
   undefined `node.source`. A plain image needs none of that machinery.
 
-`simulation.css` is load-bearing for the website: without it every simulation
+`css/custom.css` is load-bearing for the website: without it every simulation
 has its own screenshot sitting underneath it. That is a graceful degradation
 rather than a break, but it is why the stylesheet is registered in `myst.yml`.
 
@@ -248,7 +248,7 @@ myhost: {
 }
 ```
 
-If the aspect ratio is not already in `simulation.css`, add a rule for it there.
+If the aspect ratio is not already in `css/custom.css`, add a rule for it there.
 These URL patterns are conventions of the hosts, not contracts — if OpenLyceum
 or PhET changes its Pages layout, `PROVIDERS` is the only thing to update.
 

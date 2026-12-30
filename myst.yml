@@ -215,3 +215,10 @@ site:
     # Hides static fallbacks for interactive media on screen and restores them
     # for print; see the media plugins in plugins/.
     style: css/custom.css
+  nav:
+    - title: Book catalogue
+      url: https://quadriviumpress.github.io/
+    - title: Sources & Attribution
+      url: /sources
+    - title: Contribute
+      url: https://github.com/QuadriviumPress/modernPhysics/issues/new?labels=correction

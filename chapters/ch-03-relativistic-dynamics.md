@@ -429,7 +429,7 @@ Threshold energies on a fixed target and in a head-on collider. The reaction is 
 
 The historical setting of this threshold calculation is shown in {numref}`Figure %s <fig:ch03:bevatron-historical>`: the Bevatron was built in the 1950s to reach the energies needed to discover the antiproton.
 
-```{figure} ../images/historical-bevatron.jpg
+```{figure} ../images/historical-bevatron.avif
 :label: fig:ch03:bevatron-historical
 :alt: Historical photograph of the interior of the Bevatron accelerator building at Lawrence Berkeley National Laboratory.
 

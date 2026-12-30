@@ -316,7 +316,7 @@ Change the observer's speed while keeping the two events fixed. At $v=0.50c$, bo
 
 Einstein's 1905 paper introduced the two postulates that resolved the experimental tension [@einstein1905relativity]; a later portrait of Einstein is included in {numref}`Figure %s <fig:ch02:einstein-historical>`.
 
-```{figure} ../images/historical-einstein-1921.jpg
+```{figure} ../images/historical-einstein-1921.avif
 :width: 45%
 :label: fig:ch02:einstein-historical
 :alt: Historical portrait photograph of Albert Einstein in 1921.

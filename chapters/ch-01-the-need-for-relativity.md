@@ -214,7 +214,7 @@ Michelson–Morley compared equal perpendicular arms while rotating the apparatu
 
 The surviving photograph in {numref}`Figure %s <fig:ch01:historical-apparatus>` shows the scale and mechanical character of the original apparatus described above.
 
-```{figure} ../images/historical-michelson-morley-1887.jpg
+```{figure} ../images/historical-michelson-morley-1887.avif
 :label: fig:ch01:historical-apparatus
 :alt: Historical photograph of the 1887 Michelson–Morley interferometer setup.
 
@@ -296,7 +296,7 @@ where the cross term $v^2/(nc)$ from the first factor's $v$ times the second fac
 
 Fizeau is shown in a late-nineteenth-century portrait in {numref}`Figure %s <fig:ch01:fizeau-historical>`.
 
-```{figure} ../images/historical-fizeau.jpg
+```{figure} ../images/historical-fizeau.avif
 :label: fig:ch01:fizeau-historical
 :alt: Historical portrait of physicist Hippolyte Fizeau.
 

@@ -334,7 +334,7 @@ Compare targets in the X-ray tube and inspect the Moseley plot. Predict whether 
 
 The surviving photograph in {numref}`Figure %s <fig:ch11:historical-moseley>` shows the physicist himself, not long before the work described above.
 
-```{figure} ../images/historical-moseley.jpg
+```{figure} ../images/historical-moseley.avif
 :label: fig:ch11:historical-moseley
 :alt: Historical photograph portrait of Henry Moseley.
 

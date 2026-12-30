@@ -78,14 +78,14 @@ computed directly from the formula it illustrates, or drawn from scratch as a sc
 Historical photographs added to Chapters 1–3 and 11–14 are used under their stated
 public-domain or Creative Commons terms:
 
-- *historical-michelson-morley-1887.jpg*: Case Western Reserve University, circa 1887; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg).
-- *historical-fizeau.jpg*: Charles Reutlinger, before 1896; Académie des Sciences / Smithsonian Institution Libraries; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Hippolyte_Fizeau.jpg).
-- *historical-einstein-1921.jpg*: Underwood & Underwood, 1921; Library of Congress / Wikimedia Commons; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Albert_Einstein_photo_1921.jpg).
-- *historical-bevatron.jpg*: Daniel Parks, 2010; CC BY 2.0, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Bevatron_interior_(4675235347).jpg).
-- *historical-moseley.jpg*: AIP Emilio Segrè Visual Archives, W. F. Meggers Gallery of Nobel Laureates, circa 1914; public domain (CC Public Domain Mark 1.0), [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Henry_Moseley_(1887-1915).jpg).
-- *historical-linus-pauling-1962.jpg*: Nobel Foundation, 1962; public domain in Sweden (pre-1976, does not meet the Swedish threshold of originality), [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Linus_Pauling_1962.jpg).
-- *historical-becquerel.jpg*: Photograph of Henri Becquerel by Paul Nadar, before 1908; Smithsonian Institution Libraries (Dibner Library collection); public domain in the United States, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Portrait_of_Antoine-Henri_Becquerel_(1852-1908),_Physicist.jpg).
-- *historical-atlas-detector.jpg*: Sindre Skrede, 2007; released into the public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Atlas_detector_CERN_feb2007.jpg).
+- *historical-michelson-morley-1887.avif*: Case Western Reserve University, circa 1887; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg).
+- *historical-fizeau.avif*: Charles Reutlinger, before 1896; Académie des Sciences / Smithsonian Institution Libraries; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Hippolyte_Fizeau.jpg).
+- *historical-einstein-1921.avif*: Underwood & Underwood, 1921; Library of Congress / Wikimedia Commons; public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Albert_Einstein_photo_1921.jpg).
+- *historical-bevatron.avif*: Daniel Parks, 2010; CC BY 2.0, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Bevatron_interior_(4675235347).jpg).
+- *historical-moseley.avif*: AIP Emilio Segrè Visual Archives, W. F. Meggers Gallery of Nobel Laureates, circa 1914; public domain (CC Public Domain Mark 1.0), [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Henry_Moseley_(1887-1915).jpg).
+- *historical-linus-pauling-1962.avif*: Nobel Foundation, 1962; public domain in Sweden (pre-1976, does not meet the Swedish threshold of originality), [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Linus_Pauling_1962.jpg).
+- *historical-becquerel.avif*: Photograph of Henri Becquerel by Paul Nadar, before 1908; Smithsonian Institution Libraries (Dibner Library collection); public domain in the United States, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Portrait_of_Antoine-Henri_Becquerel_(1852-1908),_Physicist.jpg).
+- *historical-atlas-detector.avif*: Sindre Skrede, 2007; released into the public domain, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Atlas_detector_CERN_feb2007.jpg).
 
 ## Embedded simulations
 

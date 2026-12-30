@@ -185,7 +185,7 @@ The largest such machine ever built is the Large Hadron Collider (**LHC**), oper
 Particle physicists routinely quote a particle's rest mass directly in energy units via $E=mc^2$, dropping the "$/c^2$" as understood: "the $W$ boson's mass is $80.4\ \text{GeV}$" and "$m_Wc^2=80.4\ \text{GeV}$," used earlier in this chapter, mean exactly the same thing. Taken to its logical conclusion, this is the field's **natural-unit** convention $c=\hbar=1$, in which mass, momentum, and energy all share a single unit.
 :::
 
-```{figure} ../images/historical-atlas-detector.jpg
+```{figure} ../images/historical-atlas-detector.avif
 :width: 45%
 :label: fig:ch14:atlas-historical
 :alt: Historical photograph looking down into the ATLAS detector cavern at CERN during its construction, showing the detector's large wheel-shaped toroid magnet structures.

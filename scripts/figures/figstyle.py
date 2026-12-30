@@ -18,6 +18,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from figure_output import save_illustration
+
 IMAGES = Path(__file__).resolve().parents[2] / "images"
 
 STYLE = json.loads((IMAGES.parent / "visual-style" / "style.json").read_text())
@@ -75,19 +77,8 @@ def use_style():
 
 def save(fig, name):
     """Save *fig* as ``images/<name>.svg`` and report the byte size."""
-    IMAGES.mkdir(exist_ok=True)
-    path = IMAGES / f"{name}.svg"
-    fig.savefig(
-        path,
-        format="svg",
-        dpi=300,  # Resolution of embedded intensity maps. Paths stay vector.
-        bbox_inches="tight",
-        pad_inches=0.12,
-        metadata={"Date": "2026-01-01"},
-    )
-    plt.close(fig)
-    print(f"  wrote {path.relative_to(IMAGES.parent)}  ({path.stat().st_size // 1024} KB)")
-    return path
+    # Keep embedded intensity maps at print resolution.
+    return save_illustration(fig, name, IMAGES, dpi=300)
 
 
 def mono_cmap(color=RED, name="mono"):

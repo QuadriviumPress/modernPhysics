@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Which photon has higher energy, one from hydrogen dropping from level three to two or from three to one?
+:class: dropdown qp-review qp-chapter
+
+The transition to level one spans a larger energy difference.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

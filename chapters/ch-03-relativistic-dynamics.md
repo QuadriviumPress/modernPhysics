@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Can a particle with zero rest mass carry momentum?
+:class: dropdown qp-review qp-chapter
+
+Yes. A photon carries momentum equal to its energy divided by the speed of light.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Why is the mass of a bound nucleus less than the sum of its free constituents’ masses?
+:class: dropdown qp-review qp-chapter
+
+Energy is released on binding. The mass difference corresponds to that binding energy.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

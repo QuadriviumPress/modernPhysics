@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} How does a longer wavelength affect a single-slit pattern at fixed geometry?
+:class: dropdown qp-review qp-chapter
+
+The first minima move outward as wavelength increases, widening the central maximum.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

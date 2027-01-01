@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} What speed would ordinary Galilean addition predict for a light pulse chased at half the speed of light?
+:class: dropdown qp-review qp-chapter
+
+Subtracting the observer’s speed would give half the speed of light. This prediction conflicts with the invariant vacuum light speed of special relativity.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} What does the minimum of a molecular potential energy curve tell you?
+:class: dropdown qp-review qp-chapter
+
+The separation there is a stable equilibrium. Small displacements produce a restoring force.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Can brighter light eject electrons if each photon falls below the work function?
+:class: dropdown qp-review qp-chapter
+
+In the single-photon regime, no. Each electron still receives too little energy to escape.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Can different states of a particle in a cubic box share an energy?
+:class: dropdown qp-review qp-chapter
+
+Yes. Permuting unequal quantum numbers among equal sides leaves the sum of their squares unchanged.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

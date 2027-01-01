@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} What distinguishes a baryon from an ordinary meson in the quark model?
+:class: dropdown qp-review qp-chapter
+
+A baryon has three valence quarks. An ordinary meson has a quark and an antiquark.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} How many electrons can occupy a single spatial orbital?
+:class: dropdown qp-review qp-chapter
+
+At most two, with opposite spin projections, by the Pauli exclusion principle.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

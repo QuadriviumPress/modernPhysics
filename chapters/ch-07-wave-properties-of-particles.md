@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} What happens to a particle’s de Broglie wavelength if its momentum doubles?
+:class: dropdown qp-review qp-chapter
+
+It halves because the wavelength is Planck’s constant divided by momentum.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

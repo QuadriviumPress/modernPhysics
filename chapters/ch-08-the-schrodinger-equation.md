@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Can a wavefunction be negative where the probability density is positive?
+:class: dropdown qp-review qp-chapter
+
+Yes. The density is the squared magnitude, so a negative real amplitude gives a positive density.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

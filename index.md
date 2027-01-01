@@ -20,6 +20,34 @@ Begin with [The Need for Relativity](chapters/ch-01-the-need-for-relativity.md).
 Use Check Your Understanding for a first pass, then explain the conceptual
 questions in words before tackling the problems.
 
+## Quick review
+
+Try each question before opening it. Follow the link inside to review the topic.
+
+```{admonition} Two flashes are simultaneous and separated along a track. Must a passing observer agree that they were simultaneous?
+:class: dropdown qp-review
+
+No. A change of inertial frame mixes the time and position coordinates. Separation along the direction of relative motion changes the time difference.
+
+[Review special relativity](chapters/ch-02-special-relativity.md)
+```
+
+```{admonition} How does narrowing a single slit affect the central bright fringe at fixed wavelength and screen distance?
+:class: dropdown qp-review
+
+The fringe widens. The first minima occur at larger angles as the slit width decreases, provided the minima still exist.
+
+[Review diffraction](chapters/ch-05-diffraction-of-light.md)
+```
+
+```{admonition} Does doubling the intensity of monochromatic light double the energy of each photon?
+:class: dropdown qp-review
+
+Each photon keeps the same energy because the frequency stays fixed. Twice as many photons now cross a given area per second on average.
+
+[Review photons](chapters/ch-06-particle-properties-of-waves.md)
+```
+
 ## Contents
 
 :::{toc}

@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} What happens when two equal coherent fields arrive half a cycle apart?
+:class: dropdown qp-review qp-chapter
+
+Their amplitudes cancel at that point, giving zero intensity there.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

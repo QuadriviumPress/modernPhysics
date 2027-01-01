@@ -26,6 +26,12 @@ exports:
 
 +++
 
+```{admonition} Whose clock measures proper time between two events?
+:class: dropdown qp-review qp-chapter
+
+A clock present at both events measures the proper time along its path.
+```
+
 ```{note} Learning Objectives
 By the end of this chapter, you should be able to:
 

@@ -2,8 +2,7 @@
 
 Figures for Chapters 1--14 are generated with matplotlib and written
 as SVG into [`../../images/`](../../images/). The rendered SVGs are
-**committed**, because the GitHub Pages workflow runs `myst build --html`
-only — there is no Python available at build time.
+**committed** so that `npm run deploy` can use them without regenerating them.
 
 ## Regenerating
 

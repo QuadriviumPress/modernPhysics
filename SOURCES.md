@@ -55,8 +55,7 @@ included under the book's CC-BY-NC-SA-4.0 license.
 Computed plots, schematics, solution diagrams, simulation fallbacks, and brand
 assets are generated programmatically. The source lives in
 [`scripts/figures/`](https://github.com/QuadriviumPress/modernPhysics/tree/main/scripts/figures/) and the results are committed to
-[`images/`](https://github.com/QuadriviumPress/modernPhysics/tree/main/images/), because the GitHub Pages build runs `myst build --html`
-only and has no Python available. The complete command inventory and figure
+[`images/`](https://github.com/QuadriviumPress/modernPhysics/tree/main/images/). The Pages build uses the committed figures. The complete command inventory and figure
 conventions are maintained in [`scripts/figures/README.md`](https://github.com/QuadriviumPress/modernPhysics/blob/main/scripts/figures/README.md).
 Typical chapter-figure commands include:
 

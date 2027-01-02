@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Learning objectives](#goals-06) · [Summary](#review-06-summary) · [Check your understanding](#review-06-check) · [Conceptual questions](#review-06-questions) · [Problems](#review-06-problems) · [Before you move on](#check-06)
+[Learning objectives](#goals-06) · [Summary](#review-06-summary) · [Check your understanding](#review-06-check) · [Conceptual questions](#review-06-questions) · [Problems](#review-06-problems) · [A photoelectric threshold](#worked-06) · [Before you move on](#check-06)
 
 +++
 
@@ -970,6 +970,27 @@ $$\lambda_{\max}=\frac{1240\ \text{eV nm}}{1.1\ \text{eV}}=1.13\times10^3\ \text
 
 This lies in the near infrared.  Photon energy above the band gap first creates an electron--hole pair; excess energy is rapidly lost to lattice vibrations rather than producing proportional electrical work.  Therefore, silicon can use wavelengths up to about $1.13\ \mu\text{m}$, and photons far above the $1.1\ \text{eV}$ gap waste much of their extra energy as heat.
 :::
+
+(worked-06)=
+## A photoelectric threshold
+
+**Quick reference** — For single-photon emission above threshold, $K_{\max}=hf-\phi$, with work function $\phi$.
+
+```{admonition} Worked example
+**Problem** — A surface with a 2.2 eV work function absorbs 3.1 eV photons. What is the fastest electron’s kinetic energy?
+
+**Strategy** — Deduct the energy needed to leave the surface.
+
+**Solution** — The maximum kinetic energy is $3.1-2.2=0.9$ eV.
+
+**Check** — A retarding potential of 0.9 V removes that much kinetic energy from an electron.
+```
+
+```{warning} Common mistake
+A negative difference means no single-photon emission. It cannot represent a negative kinetic energy.
+```
+
+**Explore further** — See [photon energies in natural light](https://quadriviumpress.com/atomicPhysicsForEveryone/ch-02-natural-light/) in *Atomic Physics for Everyone*.
 
 (check-06)=
 ## Before you move on

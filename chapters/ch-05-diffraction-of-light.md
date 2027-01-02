@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Learning objectives](#goals-05) · [Summary](#review-05-summary) · [Check your understanding](#review-05-check) · [Conceptual questions](#review-05-questions) · [Problems](#review-05-problems) · [Before you move on](#check-05)
+[Learning objectives](#goals-05) · [Summary](#review-05-summary) · [Check your understanding](#review-05-check) · [Conceptual questions](#review-05-questions) · [Problems](#review-05-problems) · [Width of a diffraction maximum](#worked-05) · [Before you move on](#check-05)
 
 +++
 
@@ -1236,6 +1236,27 @@ At the same wavelength, the DVD's smaller track spacing pushes every order to a 
 
 Therefore, a DVD sends the first order to a much larger angle than a CD, producing a wider color spread because its track spacing is smaller.
 :::
+
+(worked-05)=
+## Width of a diffraction maximum
+
+**Quick reference** — For a single slit in the far field, the first minima satisfy $a\sin\theta=\lambda$ in magnitude.
+
+```{admonition} Worked example
+**Problem** — Light of wavelength 600 nm passes through a 0.30 mm slit. How wide is the central maximum on a screen 2.0 m away in the far field?
+
+**Strategy** — Use the small-angle approximation and measure between both minima.
+
+**Solution** — Each minimum is about $L\lambda/a=0.0040$ m from the center. The full width is 8.0 mm.
+
+**Check** — The angle is about 0.002 rad, small enough for the approximation.
+```
+
+```{warning} Common mistake
+The distance to the first dark fringe is half the width. Include both sides of the center.
+```
+
+**Explore further** — See [diffraction and instrument resolution](https://quadriviumpress.com/opticsTextbook/diffraction/) in *Exploring Optics: From Fundamentals to Advanced Applications*.
 
 (check-05)=
 ## Before you move on

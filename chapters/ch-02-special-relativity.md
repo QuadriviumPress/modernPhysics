@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Learning objectives](#goals-02) · [Summary](#review-02-summary) · [Check your understanding](#review-02-check) · [Conceptual questions](#review-02-questions) · [Problems](#review-02-problems) · [Before you move on](#check-02)
+[Learning objectives](#goals-02) · [Summary](#review-02-summary) · [Check your understanding](#review-02-check) · [Conceptual questions](#review-02-questions) · [Problems](#review-02-problems) · [Choosing the proper time](#worked-02) · [Before you move on](#check-02)
 
 +++
 
@@ -1033,6 +1033,27 @@ $$
 
 Therefore, combining time dilation with the extra light-travel time produces the relativistic Doppler formula for direct recession.
 :::
+
+(worked-02)=
+## Choosing the proper time
+
+**Quick reference** — For uniform motion, $\Delta t=\gamma\Delta\tau$ with $\gamma=1/\sqrt{1-v^2/c^2}$. The same clock records both events in its rest frame.
+
+```{admonition} Worked example
+**Problem** — A clock moving at $0.60c$ ticks off 8.0 microseconds. How much time passes in the lab?
+
+**Strategy** — Use the moving clock’s own reading as the proper time.
+
+**Solution** — The factor is $1/\sqrt{1-0.36}=1.25$, giving 10 microseconds in the lab.
+
+**Check** — The lab interval is longer and the ratio approaches one as the speed approaches zero.
+```
+
+```{warning} Common mistake
+The word “lab” does not identify the proper frame. Ask where the two events occur at one position.
+```
+
+**Explore further** — See [relativistic mechanics](https://quadriviumpress.com/variationalPrinciples/ch-17-relativistic-mechanics/) in *Variational Principles in Classical Mechanics*.
 
 (check-02)=
 ## Before you move on

@@ -24,6 +24,8 @@ Begin with [The Need for Relativity](chapters/ch-01-the-need-for-relativity.md).
 Use Check Your Understanding for a first pass, then explain the conceptual
 questions in words before tackling the problems.
 
+**Worked examples** · [Choosing the proper time](chapters/ch-02-special-relativity.md#worked-02) · [Width of a diffraction maximum](chapters/ch-05-diffraction-of-light.md#worked-05) · [A photoelectric threshold](chapters/ch-06-particle-properties-of-waves.md#worked-06)
+
 ## Quick review
 
 Try each question before opening it. Follow the link inside to review the topic.

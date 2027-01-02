@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-06-summary) · [Check your understanding](#review-06-check) · [Conceptual questions](#review-06-questions) · [Problems](#review-06-problems)
+[Learning objectives](#goals-06) · [Summary](#review-06-summary) · [Check your understanding](#review-06-check) · [Conceptual questions](#review-06-questions) · [Problems](#review-06-problems) · [Before you move on](#check-06)
 
 +++
 
@@ -33,6 +33,8 @@ In the single-photon regime, no. Each electron still receives too little energy 
 ```
 
 ```{note} Learning Objectives
+
+(goals-06)=
 By the end of this chapter, you should be able to:
 
 - Explain the ultraviolet catastrophe and how Planck's quantization hypothesis resolves it.
@@ -489,6 +491,7 @@ Neglecting nuclear recoil energy fixes the size of the kinetic-energy share. The
 Compare pair production near a nucleus with the empty-space case, and account separately for rest energy, kinetic energy and recoil momentum. On the annihilation screen, begin with a pair at rest and predict the two photon energies and directions; then give the positron kinetic energy. The PET detector ring turns the back-to-back coincidence into a line of response.
 ```
 
+(quick-review-3)=
 ### The Photon: A Unified Picture
 
 Four seemingly unrelated phenomena — blackbody radiation, the photoelectric effect, X-ray production, and Compton scattering — together with pair production and annihilation, are all consequences of a single underlying fact: electromagnetic radiation exchanges energy and momentum with matter in discrete, particle-like quanta, $E=hf$ and $p=h/\lambda$, rather than continuously. Blackbody radiation shows that an oscillator can only *emit or absorb* energy in these units; the photoelectric effect shows that a photon transfers its *entire* energy to a single electron in one step; X-ray production shows how an electron's kinetic energy can be converted into photons, with a sharply bounded maximum photon energy; Compton scattering shows that a photon carries not just energy but momentum, exchanged with a free electron exactly as in a two-body collision; and pair production and annihilation show that a photon's energy is, via $E=mc^2$, interconvertible with the rest mass of matter itself. The characteristic quantum features of all five are explained, quantitatively and without exception, by the same photon concept. Yet, as Chapters [4](#ch-interference-of-light)–[5](#ch-diffraction-of-light) demonstrated, light also produces interference and diffraction patterns with no possible explanation in a naive particle picture. [Chapter 7](#ch-wave-properties-of-particles) confronts this apparent contradiction directly, and shows that it is resolved not by choosing one description over the other, but by recognizing that matter, too, has a wave nature — and that wave and particle descriptions are two complementary faces of a single, more complete quantum picture.
@@ -967,3 +970,10 @@ $$\lambda_{\max}=\frac{1240\ \text{eV nm}}{1.1\ \text{eV}}=1.13\times10^3\ \text
 
 This lies in the near infrared.  Photon energy above the band gap first creates an electron--hole pair; excess energy is rapidly lost to lattice vibrations rather than producing proportional electrical work.  Therefore, silicon can use wavelengths up to about $1.13\ \mu\text{m}$, and photons far above the $1.1\ \text{eV}$ gap waste much of their extra energy as heat.
 :::
+
+(check-06)=
+## Before you move on
+
+How would you vary the number of incident photons while keeping each photon’s energy fixed?
+
+Next · [Wave Properties of Particles](ch-07-wave-properties-of-particles.md)

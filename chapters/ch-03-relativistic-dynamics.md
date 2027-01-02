@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-03-summary) · [Check your understanding](#review-03-check) · [Conceptual questions](#review-03-questions) · [Problems](#review-03-problems)
+[Learning objectives](#goals-03) · [Summary](#review-03-summary) · [Check your understanding](#review-03-check) · [Conceptual questions](#review-03-questions) · [Problems](#review-03-problems) · [Before you move on](#check-03)
 
 +++
 
@@ -33,6 +33,8 @@ Yes. A photon carries momentum equal to its energy divided by the speed of light
 ```
 
 ```{note} Learning Objectives
+
+(goals-03)=
 By the end of this chapter, you should be able to:
 
 - Explain why the Newtonian definition of momentum, $p = mu$, is not conserved in all inertial frames once the Lorentz transformation replaces the Galilean transformation, and derive the corrected, relativistic definition from a symmetric elastic-collision thought experiment.
@@ -1033,3 +1035,10 @@ The final four-particle system has rest energy $4mc^2$ but lab energy $8mc^2$; i
 
 The fixed-target panel of {numref}`Figure %s <fig:ch03:sol-threshold-comparison>` illustrates this forward-moving final center of mass.
 :::
+
+(check-03)=
+## Before you move on
+
+How does relativistic kinetic energy behave at speeds much smaller than the speed of light?
+
+Next · [Interference of Light](ch-04-interference-of-light.md)

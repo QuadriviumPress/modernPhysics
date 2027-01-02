@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-07-summary) · [Check your understanding](#review-07-check) · [Conceptual questions](#review-07-questions) · [Problems](#review-07-problems)
+[Learning objectives](#goals-07) · [Summary](#review-07-summary) · [Check your understanding](#review-07-check) · [Conceptual questions](#review-07-questions) · [Problems](#review-07-problems) · [Before you move on](#check-07)
 
 +++
 
@@ -33,6 +33,8 @@ It halves because the wavelength is Planck’s constant divided by momentum.
 ```
 
 ```{note} Learning Objectives
+
+(goals-07)=
 By the end of this chapter, you should be able to:
 
 - State the de Broglie hypothesis and compute the de Broglie wavelength of a particle.
@@ -917,3 +919,10 @@ The neutron interferometry (COW) experiment detects a gravitationally induced ph
 
 Raising a neutron increases its gravitational potential energy and decreases its kinetic energy by the same small amount.  Its momentum therefore decreases and its de Broglie wavelength $\lambda=h/p$ increases slightly; over a finite path this changes the accumulated phase $2\pi L/\lambda$.  Therefore, paths at different heights acquire a measurable relative gravitational phase shift even though the energy change is very small.
 :::
+
+(check-07)=
+## Before you move on
+
+How does doubling momentum change the de Broglie wavelength?
+
+Next · [The Schrödinger Equation](ch-08-the-schrodinger-equation.md)

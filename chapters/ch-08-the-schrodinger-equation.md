@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-08-summary) · [Check your understanding](#review-08-check) · [Conceptual questions](#review-08-questions) · [Problems](#review-08-problems)
+[Learning objectives](#goals-08) · [Summary](#review-08-summary) · [Check your understanding](#review-08-check) · [Conceptual questions](#review-08-questions) · [Problems](#review-08-problems) · [Before you move on](#check-08)
 
 +++
 
@@ -33,6 +33,8 @@ Yes. The density is the squared magnitude, so a negative real amplitude gives a 
 ```
 
 ```{note} Learning Objectives
+
+(goals-08)=
 By the end of this chapter, you should be able to:
 
 - State the time-dependent and time-independent Schrödinger equations and explain the role of each.
@@ -971,3 +973,10 @@ $$n\simeq\frac{E}{\hbar\omega}=\frac{1.0\times10^{-3}\ \text{J}}{(1.055\times10^
 
 The spacing $\hbar\omega=2.11\times10^{-34}\ \text{J}$ is negligible beside the pendulum energy.  Therefore, the pendulum occupies a quantum number of order $10^{30}$ and its quantization appears completely continuous and classical.
 :::
+
+(check-08)=
+## Before you move on
+
+What physical quantity does the squared magnitude of a wavefunction represent?
+
+Next · [Quantum Mechanics in Three Dimensions](ch-09-quantum-mechanics-in-three-dimensions.md)

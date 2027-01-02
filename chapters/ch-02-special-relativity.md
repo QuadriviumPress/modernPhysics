@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-02-summary) · [Check your understanding](#review-02-check) · [Conceptual questions](#review-02-questions) · [Problems](#review-02-problems)
+[Learning objectives](#goals-02) · [Summary](#review-02-summary) · [Check your understanding](#review-02-check) · [Conceptual questions](#review-02-questions) · [Problems](#review-02-problems) · [Before you move on](#check-02)
 
 +++
 
@@ -33,6 +33,8 @@ A clock present at both events measures the proper time along its path.
 ```
 
 ```{note} Learning Objectives
+
+(goals-02)=
 By the end of this chapter, you should be able to:
 
 - Derive and apply the relativity of simultaneity from Einstein's postulates, and describe an operational procedure for synchronizing clocks within a single frame.
@@ -54,6 +56,7 @@ Throughout, an **event** is something that happens at a definite place and a def
 
 ## Simultaneity, Time Dilation, and Length Contraction
 
+(quick-review-1)=
 ### The Relativity of Simultaneity
 
 Consider a train car moving at constant velocity $v$ relative to the ground, with a light source at its exact center. When the source flashes, light travels outward in all directions at speed $c$ — in *every* inertial frame, by the second postulate.
@@ -1030,3 +1033,10 @@ $$
 
 Therefore, combining time dilation with the extra light-travel time produces the relativistic Doppler formula for direct recession.
 :::
+
+(check-02)=
+## Before you move on
+
+Draw two events and identify a frame in which one clock can record both.
+
+Next · [Relativistic Dynamics](ch-03-relativistic-dynamics.md)

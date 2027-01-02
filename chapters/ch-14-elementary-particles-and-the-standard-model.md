@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-14-summary) · [Check your understanding](#review-14-check) · [Conceptual questions](#review-14-questions) · [Problems](#review-14-problems)
+[Learning objectives](#goals-14) · [Summary](#review-14-summary) · [Check your understanding](#review-14-check) · [Conceptual questions](#review-14-questions) · [Problems](#review-14-problems) · [Before you move on](#check-14)
 
 +++
 
@@ -33,6 +33,8 @@ A baryon has three valence quarks. An ordinary meson has a quark and an antiquar
 ```
 
 ```{note} Learning Objectives
+
+(goals-14)=
 By the end of this chapter, you should be able to:
 
 - Classify particles as fermions or bosons and explain the physical distinction.
@@ -797,3 +799,8 @@ Same formula, same charge magnitude, but $m_e/m_p\approx1/1836$ enters squared: 
 
 Therefore, gravity between two electrons is only about $2.4\times10^{-43}$ of their electrical repulsion; the ratio is far smaller than for protons because it scales as $m^2$ while the charge magnitude is unchanged.
 :::
+
+(check-14)=
+## Before you move on
+
+Choose a proposed particle reaction and check two conservation laws.

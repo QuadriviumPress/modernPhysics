@@ -14,6 +14,10 @@ differ.
 
 +++ { "tags": ["no-pdf"] }
 
+## Who this book is for
+
+If you have studied mechanics, electricity and magnetism, and waves, this book will take you from relativity to quantum physics. You will use calculus to connect experimental observations with physical models.
+
 ## Start reading
 
 Begin with [The Need for Relativity](chapters/ch-01-the-need-for-relativity.md).
@@ -29,7 +33,7 @@ Try each question before opening it. Follow the link inside to review the topic.
 
 No. A change of inertial frame mixes the time and position coordinates. Separation along the direction of relative motion changes the time difference.
 
-[Review special relativity](chapters/ch-02-special-relativity.md)
+[Review the relativity of simultaneity](chapters/ch-02-special-relativity.md#quick-review-1)
 ```
 
 ```{admonition} How does narrowing a single slit affect the central bright fringe at fixed wavelength and screen distance?
@@ -37,7 +41,7 @@ No. A change of inertial frame mixes the time and position coordinates. Separati
 
 The fringe widens. The first minima occur at larger angles as the slit width decreases, provided the minima still exist.
 
-[Review diffraction](chapters/ch-05-diffraction-of-light.md)
+[Review single-slit diffraction](chapters/ch-05-diffraction-of-light.md#quick-review-2)
 ```
 
 ```{admonition} Does doubling the intensity of monochromatic light double the energy of each photon?
@@ -45,7 +49,7 @@ The fringe widens. The first minima occur at larger angles as the slit width dec
 
 Each photon keeps the same energy because the frequency stays fixed. Twice as many photons now cross a given area per second on average.
 
-[Review photons](chapters/ch-06-particle-properties-of-waves.md)
+[Review photon energy](chapters/ch-06-particle-properties-of-waves.md#quick-review-3)
 ```
 
 ## Contents

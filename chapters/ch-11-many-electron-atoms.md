@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-11-summary) · [Check your understanding](#review-11-check) · [Conceptual questions](#review-11-questions) · [Problems](#review-11-problems)
+[Learning objectives](#goals-11) · [Summary](#review-11-summary) · [Check your understanding](#review-11-check) · [Conceptual questions](#review-11-questions) · [Problems](#review-11-problems) · [Before you move on](#check-11)
 
 +++
 
@@ -33,6 +33,8 @@ At most two, with opposite spin projections, by the Pauli exclusion principle.
 ```
 
 ```{note} Learning Objectives
+
+(goals-11)=
 By the end of this chapter, you should be able to:
 
 - State the Pauli exclusion principle and explain its role in determining atomic structure.
@@ -723,3 +725,10 @@ Radius falls steadily as $Z_\mathrm{eff}$ grows across a period, then jumps back
 
 Therefore, potassium's new principal shell outweighs its extra proton, giving it a larger radius than argon.
 :::
+
+(check-11)=
+## Before you move on
+
+How does the exclusion principle constrain the occupancy of an orbital?
+
+Next · [Molecular Structure](ch-12-molecular-structure.md)

@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-04-summary) · [Check your understanding](#review-04-check) · [Conceptual questions](#review-04-questions) · [Problems](#review-04-problems)
+[Learning objectives](#goals-04) · [Summary](#review-04-summary) · [Check your understanding](#review-04-check) · [Conceptual questions](#review-04-questions) · [Problems](#review-04-problems) · [Before you move on](#check-04)
 
 +++
 
@@ -33,6 +33,8 @@ Their amplitudes cancel at that point, giving zero intensity there.
 ```
 
 ```{note} Learning Objectives
+
+(goals-04)=
 By the end of this chapter, you should be able to:
 
 - Describe light as an electromagnetic wave, relate its wavelength, frequency, and speed, and explain why detectors measure time-averaged intensity rather than the instantaneous field.
@@ -1464,3 +1466,10 @@ The two fringe patterns drift in and out of step; their product (bottom) peaks w
 
 Therefore, the first noncentral coincidence is $3.20\ \text{cm}$ from the center.
 :::
+
+(check-04)=
+## Before you move on
+
+What change in path difference turns a bright fringe into a dark one?
+
+Next · [Diffraction of Light](ch-05-diffraction-of-light.md)

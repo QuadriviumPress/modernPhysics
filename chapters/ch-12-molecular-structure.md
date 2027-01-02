@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-12-summary) · [Check your understanding](#review-12-check) · [Conceptual questions](#review-12-questions) · [Problems](#review-12-problems)
+[Learning objectives](#goals-12) · [Summary](#review-12-summary) · [Check your understanding](#review-12-check) · [Conceptual questions](#review-12-questions) · [Problems](#review-12-problems) · [Before you move on](#check-12)
 
 +++
 
@@ -33,6 +33,8 @@ The separation there is a stable equilibrium. Small displacements produce a rest
 ```
 
 ```{note} Learning Objectives
+
+(goals-12)=
 By the end of this chapter, you should be able to:
 
 - Distinguish ionic and covalent bonding in terms of the underlying electron distribution.
@@ -792,3 +794,10 @@ The boiling points of the halogens rise steadily down the group: $\text{F}_2$, $
 
 All four halogens are nonpolar, so their rising boiling points are not caused by permanent dipoles.  Down the group, the electron cloud contains more electrons and is larger and more easily distorted; its polarizability increases.  Stronger instantaneous induced dipoles then give stronger London dispersion forces and require more thermal energy to separate molecules.  Therefore, the rising boiling points are caused chiefly by increasing molecular polarizability (and associated electron-cloud size).
 :::
+
+(check-12)=
+## Before you move on
+
+What distinguishes a bonding orbital from an antibonding orbital in the region between nuclei?
+
+Next · [Nuclear Physics](ch-13-nuclear-physics.md)

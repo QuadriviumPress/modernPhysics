@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-10-summary) · [Check your understanding](#review-10-check) · [Conceptual questions](#review-10-questions) · [Problems](#review-10-problems)
+[Learning objectives](#goals-10) · [Summary](#review-10-summary) · [Check your understanding](#review-10-check) · [Conceptual questions](#review-10-questions) · [Problems](#review-10-problems) · [Before you move on](#check-10)
 
 +++
 
@@ -33,6 +33,8 @@ The transition to level one spans a larger energy difference.
 ```
 
 ```{note} Learning Objectives
+
+(goals-10)=
 By the end of this chapter, you should be able to:
 
 - Substitute the Coulomb potential into the general radial equation of Chapter 9 to obtain the resulting energy quantization for hydrogen, and compare it to the Bohr model's prediction.
@@ -774,3 +776,10 @@ $$\Delta E_\mathrm{fine}\sim\alpha^2|E_3|=(5.33\times10^{-5})(1.51\ \text{eV})=8
 
 This is $4/9$ of the $n=2$ estimate because $|E_n|\propto1/n^2$.  Therefore, the $n=3$ fine splitting is of order $8\times10^{-5}\ \text{eV}$ and becomes harder to resolve as $n$ rises.
 :::
+
+(check-10)=
+## Before you move on
+
+Which energy difference determines the wavelength of a hydrogen emission line?
+
+Next · [Many-Electron Atoms](ch-11-many-electron-atoms.md)

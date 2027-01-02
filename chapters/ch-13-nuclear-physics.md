@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-13-summary) · [Check your understanding](#review-13-check) · [Conceptual questions](#review-13-questions) · [Problems](#review-13-problems)
+[Learning objectives](#goals-13) · [Summary](#review-13-summary) · [Check your understanding](#review-13-check) · [Conceptual questions](#review-13-questions) · [Problems](#review-13-problems) · [Before you move on](#check-13)
 
 +++
 
@@ -33,6 +33,8 @@ Energy is released on binding. The mass difference corresponds to that binding e
 ```
 
 ```{note} Learning Objectives
+
+(goals-13)=
 By the end of this chapter, you should be able to:
 
 - Describe the composition of the nucleus and use standard notation for nuclides and isotopes.
@@ -895,3 +897,10 @@ Equal and opposite momenta split $Q$ in inverse proportion to mass: the neutron,
 
 Therefore, the alpha particle receives about $3.5\ \text{MeV}$ and the neutron about $14.1\ \text{MeV}$, as required by equal and opposite final momenta.
 :::
+
+(check-13)=
+## Before you move on
+
+How would you use a mass difference to find the energy released in a decay?
+
+Next · [Elementary Particles and the Standard Model](ch-14-elementary-particles-and-the-standard-model.md)

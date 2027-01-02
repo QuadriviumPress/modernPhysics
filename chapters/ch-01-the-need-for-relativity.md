@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-01-summary) · [Check your understanding](#review-01-check) · [Conceptual questions](#review-01-questions) · [Problems](#review-01-problems)
+[Learning objectives](#goals-01) · [Summary](#review-01-summary) · [Check your understanding](#review-01-check) · [Conceptual questions](#review-01-questions) · [Problems](#review-01-problems) · [Before you move on](#check-01)
 
 +++
 
@@ -33,6 +33,8 @@ Subtracting the observer’s speed would give half the speed of light. This pred
 ```
 
 ```{note} Learning Objectives
+
+(goals-01)=
 By the end of this chapter, you should be able to:
 
 - Explain why late-nineteenth-century physics appeared essentially complete, and identify the handful of unresolved puzzles that undid that picture.
@@ -804,3 +806,10 @@ Suppose (contrary to fact) that the Kennedy–Thorndike experiment *had* detecte
 
 A length-contraction-only theory could make the two equal Michelson--Morley arms have equal round-trip times at every orientation, so the original rotation experiment could still have produced its observed null result.  However, for unequal Kennedy--Thorndike arms, that same theory leaves a velocity-dependent difference in travel time because the arms have different lengths; Earth's changing speed relative to the ether would then create a yearly fringe drift.  Therefore, the hypothetical drift would be consistent with the original equal-arm null result but would show that clock rates do not transform with the compensating time-dilation factor required by the Lorentz transformation, contradicting special relativity.
 :::
+
+(check-01)=
+## Before you move on
+
+Which prediction of classical velocity addition conflicts with the behavior of light?
+
+Next · [Special Relativity](ch-02-special-relativity.md)

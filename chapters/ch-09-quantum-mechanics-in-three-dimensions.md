@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-09-summary) · [Check your understanding](#review-09-check) · [Conceptual questions](#review-09-questions) · [Problems](#review-09-problems)
+[Learning objectives](#goals-09) · [Summary](#review-09-summary) · [Check your understanding](#review-09-check) · [Conceptual questions](#review-09-questions) · [Problems](#review-09-problems) · [Before you move on](#check-09)
 
 +++
 
@@ -33,6 +33,8 @@ Yes. Permuting unequal quantum numbers among equal sides leaves the sum of their
 ```
 
 ```{note} Learning Objectives
+
+(goals-09)=
 By the end of this chapter, you should be able to:
 
 - Write the time-independent Schrödinger equation in three dimensions and apply it to separable Cartesian potentials such as the 3D infinite box, including cases of partial and full degeneracy.
@@ -756,3 +758,10 @@ A beam of silver atoms (used in the Stern–Gerlach experiment discussed further
 
 For an $s$ electron, $\ell=0$ and hence $L=\sqrt{\ell(\ell+1)}\hbar=0$.  The orbital magnetic moment is then $\vec\mu_L=-(e/2m)\vec L=0$, so there is no orbital force $\mu_z\,\partial B_z/\partial z$ to split the beam.  Therefore, silver's Stern--Gerlach splitting requires electron spin, not orbital angular momentum.
 :::
+
+(check-09)=
+## Before you move on
+
+How do boundary conditions restrict the energies of a particle in a box?
+
+Next · [The Hydrogen Atom](ch-10-the-hydrogen-atom.md)

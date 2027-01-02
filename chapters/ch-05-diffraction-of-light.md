@@ -22,7 +22,7 @@ exports:
 
 +++ { "tags": ["no-pdf"] }
 
-[Summary](#review-05-summary) · [Check your understanding](#review-05-check) · [Conceptual questions](#review-05-questions) · [Problems](#review-05-problems)
+[Learning objectives](#goals-05) · [Summary](#review-05-summary) · [Check your understanding](#review-05-check) · [Conceptual questions](#review-05-questions) · [Problems](#review-05-problems) · [Before you move on](#check-05)
 
 +++
 
@@ -33,6 +33,8 @@ The first minima move outward as wavelength increases, widening the central maxi
 ```
 
 ```{note} Learning Objectives
+
+(goals-05)=
 By the end of this chapter, you should be able to:
 
 - Explain diffraction as the Huygens–Fresnel principle applied to a continuum of sources across a finite aperture, and say precisely how it differs — and does not differ — from the interference of [Chapter 4](#ch-interference-of-light).
@@ -122,6 +124,7 @@ Move the screen away from a $0.50\ \text{mm}$ slit illuminated at $500\ \text{nm
 Joseph von Fraunhofer, the optician whose name now labels the entire far-field regime, made his most consequential discovery almost as a side effect. Testing prism spectrometers around 1814, he noticed that the Sun's spectrum was crossed by hundreds of sharp dark lines at fixed wavelengths — the Fraunhofer lines — and went on to rule some of the first precision diffraction gratings by hand, specifically to measure those wavelengths accurately. Decades later, Gustav Kirchhoff and Robert Bunsen explained the lines as absorption by specific elements in the Sun's outer atmosphere, founding the science of spectroscopy that the diffraction grating, later in this chapter, still serves.
 :::
 
+(quick-review-2)=
 ### Single-Slit Diffraction
 
 Consider a slit of width $a$ illuminated by a plane wave of wavelength $\lambda$, with a distant screen. The clever step, due to Fresnel, is not to attempt the whole sum at once but to ask a narrower question: *in which directions does everything cancel?*
@@ -1233,3 +1236,10 @@ At the same wavelength, the DVD's smaller track spacing pushes every order to a 
 
 Therefore, a DVD sends the first order to a much larger angle than a CD, producing a wider color spread because its track spacing is smaller.
 :::
+
+(check-05)=
+## Before you move on
+
+Sketch how the central maximum changes when the slit width doubles.
+
+Next · [Particle Properties of Waves](ch-06-particle-properties-of-waves.md)
